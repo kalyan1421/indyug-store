@@ -1,6 +1,7 @@
 import { ActionForm } from "@/components/admin/ActionForm";
 import { Badge } from "@/components/ui/Badge";
 import { requireTeam } from "@/lib/admin";
+import { directionsUrl } from "@/lib/geo";
 import { statusInfo } from "@/lib/order-status";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
@@ -14,7 +15,7 @@ export default async function Deliveries() {
   const { db, role, user } = await requireTeam(["owner", "staff", "delivery"]);
   let query = db
     .from("orders")
-    .select("id, number, name, phone, address, landmark, pincode, slot, status, total_paise, payment_method, notes, order_items(product_name, size, qty)")
+    .select("id, number, name, phone, address, landmark, pincode, slot, status, total_paise, payment_method, notes, delivery_lat, delivery_lng, order_items(product_name, size, qty)")
     .in("status", ["packed", "out_for_delivery"])
     .order("pincode");
   if (role === "delivery") query = query.eq("assigned_to", user.id); // RLS also limits them to these
@@ -31,7 +32,10 @@ export default async function Deliveries() {
       {!orders?.length && <p className="adm-empty adm-card">Nothing to deliver right now.</p>}
       <div className="adm-grid">
         {orders?.map((o) => {
-          const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${o.address}, ${o.pincode}, Hyderabad`)}`;
+          const pinned = o.delivery_lat !== null && o.delivery_lng !== null;
+          const maps = pinned
+            ? directionsUrl({ lat: Number(o.delivery_lat), lng: Number(o.delivery_lng) })
+            : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${o.address}, ${o.pincode}, Hyderabad`)}`;
           return (
             <article key={o.id} className="adm-card">
               <div className="adm-row" style={{ justifyContent: "space-between" }}>
@@ -63,7 +67,7 @@ export default async function Deliveries() {
                   Call
                 </a>
                 <a className="btn btn-ghost adm-btn" href={maps} target="_blank" rel="noopener">
-                  Map
+                  {pinned ? "Directions to pin" : "Map"}
                 </a>
                 <ActionForm action={deliveryStatus} submit={o.status === "packed" ? "Start delivery" : "Delivered"} inline>
                   <input type="hidden" name="id" value={o.id} />

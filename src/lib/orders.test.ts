@@ -74,6 +74,14 @@ describe("placeOrder", () => {
     expect(d.createRazorpayOrder).not.toHaveBeenCalled();
   });
 
+  it("keeps a valid delivery pin and drops a bad one", async () => {
+    const d = deps();
+    await placeOrder(form({ lat: 17.3501, lng: 78.5512 }), d);
+    expect(d.createOrder.mock.calls[0][0]).toMatchObject({ delivery_lat: 17.3501, delivery_lng: 78.5512 });
+    await placeOrder(form({ lat: 51.5, lng: -0.1 }), d);
+    expect(d.createOrder.mock.calls[1][0]).toMatchObject({ delivery_lat: null, delivery_lng: null });
+  });
+
   it("ignores any price the browser might send", async () => {
     const d = deps();
     await placeOrder({ ...form(), lines: [{ slug: "groundnut-oil", size: "1l", qty: 1, unitPaise: 1 } as never] }, d);

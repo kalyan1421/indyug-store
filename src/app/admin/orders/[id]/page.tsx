@@ -5,6 +5,7 @@ import { PrintButton } from "@/components/admin/PrintButton";
 import { Badge } from "@/components/ui/Badge";
 import { requireTeam } from "@/lib/admin";
 import { waLink } from "@/lib/format";
+import { directionsUrl } from "@/lib/geo";
 import { statusInfo } from "@/lib/order-status";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
@@ -139,6 +140,13 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
             {o.pincode}
             {o.slot && ` · ${o.slot}`}
           </p>
+          {o.delivery_lat !== null && (
+            <p className="adm-row">
+              <a className="btn btn-ghost adm-btn" href={directionsUrl({ lat: Number(o.delivery_lat), lng: Number(o.delivery_lng) })} target="_blank" rel="noopener">
+                📍 Directions to the customer&apos;s pin
+              </a>
+            </p>
+          )}
           {o.notes && <p className="notice">Customer note: {o.notes}</p>}
           <ActionForm action={assignOrder} submit="Assign" className="adm-inline adm-noprint">
             <input type="hidden" name="id" value={o.id} />

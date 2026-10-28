@@ -549,3 +549,8 @@ body{font-size:17px;letter-spacing:-.003em}
 .addr-actions{display:flex;flex-wrap:wrap;gap:var(--s3);font-size:14px}
 /* keep the header to four icons on small phones; the account link is also in the menu */
 @media (max-width:420px){.account-btn{display:none}}
+/* checkout: use my current location */
+.locate{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
+.locate .btn svg{width:20px;height:20px}
+.pin-note{margin:0;font-size:14px;color:var(--ok);background:var(--ok-soft);border-radius:var(--r-s);padding:8px 12px}
+.pin-note.far{color:var(--warn);background:var(--warn-soft)}

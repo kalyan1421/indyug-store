@@ -12,6 +12,7 @@
     "db:test": "for f in supabase/tests/*.sql; do psql -v ON_ERROR_STOP=1 \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" -f $f || exit 1; done"
   },
   "dependencies": {
+    "@sentry/nextjs": "^10.78.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
     "gsap": "^3.12.5",

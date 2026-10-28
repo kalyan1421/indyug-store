@@ -2,6 +2,11 @@
 -- psql -v ON_ERROR_STOP=1 -f supabase/tests/rls_smoke.sql   (after migration + seed)
 begin;
 
+-- Start from the seed prices whatever the admin has changed locally (rolled back at the end).
+update public.variants set price_paise = 38000, mrp_paise = 42500, stock = null, active = true
+where size = '1l' and product_id = (select id from public.products where slug = 'groundnut-oil');
+update public.coupons set used = 0, max_uses = null, active = true where code in ('FIRST10', 'KARTHIKA');
+
 create function pg_temp.as_user(p_role text, p_uid uuid) returns void language plpgsql as $$
 begin
   perform set_config('role', p_role, true);
@@ -62,8 +67,8 @@ select pg_temp.expect('anon reads variants', (select count(*) = 35 from public.v
 select pg_temp.expect('anon cannot list coupons', (select count(*) = 0 from public.coupons));
 select pg_temp.expect('anon cannot read orders', (select count(*) = 0 from public.orders));
 select pg_temp.expect('anon reads settings', (select count(*) = 1 from public.settings));
-insert into public.reviews (product_id, name, rating, body) select id, 'Ravi', 5, 'Smells like groundnuts.' from public.products where slug = 'groundnut-oil';
-select pg_temp.expect('anon cannot see own pending review', (select count(*) = 0 from public.reviews));
+insert into public.reviews (product_id, name, rating, body) select id, 'RLS Tester', 5, 'Smells like groundnuts.' from public.products where slug = 'groundnut-oil';
+select pg_temp.expect('anon cannot see own pending review', (select count(*) = 0 from public.reviews where name = 'RLS Tester'));
 select pg_temp.expect_error('anon cannot post an approved review',
   $$insert into public.reviews (product_id, name, rating, body, status) select id, 'x', 5, 'y', 'approved' from public.products limit 1$$);
 update public.variants set price_paise = 100 where true; -- RLS filters every row, so this updates nothing
@@ -86,8 +91,8 @@ update public.variants set stock = 12 where size = '1l';
 select pg_temp.expect('staff sets stock', (select bool_and(stock = 12) from public.variants where size = '1l'));
 select pg_temp.expect_error('staff cannot change price', $$update public.variants set price_paise = 100 where size = '1l'$$);
 select pg_temp.expect('staff sees all orders', (select count(*) >= 1 from public.orders where phone = '+919000000004'));
-select pg_temp.expect('staff sees pending review', (select count(*) = 1 from public.reviews where status = 'pending'));
-update public.reviews set status = 'approved';
+select pg_temp.expect('staff sees pending review', (select count(*) = 1 from public.reviews where status = 'pending' and name = 'RLS Tester'));
+update public.reviews set status = 'approved' where name = 'RLS Tester';
 select pg_temp.expect_error('staff cannot create coupons', $$insert into public.coupons (code, kind, value) values ('X', 'flat', 100)$$);
 
 -- delivery: sees assigned order, can mark out and delivered only
@@ -104,12 +109,12 @@ select pg_temp.expect('events logged for each change', (select count(*) = 3 from
 select pg_temp.as_user('authenticated', '00000000-0000-0000-0000-00000000000a');
 update public.variants set price_paise = 39000, mrp_paise = 43000 where size = '1l' and product_id = (select id from public.products where slug = 'groundnut-oil');
 select pg_temp.expect('owner changes price', (select price_paise = 39000 from public.variants v join public.products p on p.id = v.product_id where p.slug = 'groundnut-oil' and v.size = '1l'));
-select pg_temp.expect('owner reads coupons', (select count(*) = 3 from public.coupons));
+select pg_temp.expect('owner reads coupons', (select count(*) >= 3 from public.coupons));
 update public.profiles set role = 'staff' where id = '00000000-0000-0000-0000-00000000000e';
 select pg_temp.expect('owner promotes user', (select role = 'staff' from public.profiles where id = '00000000-0000-0000-0000-00000000000e'));
 
 -- anon now sees the approved review
 select pg_temp.as_user('anon', null);
-select pg_temp.expect('approved review is public', (select count(*) = 1 from public.reviews));
+select pg_temp.expect('approved review is public', (select count(*) = 1 from public.reviews where name = 'RLS Tester'));
 
 rollback;

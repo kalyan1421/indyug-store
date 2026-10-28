@@ -2,6 +2,11 @@
 -- psql -v ON_ERROR_STOP=1 -f supabase/tests/orders_test.sql   (after migrations + seed)
 begin;
 
+-- Start from the seed prices whatever the admin has changed locally (rolled back at the end).
+update public.variants set price_paise = 38000, mrp_paise = 42500, stock = null, active = true
+where size = '1l' and product_id = (select id from public.products where slug = 'groundnut-oil');
+update public.coupons set used = 0, max_uses = null, active = true where code in ('FIRST10', 'KARTHIKA');
+
 create function pg_temp.expect(label text, ok boolean) returns void language plpgsql as $$
 begin
   if not coalesce(ok, false) then raise exception 'FAIL: %', label; end if;
@@ -39,7 +44,7 @@ select pg_temp.expect('COD order is placed', (select status = 'placed' from publ
 select pg_temp.expect('order number from sequence', (select number ~ '^IY-\d+$' from cod));
 select pg_temp.expect('stock taken', (select stock = 3 from public.variants v join public.products p on p.id = v.product_id where p.slug = 'groundnut-oil' and v.size = '1l'));
 select pg_temp.expect('coupon use counted', (select used = 1 from public.coupons where code = 'FIRST10'));
-select pg_temp.expect('batch code stamped on item', (select batch_code = 'GN-2610-A' from public.order_items where order_id = (select id from cod)));
+select pg_temp.expect('batch code stamped on item', (select batch_code = (select b.code from public.batches b join public.products p on p.id = b.product_id where p.slug = 'groundnut-oil' order by b.pressed_on desc limit 1) from public.order_items where order_id = (select id from cod)));
 select pg_temp.expect('status event logged', (select count(*) = 1 from public.order_events where order_id = (select id from cod)));
 
 -- guards
@@ -82,6 +87,13 @@ select public.attach_razorpay_order((select id from late), 'order_TEST2');
 select pg_temp.expect('paid without stock is flagged',
   (select outcome = 'paid_needs_attention' from public.record_payment('order_TEST2', 'pay_OK2', 114000, 'captured', 'upi', '{}')));
 select pg_temp.expect('flag note written', (select count(*) = 1 from public.order_events where order_id = (select id from late) and note like 'paid but out_of_stock%'));
+
+-- delivery pin from "Use my current location"
+create temp table pinned as select * from public.create_order(pg_temp.payload('cod', 1, 38000) || '{"delivery_lat": "17.350100", "delivery_lng": "78.551200"}');
+select pg_temp.expect('pin stored with the order',
+  (select delivery_lat = 17.3501 and delivery_lng = 78.5512 from public.orders where id = (select id from pinned)));
+select pg_temp.expect_error('half a pin refused', $$select public.create_order(pg_temp.payload('cod', 1, 38000) || '{"delivery_lat": "17.35"}')$$, 'orders_pin_pair');
+select pg_temp.expect_error('pin outside India refused', $$select public.create_order(pg_temp.payload('cod', 1, 38000) || '{"delivery_lat": "51.5", "delivery_lng": "-0.1"}')$$, 'check constraint');
 
 -- only the server may call these
 select pg_temp.expect('anon cannot create orders', not has_function_privilege('anon', 'public.create_order(jsonb)', 'execute'));

@@ -1,6 +1,11 @@
 -- Accounts: addresses RLS and guest-order claiming. Runs in a transaction and rolls back.
 begin;
 
+-- Start from the seed prices whatever the admin has changed locally (rolled back at the end).
+update public.variants set price_paise = 38000, mrp_paise = 42500, stock = null, active = true
+where size = '1l' and product_id = (select id from public.products where slug = 'groundnut-oil');
+update public.coupons set used = 0, max_uses = null, active = true where code in ('FIRST10', 'KARTHIKA');
+
 create function pg_temp.as_user(p_uid uuid) returns void language plpgsql as $$
 begin
   perform set_config('role', 'authenticated', true);

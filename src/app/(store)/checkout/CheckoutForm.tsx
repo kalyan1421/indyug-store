@@ -13,6 +13,7 @@ import { SLOTS, type FieldErrors, type PaymentChoice } from "@/lib/orders";
 import { quote } from "@/lib/pricing";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import { checkCouponAction, checkoutProfileAction, confirmPaymentAction, placeOrderAction, type CheckoutProfile, type CouponCheck } from "./actions";
+import { LocateButton, type Located } from "./LocateButton";
 import { openRazorpay, type RazorpayHandle } from "./razorpay-client";
 
 const SAVED = "indyug_checkout"; // remembers name, phone and address on this device
@@ -34,6 +35,20 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const rzp = useRef<RazorpayHandle | null>(null);
   const [account, setAccount] = useState<CheckoutProfile | null>(null);
   const [saveAddress, setSaveAddress] = useState(true);
+  const [located, setLocated] = useState<Located | null>(null); // delivery pin from "Use my current location"
+
+  function applyLocation(l: Located) {
+    const f = formRef.current;
+    if (!f) return;
+    const box = f.elements.namedItem("address") as HTMLTextAreaElement;
+    if (l.address && (!box.value.trim() || window.confirm(`Replace the address you typed with:\n${l.address}?`))) {
+      box.value = l.address;
+      box.focus();
+      box.setSelectionRange(0, 0); // house / flat number goes first
+    }
+    if (l.pincode) setPincode(l.pincode);
+    setLocated(l);
+  }
 
   // The form mounts only once the basket has loaded from this device (the server renders an empty basket).
   const formShown = lines.length > 0;
@@ -134,6 +149,8 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
       notes: get("notes"),
       couponCode: coupon?.ok ? coupon.code : undefined,
       payment,
+      lat: located?.pin.lat,
+      lng: located?.pin.lng,
     };
     setBusy(true);
     setErrors({});
@@ -222,8 +239,30 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
           <legend>Address</legend>
           <div className="form-grid two">
             <div className="field full">
+              <LocateButton onLocated={applyLocation} />
+              {located && (
+                <p className={`pin-note${located.nearHyderabad ? "" : " far"}`} role="status">
+                  {located.nearHyderabad
+                    ? `📍 Location pinned (within about ${Math.max(located.accuracy, 10)} m). Our delivery person gets directions to this spot.`
+                    : "📍 This location looks outside Hyderabad. Check the pincode below."}{" "}
+                  {!located.address && "We couldn't read the street name, so please type it. "}
+                  <button type="button" className="link-btn" onClick={() => setLocated(null)}>
+                    Remove pin
+                  </button>
+                </p>
+              )}
+            </div>
+            <div className="field full">
               <label htmlFor="c-addr">House, street and area</label>
-              <textarea id="c-addr" name="address" autoComplete="street-address" required {...field("address")} />
+              <textarea
+                id="c-addr"
+                name="address"
+                autoComplete="street-address"
+                required
+                placeholder={located ? "Add your flat or house number first" : undefined}
+                {...field("address")}
+              />
+              {located && <small>Add your flat or house number at the start.</small>}
               {err("address")}
             </div>
             <div className="field">

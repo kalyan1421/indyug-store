@@ -2,6 +2,7 @@
 // atomically in Postgres, and (for online payment) create the matching Razorpay order.
 // Dependencies are passed in so this runs in unit tests without Supabase or Razorpay.
 
+import { validPin } from "./geo";
 import { isOrderable, MAX_QTY, quote, type CartLineInput, type Quote } from "./pricing";
 import { PACK_SIZES } from "./sizes";
 import type { Catalog, Coupon, PackSize } from "./types";
@@ -21,6 +22,9 @@ export type CheckoutInput = {
   notes?: string;
   couponCode?: string;
   payment: PaymentChoice;
+  /** From "Use my current location": helps the delivery person find the door. Optional. */
+  lat?: number;
+  lng?: number;
 };
 
 export type FieldErrors = Partial<Record<"name" | "phone" | "email" | "address" | "pincode" | "slot" | "payment" | "lines", string>>;
@@ -63,6 +67,8 @@ export type OrderPayload = {
   delivery_fee_paise: number;
   total_paise: number;
   payment_method: "cod" | "razorpay";
+  delivery_lat: number | null;
+  delivery_lng: number | null;
   items: { slug: string; size: PackSize; qty: number; unit_paise: number; bundle_discount_paise: number }[];
 };
 
@@ -121,6 +127,7 @@ export function validateCheckout(raw: Partial<CheckoutInput>): { input?: Checkou
       notes: clean(raw.notes, 300) || undefined,
       couponCode: clean(raw.couponCode, 30).toUpperCase() || undefined,
       payment: raw.payment as PaymentChoice,
+      ...(validPin(raw.lat, raw.lng) ?? {}), // a bad or missing pin is simply left out
     },
   };
 }
@@ -205,6 +212,8 @@ export async function placeOrder(raw: Partial<CheckoutInput>, deps: OrderDeps, c
     delivery_fee_paise: q.deliveryFeePaise,
     total_paise: q.totalPaise,
     payment_method: input.payment === "cod" ? "cod" : "razorpay",
+    delivery_lat: input.lat ?? null,
+    delivery_lng: input.lng ?? null,
     items: q.lines.map((l) => ({ slug: l.slug, size: l.size, qty: l.qty, unit_paise: l.unitPaise, bundle_discount_paise: l.bundleDiscountPaise })),
   };
 
