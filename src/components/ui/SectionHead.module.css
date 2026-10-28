@@ -1,0 +1,13 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin-bottom: var(--s6);
+}
+.copy {
+  max-width: 640px;
+  display: grid;
+  gap: var(--s3);
+}

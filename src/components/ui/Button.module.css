@@ -1,0 +1,74 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 0 var(--s5);
+  border-radius: var(--r-s);
+  border: 1.5px solid transparent;
+  font: 700 16px/1 var(--body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--t-med),
+    color var(--t-med),
+    border-color var(--t-med),
+    transform var(--t-fast);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.block {
+  width: 100%;
+}
+
+.primary {
+  background: var(--teal-deep);
+  color: #fff;
+}
+.primary:hover {
+  background: var(--teal);
+  color: #fff;
+}
+.gold {
+  background: var(--gold);
+  color: var(--wood);
+}
+.gold:hover {
+  background: var(--gold-hover);
+  color: var(--wood);
+}
+.ghost {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--ink);
+}
+.ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+:global(.on-wood) .ghost {
+  color: var(--on-wood);
+}
+:global(.on-wood) .ghost:hover {
+  background: var(--on-wood);
+  color: var(--wood);
+}
+.whatsapp {
+  background: var(--whatsapp);
+  color: #fff;
+}
+.whatsapp:hover {
+  background: var(--whatsapp-hover);
+  color: #fff;
+}

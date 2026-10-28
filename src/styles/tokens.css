@@ -1,0 +1,90 @@
+/* INDYUG design tokens
+   Light "pressing room" pages, interrupted by dark ganuga-wood bands;
+   every product sits in an arched label frame tinted with that oil's own label colour. */
+:root {
+  /* surfaces */
+  --paper: #f4f5f0;
+  --paper-2: #eaece4;
+  --card: #ffffff;
+  --line: #dcdcd2;
+
+  /* text */
+  --ink: #2b2626;
+  --muted: #69625c;
+
+  /* brand */
+  --teal: #237f79;
+  --teal-deep: #164f4b;
+  --teal-soft: #dcece9;
+  --gold: #d99a1e;
+  --gold-hover: #e8ab33;
+  --gold-deep: #a96f06;
+  --gold-soft: #f8ebc8;
+  --wood: #261b13;
+  --wood-2: #3a2a1e;
+  --on-wood: #f3e9da;
+  --on-wood-muted: #c4b39c;
+  --whatsapp: #1f8f4e;
+  --whatsapp-hover: #18763f;
+
+  /* status */
+  --ok: #2e7d46;
+  --ok-soft: #e1f1e5;
+  --warn: #a15c00;
+  --warn-soft: #fbefd9;
+  --crit: #b3261e;
+  --crit-soft: #fbe6e4;
+
+  /* type: font variables come from next/font (src/lib/fonts.ts) */
+  --display: var(--font-display), "Avenir Next", system-ui, sans-serif;
+  --body: var(--font-body), "Segoe UI", system-ui, sans-serif;
+  --telugu: var(--font-telugu), "Noto Sans Telugu", "Nirmala UI", "Gautami", sans-serif;
+  --mono: var(--font-mono), ui-monospace, Menlo, monospace;
+
+  --fs-h1: clamp(38px, 6.2vw, 76px);
+  --fs-h2: clamp(30px, 4vw, 48px);
+  --fs-h3: clamp(21px, 2.2vw, 26px);
+  --fs-lede: clamp(17px, 1.6vw, 20px);
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-eyebrow: 12px;
+
+  /* shape */
+  --r-s: 6px;
+  --r-m: 12px;
+  --r-pill: 999px;
+  --arch: 999px 999px 14px 14px;
+
+  /* spacing scale */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+
+  /* layout */
+  --max: 1200px;
+  --header-h: 52px;
+
+  /* elevation */
+  --shadow-card: 0 18px 40px -24px rgba(38, 27, 19, 0.5);
+  --shadow-pop: 0 12px 30px -16px rgba(0, 0, 0, 0.35);
+  --shadow-arch: 0 30px 60px -30px rgba(38, 27, 19, 0.55);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 0.15s;
+  --t-med: 0.25s;
+
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0s;
+    --t-med: 0s;
+  }
+}

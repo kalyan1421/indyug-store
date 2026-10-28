@@ -1,0 +1,151 @@
+@import "../styles/tokens.css";
+
+/* ---------- base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--fs-body) / 1.6 var(--body);
+  text-rendering: optimizeLegibility;
+}
+img,
+video,
+svg {
+  max-width: 100%;
+  display: block;
+}
+img,
+video {
+  height: auto;
+}
+a {
+  color: var(--teal-deep);
+}
+a:hover {
+  color: var(--teal);
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
+h1 {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+h3 {
+  font-size: var(--fs-h3);
+}
+p {
+  margin: 0;
+}
+.te,
+[lang="te"] {
+  font-family: var(--telugu);
+}
+
+/* ---------- layout utilities ---------- */
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-inline: max(var(--s4), env(safe-area-inset-left, 0px)) max(var(--s4), env(safe-area-inset-right, 0px));
+}
+@media (min-width: 900px) {
+  .wrap {
+    padding-inline: max(var(--s6), env(safe-area-inset-left, 0px)) max(var(--s6), env(safe-area-inset-right, 0px));
+  }
+}
+.section {
+  padding-block: var(--s7);
+}
+@media (min-width: 900px) {
+  .section {
+    padding-block: var(--s8);
+  }
+}
+.stack {
+  display: grid;
+  gap: var(--gap, var(--s4));
+}
+
+/* ---------- bands ---------- */
+.on-wood {
+  background: var(--wood);
+  color: var(--on-wood);
+}
+.on-wood .eyebrow {
+  color: var(--gold);
+}
+.on-wood .lede,
+.on-wood .muted {
+  color: var(--on-wood-muted);
+}
+.on-wood a {
+  color: var(--gold);
+}
+.band-teal {
+  background: var(--teal-deep);
+  color: #eaf4f2;
+}
+.band-teal .eyebrow {
+  color: var(--gold-soft);
+}
+
+/* ---------- text utilities ---------- */
+.eyebrow {
+  font: 500 var(--fs-eyebrow) / 1.3 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.lede {
+  font-size: var(--fs-lede);
+  color: var(--muted);
+  max-width: 56ch;
+}
+.muted {
+  color: var(--muted);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--ink);
+  color: #fff;
+  padding: 8px 12px;
+  z-index: 100;
+}
+.skip:focus {
+  left: 8px;
+}
