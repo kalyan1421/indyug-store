@@ -107,7 +107,7 @@ describe("bundles", () => {
       ],
       pincode: NEAR,
     });
-    expect(r.bundleDiscountPaise).toBe(Math.round(76000 * 0.05));
+    expect(r.bundleDiscountPaise).toBe(3800);
     expect(r.merchandisePaise).toBe(76000 - 3800 + price("sesame-oil", "1l"));
   });
 
@@ -134,9 +134,9 @@ describe("coupons", () => {
   it("applies after bundle savings (regression: v2 discounted the gross subtotal)", () => {
     const r = q({ lines: twoLitres, pincode: FAR, couponCode: "first10" }, coupon());
     expect(r.merchandisePaise).toBe(72200);
-    expect(r.couponDiscountPaise).toBe(7220); // not 7600
+    expect(r.couponDiscountPaise).toBe(7200); // 10% of ₹722 = ₹72.20 → ₹72 (v2 gave ₹76)
     expect(r.deliveryFeePaise).toBe(4000);
-    expect(r.totalPaise).toBe(72200 - 7220 + 4000);
+    expect(r.totalPaise).toBe(72200 - 7200 + 4000);
   });
 
   it("checks the minimum against merchandise after bundles", () => {
@@ -161,7 +161,7 @@ describe("coupons", () => {
       pincode: NEAR,
       couponCode: "TIN5",
     }, tin5);
-    expect(r.couponDiscountPaise).toBe(Math.round(price("groundnut-oil", "5l") * 0.05));
+    expect(r.couponDiscountPaise).toBe(Math.round(price("groundnut-oil", "5l") * 0.05 / 100) * 100);
 
     const noTins = q({ lines: [{ slug: "groundnut-oil", size: "1l", qty: 5 }], pincode: NEAR, couponCode: "TIN5" }, tin5);
     expect(noTins.coupon).toMatchObject({ ok: false, reason: "no_eligible_items" });
@@ -188,6 +188,25 @@ describe("coupons", () => {
     const cat: Catalog = { ...catalog, settings: { ...catalog.settings, freeDeliveryOverPaise: 70000 } };
     const r = q({ lines: twoLitres, pincode: FAR, couponCode: "FIRST10" }, coupon(), cat);
     expect(r.deliveryFeePaise).toBe(4000);
+  });
+});
+
+describe("rounding", () => {
+  it("keeps every discount and total in whole rupees", () => {
+    for (const p of catalog.products)
+      for (const v of p.variants)
+        for (const qty of [1, 2, 3, 7]) {
+          const r = q({ lines: [{ slug: p.slug, size: v.size, qty }], pincode: FAR, couponCode: "FIRST10" }, coupon({ minOrderPaise: 0 }));
+          expect(r.bundleDiscountPaise % 100).toBe(0);
+          expect(r.couponDiscountPaise % 100).toBe(0);
+          expect(r.totalPaise % 100).toBe(0);
+        }
+  });
+
+  it("rounds a 5% bundle on two 5 L tins to the nearest rupee", () => {
+    const r = q({ lines: [{ slug: "groundnut-oil", size: "5l", qty: 2 }], pincode: NEAR });
+    expect(r.bundleDiscountPaise).toBe(18100); // ₹180.50 → ₹181
+    expect(r.totalPaise).toBe(361000 - 18100);
   });
 });
 

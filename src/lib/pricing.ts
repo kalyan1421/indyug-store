@@ -74,7 +74,8 @@ export type QuoteContext = {
 
 export const MAX_QTY = 99;
 
-const pctOf = (paise: number, pct: number) => Math.round((paise * pct) / 100);
+// Percentage discounts round to whole rupees so every total is payable in cash.
+const pctOf = (paise: number, pct: number) => Math.round((paise * pct) / 100 / 100) * 100;
 
 export function bundlePctFor(qty: number, bundles: Catalog["bundles"]): number {
   let best = 0;
@@ -120,7 +121,6 @@ export function checkCoupon(
 
 export function quote(input: QuoteInput, ctx: QuoteContext): Quote {
   const { catalog } = ctx;
-  const now = ctx.now ?? new Date();
   const lines: PricedLine[] = [];
   const problems: LineProblem[] = [];
 
@@ -169,7 +169,8 @@ export function quote(input: QuoteInput, ctx: QuoteContext): Quote {
   const merchandisePaise = subtotalPaise - bundleDiscountPaise;
 
   const code = input.couponCode?.trim().toUpperCase() || null;
-  const coupon = code ? checkCoupon(ctx.coupon, code, merchandisePaise, lines, now) : null;
+  // The clock is read only for coupon checks (server side), so cart totals stay prerenderable.
+  const coupon = code ? checkCoupon(ctx.coupon, code, merchandisePaise, lines, ctx.now ?? new Date()) : null;
   const couponDiscountPaise = coupon?.ok ? coupon.discountPaise : 0;
 
   const pin = input.pincode?.trim() || null;

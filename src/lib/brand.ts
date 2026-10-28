@@ -13,3 +13,6 @@ export const SITE = {
   instagram: "https://www.instagram.com/indyugcoldpressedoils/",
   facebook: "https://www.facebook.com/Indyug",
 } as const;
+
+/** Search engines may index the site only once this is "true" (set on Vercel at launch). */
+export const INDEXABLE = process.env.SITE_INDEXABLE === "true";

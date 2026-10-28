@@ -1,4 +1,5 @@
 @import "../styles/tokens.css";
+@import "../styles/store.css";
 
 /* ---------- base ---------- */
 *,
@@ -119,7 +120,7 @@ p {
   font: 500 var(--fs-eyebrow) / 1.3 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--teal-ink);
 }
 .lede {
   font-size: var(--fs-lede);

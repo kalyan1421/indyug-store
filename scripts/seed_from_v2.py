@@ -119,5 +119,15 @@ with open(os.path.join(ROOT, "src", "data", "catalog.seed.json"), "w") as f:
     json.dump(catalog, f, ensure_ascii=False, indent=2)
     f.write("\n")
 
+content = {
+    "faqs": [{"q": q, "a": a} for q, a in data.FAQS],
+    "areaPages": data.AREA_PAGES,
+    "google": data.GOOGLE,
+    "site": {k: data.SITE[k] for k in ("phone2", "hours", "founded")},
+}
+with open(os.path.join(ROOT, "src", "data", "content.json"), "w") as f:
+    json.dump(content, f, ensure_ascii=False, indent=2)
+    f.write("\n")
+
 print(f"{len(catalog['products'])} products, {sum(len(p['variants']) for p in catalog['products'])} variants, "
       f"{len(catalog['zones'])} zones, {len(data.COUPONS)} coupons, {len(catalog['batches'])} batches")

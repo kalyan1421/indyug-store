@@ -36,7 +36,7 @@ const SPACING = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"]
 export default async function DesignSystem() {
   const { products } = await getCatalog();
   return (
-    <main>
+    <div>
       <section className="section">
         <div className="wrap">
           <SectionHead
@@ -97,7 +97,7 @@ export default async function DesignSystem() {
             <Button>Primary</Button>
             <Button variant="gold">Gold</Button>
             <Button variant="ghost">Ghost</Button>
-            <Button variant="whatsapp">WhatsApp</Button>
+            <Button variant="wa">WhatsApp</Button>
             <Button disabled>Disabled</Button>
           </div>
 
@@ -122,6 +122,6 @@ export default async function DesignSystem() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

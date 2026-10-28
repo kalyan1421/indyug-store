@@ -24,5 +24,12 @@ Open http://localhost:3000 and http://localhost:3000/design-system (token and co
 - Local database: `supabase start` (needs Docker), then `supabase db reset` applies migration + seed; `npm run db:test` runs the RLS smoke test
 - Order maths: `src/lib/pricing.ts`, tested by `npm test`
 
+## Storefront (M2)
+- Pages: home (3D scroll story), shop, 10 product pages, 6 area pages, guide + 3 articles, story, process, bulk, franchise, contact, FAQ, policies, trace, Telugu home
+- All pages are prerendered and refresh hourly (`use cache` + `catalog` tag); cart lives in the browser
+- three.js loads only on demand: product pages on "View in 3D", the home hero on first scroll/tap (phones) or when idle (desktop)
+- SEO: JSON-LD (Store/LocalBusiness, Product with an Offer per pack, FAQ, Breadcrumb, Article), `sitemap.xml`, `robots.txt`, hreflang en/te
+- Search engines are blocked until `SITE_INDEXABLE=true` is set at launch, so sample prices never get indexed
+
 ## Stack
 Supabase (Mumbai) · Razorpay + COD · Vercel · Sentry · GA4. Guest checkout always allowed.

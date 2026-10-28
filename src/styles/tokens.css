@@ -15,6 +15,7 @@
   /* brand */
   --teal: #237f79;
   --teal-deep: #164f4b;
+  --teal-ink: #1d6e69; /* teal for small text: 5.5:1 on paper (plain teal is 4.4:1) */
   --teal-soft: #dcece9;
   --gold: #d99a1e;
   --gold-hover: #e8ab33;
@@ -24,8 +25,8 @@
   --wood-2: #3a2a1e;
   --on-wood: #f3e9da;
   --on-wood-muted: #c4b39c;
-  --whatsapp: #1f8f4e;
-  --whatsapp-hover: #18763f;
+  --whatsapp: #1a7a43; /* darker than WhatsApp green so white text passes 4.5:1 */
+  --whatsapp-hover: #146236;
 
   /* status */
   --ok: #2e7d46;
