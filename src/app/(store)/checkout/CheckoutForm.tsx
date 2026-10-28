@@ -35,8 +35,12 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const [account, setAccount] = useState<CheckoutProfile | null>(null);
   const [saveAddress, setSaveAddress] = useState(true);
 
-  // Prefill from the last order on this device (DOM only, so no extra renders).
+  // The form mounts only once the basket has loaded from this device (the server renders an empty basket).
+  const formShown = lines.length > 0;
+
+  // Prefill from the last order on this device (DOM only, so no extra renders), then from the account.
   useEffect(() => {
+    if (!formShown) return;
     try {
       const saved = JSON.parse(localStorage.getItem(SAVED) || "{}");
       const f = formRef.current;
@@ -73,7 +77,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
         }
       })
       .catch(() => {});
-  }, []);
+  }, [formShown]);
 
   // After a failed submit, move focus to the first field that needs fixing.
   useEffect(() => {
