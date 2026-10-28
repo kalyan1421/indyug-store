@@ -10,6 +10,7 @@ import { getOrderView } from "@/lib/orders.server";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
 import { PendingRefresh } from "./PendingRefresh";
+import { PurchaseTracker } from "./PurchaseTracker";
 
 export const metadata: Metadata = {
   title: "Your order",
@@ -69,6 +70,16 @@ async function OrderDetails({ params }: { params: PageProps<"/order/[id]">["para
         </p>
       </div>
       {pending && <PendingRefresh />}
+      {!pending && o.status !== "cancelled" && (
+        <PurchaseTracker
+          number={o.number}
+          totalPaise={o.totalPaise}
+          deliveryFeePaise={o.deliveryFeePaise}
+          coupon={o.couponCode}
+          paymentMethod={o.paymentMethod}
+          items={o.items}
+        />
+      )}
       <div className="wrap checkout" style={{ paddingTop: 0 }}>
         <div className="summary">
           <h2 style={{ fontSize: 24 }}>Items</h2>

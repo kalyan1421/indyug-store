@@ -81,5 +81,19 @@ npm run db:test         # 98 SQL checks (RLS, orders, accounts, admin)
 ```
 `.env.local` points the app at the local stack. Phone sign-in: 9876543210, code 123456.
 
+## Launch prep (M6)
+- **Sentry** (`src/instrumentation*.ts`, `src/lib/sentry-options.ts`): on only with a DSN; errors only; phones, emails,
+  addresses, cookies and auth headers scrubbed; reports via `/monitoring`. Store/admin/global error pages.
+- **GA4** (`src/lib/analytics.ts`, `src/components/Analytics.tsx`): loads only after the shopper taps Allow; ad signals off;
+  e-commerce events view_item, add_to_cart, remove_from_cart, view_cart, begin_checkout, add_payment_info,
+  purchase (once per order), generate_lead, login. Never on /admin. Footer "Cookie settings" reopens the choice.
+- **Search Console / Bing**: `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` meta tags; sitemap at `/sitemap.xml`.
+- **Health**: `/api/health` for uptime monitors.
+- **Security headers**: CSP limited to this site, Supabase, Razorpay, Google Analytics; HSTS and
+  upgrade-insecure-requests only when `NEXT_PUBLIC_SITE_URL` is https.
+- **Use my current location** at checkout: `/api/geocode` (OpenStreetMap Nominatim), pin saved on the order,
+  directions link for delivery.
+- Step-by-step go-live: [LAUNCH.md](LAUNCH.md).
+
 ## Stack
 Supabase (Mumbai) · Razorpay + COD · Vercel · Sentry · GA4. Guest checkout always allowed.

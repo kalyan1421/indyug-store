@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { useCart } from "@/components/store/CartProvider";
 import { SITE } from "@/lib/brand";
+import { gaItem, rupees, track } from "@/lib/analytics";
 import { waLink } from "@/lib/format";
 import { packImage } from "@/lib/images";
 import { SLOTS, type FieldErrors, type PaymentChoice } from "@/lib/orders";
@@ -94,6 +95,15 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
       .catch(() => {});
   }, [formShown]);
 
+  // GA4: the shopper reached checkout with something in the basket (once per visit to the page).
+  const began = useRef(false);
+  useEffect(() => {
+    if (!formShown || began.current) return;
+    began.current = true;
+    const t = quote({ lines }, { catalog });
+    track("begin_checkout", { currency: "INR", value: rupees(t.merchandisePaise), items: t.lines.map((l) => gaItem(l.slug, l.name, l.size, l.unitPaise, l.qty)) });
+  }, [formShown, lines, catalog]);
+
   // After a failed submit, move focus to the first field that needs fixing.
   useEffect(() => {
     if (Object.keys(errors).length) formRef.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
@@ -155,6 +165,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     setBusy(true);
     setErrors({});
     setMessage(null);
+    track("add_payment_info", { currency: "INR", value: rupees(total), payment_type: payment === "cod" ? "Cash on delivery" : "Razorpay" });
     const r = await placeOrderAction(input, { saveAddress: !!account && !account.hasAddresses && saveAddress });
     if (!r.ok) {
       setBusy(false);

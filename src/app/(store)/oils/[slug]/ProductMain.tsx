@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { gaItem, rupees, track } from "@/lib/analytics";
 import { Icon } from "@/components/Icon";
 import { useCart } from "@/components/store/CartProvider";
 import { PinChecker } from "@/components/store/PinChecker";
@@ -27,6 +28,11 @@ export function ProductMain({ product, batch, oils }: { product: Product; batch:
   const bundle = [...catalog.bundles].sort((a, b) => a.minQty - b.minQty)[0];
   const tint = { "--c": product.tint } as React.CSSProperties;
   const label = `INDYUG ${product.name.toLowerCase()} pack`;
+
+  useEffect(() => {
+    const d = product.variants.find((x) => x.size === defaultSize(product))!;
+    track("view_item", { currency: "INR", value: rupees(d.pricePaise), items: [gaItem(product.slug, product.name, d.size, d.pricePaise)] });
+  }, [product]);
 
   return (
     <div className="wrap pdp" style={tint}>

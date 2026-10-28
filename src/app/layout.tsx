@@ -10,6 +10,11 @@ export const metadata: Metadata = {
     "10 cold pressed oils from our L.B. Nagar unit, each with its pressing date: groundnut, sesame, safflower & more. 50 ml–15 L. Own delivery, COD & UPI.",
   icons: { icon: "/brand/favicon.svg" },
   robots: INDEXABLE ? undefined : { index: false, follow: false },
+  // Search Console / Bing Webmaster ownership (HTML tag method). Set the codes in Vercel at launch.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
   openGraph: {
     type: "website",
     siteName: SITE.name,

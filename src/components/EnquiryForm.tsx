@@ -4,6 +4,7 @@ import { useState } from "react";
 import { SITE } from "@/lib/brand";
 import { waLink } from "@/lib/format";
 import { saveLeadAction } from "@/app/(store)/actions";
+import { track } from "@/lib/analytics";
 
 export type EnquiryField = { name: string; label: string; type?: string; required?: boolean; placeholder?: string; inputMode?: "numeric" | "tel" };
 
@@ -29,6 +30,7 @@ export function EnquiryForm({ kind, title, fields }: { kind: string; title: stri
           message: lines.join("\n"),
           website: String(data.get("website") ?? ""),
         }).catch(() => {});
+        track("generate_lead", { lead_source: kind === "grow" ? "franchise" : kind });
         setSent(true);
       }}
     >

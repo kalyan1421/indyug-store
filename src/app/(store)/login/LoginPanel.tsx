@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { PhoneOtp } from "@/components/auth/PhoneOtp";
+import { track } from "@/lib/analytics";
 import { safeNext } from "@/lib/format";
 import { browserClient } from "@/lib/supabase/browser";
 import { claimOrdersAction } from "../account/actions";
@@ -55,6 +56,7 @@ export function LoginPanel() {
       <PhoneOtp
         mode="signin"
         onVerified={async () => {
+          track("login", { method: "phone" });
           await claimOrdersAction(); // past guest orders on this number appear in the account
           router.replace(next);
           router.refresh();

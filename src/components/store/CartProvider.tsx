@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { gaItem, rupees, track } from "@/lib/analytics";
 import { MAX_QTY, quote, type CartLineInput, type Quote } from "@/lib/pricing";
 import { PACK_SIZES } from "@/lib/sizes";
 import type { Catalog, PackSize } from "@/lib/types";
@@ -88,20 +89,29 @@ export function CartProvider({ catalog, children }: { catalog: PublicCatalog; ch
       else current.push({ slug, size, qty: Math.min(MAX_QTY, qty) });
       writeLines(current);
       flyDrop(from);
-      const name = catalog.products.find((p) => p.slug === slug)?.name ?? "Oil";
+      const product = catalog.products.find((p) => p.slug === slug);
+      const name = product?.name ?? "Oil";
       toast(`Added ${name}, ${PACK_SIZES[size].label}`);
+      const unit = product?.variants.find((v) => v.size === size)?.pricePaise ?? 0;
+      track("add_to_cart", { currency: "INR", value: rupees(unit * qty), items: [gaItem(slug, name, size, unit, qty)] });
     },
     [catalog.products, toast],
   );
 
   const setQty = useCallback<CartContext["setQty"]>(
     (slug, size, qty) => {
+      if (qty <= 0) {
+        const p = catalog.products.find((x) => x.slug === slug);
+        const unit = p?.variants.find((v) => v.size === size)?.pricePaise ?? 0;
+        const was = readStored().find((l) => l.slug === slug && l.size === size)?.qty ?? 0;
+        track("remove_from_cart", { currency: "INR", value: rupees(unit * was), items: [gaItem(slug, p?.name ?? slug, size, unit, was)] });
+      }
       const next = readStored()
         .map((l) => (l.slug === slug && l.size === size ? { ...l, qty: Math.min(MAX_QTY, qty) } : l))
         .filter((l) => l.qty > 0);
       writeLines(next);
     },
-    [],
+    [catalog.products],
   );
 
   const totals = useMemo(() => quote({ lines }, { catalog }), [lines, catalog]);
@@ -115,7 +125,10 @@ export function CartProvider({ catalog, children }: { catalog: PublicCatalog; ch
     setQty,
     clear: () => writeLines([]),
     drawerOpen,
-    openDrawer: () => setDrawerOpen(true),
+    openDrawer: () => {
+      setDrawerOpen(true);
+      track("view_cart", { currency: "INR", value: rupees(totals.merchandisePaise), items: totals.lines.map((l) => gaItem(l.slug, l.name, l.size, l.unitPaise, l.qty)) });
+    },
     closeDrawer: () => setDrawerOpen(false),
     toast,
     toastMessage,

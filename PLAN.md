@@ -1,6 +1,6 @@
 # INDYUG store: build plan (Next.js)
 
-Status, 28 Oct 2026: M0–M5 done. Next: M6 monitoring and launch (Sentry, GA4, Search Console, domain).
+Status, 28 Oct 2026: M0–M6 done (launch steps in LAUNCH.md need accounts). Next: M7 end-to-end tests and CI.
 
 ## Stack (agreed)
 | Layer | Choice |

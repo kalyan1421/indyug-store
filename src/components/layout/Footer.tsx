@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CookieSettingsLink } from "@/components/Analytics";
 import { Icon } from "@/components/Icon";
 import { SITE } from "@/lib/brand";
 import { AREA_PAGES, SITE_EXTRA } from "@/lib/content";
@@ -93,6 +94,7 @@ export function Footer({ products }: { products: Product[] }) {
               © 2026 {SITE.legal} · FSSAI Lic. {SITE.fssai}
             </span>
             <span>Incubated, guided and supported by the ABI unit, ICAR-Indian Institute of Oilseeds Research, Hyderabad</span>
+            <CookieSettingsLink />
           </div>
         </div>
       </footer>
