@@ -1,6 +1,6 @@
 # INDYUG store: build plan (Next.js)
 
-Status, 28 Oct 2026: M0, M1 and M2 done. Next: M3 checkout and payments.
+Status, 28 Oct 2026: M0–M3 done. Next: M4 accounts (Google + phone OTP).
 
 ## Stack (agreed)
 | Layer | Choice |

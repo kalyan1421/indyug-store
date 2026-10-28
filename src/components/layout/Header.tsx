@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { CartButton } from "@/components/store/AddToCart";
 import { useCart } from "@/components/store/CartProvider";
@@ -12,17 +12,36 @@ import { MAIN_NAV, SHEET_NAV } from "@/lib/content";
 import { waLink } from "@/lib/format";
 import { inr } from "@/lib/sizes";
 
+/** Highlights the current section. Reads the URL, so it sits in Suspense for pages with unknown paths. */
+function MainNav({ highlight }: { highlight: boolean }) {
+  return highlight ? <CurrentNav /> : <NavLinks pathname={null} />;
+}
+function CurrentNav() {
+  return <NavLinks pathname={usePathname()} />;
+}
+function NavLinks({ pathname }: { pathname: string | null }) {
+  const current = (href: string) => !!pathname && (pathname === href || pathname.startsWith(href + "/"));
+  return (
+    <nav className="nav" aria-label="Main">
+      {MAIN_NAV.map((n) => (
+        <Link key={n.href} href={n.href} aria-current={current(n.href) ? "page" : undefined}>
+          {n.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 export function Header() {
-  const pathname = usePathname();
   const { catalog } = useCart();
   const [scrolled, setScrolled] = useState(false);
-  // Each menu remembers the page it was opened on, so navigating closes it.
-  const [sheetOn, setSheetOn] = useState<string | null>(null);
-  const [searchOn, setSearchOn] = useState<string | null>(null);
-  const sheetOpen = sheetOn === pathname;
-  const searchOpen = searchOn === pathname;
-  const setSheetOpen = (open: boolean) => setSheetOn(open ? pathname : null);
-  const setSearchOpen = (open: boolean) => setSearchOn(open ? pathname : null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  // Links inside the menus close them; the next page renders with them shut.
+  const closeMenus = () => {
+    setSheetOpen(false);
+    setSearchOpen(false);
+  };
   const [q, setQ] = useState("");
   const menuBtn = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLElement>(null);
@@ -51,8 +70,8 @@ export function Header() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setSheetOn(null);
-      setSearchOn(null);
+      setSheetOpen(false);
+      setSearchOpen(false);
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
@@ -66,7 +85,6 @@ export function Header() {
   const hits = catalog.products.filter(
     (p) => !term || [p.name, p.nameTe, p.nameRoman, p.slug.replace("-oil", "")].join(" ").toLowerCase().includes(term),
   );
-  const current = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
     <>
@@ -78,13 +96,9 @@ export function Header() {
           <Link className="brand" href="/">
             <Image src="/brand/indyug-mark.png" alt="INDYUG, home" width={120} height={53} />
           </Link>
-          <nav className="nav" aria-label="Main">
-            {MAIN_NAV.map((n) => (
-              <Link key={n.href} href={n.href} aria-current={current(n.href) ? "page" : undefined}>
-                {n.label}
-              </Link>
-            ))}
-          </nav>
+          <Suspense fallback={<MainNav highlight={false} />}>
+            <MainNav highlight />
+          </Suspense>
           <div className="head-actions">
             <Link className="lang" href="/te" lang="te" hrefLang="te">
               తెలుగు
@@ -123,7 +137,7 @@ export function Header() {
             <div className="search-results">
               {hits.length ? (
                 hits.map((p) => (
-                  <Link key={p.slug} href={`/oils/${p.slug}`} style={{ "--c": p.tint } as React.CSSProperties}>
+                  <Link key={p.slug} href={`/oils/${p.slug}`} onClick={closeMenus} style={{ "--c": p.tint } as React.CSSProperties}>
                     <i />
                     <b>{p.name}</b>
                     <small>
@@ -158,7 +172,7 @@ export function Header() {
           </div>
           <div className="sheet-links">
             {SHEET_NAV.map((n) => (
-              <Link key={n.href} href={n.href} tabIndex={sheetOpen ? undefined : -1}>
+              <Link key={n.href} href={n.href} onClick={closeMenus} tabIndex={sheetOpen ? undefined : -1}>
                 {n.label}
               </Link>
             ))}

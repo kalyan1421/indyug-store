@@ -1,0 +1,114 @@
+import "server-only";
+import { revalidateTag } from "next/cache";
+import { CATALOG_TAG, getCoupon, getLiveCatalog } from "./catalog";
+import type { OrderDeps } from "./orders";
+import { createRazorpayOrder, razorpayConfig, toPaymentStatus } from "./razorpay";
+import { serviceClient } from "./supabase/server";
+
+/** Real dependencies for placeOrder: Supabase (service role) and Razorpay. */
+export function orderDeps(): OrderDeps {
+  return {
+    loadCatalog: getLiveCatalog,
+    getCoupon,
+    async createOrder(payload) {
+      const db = serviceClient();
+      if (!db) throw new Error("store_not_connected");
+      const { data, error } = await db.rpc("create_order", { p: payload });
+      if (error) throw error;
+      const row = (data as { id: string; number: string }[])[0];
+      if (payload.payment_method === "cod") revalidateTag(CATALOG_TAG, "max"); // stock moved
+      return row;
+    },
+    async attachRazorpayOrder(orderId, razorpayOrderId) {
+      const { error } = await serviceClient()!.rpc("attach_razorpay_order", { p_order: orderId, p_rzp_order: razorpayOrderId });
+      if (error) throw error;
+    },
+    createRazorpayOrder: (input) => createRazorpayOrder(input),
+    razorpayKeyId: razorpayConfig()?.keyId ?? null,
+    now: new Date(),
+  };
+}
+
+export type PaymentOutcome = "placed" | "already_placed" | "failed" | "noted" | "amount_mismatch" | "paid_needs_attention" | "unknown_order";
+
+/** Idempotent: the webhook and the checkout callback may both report the same payment. */
+export async function recordPayment(p: { razorpayOrderId: string; paymentId: string; amount: number; status: string; method?: string; raw: unknown }) {
+  const db = serviceClient();
+  if (!db) throw new Error("store_not_connected");
+  const { data, error } = await db.rpc("record_payment", {
+    p_rzp_order: p.razorpayOrderId,
+    p_payment_id: p.paymentId,
+    p_amount: p.amount,
+    p_status: toPaymentStatus(p.status),
+    p_method: p.method ?? null,
+    p_raw: p.raw ?? {},
+  });
+  if (error) throw error;
+  const row = (data as { order_id: string | null; outcome: PaymentOutcome }[])[0];
+  if (row.outcome === "placed" || row.outcome === "paid_needs_attention") revalidateTag(CATALOG_TAG, "max");
+  return row;
+}
+
+export type OrderView = {
+  id: string;
+  number: string;
+  status: string;
+  paymentMethod: "cod" | "razorpay";
+  placedAt: string;
+  name: string;
+  phone: string;
+  address: string;
+  landmark: string | null;
+  pincode: string;
+  slot: string | null;
+  subtotalPaise: number;
+  bundleDiscountPaise: number;
+  couponCode: string | null;
+  couponDiscountPaise: number;
+  deliveryFeePaise: number;
+  totalPaise: number;
+  items: { productName: string; size: string; qty: number; unitPaise: number; bundleDiscountPaise: number; batchCode: string | null }[];
+};
+
+/** The order page reads by id. Ids are random UUIDs, so only the person holding the link can see it. */
+export async function getOrderView(id: string): Promise<OrderView | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const db = serviceClient();
+  if (!db) return null;
+  const { data, error } = await db
+    .from("orders")
+    .select(
+      "id, number, status, payment_method, placed_at, name, phone, address, landmark, pincode, slot, subtotal_paise, bundle_discount_paise, coupon_code, coupon_discount_paise, delivery_fee_paise, total_paise, order_items(product_name, size, qty, unit_paise, bundle_discount_paise, batch_code)",
+    )
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  return {
+    id: data.id,
+    number: data.number,
+    status: data.status,
+    paymentMethod: data.payment_method,
+    placedAt: data.placed_at,
+    name: data.name,
+    phone: data.phone,
+    address: data.address,
+    landmark: data.landmark,
+    pincode: data.pincode,
+    slot: data.slot,
+    subtotalPaise: data.subtotal_paise,
+    bundleDiscountPaise: data.bundle_discount_paise,
+    couponCode: data.coupon_code,
+    couponDiscountPaise: data.coupon_discount_paise,
+    deliveryFeePaise: data.delivery_fee_paise,
+    totalPaise: data.total_paise,
+    items: data.order_items.map((i) => ({
+      productName: i.product_name,
+      size: i.size,
+      qty: i.qty,
+      unitPaise: i.unit_paise,
+      bundleDiscountPaise: i.bundle_discount_paise,
+      batchCode: i.batch_code,
+    })),
+  };
+}

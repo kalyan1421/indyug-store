@@ -18,7 +18,16 @@ export async function getCatalog(): Promise<Catalog> {
 
   const db = publicClient();
   if (!db) return seed as Catalog;
+  return readCatalog(db);
+}
 
+/** Uncached read for checkout, so orders are priced from the rows as they are right now. */
+export async function getLiveCatalog(): Promise<Catalog | null> {
+  const db = serviceClient();
+  return db ? readCatalog(db) : null;
+}
+
+async function readCatalog(db: NonNullable<ReturnType<typeof publicClient>>): Promise<Catalog> {
   const [products, zones, bundles, batches, settings] = await Promise.all([
     db
       .from("products")

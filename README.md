@@ -31,5 +31,20 @@ Open http://localhost:3000 and http://localhost:3000/design-system (token and co
 - SEO: JSON-LD (Store/LocalBusiness, Product with an Offer per pack, FAQ, Breadcrumb, Article), `sitemap.xml`, `robots.txt`, hreflang en/te
 - Search engines are blocked until `SITE_INDEXABLE=true` is set at launch, so sample prices never get indexed
 
+## Checkout and payments (M3)
+- Guest checkout at `/checkout`; no login. Details are remembered on the device for next time.
+- The browser sends only oil, pack and quantity. `placeOrder` (`src/lib/orders.ts`) prices from live rows, then
+  `create_order` (Postgres) re-checks prices, locks stock and coupon uses, and numbers the order (IY-1001…).
+- Cash on delivery: placed at once, stock taken. Online: a Razorpay order is created and checkout.js opens on the page.
+  The payment counts only after a signature check (callback) or the signed webhook; `record_payment` is idempotent.
+- Order page `/order/<uuid>`: unguessable link, not indexed, refreshes itself while a payment is confirming.
+- Without Supabase keys, checkout offers "Send basket on WhatsApp"; without Razorpay keys, only COD shows.
+
+### Razorpay setup (after KYC)
+1. Dashboard → API keys: put `NEXT_PUBLIC_RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in Vercel (start with `rzp_test_`).
+2. Dashboard → Webhooks: URL `https://<domain>/api/razorpay/webhook`, events `payment.authorized`, `payment.captured`,
+   `payment.failed`, `order.paid`; copy the secret to `RAZORPAY_WEBHOOK_SECRET`.
+3. Keep automatic capture on (Settings → Payment capture).
+
 ## Stack
 Supabase (Mumbai) · Razorpay + COD · Vercel · Sentry · GA4. Guest checkout always allowed.

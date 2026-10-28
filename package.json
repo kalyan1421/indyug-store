@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "seed": "python3 scripts/seed_from_v2.py",
-    "db:test": "psql -v ON_ERROR_STOP=1 \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" -f supabase/tests/rls_smoke.sql"
+    "db:test": "for f in supabase/tests/*.sql; do psql -v ON_ERROR_STOP=1 \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" -f $f || exit 1; done"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
