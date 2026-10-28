@@ -1,0 +1,289 @@
+"use server";
+
+// Admin writes. Every action re-checks the role, then writes as the signed-in team member so
+// row-level security and the database's checked functions have the final say.
+
+import { revalidatePath, updateTag } from "next/cache";
+import { dbMessage, fail, ok, requireTeam, type FormState } from "@/lib/admin";
+import { CATALOG_TAG } from "@/lib/catalog";
+import { REVIEWS_TAG } from "@/lib/reviews";
+
+const str = (f: FormData, k: string, max = 300) => String(f.get(k) ?? "").trim().slice(0, max);
+const rupeesToPaise = (v: string) => {
+  const n = Number(v.replace(/[₹,\s]/g, ""));
+  return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : NaN;
+};
+const intOrNull = (v: string) => (v === "" ? null : Number.isInteger(Number(v)) && Number(v) >= 0 ? Number(v) : NaN);
+
+/** Catalogue data changed: store pages refresh on the next visit. */
+function catalogChanged(...paths: string[]) {
+  updateTag(CATALOG_TAG);
+  paths.forEach((p) => revalidatePath(p));
+}
+
+// ---------------------------------------------------------------- orders
+
+export async function setOrderStatus(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam();
+  const id = str(f, "id", 40);
+  const status = str(f, "status", 30);
+  const { error } = await db.rpc("admin_set_status", { p_order: id, p_status: status, p_note: str(f, "note", 500) || null });
+  if (error) return fail(dbMessage(error));
+  if (status === "cancelled" || status === "returned") updateTag(CATALOG_TAG); // stock went back
+  revalidatePath("/admin/orders");
+  revalidatePath(`/admin/orders/${id}`);
+  return ok("Updated.");
+}
+
+export async function assignOrder(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam();
+  const id = str(f, "id", 40);
+  const who = str(f, "user", 40) || null;
+  const { error } = await db.rpc("admin_assign_order", { p_order: id, p_user: who });
+  if (error) return fail(dbMessage(error));
+  revalidatePath(`/admin/orders/${id}`);
+  return ok(who ? "Assigned." : "Unassigned.");
+}
+
+export async function deliveryStatus(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner", "staff", "delivery"]);
+  const { error } = await db.rpc("delivery_set_status", { p_order: str(f, "id", 40), p_status: str(f, "status", 30) });
+  if (error) return fail(dbMessage(error, "Couldn't update. Is the order packed?"));
+  revalidatePath("/admin/deliveries");
+  return ok("Done.");
+}
+
+// ---------------------------------------------------------------- products, stock, photos
+
+export async function saveVariant(_p: FormState, f: FormData): Promise<FormState> {
+  const { db, role } = await requireTeam();
+  const id = Number(str(f, "id", 20));
+  const stock = intOrNull(str(f, "stock", 10));
+  if (Number.isNaN(stock)) return fail("Stock must be a whole number, or empty for not tracked.");
+  const patch: Record<string, unknown> = { stock };
+  if (role === "owner") {
+    const price = rupeesToPaise(str(f, "price", 12));
+    const mrp = rupeesToPaise(str(f, "mrp", 12));
+    if (!price || Number.isNaN(price) || Number.isNaN(mrp)) return fail("Enter price and MRP in rupees.");
+    if (mrp < price) return fail("MRP can't be lower than the price.");
+    patch.price_paise = price;
+    patch.mrp_paise = mrp;
+    patch.active = f.get("active") === "on";
+  }
+  const { error } = await db.from("variants").update(patch).eq("id", id);
+  if (error) return fail(dbMessage(error));
+  catalogChanged("/admin/products");
+  return ok("Saved. Shop updated.");
+}
+
+const IMAGE_TYPES: Record<string, string> = { "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png" };
+
+export async function uploadVariantPhoto(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const id = Number(str(f, "id", 20));
+  const file = f.get("photo");
+  if (!(file instanceof File) || !file.size) return fail("Choose a photo.");
+  const ext = IMAGE_TYPES[file.type];
+  if (!ext) return fail("Use a WebP, JPG or PNG photo.");
+  if (file.size > 4 * 1024 * 1024) return fail("Photo must be under 4 MB.");
+  const { data: v } = await db.from("variants").select("size, products(slug)").eq("id", id).single();
+  if (!v) return fail("Pack not found.");
+  const slug = (v.products as unknown as { slug: string }).slug;
+  const path = `${slug}/${v.size}-${Date.now()}.${ext}`;
+  const up = await db.storage.from("product-images").upload(path, file, { contentType: file.type, cacheControl: "31536000" });
+  if (up.error) return fail("Upload failed. Please try again.");
+  const url = db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+  const { error } = await db.from("variants").update({ image_path: url, image_is_concept: f.get("concept") === "on" }).eq("id", id);
+  if (error) return fail(dbMessage(error));
+  catalogChanged("/admin/products");
+  return ok("Photo updated.");
+}
+
+export async function saveProduct(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const uses = str(f, "uses", 600)
+    .split("\n")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .slice(0, 8);
+  const patch = {
+    name: str(f, "name", 60),
+    name_te: str(f, "name_te", 60) || null,
+    method: str(f, "method", 60),
+    blurb: str(f, "blurb", 400),
+    note: str(f, "note", 300) || null,
+    uses,
+    active: f.get("active") === "on",
+  };
+  if (!patch.name || !patch.method) return fail("Name and method are needed.");
+  const { error } = await db.from("products").update(patch).eq("slug", str(f, "slug", 60));
+  if (error) return fail(dbMessage(error));
+  catalogChanged("/admin/products");
+  return ok("Saved. Shop updated.");
+}
+
+// ---------------------------------------------------------------- batches
+
+export async function addBatch(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam();
+  const code = str(f, "code", 20).toUpperCase();
+  const pressedOn = str(f, "pressed_on", 10);
+  const litres = str(f, "litres", 10);
+  if (!/^[A-Z0-9-]{3,20}$/.test(code)) return fail("Batch code: letters, numbers and dashes, like GN-2610-A.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(pressedOn)) return fail("Pick the pressing date.");
+  const { data: p } = await db.from("products").select("id").eq("slug", str(f, "slug", 60)).single();
+  if (!p) return fail("Pick the oil.");
+  const { error } = await db.from("batches").insert({ code, product_id: p.id, pressed_on: pressedOn, litres: litres ? Number(litres) : null, note: str(f, "note", 200) || null });
+  if (error) return fail(dbMessage(error));
+  catalogChanged("/admin/batches");
+  return ok(`Batch ${code} added. Pressing dates on the shop updated.`);
+}
+
+export async function deleteBatch(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const { error } = await db.from("batches").delete().eq("code", str(f, "code", 20));
+  if (error) return fail(dbMessage(error));
+  catalogChanged("/admin/batches");
+  return ok("Deleted.");
+}
+
+// ---------------------------------------------------------------- reviews
+
+export async function moderateReview(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam();
+  const status = str(f, "status", 10);
+  if (!["approved", "rejected", "pending"].includes(status)) return fail("Unknown choice.");
+  const { error } = await db.from("reviews").update({ status }).eq("id", Number(str(f, "id", 20)));
+  if (error) return fail(dbMessage(error));
+  updateTag(REVIEWS_TAG);
+  revalidatePath("/admin/reviews");
+  return ok(status === "approved" ? "Published." : status === "rejected" ? "Hidden." : "Moved back to pending.");
+}
+
+// ---------------------------------------------------------------- offers
+
+export async function saveCoupon(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const code = str(f, "code", 20).toUpperCase();
+  const kind = str(f, "kind", 4);
+  const value = Number(str(f, "value", 10));
+  if (!/^[A-Z0-9]{3,20}$/.test(code)) return fail("Code: 3–20 letters or numbers.");
+  if (kind === "pct" ? !(value > 0 && value <= 50) : !(value > 0)) return fail(kind === "pct" ? "Percent between 1 and 50." : "Enter the rupees off.");
+  const row = {
+    code,
+    kind,
+    value: kind === "pct" ? Math.round(value) : Math.round(value * 100),
+    min_order_paise: rupeesToPaise(str(f, "min", 10) || "0"),
+    max_discount_paise: str(f, "cap", 10) ? rupeesToPaise(str(f, "cap", 10)) : null,
+    sizes: f.get("tins") === "on" ? ["5l", "15l"] : null,
+    description: str(f, "description", 120),
+    starts_at: str(f, "starts", 10) ? `${str(f, "starts", 10)}T00:00:00+05:30` : null,
+    ends_at: str(f, "ends", 10) ? `${str(f, "ends", 10)}T23:59:59+05:30` : null,
+    max_uses: str(f, "max_uses", 8) ? Number(str(f, "max_uses", 8)) : null,
+    active: f.get("active") === "on",
+  };
+  if (Number.isNaN(row.min_order_paise) || Number.isNaN(row.max_discount_paise as number)) return fail("Amounts must be in rupees.");
+  const { error } = await db.from("coupons").upsert(row, { onConflict: "code" });
+  if (error) return fail(dbMessage(error));
+  revalidatePath("/admin/offers");
+  return ok(`Coupon ${code} saved.`);
+}
+
+export async function saveBundle(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const id = str(f, "id", 20);
+  const minQty = Number(str(f, "min_qty", 3));
+  const pct = Number(str(f, "pct", 3));
+  if (!(Number.isInteger(minQty) && minQty >= 2) || !(Number.isInteger(pct) && pct >= 1 && pct <= 50)) return fail("Buy at least 2, save 1–50%.");
+  const row = { min_qty: minQty, pct, active: f.get("active") === "on" };
+  const { error } = id ? await db.from("bundles").update(row).eq("id", Number(id)) : await db.from("bundles").insert(row);
+  if (error) return fail(dbMessage(error));
+  catalogChanged("/admin/offers");
+  return ok("Bundle saved. Shop updated.");
+}
+
+export async function saveBanner(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam();
+  const id = str(f, "id", 20);
+  const message = str(f, "message", 140);
+  const link = str(f, "link", 200);
+  if (message.length < 4) return fail("Write the banner message.");
+  if (link && !link.startsWith("/") && !/^https:\/\//.test(link)) return fail("Link must start with / or https://");
+  const row = {
+    message,
+    link: link || null,
+    starts_at: str(f, "starts", 10) ? `${str(f, "starts", 10)}T00:00:00+05:30` : null,
+    ends_at: str(f, "ends", 10) ? `${str(f, "ends", 10)}T23:59:59+05:30` : null,
+    active: f.get("active") === "on",
+  };
+  const { error } = id ? await db.from("banners").update(row).eq("id", Number(id)) : await db.from("banners").insert(row);
+  if (error) return fail(dbMessage(error));
+  catalogChanged("/admin/offers");
+  return ok("Banner saved. Shop updated.");
+}
+
+// ---------------------------------------------------------------- delivery areas
+
+export async function saveZone(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const pincode = str(f, "pincode", 6);
+  if (!/^\d{6}$/.test(pincode)) return fail("Pincode must be 6 digits.");
+  const fee = rupeesToPaise(str(f, "fee", 6) || "0");
+  if (Number.isNaN(fee)) return fail("Fee in rupees.");
+  const row = {
+    pincode,
+    area: str(f, "area", 80),
+    ring: Number(str(f, "ring", 1)) || 1,
+    fee_paise: fee,
+    days: str(f, "days", 40) || "Daily",
+    cod_ok: f.get("cod_ok") === "on",
+    active: f.get("active") === "on",
+  };
+  if (!row.area) return fail("Add the area name.");
+  const { error } = await db.from("zones").upsert(row, { onConflict: "pincode" });
+  if (error) return fail(dbMessage(error));
+  catalogChanged("/admin/zones");
+  return ok(`${pincode} saved. Shop updated.`);
+}
+
+// ---------------------------------------------------------------- leads, settings, team
+
+export async function markLead(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam();
+  const { error } = await db.from("leads").update({ handled: f.get("handled") === "true" }).eq("id", Number(str(f, "id", 20)));
+  if (error) return fail(dbMessage(error));
+  revalidatePath("/admin/leads");
+  return ok("Updated.");
+}
+
+export async function saveSettings(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const free = rupeesToPaise(str(f, "free_over", 8));
+  const cod = rupeesToPaise(str(f, "cod_limit", 8));
+  if (!free || !cod || Number.isNaN(free) || Number.isNaN(cod)) return fail("Enter both amounts in rupees.");
+  const { error } = await db.from("settings").update({ free_delivery_over_paise: free, cod_limit_paise: cod }).eq("id", true);
+  if (error) return fail(dbMessage(error));
+  catalogChanged("/admin/team");
+  return ok("Saved. Shop updated.");
+}
+
+export async function setRole(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const who = str(f, "who", 120);
+  const role = str(f, "role", 10);
+  if (!who) return fail("Enter their mobile number or email.");
+  if (!["owner", "staff", "delivery", "customer"].includes(role)) return fail("Pick a role.");
+  const { data, error } = await db.rpc("admin_set_role", { p_who: who, p_role: role });
+  if (error) return fail(dbMessage(error));
+  revalidatePath("/admin/team");
+  const p = (data as { name: string | null; phone: string | null; email: string | null }[])[0];
+  return ok(`${p?.name || p?.phone || p?.email || "They"} ${role === "customer" ? "removed from the team" : `is now ${role}`}.`);
+}
+
+/** Refresh every store page now (e.g. after editing in the Supabase dashboard). */
+export async function publishNow(_p: FormState, _f: FormData): Promise<FormState> {
+  await requireTeam();
+  updateTag(CATALOG_TAG);
+  updateTag(REVIEWS_TAG);
+  return ok("Shop pages will show the latest data on the next visit.");
+}

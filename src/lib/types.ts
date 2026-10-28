@@ -41,7 +41,10 @@ export type Batch = { code: string; slug: string; pressedOn: string; litres: num
 
 export type StoreSettings = { freeDeliveryOverPaise: number; codLimitPaise: number };
 
+export type Banner = { message: string; link: string | null };
+
 export type Catalog = {
+  banners?: Banner[];
   products: Product[];
   zones: Zone[];
   bundles: Bundle[];

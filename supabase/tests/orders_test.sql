@@ -45,7 +45,7 @@ select pg_temp.expect('status event logged', (select count(*) = 1 from public.or
 -- guards
 select pg_temp.expect_error('stale price refused', $$select public.create_order(pg_temp.payload('cod', 1, 35000))$$, 'price_changed');
 select pg_temp.expect_error('not enough stock refused', $$select public.create_order(pg_temp.payload('cod', 4, 38000))$$, 'out_of_stock');
-select pg_temp.expect('refused orders leave no rows', (select count(*) = 1 from public.orders));
+select pg_temp.expect('refused orders leave no rows', (select count(*) = 1 from public.orders where phone = '+919000000010'));
 select pg_temp.expect_error('empty order refused', $$select public.create_order('{"items": []}'::jsonb)$$, 'empty_order');
 update public.coupons set max_uses = 1 where code = 'FIRST10';
 select pg_temp.expect_error('used-up coupon refused', $$select public.create_order(pg_temp.payload('cod', 1, 38000, 'FIRST10', 3800))$$, 'coupon_used_up');

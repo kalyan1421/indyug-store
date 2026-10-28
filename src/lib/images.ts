@@ -4,7 +4,8 @@ import type { PackSize, Product } from "./types";
 export function packImage(product: Product, size: PackSize, small = false): string {
   const v = product.variants.find((x) => x.size === size) ?? product.variants[0];
   const src = v?.image ?? `/products/${product.slug}.webp`;
-  return small ? src.replace(/\.webp$/, "-sm.webp") : src;
+  // Built-in shots have a -sm thumbnail; photos uploaded in the admin (Supabase URLs) are resized by next/image.
+  return small && src.startsWith("/") ? src.replace(/\.webp$/, "-sm.webp") : src;
 }
 
 export function defaultSize(product: Product): PackSize {

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { SITE } from "@/lib/brand";
 import { waLink } from "@/lib/format";
+import { saveLeadAction } from "@/app/(store)/actions";
 
 export type EnquiryField = { name: string; label: string; type?: string; required?: boolean; placeholder?: string; inputMode?: "numeric" | "tel" };
 
@@ -20,6 +21,14 @@ export function EnquiryForm({ kind, title, fields }: { kind: string; title: stri
           .filter(([, v]) => String(v ?? "").trim())
           .map(([k, v]) => `${k}: ${String(v).trim()}`);
         window.open(waLink(SITE.whatsapp, `Hi INDYUG, ${title}\n${lines.join("\n")}`), "_blank", "noopener");
+        // Also keep it in the admin Leads list, so nothing depends on one WhatsApp chat.
+        saveLeadAction({
+          kind: kind === "grow" ? "franchise" : kind,
+          name: String(data.get("name") ?? ""),
+          phone: String(data.get("phone") ?? ""),
+          message: lines.join("\n"),
+          website: String(data.get("website") ?? ""),
+        }).catch(() => {});
         setSent(true);
       }}
     >
@@ -37,6 +46,7 @@ export function EnquiryForm({ kind, title, fields }: { kind: string; title: stri
           />
         </div>
       ))}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
       <div className="field full">
         <label htmlFor={`${kind}-msg`}>Anything else?</label>
         <textarea id={`${kind}-msg`} name="message" />

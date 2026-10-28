@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -32,6 +33,7 @@ export type SessionUser = { id: string; email: string | null; phone: string | nu
 
 /** The verified user for this request, or null. Uses getClaims (JWT checked), never the raw cookie. */
 export async function currentUser(): Promise<SessionUser | null> {
+  await connection(); // never prerendered: depends on the request's cookies and the current time
   const db = await authClient();
   if (!db) return null;
   const { data } = await db.auth.getClaims();

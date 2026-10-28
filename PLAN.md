@@ -1,6 +1,6 @@
 # INDYUG store: build plan (Next.js)
 
-Status, 28 Oct 2026: M0–M4 done. Next: M5 admin.
+Status, 28 Oct 2026: M0–M5 done. Next: M6 monitoring and launch (Sentry, GA4, Search Console, domain).
 
 ## Stack (agreed)
 | Layer | Choice |

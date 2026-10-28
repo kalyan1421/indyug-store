@@ -1,10 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { CartDrawer } from "@/components/store/CartDrawer";
-import { CartProvider } from "@/components/store/CartProvider";
 import { INDEXABLE, SITE } from "@/lib/brand";
-import { getCatalog } from "@/lib/catalog";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
 
@@ -28,18 +23,10 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const { products, zones, bundles, settings } = await getCatalog();
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={fontVariables}>
-      <body>
-        <CartProvider catalog={{ products, zones, bundles, settings }}>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer products={products} />
-          <CartDrawer />
-        </CartProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState } from "react";
 import { submitReview, type ReviewState } from "./actions";
 
 export function ReviewForm({ slug }: { slug: string }) {
@@ -11,7 +11,16 @@ export function ReviewForm({ slug }: { slug: string }) {
   return (
     <details className="review-form">
       <summary className="btn btn-ghost">Write a review</summary>
-      <form className="form-grid two" action={action} style={{ marginTop: 16 }}>
+      <form
+        className="form-grid two"
+        style={{ marginTop: 16 }}
+        // keep the text if the review is refused (React clears forms submitted through the action prop)
+        onSubmit={(e) => {
+          e.preventDefault();
+          const data = new FormData(e.currentTarget);
+          startTransition(() => action(data));
+        }}
+      >
         <div className="field">
           <label htmlFor="rf-name">Your name</label>
           <input id="rf-name" name="name" maxLength={40} autoComplete="given-name" required />

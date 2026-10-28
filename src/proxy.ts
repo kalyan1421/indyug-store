@@ -22,8 +22,9 @@ export async function proxy(request: NextRequest) {
   });
   const { data } = await supabase.auth.getClaims(); // also refreshes an expired access token
 
-  // Account pages need a signed-in user; everything else stays open (guest checkout).
-  if (request.nextUrl.pathname.startsWith("/account")) {
+  // Account and admin pages need a signed-in user; everything else stays open (guest checkout).
+  // Roles are checked again on each admin page and in the database.
+  if (/^\/(account|admin)(\/|$)/.test(request.nextUrl.pathname)) {
     if (!data?.claims) {
       const login = request.nextUrl.clone();
       login.pathname = "/login";
@@ -35,5 +36,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/account/:path*", "/login", "/auth/:path*", "/checkout", "/order/:path*"],
+  matcher: ["/account/:path*", "/admin/:path*", "/login", "/auth/:path*", "/checkout", "/order/:path*"],
 };

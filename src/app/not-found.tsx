@@ -5,15 +5,18 @@ export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <div className="wrap page-head" style={{ minHeight: "50vh" }}>
+    <main id="main" className="wrap page-head" style={{ minHeight: "50vh" }}>
       <p className="eyebrow">Page not found</p>
       <h1>This bottle is empty.</h1>
       <p className="lede">The page you wanted isn&apos;t here. Try the shop, or WhatsApp us and we&apos;ll help.</p>
       <p>
         <Link className="btn btn-primary" href="/shop">
           Go to the shop
+        </Link>{" "}
+        <Link className="btn btn-ghost" href="/">
+          Home
         </Link>
       </p>
-    </div>
+    </main>
   );
 }

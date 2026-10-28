@@ -61,5 +61,25 @@ Open http://localhost:3000 and http://localhost:3000/design-system (token and co
    Google only; guest checkout needs no OTP.
 4. Local: `supabase start` accepts 9876543210 with code 123456 (see `supabase/config.toml`).
 
+## Admin (M5)
+`/admin`, for the team only. Roles: **owner** (everything), **staff** (orders, stock, batches, reviews, leads, reports),
+**delivery** (their assigned deliveries). Pages: Today, Orders (+ detail: next step, assign, notes, WhatsApp/call,
+packing slip), Deliveries (phone-first), Products & stock (prices, MRP, stock, on-sale, photo upload to Storage),
+Batches, Reviews, Offers (coupons, bundles, banners), Delivery areas, Leads, Reports (+ CSV export), Team & settings.
+- Writes go through the signed-in user, so RLS and checked SQL functions decide (`admin_set_status` restocks on
+  cancel/return and frees coupon uses; staff can't edit order totals or prices).
+- Catalogue edits refresh the shop immediately (`updateTag("catalog")`).
+- CSV export is formula-safe (`src/lib/csv.ts`).
+- First owner: sign in once on the shop, then in the Supabase SQL editor:
+  `update profiles set role = 'owner' where phone = '+91XXXXXXXXXX';` After that, add people from Team & settings.
+
+### Local development with Supabase
+```bash
+supabase start          # needs Docker; prints local keys
+supabase db reset       # migrations + seed
+npm run db:test         # 98 SQL checks (RLS, orders, accounts, admin)
+```
+`.env.local` points the app at the local stack. Phone sign-in: 9876543210, code 123456.
+
 ## Stack
 Supabase (Mumbai) · Razorpay + COD · Vercel · Sentry · GA4. Guest checkout always allowed.

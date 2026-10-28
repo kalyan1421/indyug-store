@@ -28,7 +28,7 @@ export async function getLiveCatalog(): Promise<Catalog | null> {
 }
 
 async function readCatalog(db: NonNullable<ReturnType<typeof publicClient>>): Promise<Catalog> {
-  const [products, zones, bundles, batches, settings] = await Promise.all([
+  const [products, zones, bundles, batches, settings, banners] = await Promise.all([
     db
       .from("products")
       .select("slug, name, name_te, name_roman, method, use, blurb, uses, note, tint, variants(size, price_paise, mrp_paise, image_path, image_is_concept, stock, active)")
@@ -38,11 +38,13 @@ async function readCatalog(db: NonNullable<ReturnType<typeof publicClient>>): Pr
     db.from("bundles").select("min_qty, pct").eq("active", true).order("min_qty", { ascending: false }),
     db.from("batches").select("code, pressed_on, litres, products(slug)").order("pressed_on", { ascending: false }).limit(100),
     db.from("settings").select("free_delivery_over_paise, cod_limit_paise").single(),
+    db.from("banners").select("message, link").order("id", { ascending: false }).limit(1), // RLS returns live ones only
   ]);
-  for (const r of [products, zones, bundles, batches, settings]) if (r.error) throw r.error;
+  for (const r of [products, zones, bundles, batches, settings, banners]) if (r.error) throw r.error;
 
   const sizeOrder: PackSize[] = ["50ml", "200ml", "500ml", "1l", "5l", "15l"];
   return {
+    banners: banners.data ?? [],
     products: products.data!.map(
       (p): Product => ({
         slug: p.slug,

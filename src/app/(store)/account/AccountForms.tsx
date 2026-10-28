@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useActionState, useState, useTransition } from "react";
+import { startTransition, useActionState, useState, useTransition } from "react";
 import { PhoneOtp } from "@/components/auth/PhoneOtp";
 import { claimOrdersAction, deleteAddressAction, saveAddressAction, saveNameAction, setDefaultAddressAction, type ActionState } from "./actions";
 
@@ -19,7 +19,11 @@ export type Address = {
 export function NameForm({ name }: { name: string }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(saveNameAction, null);
   return (
-    <form className="checker" style={{ margin: 0, flexWrap: "wrap" }} action={action}>
+    <form className="checker" style={{ margin: 0, flexWrap: "wrap" }} onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}>
       <label htmlFor="acc-name" style={{ flexBasis: "100%", fontWeight: 700 }}>
         Name
       </label>
@@ -119,7 +123,11 @@ function AddressForm({ address, defaultName, defaultPhone, onDone }: { address: 
   }, null);
   const a = address;
   return (
-    <form className="form-grid two" action={action}>
+    <form className="form-grid two" onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}>
       {a && <input type="hidden" name="id" value={a.id} />}
       <div className="field">
         <label htmlFor="ad-label">Label</label>
