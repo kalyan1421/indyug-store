@@ -1,6 +1,6 @@
 # INDYUG store: build plan (Next.js)
 
-Status: plan only, 28 Oct 2026. The empty Next.js 16.4.3 scaffold exists in this folder; no app code has been written yet.
+Status, 28 Oct 2026: M0 and M1 done. Next: M2 storefront pages.
 
 ## Stack (agreed)
 | Layer | Choice |

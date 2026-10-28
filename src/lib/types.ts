@@ -1,0 +1,65 @@
+// Shared catalog and pricing types. All money is integer paise.
+
+export type PackSize = "50ml" | "200ml" | "500ml" | "1l" | "5l" | "15l";
+export type OilUse = "cooking" | "both" | "specialty" | "care";
+
+export type Variant = {
+  size: PackSize;
+  pricePaise: number;
+  mrpPaise: number;
+  image: string | null;
+  imageIsConcept: boolean;
+  stock: number | null; // null = not tracked
+};
+
+export type Product = {
+  slug: string;
+  name: string;
+  nameTe: string;
+  nameRoman: string;
+  method: string;
+  use: OilUse;
+  blurb: string;
+  uses: string[];
+  note: string | null;
+  tint: string;
+  variants: Variant[];
+};
+
+export type Zone = {
+  pincode: string;
+  area: string;
+  ring: number;
+  feePaise: number;
+  days: string;
+  codOk: boolean;
+};
+
+export type Bundle = { minQty: number; pct: number };
+
+export type Batch = { code: string; slug: string; pressedOn: string; litres: number | null };
+
+export type StoreSettings = { freeDeliveryOverPaise: number; codLimitPaise: number };
+
+export type Catalog = {
+  products: Product[];
+  zones: Zone[];
+  bundles: Bundle[];
+  batches: Batch[];
+  settings: StoreSettings;
+};
+
+export type Coupon = {
+  code: string;
+  kind: "pct" | "flat";
+  value: number; // pct: whole percent; flat: paise
+  minOrderPaise: number;
+  maxDiscountPaise: number | null;
+  sizes: PackSize[] | null;
+  description: string;
+  startsAt: string | null;
+  endsAt: string | null;
+  maxUses: number | null;
+  used: number;
+  active: boolean;
+};

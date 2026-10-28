@@ -1,0 +1,661 @@
+{
+  "products": [
+    {
+      "slug": "groundnut-oil",
+      "name": "Groundnut Oil",
+      "nameTe": "వేరుశెనగ నూనె",
+      "nameRoman": "Palli nune",
+      "method": "Cold pressed",
+      "use": "cooking",
+      "blurb": "The everyday oil of a Telugu kitchen. Nutty, golden, and pressed slowly so it still smells of groundnuts.",
+      "uses": [
+        "Tadka for dal and sambar",
+        "Curries and fry",
+        "Pesarattu and dosa",
+        "Deep frying for snacks"
+      ],
+      "note": "High smoke point among cold pressed oils, so it suits everyday frying.",
+      "tint": "#6f8a3a",
+      "variants": [
+        {
+          "size": "200ml",
+          "pricePaise": 9500,
+          "mrpPaise": 10500,
+          "image": "/products/groundnut-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "500ml",
+          "pricePaise": 20500,
+          "mrpPaise": 23000,
+          "image": "/products/groundnut-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 38000,
+          "mrpPaise": 42500,
+          "image": "/products/groundnut-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 180500,
+          "mrpPaise": 202000,
+          "image": "/products/groundnut-oil-5l.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "15l",
+          "pricePaise": 524500,
+          "mrpPaise": 587500,
+          "image": "/products/groundnut-oil-15l.webp",
+          "imageIsConcept": true,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "sesame-oil",
+      "name": "Sesame Oil",
+      "nameTe": "నువ్వుల నూనె",
+      "nameRoman": "Nuvvula nune",
+      "method": "Cold pressed",
+      "use": "cooking",
+      "blurb": "Deep aroma for pickles, podis and festival cooking. The oil families light the Karthika deepam with.",
+      "uses": [
+        "Avakaya and other pickles",
+        "Podis and chutneys",
+        "Pulihora",
+        "Deepam lamps"
+      ],
+      "note": "Its strong aroma means a little goes a long way.",
+      "tint": "#b07a3c",
+      "variants": [
+        {
+          "size": "200ml",
+          "pricePaise": 13000,
+          "mrpPaise": 14500,
+          "image": "/products/sesame-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "500ml",
+          "pricePaise": 28000,
+          "mrpPaise": 31500,
+          "image": "/products/sesame-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 52000,
+          "mrpPaise": 58000,
+          "image": "/products/sesame-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 247000,
+          "mrpPaise": 276500,
+          "image": "/products/sesame-oil-5l.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "15l",
+          "pricePaise": 717500,
+          "mrpPaise": 803500,
+          "image": "/products/sesame-oil-15l.webp",
+          "imageIsConcept": true,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "safflower-oil",
+      "name": "Safflower Oil",
+      "nameTe": "కుసుమ నూనె",
+      "nameRoman": "Kusuma nune",
+      "method": "Cold pressed",
+      "use": "cooking",
+      "blurb": "Light in colour and taste. A mild oil for daily cooking that lets the spices lead.",
+      "uses": [
+        "Daily curries",
+        "Stir fries",
+        "Rotis and parathas",
+        "Baking"
+      ],
+      "note": "Mild flavour, good for people moving away from refined oil.",
+      "tint": "#d2702f",
+      "variants": [
+        {
+          "size": "500ml",
+          "pricePaise": 22500,
+          "mrpPaise": 25000,
+          "image": "/products/safflower-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 42000,
+          "mrpPaise": 47000,
+          "image": "/products/safflower-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 199500,
+          "mrpPaise": 223500,
+          "image": "/products/safflower-oil-5l.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "15l",
+          "pricePaise": 579500,
+          "mrpPaise": 649000,
+          "image": "/products/safflower-oil-15l.webp",
+          "imageIsConcept": true,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "mustard-oil",
+      "name": "Mustard Oil",
+      "nameTe": "ఆవ నూనె",
+      "nameRoman": "Aava nune",
+      "method": "Cold pressed (kachi ghani)",
+      "use": "cooking",
+      "blurb": "Sharp and pungent, the way kachi ghani mustard oil should be. Winter's oil for pickles and fish.",
+      "uses": [
+        "Pickles",
+        "Fish curry",
+        "North Indian dishes",
+        "Winter massage (traditional)"
+      ],
+      "note": "Heat it until it just smokes, then cool slightly before tempering.",
+      "tint": "#8f4636",
+      "variants": [
+        {
+          "size": "500ml",
+          "pricePaise": 19500,
+          "mrpPaise": 22000,
+          "image": "/products/mustard-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 36000,
+          "mrpPaise": 40500,
+          "image": "/products/mustard-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 171000,
+          "mrpPaise": 191500,
+          "image": "/products/mustard-oil-5l.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "15l",
+          "pricePaise": 497000,
+          "mrpPaise": 556500,
+          "image": "/products/mustard-oil-15l.webp",
+          "imageIsConcept": true,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "coconut-oil",
+      "name": "Coconut Oil",
+      "nameTe": "కొబ్బరి నూనె",
+      "nameRoman": "Kobbari nune",
+      "method": "Cold pressed",
+      "use": "both",
+      "blurb": "Pressed from matured copra. For Kerala-style cooking, and the hair oiling ritual every grandmother swears by.",
+      "uses": [
+        "Coastal curries",
+        "Sweets and laddus",
+        "Hair oiling",
+        "Skin care"
+      ],
+      "note": "Turns solid below about 24 °C. Warm the bottle in water to melt it.",
+      "tint": "#2f8b84",
+      "variants": [
+        {
+          "size": "200ml",
+          "pricePaise": 14000,
+          "mrpPaise": 15500,
+          "image": "/products/coconut-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "500ml",
+          "pricePaise": 30000,
+          "mrpPaise": 33500,
+          "image": "/products/coconut-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 56000,
+          "mrpPaise": 62500,
+          "image": "/products/coconut-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 266000,
+          "mrpPaise": 298000,
+          "image": "/products/coconut-oil-5l.webp",
+          "imageIsConcept": false,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "niger-oil",
+      "name": "Niger Seed Oil",
+      "nameTe": "వెర్రి నువ్వుల నూనె",
+      "nameRoman": "Verri nuvvula nune",
+      "method": "Cold pressed",
+      "use": "cooking",
+      "blurb": "A traditional Deccan oil, pressed in small batches from niger seed. Mild and nutty.",
+      "uses": [
+        "Curries",
+        "Chutneys",
+        "Village-style cooking",
+        "Rotating with groundnut oil"
+      ],
+      "note": "One of the oils Satish recommends rotating through the month.",
+      "tint": "#7d6a38",
+      "variants": [
+        {
+          "size": "500ml",
+          "pricePaise": 26000,
+          "mrpPaise": 29000,
+          "image": "/products/niger-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 48000,
+          "mrpPaise": 54000,
+          "image": "/products/niger-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 228000,
+          "mrpPaise": 255500,
+          "image": "/products/niger-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "flaxseed-oil",
+      "name": "Flaxseed Oil",
+      "nameTe": "అవిసె నూనె",
+      "nameRoman": "Avise nune",
+      "method": "Cold pressed",
+      "use": "specialty",
+      "blurb": "A delicate oil for cold use. Drizzle it, don't fry with it.",
+      "uses": [
+        "Drizzle on salads",
+        "Mix into curd rice",
+        "Add to chutneys after cooking"
+      ],
+      "note": "Not for high heat. Store away from light and use within a few weeks of opening.",
+      "tint": "#9a6c3f",
+      "variants": [
+        {
+          "size": "50ml",
+          "pricePaise": 11000,
+          "mrpPaise": 12500,
+          "image": "/products/flaxseed-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "200ml",
+          "pricePaise": 35000,
+          "mrpPaise": 39000,
+          "image": "/products/flaxseed-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "500ml",
+          "pricePaise": 75500,
+          "mrpPaise": 84500,
+          "image": "/products/flaxseed-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "kalonji-oil",
+      "name": "Kalonji Oil",
+      "nameTe": "కలోంజి నూనె",
+      "nameRoman": "Black seed oil",
+      "method": "Cold pressed",
+      "use": "specialty",
+      "blurb": "Black seed (nigella) oil, pressed in small batches. Strong, peppery and used by the spoonful.",
+      "uses": [
+        "Traditional use by the spoon",
+        "Hair oiling blends",
+        "Pickle tempering"
+      ],
+      "note": "Very strong flavour. Start with a few drops.",
+      "tint": "#3f4436",
+      "variants": [
+        {
+          "size": "50ml",
+          "pricePaise": 24000,
+          "mrpPaise": 27000,
+          "image": "/products/kalonji-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "200ml",
+          "pricePaise": 75000,
+          "mrpPaise": 84000,
+          "image": "/products/kalonji-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "badam-oil",
+      "name": "Badam Oil",
+      "nameTe": "బాదం నూనె",
+      "nameRoman": "Almond oil",
+      "method": "Cold pressed",
+      "use": "care",
+      "blurb": "Pressed from badam kernels for the traditional baby massage and winter hair care.",
+      "uses": [
+        "Baby massage (traditional)",
+        "Hair care",
+        "Dry skin in winter"
+      ],
+      "note": "Patch test on skin first.",
+      "tint": "#a07b55",
+      "variants": [
+        {
+          "size": "50ml",
+          "pricePaise": 32000,
+          "mrpPaise": 36000,
+          "image": "/products/badam-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "200ml",
+          "pricePaise": 100000,
+          "mrpPaise": 112000,
+          "image": "/products/badam-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "castor-oil",
+      "name": "Castor Oil",
+      "nameTe": "ఆముదం",
+      "nameRoman": "Amudam",
+      "method": "Cold pressed",
+      "use": "care",
+      "blurb": "Thick, slow-pouring castor oil for traditional hair and external use.",
+      "uses": [
+        "Hair oiling",
+        "Eyebrows and lashes (traditional)",
+        "Wooden furniture care"
+      ],
+      "note": "For external use only, as printed on the label.",
+      "tint": "#5e544b",
+      "variants": [
+        {
+          "size": "200ml",
+          "pricePaise": 10000,
+          "mrpPaise": 11000,
+          "image": "/products/castor-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "500ml",
+          "pricePaise": 21500,
+          "mrpPaise": 24000,
+          "image": "/products/castor-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 40000,
+          "mrpPaise": 45000,
+          "image": "/products/castor-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "pincode": "500074",
+      "area": "L.B. Nagar",
+      "ring": 1,
+      "feePaise": 0,
+      "days": "Daily",
+      "codOk": true
+    },
+    {
+      "pincode": "500079",
+      "area": "Bairamalguda · Karmanghat · Champapet",
+      "ring": 1,
+      "feePaise": 0,
+      "days": "Daily",
+      "codOk": true
+    },
+    {
+      "pincode": "500035",
+      "area": "Saroornagar · Kothapet",
+      "ring": 1,
+      "feePaise": 0,
+      "days": "Daily",
+      "codOk": true
+    },
+    {
+      "pincode": "500060",
+      "area": "Dilsukhnagar · Chaitanyapuri",
+      "ring": 1,
+      "feePaise": 0,
+      "days": "Daily",
+      "codOk": true
+    },
+    {
+      "pincode": "500070",
+      "area": "Vanasthalipuram · Hastinapuram",
+      "ring": 1,
+      "feePaise": 0,
+      "days": "Daily",
+      "codOk": true
+    },
+    {
+      "pincode": "500068",
+      "area": "Nagole · Mansoorabad",
+      "ring": 1,
+      "feePaise": 0,
+      "days": "Daily",
+      "codOk": true
+    },
+    {
+      "pincode": "501505",
+      "area": "Hayathnagar · Pedda Amberpet",
+      "ring": 2,
+      "feePaise": 4000,
+      "days": "Mon, Wed, Fri",
+      "codOk": true
+    },
+    {
+      "pincode": "500097",
+      "area": "Meerpet · Jillelaguda",
+      "ring": 2,
+      "feePaise": 4000,
+      "days": "Mon, Wed, Fri",
+      "codOk": true
+    },
+    {
+      "pincode": "500058",
+      "area": "Badangpet · Almasguda",
+      "ring": 2,
+      "feePaise": 4000,
+      "days": "Mon, Wed, Fri",
+      "codOk": true
+    },
+    {
+      "pincode": "500059",
+      "area": "Saidabad · Santoshnagar",
+      "ring": 2,
+      "feePaise": 4000,
+      "days": "Tue, Thu, Sat",
+      "codOk": true
+    },
+    {
+      "pincode": "500036",
+      "area": "Malakpet · Moosarambagh",
+      "ring": 2,
+      "feePaise": 4000,
+      "days": "Tue, Thu, Sat",
+      "codOk": true
+    },
+    {
+      "pincode": "500039",
+      "area": "Uppal",
+      "ring": 2,
+      "feePaise": 4000,
+      "days": "Tue, Thu, Sat",
+      "codOk": true
+    },
+    {
+      "pincode": "500092",
+      "area": "Boduppal · Peerzadiguda",
+      "ring": 2,
+      "feePaise": 6000,
+      "days": "Tue, Thu, Sat",
+      "codOk": true
+    },
+    {
+      "pincode": "500013",
+      "area": "Ramanthapur",
+      "ring": 2,
+      "feePaise": 6000,
+      "days": "Tue, Thu, Sat",
+      "codOk": true
+    }
+  ],
+  "bundles": [
+    {
+      "minQty": 3,
+      "pct": 10
+    },
+    {
+      "minQty": 2,
+      "pct": 5
+    }
+  ],
+  "coupons": [],
+  "batches": [
+    {
+      "code": "GN-2610-A",
+      "slug": "groundnut-oil",
+      "pressedOn": "2026-10-26",
+      "litres": 120
+    },
+    {
+      "code": "SE-2510-A",
+      "slug": "sesame-oil",
+      "pressedOn": "2026-10-25",
+      "litres": 80
+    },
+    {
+      "code": "SF-2410-A",
+      "slug": "safflower-oil",
+      "pressedOn": "2026-10-24",
+      "litres": 60
+    },
+    {
+      "code": "MU-2310-A",
+      "slug": "mustard-oil",
+      "pressedOn": "2026-10-23",
+      "litres": 50
+    },
+    {
+      "code": "CO-2210-A",
+      "slug": "coconut-oil",
+      "pressedOn": "2026-10-22",
+      "litres": 40
+    },
+    {
+      "code": "NI-2010-A",
+      "slug": "niger-oil",
+      "pressedOn": "2026-10-20",
+      "litres": 20
+    },
+    {
+      "code": "FL-1910-A",
+      "slug": "flaxseed-oil",
+      "pressedOn": "2026-10-19",
+      "litres": 8
+    },
+    {
+      "code": "KA-1810-A",
+      "slug": "kalonji-oil",
+      "pressedOn": "2026-10-18",
+      "litres": 5
+    },
+    {
+      "code": "BA-1810-A",
+      "slug": "badam-oil",
+      "pressedOn": "2026-10-18",
+      "litres": 5
+    },
+    {
+      "code": "CA-1710-A",
+      "slug": "castor-oil",
+      "pressedOn": "2026-10-17",
+      "litres": 15
+    }
+  ],
+  "settings": {
+    "freeDeliveryOverPaise": 99900,
+    "codLimitPaise": 500000
+  }
+}

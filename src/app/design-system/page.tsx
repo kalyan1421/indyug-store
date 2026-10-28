@@ -4,7 +4,8 @@ import { ArchFrame } from "@/components/ui/ArchFrame";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SectionHead } from "@/components/ui/SectionHead";
-import { OIL_TINTS } from "@/lib/brand";
+import { getCatalog } from "@/lib/catalog";
+import { inr } from "@/lib/sizes";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -32,7 +33,8 @@ const COLOURS = [
 
 const SPACING = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"];
 
-export default function DesignSystem() {
+export default async function DesignSystem() {
+  const { products } = await getCatalog();
   return (
     <main>
       <section className="section">
@@ -53,15 +55,16 @@ export default function DesignSystem() {
             ))}
           </div>
 
-          <h3 className={styles.sub}>Oil label tints</h3>
+          <h3 className={styles.sub}>Oil label tints (from the catalogue)</h3>
           <div className={styles.oils}>
-            {OIL_TINTS.map((o) => (
+            {products.map((o) => (
               <figure key={o.slug}>
-                <ArchFrame tint={o.tint}>
+                <ArchFrame tint={o.tint} tag={o.variants[0].imageIsConcept ? "Design concept" : undefined}>
                   <Image src={`/products/${o.slug}-sm.webp`} alt="" width={240} height={300} />
                 </ArchFrame>
                 <figcaption>
-                  {o.name} <span lang="te">{o.te}</span>
+                  {o.name} <span lang="te">{o.nameTe}</span>
+                  <span>from {inr(o.variants[0].pricePaise)}</span>
                 </figcaption>
               </figure>
             ))}
