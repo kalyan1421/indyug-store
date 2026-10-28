@@ -9,3 +9,8 @@ export function fmtDate(iso: string): string {
 
 export const waLink = (number: string, text?: string) =>
   `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+
+/** Only same-site paths are allowed as a post-login destination (no "//evil.com" or "https://…"). */
+export function safeNext(next: string | null | undefined, fallback = "/account"): string {
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : fallback;
+}

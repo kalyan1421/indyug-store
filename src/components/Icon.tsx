@@ -44,6 +44,12 @@ const PATHS = {
       <path d="m20 20-4.2-4.2" />
     </g>
   ),
+  user: (
+    <g {...stroke}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+    </g>
+  ),
   shield: (
     <g {...stroke}>
       <path d="M12 3 5 6v6c0 4.4 3 7.8 7 9 4-1.2 7-4.6 7-9V6l-7-3Z" />

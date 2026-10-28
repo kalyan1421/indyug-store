@@ -534,3 +534,18 @@ body{font-size:17px;letter-spacing:-.003em}
 
 /* Next.js port: AA contrast for gold pincodes on the teal delivery band */
 .band-teal .area-list span{color:var(--gold-soft)}
+
+/* Next.js port: accounts */
+.link-btn{background:none;border:0;padding:0;font:inherit;color:var(--teal-deep);text-decoration:underline;cursor:pointer}
+.link-btn:disabled{color:var(--muted);text-decoration:none;cursor:default}
+.or{display:flex;align-items:center;gap:var(--s3);color:var(--muted);font-size:14px}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.btn-block svg{width:20px;height:20px}
+.account-grid{display:grid;gap:var(--s5);padding-bottom:var(--s7)}
+@media (min-width:960px){.account-grid{grid-template-columns:1.3fr .7fr;align-items:start}}
+.order-row{display:grid;grid-template-columns:1fr auto;gap:4px var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.order-row:hover b{color:var(--teal-deep)}
+.addr{border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s4);display:grid;gap:6px}
+.addr-actions{display:flex;flex-wrap:wrap;gap:var(--s3);font-size:14px}
+/* keep the header to four icons on small phones; the account link is also in the menu */
+@media (max-width:420px){.account-btn{display:none}}

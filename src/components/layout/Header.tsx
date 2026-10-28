@@ -106,6 +106,9 @@ export function Header() {
             <button className="icon-btn" type="button" aria-label="Search oils" aria-expanded={searchOpen} onClick={() => setSearchOpen(!searchOpen)}>
               <Icon name="search" />
             </button>
+            <Link className="icon-btn account-btn" href="/account" aria-label="Your account">
+              <Icon name="user" />
+            </Link>
             <CartButton />
             <button
               ref={menuBtn}
@@ -171,6 +174,9 @@ export function Header() {
             </button>
           </div>
           <div className="sheet-links">
+            <Link href="/account" onClick={closeMenus} tabIndex={sheetOpen ? undefined : -1}>
+              Your account &amp; orders
+            </Link>
             {SHEET_NAV.map((n) => (
               <Link key={n.href} href={n.href} onClick={closeMenus} tabIndex={sheetOpen ? undefined : -1}>
                 {n.label}

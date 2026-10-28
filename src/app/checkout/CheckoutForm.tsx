@@ -12,7 +12,7 @@ import { packImage } from "@/lib/images";
 import { SLOTS, type FieldErrors, type PaymentChoice } from "@/lib/orders";
 import { quote } from "@/lib/pricing";
 import { inr, PACK_SIZES } from "@/lib/sizes";
-import { checkCouponAction, confirmPaymentAction, placeOrderAction, type CouponCheck } from "./actions";
+import { checkCouponAction, checkoutProfileAction, confirmPaymentAction, placeOrderAction, type CheckoutProfile, type CouponCheck } from "./actions";
 import { openRazorpay, type RazorpayHandle } from "./razorpay-client";
 
 const SAVED = "indyug_checkout"; // remembers name, phone and address on this device
@@ -32,6 +32,8 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const [message, setMessage] = useState<{ text: string; whatsapp?: boolean } | null>(null);
   const [pending, setPending] = useState<Pending | null>(null); // online order created, payment not finished
   const rzp = useRef<RazorpayHandle | null>(null);
+  const [account, setAccount] = useState<CheckoutProfile | null>(null);
+  const [saveAddress, setSaveAddress] = useState(true);
 
   // Prefill from the last order on this device (DOM only, so no extra renders).
   useEffect(() => {
@@ -50,6 +52,27 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     function setPincodeLater(pin: string) {
       queueMicrotask(() => setPincode(pin));
     }
+    // Signed in? Their default address wins over what this device remembered.
+    checkoutProfileAction()
+      .then((p) => {
+        const f = formRef.current;
+        if (!p || !f) return;
+        setAccount(p);
+        const put = (k: string, v: string | null | undefined) => {
+          const el = f.elements.namedItem(k) as HTMLInputElement | null;
+          if (el && v) el.value = v;
+        };
+        const a = p.address;
+        put("name", a?.name ?? p.name);
+        put("phone", (a?.phone ?? p.phone).replace(/^\+91/, ""));
+        put("email", p.email);
+        if (a) {
+          put("address", a.address);
+          put("landmark", a.landmark);
+          setPincode(a.pincode);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // After a failed submit, move focus to the first field that needs fixing.
@@ -111,7 +134,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     setBusy(true);
     setErrors({});
     setMessage(null);
-    const r = await placeOrderAction(input);
+    const r = await placeOrderAction(input, { saveAddress: !!account && !account.hasAddresses && saveAddress });
     if (!r.ok) {
       setBusy(false);
       setErrors(r.errors ?? {});
@@ -158,6 +181,18 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   return (
     <div className="wrap checkout">
       <form className="form-grid" ref={formRef} onSubmit={submit} noValidate>
+        <p className="muted" style={{ margin: 0, fontSize: 15 }}>
+          {account ? (
+            <>
+              Signed in as {account.name || account.phone.replace(/^\+91/, "") || account.email}. This order will be saved to{" "}
+              <Link href="/account">your account</Link>.
+            </>
+          ) : (
+            <>
+              No account needed. <Link href="/login?next=/checkout">Sign in</Link> to use a saved address (optional).
+            </>
+          )}
+        </p>
         <fieldset disabled={!!pending}>
           <legend>Your details</legend>
           <div className="form-grid two">
@@ -207,6 +242,11 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
               <small>{q.zone ? `${q.zone.area} · delivery ${q.zone.days}` : pincode.length === 6 ? "We don't deliver here yet." : "We deliver across L.B. Nagar and nearby."}</small>
               {err("pincode")}
             </div>
+            {account && !account.hasAddresses && (
+              <label className="full" style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 15 }}>
+                <input type="checkbox" checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} /> Save this address to my account
+              </label>
+            )}
           </div>
         </fieldset>
         <fieldset disabled={!!pending}>
@@ -258,7 +298,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
           {busy ? "Placing order…" : pending ? `Pay ${inr(total)} for ${pending.number}` : payment === "online" ? `Pay ${inr(total)}` : `Place order · ${inr(total)}`}
         </button>
         <p className="muted" style={{ fontSize: 14, margin: 0 }}>
-          No account needed. By ordering you agree to our <Link href="/policies">delivery and returns policy</Link>.
+          By ordering you agree to our <Link href="/policies">delivery and returns policy</Link>.
         </p>
       </form>
 

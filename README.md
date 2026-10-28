@@ -46,5 +46,20 @@ Open http://localhost:3000 and http://localhost:3000/design-system (token and co
    `payment.failed`, `order.paid`; copy the secret to `RAZORPAY_WEBHOOK_SECRET`.
 3. Keep automatic capture on (Settings → Payment capture).
 
+## Accounts (M4)
+- Optional. `/login`: Continue with Google, or mobile number + 6-digit SMS code (Supabase Auth). No passwords.
+- `/account`: orders (RLS: own rows only), up to 5 saved addresses with a default, name, sign out.
+- Guest orders join the account once the same mobile is verified (`claim_guest_orders`); Google users can add a mobile.
+- Checkout prefills a signed-in shopper's default address and links the order; guests are never asked to sign in.
+- `src/proxy.ts` refreshes the session only on `/account`, `/login`, `/auth`, `/checkout`, `/order`; store pages stay static.
+
+### Auth setup (hosted Supabase)
+1. Authentication → Providers → Google: OAuth client from Google Cloud (redirect `https://<project>.supabase.co/auth/v1/callback`).
+2. Authentication → URL configuration: site URL `https://<domain>`, redirect `https://<domain>/auth/callback`.
+3. Authentication → Providers → Phone: SMS provider (Twilio Verify, MSG91 via Send SMS hook, …). Indian SMS needs DLT
+   registration of the sender ID and the template "{{ .Code }} is your INDYUG sign-in code…". Until then, launch with
+   Google only; guest checkout needs no OTP.
+4. Local: `supabase start` accepts 9876543210 with code 123456 (see `supabase/config.toml`).
+
 ## Stack
 Supabase (Mumbai) · Razorpay + COD · Vercel · Sentry · GA4. Guest checkout always allowed.

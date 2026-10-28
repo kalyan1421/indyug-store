@@ -1,14 +1,19 @@
 "use server";
 
 import { getCoupon, getLiveCatalog } from "@/lib/catalog";
-import { couponMessage, placeOrder, type CheckoutInput, type PlaceOrderResult } from "@/lib/orders";
+import { couponMessage, normalisePhone, placeOrder, type CheckoutInput, type PlaceOrderResult } from "@/lib/orders";
 import { orderDeps, recordPayment } from "@/lib/orders.server";
 import { quote, type CartLineInput } from "@/lib/pricing";
 import { fetchPayment, razorpayConfig, verifyPaymentSignature } from "@/lib/razorpay";
+import { authClient, currentUser } from "@/lib/supabase/auth";
 
-export async function placeOrderAction(input: Partial<CheckoutInput>): Promise<PlaceOrderResult> {
+/** Guest checkout by default; a signed-in customer's order is linked to their account. */
+export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { saveAddress?: boolean } = {}): Promise<PlaceOrderResult> {
   try {
-    return await placeOrder(input, orderDeps());
+    const user = await currentUser();
+    const r = await placeOrder(input, orderDeps(), user?.id ?? null);
+    if (r.ok && user && opts.saveAddress) await saveCheckoutAddress(user.id, input).catch(() => {});
+    return r;
   } catch (e) {
     console.error("placeOrder failed", e);
     return { ok: false, message: "We couldn't place the order. Please try again, or WhatsApp us your basket." };
@@ -50,4 +55,49 @@ export async function confirmPaymentAction(p: { razorpay_order_id: string; razor
     // The signed webhook will still record it; show the order as being confirmed.
     return { ok: true, status: "pending" };
   }
+}
+
+export type CheckoutProfile = {
+  name: string;
+  phone: string;
+  email: string | null;
+  address: { name: string; phone: string; address: string; landmark: string | null; pincode: string } | null;
+  hasAddresses: boolean;
+};
+
+/** Prefill for a signed-in shopper: their default address, name and verified mobile. Null for guests. */
+export async function checkoutProfileAction(): Promise<CheckoutProfile | null> {
+  const user = await currentUser();
+  const db = await authClient();
+  if (!user || !db) return null;
+  const [profile, addr] = await Promise.all([
+    db.from("profiles").select("full_name, phone").eq("id", user.id).maybeSingle(),
+    db.from("addresses").select("name, phone, address, landmark, pincode, is_default").order("is_default", { ascending: false }).limit(1),
+  ]);
+  const a = addr.data?.[0] ?? null;
+  return {
+    name: profile.data?.full_name ?? user.name ?? "",
+    phone: profile.data?.phone ?? user.phone ?? "",
+    email: user.email,
+    address: a ? { name: a.name, phone: a.phone, address: a.address, landmark: a.landmark, pincode: a.pincode } : null,
+    hasAddresses: Boolean(a),
+  };
+}
+
+async function saveCheckoutAddress(userId: string, input: Partial<CheckoutInput>) {
+  const db = await authClient();
+  const phone = normalisePhone(String(input.phone ?? ""));
+  if (!db || !phone) return;
+  const { count } = await db.from("addresses").select("id", { count: "exact", head: true });
+  if ((count ?? 0) >= 5) return;
+  await db.from("addresses").insert({
+    user_id: userId,
+    label: count ? "Address " + (count + 1) : "Home",
+    name: String(input.name ?? "").trim().slice(0, 80),
+    phone,
+    address: String(input.address ?? "").trim().slice(0, 300),
+    landmark: String(input.landmark ?? "").trim().slice(0, 120) || null,
+    pincode: String(input.pincode ?? ""),
+    is_default: !count,
+  });
 }
