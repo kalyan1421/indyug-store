@@ -23,7 +23,7 @@
 }
 .swatch code,
 .spacing code {
-  font: 13px var(--mono);
+  font: 13px var(--body);
   color: var(--muted);
 }
 .oils {

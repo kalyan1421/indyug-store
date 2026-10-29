@@ -45,7 +45,7 @@ export const ROTATION = [
   { month: "Month 4", slug: "mustard-oil" },
 ];
 
-/** The five oils in the home hero scroll story, with a one-line use each. */
+/** The five everyday oils in the home hero, with a one-line use each. Each has its own scene in public/hero/oils. */
 export const HERO_STORY: { slug: string; use: string }[] = [
   { slug: "groundnut-oil", use: "Everyday tadka, curries and frying" },
   { slug: "sesame-oil", use: "Pickles, podis and the Karthika deepam" },

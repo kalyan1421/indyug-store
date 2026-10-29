@@ -43,7 +43,6 @@ Owner of each step: **S** = Satish (business documents, payments), **A** = Akveg
 | `NEXT_PUBLIC_GA4_ID` | `G-…` |
 | `GOOGLE_SITE_VERIFICATION` | Search Console → HTML tag → content value |
 | `SITE_INDEXABLE` | `false` until go-live, then `true` |
-| `NEXT_PUBLIC_PREVIEW_NOTE` | `on` until go-live, then `off` |
 
 5. Domain: add it in Vercel, point DNS (A/CNAME as Vercel shows), wait for HTTPS.
 6. Razorpay → Settings → Webhooks: `https://<domain>/api/razorpay/webhook`, events `payment.authorized`, `payment.captured`, `payment.failed`, `order.paid`; copy the secret into `RAZORPAY_WEBHOOK_SECRET`. Payment capture: automatic.
@@ -62,7 +61,7 @@ Owner of each step: **S** = Satish (business documents, payments), **A** = Akveg
 - [ ] Accept analytics on the banner and see the visit in GA4 Realtime / DebugView
 
 ## 5. Go live
-1. Vercel: `SITE_INDEXABLE=true`, `NEXT_PUBLIC_PREVIEW_NOTE=off`, live Razorpay keys; redeploy.
+1. Vercel: `SITE_INDEXABLE=true`, live Razorpay keys; redeploy.
 2. Search Console: add the domain property, verify (meta tag already served), submit `https://<domain>/sitemap.xml`.
 3. Google Business Profile: set the website to the new domain; add the order link.
 4. Uptime monitor (Better Stack or UptimeRobot, free) on `/api/health` every minute, alert to Satish and Akvega.

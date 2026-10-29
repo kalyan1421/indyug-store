@@ -75,13 +75,13 @@ export default async function DesignSystem() {
       <section className="section on-wood">
         <div className="wrap stack">
           <h3 className={styles.sub}>Type</h3>
-          <p className="eyebrow">Eyebrow · DM Mono</p>
-          <h1>Bricolage Grotesque 800</h1>
+          <p className="eyebrow">Eyebrow · Alegreya Sans caps</p>
+          <h1>Alegreya Sans 800, <em>italic</em></h1>
           <h2>Heading two, display 700</h2>
           <h3>Heading three for cards</h3>
-          <p className="lede">Lede in Figtree. Pressed slowly in a wooden ganuga, bottled the same week.</p>
+          <p className="lede">Lede in Alegreya Sans. Pressed slowly in a wooden ganuga, bottled the same week.</p>
           <p>
-            Body copy in Figtree 17/1.6. <span lang="te">తెలుగు: చల్లగా గానుగలో ఆడించిన నూనె</span>
+            Body copy in Alegreya Sans 17/1.6. <span lang="te">తెలుగు: చల్లగా గానుగలో ఆడించిన నూనె</span>
           </p>
           <div className={styles.row}>
             <Button variant="gold">Gold on wood</Button>

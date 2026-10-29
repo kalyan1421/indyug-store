@@ -17,7 +17,7 @@
   transform: translateX(-50%);
   background: rgba(255, 255, 255, 0.92);
   color: var(--ink);
-  font: 500 11px var(--mono);
+  font: 500 11px var(--body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 4px 10px;

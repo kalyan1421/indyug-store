@@ -23,7 +23,7 @@ export default function Grow() {
         lede="Homemakers, shop owners and retired professionals across Telangana and Andhra Pradesh are welcome to apply."
       />
       <PageBody>
-        <div className="cards-3" style={{ marginBottom: 48 }}>
+        <div className="cards-3" data-reveal="stagger" style={{ marginBottom: 48 }}>
           {MODELS.map(([e, h, p]) => (
             <div className="card" key={e}>
               <p className="eyebrow">{e}</p>

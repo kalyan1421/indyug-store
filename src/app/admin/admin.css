@@ -25,7 +25,7 @@
 .adm-table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m)}
 .adm-table{width:100%;border-collapse:collapse;font-size:14px}
 .adm-table th,.adm-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
-.adm-table th{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--paper);position:sticky;top:0}
+.adm-table th{font:600 12px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--paper);position:sticky;top:0}
 .adm-table td.num,.adm-table th.num{text-align:right;font-variant-numeric:tabular-nums}
 .adm-table tr:last-child td{border-bottom:0}
 .adm-table a{font-weight:600}

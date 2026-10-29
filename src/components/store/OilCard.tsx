@@ -39,7 +39,7 @@ export function OilCard({ product }: { product: Product }) {
   const s = defaultSize(product);
   const v = product.variants.find((x) => x.size === s)!;
   return (
-    <article className="oil-card" style={{ "--c": product.tint } as React.CSSProperties}>
+    <article className="oil-card" data-reveal="up" style={{ "--c": product.tint } as React.CSSProperties}>
       <OilFrame product={product} />
       <div className="oil-body">
         <span className="chip chip-dot" style={{ "--c": product.tint } as React.CSSProperties}>

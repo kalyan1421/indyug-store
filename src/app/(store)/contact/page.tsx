@@ -22,7 +22,7 @@ export default async function Contact() {
       <PageHead eyebrow="Contact" title="Talk to a person, not a form." lede="Call, WhatsApp or drop by the unit." />
       <PageBody>
         <div className="cta-band" style={{ alignItems: "start" }}>
-          <div className="cards-3" style={{ gridTemplateColumns: "1fr" }}>
+          <div className="cards-3" data-reveal="stagger" style={{ gridTemplateColumns: "1fr" }}>
             <div className="card">
               <h3>Call or WhatsApp</h3>
               <p>

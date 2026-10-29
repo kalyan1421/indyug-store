@@ -17,6 +17,7 @@ const PATHS = {
   ),
   menu: <path {...stroke} d="M4 7h16M4 12h16M4 17h16" />,
   close: <path {...stroke} d="M6 6l12 12M18 6 6 18" />,
+  chevron: <path {...stroke} d="m6 9 6 6 6-6" />,
   wa: (
     <path
       fill="currentColor"
@@ -55,6 +56,19 @@ const PATHS = {
       <path d="M12 3 5 6v6c0 4.4 3 7.8 7 9 4-1.2 7-4.6 7-9V6l-7-3Z" />
       <path d="m9 12 2 2 4-4" />
     </g>
+  ),
+  instagram: (
+    <g {...stroke}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r=".6" fill="currentColor" />
+    </g>
+  ),
+  facebook: (
+    <path
+      fill="currentColor"
+      d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"
+    />
   ),
 };
 

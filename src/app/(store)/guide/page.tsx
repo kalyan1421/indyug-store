@@ -16,7 +16,7 @@ export default async function Guide() {
     <>
       <PageHead eyebrow="Oil guide" title="Know your oil." lede="Plain answers about pressing, cooking and choosing oil. No miracle claims." />
       <PageBody style={{ display: "grid", gap: 48 }}>
-        <div className="cards-3">
+        <div className="cards-3" data-reveal="stagger">
           {ARTICLES.map((a) => (
             <Link key={a.slug} className="card" href={`/guide/${a.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
               <p className="eyebrow">Guide</p>

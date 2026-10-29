@@ -28,7 +28,7 @@ export default function HowItsMade() {
       <PageHead eyebrow="How it's made" title="Seed, press, cloth, bottle." lede="Four steps and nothing else. Here is what happens at our unit in L.B. Nagar." />
       <PageBody>
         <h2 className="sr-only">The four steps</h2>
-        <div className="steps" style={{ color: "var(--ink)" }}>
+        <div className="steps" style={{ color: "var(--ink)" }} data-reveal="stagger">
           {STEPS.map(([n, h, p]) => (
             <div className="step" key={n} style={{ borderColor: "var(--line)" }}>
               <span className="step-num" style={{ color: "var(--teal-ink)" }}>

@@ -122,7 +122,7 @@ export function GanugaScene({ pressedOn }: { pressedOn: string }) {
         </g>
         <path d="M318 250h24v22c14 8 20 20 20 34v100c0 8-6 14-14 14h-36c-8 0-14-6-14-14V306c0-14 6-26 20-34z" fill="none" stroke="#f3e9da" strokeOpacity=".7" strokeWidth="2" />
         <rect x="316" y="240" width="28" height="12" rx="3" fill="#f3c300" />
-        <text x="330" y="372" fill="#f3e9da" fontFamily="DM Mono, monospace" fontSize="9" textAnchor="middle" id="g-date" opacity={still ? 1 : 0}>
+        <text x="330" y="372" fill="#f3e9da" style={{ fontFamily: "var(--body)" }} fontSize="9" textAnchor="middle" id="g-date" opacity={still ? 1 : 0}>
           {pressedOn.toUpperCase()}
         </text>
       </svg>

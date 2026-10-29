@@ -14,7 +14,7 @@ export function SectionHead({
 }) {
   return (
     <div className={styles.head}>
-      <div className={styles.copy}>
+      <div className={styles.copy} data-reveal="stagger">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h2>{title}</h2>
         {lede && <p className="lede">{lede}</p>}

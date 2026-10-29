@@ -142,7 +142,7 @@ export function useCart() {
   return c;
 }
 
-/** A gold drop arcs from the tapped button to the basket icon. */
+/** A drop in the oil's own colour arcs from the tapped button to the basket icon, which rings as it lands. */
 function flyDrop(from?: HTMLElement | null) {
   const to = document.querySelector<HTMLElement>("[data-cart-icon]");
   if (!from || !to || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -150,6 +150,11 @@ function flyDrop(from?: HTMLElement | null) {
   const b = to.getBoundingClientRect();
   const d = document.createElement("span");
   d.className = "fly-drop";
+  const tint = getComputedStyle(from).getPropertyValue("--c").trim();
+  if (tint) {
+    d.style.setProperty("--drop", tint);
+    to.style.setProperty("--drop", tint);
+  }
   document.body.append(d);
   const x0 = a.left + a.width / 2,
     y0 = a.top + a.height / 2,

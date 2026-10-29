@@ -18,7 +18,7 @@ export default function Bulk() {
         lede="Restaurants, sweet shops, caterers, tiffin centres and function halls: tell us what you need and we'll call back with prices."
       />
       <PageBody>
-        <div className="cards-3" style={{ marginBottom: 48 }}>
+        <div className="cards-3" data-reveal="stagger" style={{ marginBottom: 48 }}>
           <div className="card">
             <h3>15 L tins</h3>
             <p className="muted">Groundnut, sesame, safflower and mustard in 15 L tins, delivered on our own vehicles.</p>

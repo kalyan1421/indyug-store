@@ -13,7 +13,7 @@ Open http://localhost:3000 and http://localhost:3000/design-system (token and co
 
 ## Design system
 - Tokens: `src/styles/tokens.css` (colours, type scale, spacing, radii, shadows, motion)
-- Fonts: `src/lib/fonts.ts`, self-hosted through `next/font` (Bricolage Grotesque, Figtree, Anek Telugu, DM Mono)
+- Fonts: `src/lib/fonts.ts`, self-hosted through `next/font` (Alegreya Sans for everything, Anek Telugu for Telugu)
 - Components: `src/components/ui` (Button, ArchFrame, Badge, SectionHead)
 - Rules: brand voice and FSSAI copy rules live in the client folder (`03_Brand/INDYUG_Brand_Voice.md`)
 

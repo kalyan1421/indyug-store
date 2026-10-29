@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INDYUG Design System</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,500;1,800&family=Anek+Telugu:wght@400;600;700&display=swap">
+<style>
+/* INDYUG design system reference.
+   Source of truth: src/styles/tokens.css (tokens), src/styles/store.css and src/components/ui (components).
+   This file copies those values so it opens on its own. If they drift, the code wins: update this file. */
+:root {
+  /* colour: 15 picked values, everything else is mixed from them */
+  /* neutrals, light side */
+  --paper: #f4f5f0;
+  --paper-2: #eaece4;
+  --card: #ffffff;
+  --line: #dcdcd2;
+  --muted: #69625c;
+  --ink: #2b2626;
+  /* neutrals, wood side */
+  --wood: #261b13;
+  --wood-2: #3a2a1e;
+  --on-wood: #f3e9da;
+  --on-wood-muted: #c4b39c;
+  /* brand */
+  --teal: #164f4b;
+  --gold: #d99a1e;
+  --gold-deep: #8a5a00;
+  /* status */
+  --ok: #277040;
+  --crit: #b3261e;
+  /* derived: never pick these by hand */
+  --teal-soft: color-mix(in srgb, var(--teal) 12%, #fff);
+  --gold-soft: color-mix(in srgb, var(--gold) 22%, #fff);
+  --teal-hover: color-mix(in srgb, var(--teal) 88%, var(--wood));
+  --gold-hover: color-mix(in srgb, var(--gold) 88%, var(--wood));
+  --ok-soft: color-mix(in srgb, var(--ok) 12%, #fff);
+  --crit-soft: color-mix(in srgb, var(--crit) 12%, #fff);
+  --warn: var(--gold-deep);
+  --warn-soft: var(--gold-soft);
+  /* type */
+  --display: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --telugu: "Anek Telugu", "Noto Sans Telugu", "Nirmala UI", "Gautami", sans-serif;
+  --fs-h1: clamp(38px, 6.2vw, 76px);
+  --fs-h2: clamp(30px, 4vw, 48px);
+  --fs-h3: clamp(21px, 2.2vw, 26px);
+  --fs-lede: clamp(17px, 1.6vw, 20px);
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-eyebrow: 12px;
+  /* shape */
+  --r-s: 6px;
+  --r-m: 12px;
+  --r-pill: 999px;
+  --arch: 999px 999px 14px 14px;
+  /* spacing */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  /* layout */
+  --gutter: clamp(16px, 4vw, 80px);
+  /* elevation */
+  --shadow-card: 0 18px 40px -24px rgba(38, 27, 19, 0.5);
+  --shadow-pop: 0 12px 30px -16px rgba(0, 0, 0, 0.35);
+  --shadow-arch: 0 30px 60px -30px rgba(38, 27, 19, 0.55);
+  --btn-edge: inset 0 -2px 0 rgba(38, 27, 19, 0.18);
+  --btn-press: inset 0 2px 4px rgba(38, 27, 19, 0.28);
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 0.15s;
+  --t-med: 0.25s;
+  color-scheme: light;
+}
+@media (prefers-reduced-motion: reduce) { :root { --t-fast: 0s; --t-med: 0s; } }
+
+/* ---------- base (mirrors src/app/globals.css) ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: var(--fs-body)/1.6 var(--body); text-rendering: optimizeLegibility; }
+img, svg { max-width: 100%; display: block; }
+a { color: var(--teal); }
+a:hover { color: var(--teal); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.015em; }
+h1 em, h2 em { font-style: italic; color: var(--gold-deep); }
+h1 { font-size: var(--fs-h1); font-weight: 800; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+p { margin: 0; }
+.te, [lang="te"] { font-family: var(--telugu); }
+.wrap { padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)); }
+@media (min-width: 900px) { .wrap { padding-inline: var(--s6); } }
+.eyebrow { font: 500 var(--fs-eyebrow)/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.lede { font-size: var(--fs-lede); color: var(--muted); max-width: 56ch; }
+.muted { color: var(--muted); }
+.on-wood { background: var(--wood); color: var(--on-wood); }
+.on-wood .eyebrow { color: var(--gold); }
+.on-wood .lede, .on-wood .muted { color: var(--on-wood-muted); }
+.on-wood a { color: var(--gold); }
+.band-soft { background: var(--teal-soft); }
+
+/* ---------- components (mirror store.css and src/components/ui) ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 48px; padding: 0 var(--s5); border-radius: var(--r-s); border: 1.5px solid transparent; font: 700 16px/1 var(--body); text-decoration: none; cursor: pointer; box-shadow: var(--btn-edge); transition: background var(--t-med), color var(--t-med), border-color var(--t-med), box-shadow var(--t-fast), transform var(--t-fast); }
+.btn:active { transform: translateY(1px); box-shadow: var(--btn-press); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-primary, .btn-wa { background: var(--teal); color: #fff; }
+.btn-primary:hover, .btn-wa:hover { background: var(--teal-hover); color: #fff; }
+.btn-gold { background: var(--gold); color: var(--wood); }
+.btn-gold:hover { background: var(--gold-hover); color: var(--wood); }
+.btn-ghost { background: transparent; border-color: currentColor; color: var(--ink); box-shadow: none; }
+.btn-ghost:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.btn-ghost:active { background: color-mix(in srgb, currentColor 14%, transparent); box-shadow: none; }
+.on-wood .btn-ghost { color: var(--on-wood); }
+.btn[disabled], .btn[disabled]:hover { background: var(--line); border-color: transparent; color: var(--muted); box-shadow: none; transform: none; cursor: not-allowed; }
+.link-arrow { font-weight: 700; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.link-arrow::after { content: "→"; transition: transform .2s; }
+.link-arrow:hover::after { transform: translateX(4px); }
+
+.badge { display: inline-flex; align-items: center; gap: var(--s1); padding: 3px 10px; border-radius: var(--r-pill); font: 600 13px/1.4 var(--body); }
+.badge.neutral { background: var(--paper-2); color: var(--ink); }
+.badge.ok { background: var(--ok-soft); color: var(--ok); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.crit { background: var(--crit-soft); color: var(--crit); }
+.badge.gold { background: var(--gold-soft); color: var(--gold-deep); }
+.badge.teal { background: var(--teal-soft); color: var(--teal); }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 600 11px var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--paper-2); color: var(--ink); width: fit-content; }
+.chip-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--oil, var(--teal)); }
+.pressed { display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--body); color: var(--teal); background: var(--teal-soft); padding: 6px 10px; border-radius: 999px; width: fit-content; text-decoration: none; }
+.price { font: 700 20px var(--body); font-variant-numeric: tabular-nums; }
+.price-sub { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.price-row { display: flex; align-items: baseline; gap: var(--s3); flex-wrap: wrap; }
+.price-row .price { font-size: 30px; }
+.price-row s { color: var(--muted); }
+.notice { padding: var(--s3) var(--s4); border-radius: var(--r-s); background: var(--warn-soft); color: var(--warn); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); padding: var(--s5); display: grid; gap: var(--s3); align-content: start; }
+.card h3 { font-size: 22px; }
+
+label { font-weight: 600; font-size: 15px; display: block; margin-bottom: 6px; }
+input, select, textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: var(--r-s); background: var(--card); color: var(--ink); font: 16px var(--body); }
+input:focus, select:focus, textarea:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px var(--teal-soft); }
+.field { display: grid; gap: 2px; }
+.field small { color: var(--muted); font-size: 13px; }
+.field .err { color: var(--crit); font-size: 14px; font-weight: 600; }
+.field.invalid input { border-color: var(--crit); }
+.sizes { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.sizes input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+.sizes label { margin: 0; display: grid; gap: 2px; min-width: 84px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: var(--r-s); background: var(--card); cursor: pointer; text-align: center; font-weight: 700; transition: border-color .15s, background .15s; }
+.sizes label small { font-weight: 500; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sizes input:checked + label { border-color: var(--teal); background: var(--teal-soft); box-shadow: inset 0 0 0 1px var(--teal); }
+.sizes input:focus-visible + label { outline: 3px solid var(--gold); outline-offset: 2px; }
+.qty { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: var(--r-s); background: var(--card); }
+.qty button { width: 44px; height: 46px; border: 0; background: none; font-size: 20px; cursor: pointer; color: var(--ink); }
+.qty output { min-width: 32px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* oil tones: set --oil on an element, its tones follow */
+[style*="--oil"] { --oil-soft: color-mix(in srgb, var(--oil) 22%, #fff); --oil-wash: color-mix(in srgb, var(--oil) 10%, var(--paper)); }
+.arch { position: relative; border-radius: var(--arch); overflow: hidden; background: var(--oil-soft); aspect-ratio: 4 / 5; display: grid; place-items: center; }
+.arch-tag { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); background: rgba(255,255,255,.92); color: var(--ink); font: 500 11px var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--r-pill); white-space: nowrap; }
+.bottle { width: 34%; aspect-ratio: 1 / 2.4; border-radius: 40% 40% 10px 10px / 18% 18% 10px 10px; background: linear-gradient(180deg, color-mix(in srgb, var(--oil) 55%, #fff) 0 12%, var(--oil) 12% 100%); box-shadow: inset -8px 0 0 rgba(0,0,0,.12), inset 6px 0 0 rgba(255,255,255,.25); mix-blend-mode: multiply; }
+
+/* ---------- reference page layout ----------
+   Layout: a sticky contents rail beside long sections on desktop, one column on phones;
+   each section is a plate of real store components on paper, with one wood band for the dark context. */
+.top { padding-block: var(--s7) var(--s6); border-bottom: 1px solid var(--line); }
+.top .wrap { display: grid; gap: var(--s4); }
+.top h1 { max-width: 14ch; }
+.meta { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font: 500 13px var(--body); color: var(--muted); }
+.meta code { color: var(--ink); }
+.layout { display: grid; gap: var(--s6); padding-block: var(--s6) var(--s8); }
+@media (min-width: 1000px) { .layout { grid-template-columns: 200px minmax(0, 1fr); gap: var(--s7); } }
+.toc { display: none; }
+@media (min-width: 1000px) {
+  .toc { display: block; position: sticky; top: var(--s5); align-self: start; }
+  .toc ol { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: 2px; }
+  .toc a { display: block; padding: 6px 10px; border-radius: var(--r-s); text-decoration: none; color: var(--muted); font-size: 15px; }
+  .toc a:hover { background: var(--paper-2); color: var(--ink); }
+}
+main { min-width: 0; display: grid; gap: var(--s8); }
+section { display: grid; gap: var(--s5); scroll-margin-top: var(--s5); }
+.sec-head { display: grid; gap: var(--s3); max-width: 68ch; }
+.sub { font: 700 15px var(--body); letter-spacing: 0; margin-top: var(--s3); }
+.plate { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-m); padding: var(--s5); display: grid; gap: var(--s5); min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
+code, .code { font-family: ui-monospace, Consolas, Menlo, monospace; font-size: .86em; }
+pre { margin: 0; background: var(--wood); color: var(--on-wood); border-radius: var(--r-s); padding: var(--s4); overflow-x: auto; font: 13px/1.6 ui-monospace, Consolas, Menlo, monospace; }
+.rules { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; max-width: 70ch; }
+.rules li { display: grid; grid-template-columns: 22px 1fr; gap: var(--s2); }
+.rules li::before { content: ""; width: 8px; height: 8px; margin-top: .6em; border-radius: 50%; background: var(--gold); }
+
+/* swatches */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s3); }
+.sw { border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; background: var(--card); display: grid; }
+.sw i { display: block; height: 72px; background: var(--v); border-bottom: 1px solid var(--line); }
+.sw div { padding: var(--s2) var(--s3) var(--s3); display: grid; gap: 1px; min-width: 0; }
+.sw b { font: 500 13px var(--body); overflow-wrap: anywhere; }
+.sw span { font: 12px var(--body); color: var(--muted); }
+.sw p { font-size: 13px; color: var(--muted); line-height: 1.4; margin-top: 4px; }
+
+/* colour system */
+.mix { display: flex; height: 44px; border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--line); margin-bottom: var(--s3); }
+.mix span { display: grid; place-items: center; font: 600 12px var(--body); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s3); }
+.pair { border-radius: var(--r-m); padding: var(--s4); display: grid; gap: 4px; border: 1px solid var(--line); align-content: start; }
+.pair b { font-size: 18px; }
+.pair small { font-size: 13px; opacity: .9; line-height: 1.4; }
+.tones { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s3); }
+.tone { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: var(--r-m); overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.tone i { height: 44px; }
+.tone b { grid-column: 1 / -1; padding: 8px 10px 10px; font-size: 14px; }
+
+/* oil tints */
+.oils { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--s4); }
+.oil { display: grid; gap: var(--s2); }
+.oil .arch { box-shadow: var(--shadow-card); }
+.oil b { font-family: var(--display); font-size: 19px; line-height: 1.1; }
+.oil span { font: 12px var(--body); color: var(--muted); }
+
+/* type specimens */
+.faces { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--s3); }
+.face { border: 1px solid var(--line); border-radius: var(--r-m); padding: var(--s4); display: grid; gap: var(--s2); align-content: start; background: var(--card); }
+.face .big { font-size: 44px; line-height: 1; }
+.face small { font: 12px var(--body); color: var(--muted); }
+.scale { display: grid; gap: 0; }
+.scale > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--s4); align-items: baseline; padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+.scale > div:last-child { border-bottom: 0; }
+.scale code { font-size: 12px; color: var(--muted); }
+.scale .h1, .scale .h2, .scale .h3 { overflow-wrap: anywhere; }
+@media (max-width: 560px) { .scale > div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* spacing, radius, shadow, motion */
+.spaces { display: grid; gap: var(--s2); }
+.spaces div { display: grid; grid-template-columns: 56px 52px 1fr; gap: var(--s3); align-items: center; font: 13px var(--body); }
+.spaces i { display: block; height: 14px; width: var(--v); background: var(--teal); border-radius: 3px; }
+.spaces span { color: var(--muted); }
+.shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--s4); }
+.shape { display: grid; gap: var(--s2); font: 13px var(--body); }
+.shape i { display: block; height: 96px; background: var(--teal-soft); border: 1.5px solid var(--teal); border-radius: var(--v); }
+.shape i.arch-demo { height: 130px; width: 104px; }
+.shape span { color: var(--muted); }
+.shadows { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--s5); padding: var(--s3); }
+.shadow { background: var(--card); border-radius: var(--r-m); height: 110px; box-shadow: var(--v); display: grid; place-items: end start; padding: var(--s3); font: 13px var(--body); }
+.motion-demo { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; }
+.track { width: 220px; max-width: 100%; height: 44px; border-radius: var(--r-pill); background: var(--paper-2); position: relative; }
+.track i { position: absolute; top: 6px; left: 6px; width: 32px; height: 32px; border-radius: 50%; background: var(--gold); transition: transform var(--t-med) var(--ease-out); }
+.track:hover i, .track:focus-within i { transform: translateX(176px); }
+
+/* example composition */
+.tile { display: grid; gap: var(--s3); max-width: 300px; }
+.tile .arch { box-shadow: var(--shadow-arch); }
+.tile h3 { font-size: 24px; }
+.wood-band { border-radius: var(--r-m); overflow: hidden; }
+.wood-band .inner { padding: var(--s6) var(--s5); display: grid; gap: var(--s4); }
+.wood-band h2 { max-width: 18ch; }
+.order-demo { display: grid; gap: var(--s2); max-width: 420px; }
+.order-demo > div { display: flex; justify-content: space-between; gap: var(--s3); font-variant-numeric: tabular-nums; }
+.order-demo .total { border-top: 1px solid var(--line); padding-top: var(--s2); font-weight: 700; font-size: 18px; }
+
+/* do / don't */
+.dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s3); }
+.dd > div { border-radius: var(--r-m); padding: var(--s4); display: grid; gap: var(--s2); align-content: start; }
+.dd .do { background: var(--ok-soft); }
+.dd .dont { background: var(--crit-soft); }
+.dd b { font: 600 12px var(--body); letter-spacing: .1em; text-transform: uppercase; }
+.dd .do b { color: var(--ok); }
+.dd .dont b { color: var(--crit); }
+.dd p { font-size: 15px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 10px var(--s3) 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 12px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td code { white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
+footer { border-top: 1px solid var(--line); padding-block: var(--s5); font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">INDYUG Cold Pressed Oils · Design system</p>
+    <h1>Pressing room, ganuga wood, arched labels.</h1>
+    <p class="lede">The tokens, type, components and copy rules behind the INDYUG store. Light paper pages, broken by dark wood bands, with every oil shown in an arched frame tinted in its own label colour.</p>
+    <div class="meta">
+      <span>Tokens <code>src/styles/tokens.css</code></span>
+      <span>Components <code>src/components/ui</code>, <code>src/styles/store.css</code></span>
+      <span>Fonts <code>src/lib/fonts.ts</code></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contents">
+    <p class="eyebrow">Contents</p>
+    <ol>
+      <li><a href="#principles">Principles</a></li>
+      <li><a href="#colour">Colour</a></li>
+      <li><a href="#oils">Oil tones</a></li>
+      <li><a href="#type">Type</a></li>
+      <li><a href="#space">Space and shape</a></li>
+      <li><a href="#motion">Elevation and motion</a></li>
+      <li><a href="#components">Components</a></li>
+      <li><a href="#forms">Forms</a></li>
+      <li><a href="#patterns">Patterns</a></li>
+      <li><a href="#copy">Copy and numbers</a></li>
+      <li><a href="#a11y">Accessibility</a></li>
+      <li><a href="#code">Using it in code</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- ============================================================ principles -->
+    <section id="principles">
+      <div class="sec-head">
+        <p class="eyebrow">01 · Principles</p>
+        <h2>Four rules the whole store follows</h2>
+      </div>
+      <ul class="rules">
+        <li><span><b>The oil is the colour.</b> The brand stays teal, gold and wood. Each product brings its own label tint, and that tint appears only on that product's frame, chip and 3D bottle.</span></li>
+        <li><span><b>Paper by default, wood for emphasis.</b> Pages sit on warm paper. A dark wood band marks the one moment per page that matters most: the process, the pressing date, the bulk offer.</span></li>
+        <li><span><b>The arch frames products, nothing else.</b> The arched label shape belongs to product images. Cards, buttons and inputs keep small, plain radii so the arch stays special.</span></li>
+        <li><span><b>Phone first, shop floor ready.</b> Most shoppers order on a phone and the admin is used in the unit. Targets are at least 44–48px, numbers line up, and every state carries words, not just colour.</span></li>
+      </ul>
+    </section>
+
+    <!-- ============================================================ colour -->
+    <section id="colour">
+      <div class="sec-head">
+        <p class="eyebrow">02 · Colour</p>
+        <h2>Paper, wood, one teal, one gold</h2>
+        <p class="muted">Fifteen picked values. Everything else (soft fills, hovers, oil tones) is mixed from them with <code>color-mix()</code>, so nothing is chosen by eye twice. Always use the token, never the hex value. There is no dark mode: the dark context is the wood band (<code>.on-wood</code>).</p>
+      </div>
+
+      <h3 class="sub">How much of each</h3>
+      <div class="mix" aria-hidden="true">
+        <span style="flex:60;background:var(--paper);color:var(--muted)">Paper</span>
+        <span style="flex:22;background:var(--wood);color:var(--on-wood)">Wood</span>
+        <span style="flex:10;background:var(--teal);color:#fff">Teal</span>
+        <span style="flex:5;background:var(--gold)"></span>
+        <span style="flex:3;background:#b07a3c"></span>
+      </div>
+      <ul class="rules">
+        <li><span><b>Paper and wood are the page.</b> Light paper by default; a wood band for the one moment that matters, at most two per page.</span></li>
+        <li><span><b>Teal means act.</b> Primary buttons, links, selected states, input focus. Nothing decorative is teal.</span></li>
+        <li><span><b>Gold means look here.</b> The gold button on wood, offers, eyebrows on wood, the one highlighted word in a headline.</span></li>
+        <li><span><b>Oils bring their own colour,</b> only on that oil's frame, dot, bar and bottle.</span></li>
+        <li><span><b>Green and red are for state only:</b> order status, stock, errors. Warnings reuse gold.</span></li>
+      </ul>
+
+      <h3 class="sub">Neutrals · light side</h3>
+      <div class="swatches">
+        <div class="sw"><i style="--v:var(--paper)"></i><div><b>--paper</b><span>#f4f5f0</span><p>Page background</p></div></div>
+        <div class="sw"><i style="--v:var(--paper-2)"></i><div><b>--paper-2</b><span>#eaece4</span><p>Quiet fills, neutral chips, hovers</p></div></div>
+        <div class="sw"><i style="--v:var(--card)"></i><div><b>--card</b><span>#ffffff</span><p>Cards, inputs, panels</p></div></div>
+        <div class="sw"><i style="--v:var(--line)"></i><div><b>--line</b><span>#dcdcd2</span><p>Borders and dividers</p></div></div>
+        <div class="sw"><i style="--v:var(--muted)"></i><div><b>--muted</b><span>#69625c</span><p>Secondary text (5.5:1 on paper)</p></div></div>
+        <div class="sw"><i style="--v:var(--ink)"></i><div><b>--ink</b><span>#2b2626</span><p>Text and headings</p></div></div>
+      </div>
+
+      <h3 class="sub">Neutrals · wood side</h3>
+      <div class="swatches">
+        <div class="sw"><i style="--v:var(--wood)"></i><div><b>--wood</b><span>#261b13</span><p>Dark bands, footer, admin bar</p></div></div>
+        <div class="sw"><i style="--v:var(--wood-2)"></i><div><b>--wood-2</b><span>#3a2a1e</span><p>Raised surfaces and inputs on wood</p></div></div>
+        <div class="sw"><i style="--v:var(--on-wood)"></i><div><b>--on-wood</b><span>#f3e9da</span><p>Text on wood</p></div></div>
+        <div class="sw"><i style="--v:var(--on-wood-muted)"></i><div><b>--on-wood-muted</b><span>#c4b39c</span><p>Secondary text on wood</p></div></div>
+      </div>
+
+      <h3 class="sub">Brand · each solid brings its soft and its hover</h3>
+      <div class="pairs">
+        <div class="pair" style="background:var(--teal);color:#fff;border-color:var(--teal)"><small>--teal · #164f4b</small><b>Act</b><small>Buttons, links, selected. White text 9.5:1.</small></div>
+        <div class="pair" style="background:var(--teal-soft);color:var(--teal)"><small>--teal-soft · teal 12% in white</small><b>Selected fill</b><small>Chosen pack, pressing-date pill, input focus ring, soft band.</small></div>
+        <div class="pair" style="background:var(--gold);color:var(--wood);border-color:var(--gold)"><small>--gold · #d99a1e</small><b>Look here</b><small>Gold button, focus outline, accents on wood. Wood text only.</small></div>
+        <div class="pair" style="background:var(--gold-soft);color:var(--gold-deep)"><small>--gold-soft · gold 22% in white</small><b>Offer, notice</b><small>Text on it is --gold-deep (5:1).</small></div>
+        <div class="pair" style="background:var(--card);color:var(--gold-deep)"><small>--gold-deep · #8a5a00</small><b>Gold as text</b><small>Highlighted word, offer text, warnings (5.4:1 on paper).</small></div>
+        <div class="pair" style="background:var(--paper-2)"><small>--teal-hover · --gold-hover</small><b>Hover = 12% wood</b><small>Matte: hover darkens toward wood, never lightens.</small></div>
+      </div>
+
+      <h3 class="sub">Status</h3>
+      <p class="muted">For order and stock state only, never decoration, and always with words. Softs are 12% of the solid in white.</p>
+      <div class="pairs">
+        <div class="pair" style="background:var(--ok-soft);color:var(--ok)"><small>--ok / --ok-soft · #277040</small><b>Delivered</b><small>Placed, paid, in stock.</small></div>
+        <div class="pair" style="background:var(--warn-soft);color:var(--warn)"><small>--warn = --gold-deep on --gold-soft</small><b>Awaiting payment</b><small>Low stock, notices.</small></div>
+        <div class="pair" style="background:var(--crit-soft);color:var(--crit)"><small>--crit / --crit-soft · #b3261e</small><b>Sold out</b><small>Cancelled, field errors.</small></div>
+      </div>
+
+      <h3 class="sub">Retired</h3>
+      <p class="muted">The bright teal (#237f79), <code>--teal-ink</code>, <code>--teal-deep-hover</code> and the dark teal band merge into one <code>--teal</code> plus the light <code>.band-soft</code>. <code>--whatsapp</code> is gone: WhatsApp buttons are teal buttons with the WhatsApp icon. <code>--warn</code> is now gold. Hand-picked hovers and softs are mixed instead.</p>
+    </section>
+
+    <!-- ============================================================ oils -->
+    <section id="oils">
+      <div class="sec-head">
+        <p class="eyebrow">03 · Oil tones</p>
+        <h2>Every oil brings its own colour</h2>
+        <p class="muted">One value per product (<code>products.tint</code>), set on an element as <code>--oil</code>. Its tones are mixed from it the same way for every oil, so the ten sit together as a set.</p>
+      </div>
+      <ul class="rules">
+        <li><span><b><code>--oil</code></b>: the colour dot, the side bar on a card, the top edge of a weekly batch, the 3D bottle.</span></li>
+        <li><span><b><code>--oil-soft</code></b> (22% in white): the arch frame and cart thumbnail behind the product photo.</span></li>
+        <li><span><b><code>--oil-wash</code></b> (10% in paper): large backgrounds such as the 3D viewer and the hero glow.</span></li>
+      </ul>
+      <div class="tones">
+        <div class="tone" style="--oil:#6f8a3a"><i style="background:var(--oil)"></i><i style="background:var(--oil-soft)"></i><i style="background:var(--oil-wash)"></i><b>Groundnut Oil</b></div>
+        <div class="tone" style="--oil:#b07a3c"><i style="background:var(--oil)"></i><i style="background:var(--oil-soft)"></i><i style="background:var(--oil-wash)"></i><b>Sesame Oil</b></div>
+        <div class="tone" style="--oil:#d2702f"><i style="background:var(--oil)"></i><i style="background:var(--oil-soft)"></i><i style="background:var(--oil-wash)"></i><b>Safflower Oil</b></div>
+        <div class="tone" style="--oil:#8f4636"><i style="background:var(--oil)"></i><i style="background:var(--oil-soft)"></i><i style="background:var(--oil-wash)"></i><b>Mustard Oil</b></div>
+        <div class="tone" style="--oil:#2f8b84"><i style="background:var(--oil)"></i><i style="background:var(--oil-soft)"></i><i style="background:var(--oil-wash)"></i><b>Coconut Oil</b></div>
+        <div class="tone" style="--oil:#7d6a38"><i style="background:var(--oil)"></i><i style="background:var(--oil-soft)"></i><i style="background:var(--oil-wash)"></i><b>Niger Seed Oil</b></div>
+        <div class="tone" style="--oil:#9a6c3f"><i style="background:var(--oil)"></i><i style="background:var(--oil-soft)"></i><i style="background:var(--oil-wash)"></i><b>Flaxseed Oil</b></div>
+        <div class="tone" style="--oil:#3f4436"><i style="background:var(--oil)"></i><i style="background:var(--oil-soft)"></i><i style="background:var(--oil-wash)"></i><b>Kalonji Oil</b></div>
+        <div class="tone" style="--oil:#a07b55"><i style="background:var(--oil)"></i><i style="background:var(--oil-soft)"></i><i style="background:var(--oil-wash)"></i><b>Badam Oil</b></div>
+        <div class="tone" style="--oil:#5e544b"><i style="background:var(--oil)"></i><i style="background:var(--oil-soft)"></i><i style="background:var(--oil-wash)"></i><b>Castor Oil</b></div>
+      </div>
+      <div class="oils">
+        <div class="oil"><div class="arch" style="--oil:#6f8a3a"><span class="bottle"></span><span class="arch-tag">Cold pressed</span></div><b>Groundnut Oil</b><span lang="te">వేరుశెనగ నూనె</span><span>#6f8a3a</span></div>
+        <div class="oil"><div class="arch" style="--oil:#b07a3c"><span class="bottle"></span><span class="arch-tag">Cold pressed</span></div><b>Sesame Oil</b><span lang="te">నువ్వుల నూనె</span><span>#b07a3c</span></div>
+        <div class="oil"><div class="arch" style="--oil:#d2702f"><span class="bottle"></span><span class="arch-tag">Cold pressed</span></div><b>Safflower Oil</b><span lang="te">కుసుమ నూనె</span><span>#d2702f</span></div>
+        <div class="oil"><div class="arch" style="--oil:#8f4636"><span class="bottle"></span><span class="arch-tag">Cold pressed</span></div><b>Mustard Oil</b><span lang="te">ఆవ నూనె</span><span>#8f4636</span></div>
+        <div class="oil"><div class="arch" style="--oil:#2f8b84"><span class="bottle"></span><span class="arch-tag">Cold pressed</span></div><b>Coconut Oil</b><span lang="te">కొబ్బరి నూనె</span><span>#2f8b84</span></div>
+        <div class="oil"><div class="arch" style="--oil:#7d6a38"><span class="bottle"></span></div><b>Niger Seed Oil</b><span>#7d6a38</span></div>
+        <div class="oil"><div class="arch" style="--oil:#9a6c3f"><span class="bottle"></span></div><b>Flaxseed Oil</b><span>#9a6c3f</span></div>
+        <div class="oil"><div class="arch" style="--oil:#3f4436"><span class="bottle"></span></div><b>Kalonji Oil</b><span>#3f4436</span></div>
+        <div class="oil"><div class="arch" style="--oil:#a07b55"><span class="bottle"></span></div><b>Badam Oil</b><span>#a07b55</span></div>
+        <div class="oil"><div class="arch" style="--oil:#5e544b"><span class="bottle"></span></div><b>Castor Oil</b><span>#5e544b</span></div>
+      </div>
+      <div class="dd">
+        <div class="do"><b>Do</b><p>Use a product's tones on its own frame, dot, bar and 3D bottle.</p></div>
+        <div class="dont"><b>Don't</b><p>Use oil tones for text, buttons or page sections, or mix two oils' tones in one element.</p></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ type -->
+    <section id="type">
+      <div class="sec-head">
+        <p class="eyebrow">04 · Type</p>
+        <h2>One sans for everything, plus Telugu</h2>
+        <p class="muted">Alegreya Sans sets headings and body alike: a plain, friendly sans with a slight hand-drawn warmth, clear on a phone at checkout. Self-hosted through <code>next/font</code>, so the browser never calls Google. Telugu loads only on the pages that use it.</p>
+      </div>
+      <div class="faces">
+        <div class="face"><small>--display · Alegreya Sans 700–800, italic</small><span class="big" style="font-family:var(--display);font-weight:800;letter-spacing:-.025em">Pressed <em style="font-style:italic;color:var(--gold-deep)">slow.</em></span><p class="muted" style="font-size:15px">Headings, quotes and big numbers. Same font as body, set heavier. Tracking −0.015em (−0.025em on the hero), line-height 1.1. Italic for the one gold word in a headline and for pull quotes.</p></div>
+        <div class="face"><small>--body · Alegreya Sans 400, 500, 700</small><span class="big" style="font-family:var(--body);font-weight:400">Pressed slow.</span><p class="muted" style="font-size:15px">Body copy, buttons, prices, forms. 17px with 1.6 line-height. There is no 600, so a 600 in CSS shows as 700.</p></div>
+        <div class="face"><small>--telugu · Anek Telugu 400–700</small><span class="big" lang="te" style="font-weight:600">నువ్వుల నూనె</span><p class="muted" style="font-size:15px">Telugu product names, body and the <code>/te</code> headings (600). Set with <code>lang="te"</code>.</p></div>
+        <div class="face"><small>Small caps labels · Alegreya Sans 500</small><span class="big eyebrow" style="font-size:24px">GN-2610-A</span><p class="muted" style="font-size:15px">Eyebrows, chips, batch codes, order numbers and pincodes use the body font in capitals, widely spaced, with <code>tabular-nums</code> where digits line up.</p></div>
+      </div>
+
+      <div class="plate scale">
+        <div><code>--fs-h1<br>38→76px · 800 · −0.025em</code><span class="h1" style="font:800 var(--fs-h1)/1.1 var(--display);letter-spacing:-.025em">Desi oil, the way it was <em style="font-style:italic;color:var(--gold-deep)">made.</em></span></div>
+        <div><code>--fs-h2<br>30→48px · 700</code><span class="h2" style="font:700 var(--fs-h2)/1.1 var(--display);letter-spacing:-.015em">From seed to bottle in a day</span></div>
+        <div><code>--fs-h3<br>21→26px · 700</code><span class="h3" style="font:700 var(--fs-h3)/1.15 var(--display);letter-spacing:-.005em">Wooden ganuga, no heat</span></div>
+        <div><code>--fs-lede<br>17→20px</code><span class="lede" style="color:var(--muted)">The everyday oil of a Telugu kitchen. Nutty, golden, and pressed slowly so it still smells of groundnuts.</span></div>
+        <div><code>--fs-body<br>17px</code><span>Tadka for dal and sambar, curries, pesarattu and dosa. A high smoke point among cold pressed oils, so it suits everyday frying.</span></div>
+        <div><code>--fs-small<br>14px</code><span style="font-size:14px">Delivered in L.B. Nagar, Dilsukhnagar and nearby the same or next day.</span></div>
+        <div><code>--fs-eyebrow<br>12px caps</code><span class="eyebrow">Pressed this week</span></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ space -->
+    <section id="space">
+      <div class="sec-head">
+        <p class="eyebrow">05 · Space and shape</p>
+        <h2>Spacing, radius and the arch</h2>
+        <p class="muted">Space sibling elements with <code>gap</code> on flex or grid, using the scale below. Sections use <code>--s7</code> on phones and <code>--s8</code> from 900px. Content is not capped: <code>.wrap</code> runs the full width with a <code>--gutter</code> of 16px on phones growing to 80px on wide screens. Long text keeps its own limit (ledes 56ch).</p>
+      </div>
+      <div class="plate spaces">
+        <div><b>--s1</b><span>4px</span><i style="--v:4px"></i></div>
+        <div><b>--s2</b><span>8px</span><i style="--v:8px"></i></div>
+        <div><b>--s3</b><span>12px</span><i style="--v:12px"></i></div>
+        <div><b>--s4</b><span>16px</span><i style="--v:16px"></i></div>
+        <div><b>--s5</b><span>24px</span><i style="--v:24px"></i></div>
+        <div><b>--s6</b><span>32px</span><i style="--v:32px"></i></div>
+        <div><b>--s7</b><span>48px</span><i style="--v:48px"></i></div>
+        <div><b>--s8</b><span>72px</span><i style="--v:72px"></i></div>
+      </div>
+      <div class="plate shapes">
+        <div class="shape"><i style="--v:var(--r-s)"></i><b>--r-s · 6px</b><span>Buttons, inputs, notices</span></div>
+        <div class="shape"><i style="--v:var(--r-m)"></i><b>--r-m · 12px</b><span>Cards, fieldsets, panels</span></div>
+        <div class="shape"><i style="--v:var(--r-pill)"></i><b>--r-pill</b><span>Badges, chips, pills</span></div>
+        <div class="shape"><i class="arch-demo" style="--v:var(--arch)"></i><b>--arch</b><span>Product frames only</span></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ motion -->
+    <section id="motion">
+      <div class="sec-head">
+        <p class="eyebrow">06 · Elevation and motion</p>
+        <h2>Warm shadows, short movements</h2>
+        <p class="muted">Shadows are tinted with wood brown, not grey, and drop low so objects look like they rest on a shelf. Motion is quick and eases out. Reduced-motion users get 0s durations from the tokens.</p>
+      </div>
+      <div class="plate shadows" style="background:var(--paper)">
+        <div class="shadow" style="--v:var(--shadow-card)">--shadow-card</div>
+        <div class="shadow" style="--v:var(--shadow-pop)">--shadow-pop</div>
+        <div class="shadow" style="--v:var(--shadow-arch)">--shadow-arch</div>
+      </div>
+      <div class="plate motion-demo">
+        <div class="track" tabindex="0" aria-label="Hover or focus to preview the ease"><i></i></div>
+        <p class="muted" style="font-size:15px;max-width:44ch"><code>--ease-out</code> with <code>--t-fast</code> (0.15s) for presses and <code>--t-med</code> (0.25s) for drawers and reveals. Hover or focus the track to see it.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ components -->
+    <section id="components">
+      <div class="sec-head">
+        <p class="eyebrow">07 · Components</p>
+        <h2>Buttons, badges and labels</h2>
+      </div>
+
+      <h3 class="sub">Button · <code>&lt;Button variant&gt;</code></h3>
+      <div class="plate">
+        <div class="row">
+          <button class="btn btn-primary" type="button">Add to basket</button>
+          <button class="btn btn-gold" type="button">Place order · ₹1,805</button>
+          <button class="btn btn-ghost" type="button">See all oils</button>
+          <button class="btn btn-wa" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Order on WhatsApp</button>
+          <button class="btn btn-primary" type="button" disabled>Sold out</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Variant</th><th>Use for</th></tr></thead>
+          <tbody>
+            <tr><td><code>primary</code></td><td>The main action in a section: add to basket, save, sign in.</td></tr>
+            <tr><td><code>gold</code></td><td>One money moment per screen: place order, pay. Also the main action on wood.</td></tr>
+            <tr><td><code>ghost</code></td><td>Secondary actions next to a primary one.</td></tr>
+            <tr><td><code>wa</code></td><td>Anything that opens WhatsApp. Always with the WhatsApp icon.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted" style="font-size:15px"><b style="color:var(--ink)">Matte finish.</b> Solid fills with no gloss or gradient, and a soft shaded lower edge (<code>--btn-edge</code>). Hover darkens the fill slightly, so white text keeps its contrast. Pressing sinks the button in (<code>--btn-press</code>). Ghost buttons tint on hover instead of filling solid. Disabled buttons turn flat grey instead of fading out. Minimum height 48px. Use <code>block</code> for full-width buttons in drawers and checkout on phones. For inline text links that go somewhere, use <a class="link-arrow" href="#components">Read the guide</a>.</p>
+      </div>
+
+      <h3 class="sub">Badge · <code>&lt;Badge tone&gt;</code></h3>
+      <div class="plate">
+        <div class="row">
+          <span class="badge ok">Order placed</span>
+          <span class="badge warn">Waiting for payment</span>
+          <span class="badge crit">Cancelled</span>
+          <span class="badge teal">Out for delivery</span>
+          <span class="badge gold">Save 10% on 3+</span>
+          <span class="badge neutral">Returned</span>
+        </div>
+        <p class="muted" style="font-size:15px">A badge always has text, so colour is never the only signal. Order status tones are set in one place (<code>src/lib/order-status.ts</code>); reuse them.</p>
+      </div>
+
+      <h3 class="sub">Chip, pressing date and price</h3>
+      <div class="plate">
+        <div class="row">
+          <span class="chip chip-dot" style="--oil:#6f8a3a">Cooking</span>
+          <span class="chip chip-dot" style="--oil:#5e544b">Hair &amp; body</span>
+          <span class="chip">Wood pressed</span>
+          <span class="pressed">Pressed 26 Oct · GN-2610-A</span>
+        </div>
+        <div class="price-row"><span class="price">₹361</span><s>₹420</s><span class="price-sub">1 L · ₹361/L</span></div>
+        <p class="muted" style="font-size:15px">Prices use <code>tabular-nums</code>. MRP is struck through only when it is higher than the price.</p>
+      </div>
+
+      <h3 class="sub">Card and notice</h3>
+      <div class="row" style="align-items:stretch">
+        <div class="card" style="flex:1 1 260px">
+          <p class="eyebrow">Bulk orders</p>
+          <h3>15 L tins for restaurants</h3>
+          <p class="muted">Weekly delivery across Hyderabad, invoiced with GST.</p>
+          <a class="link-arrow" href="#components">Ask for a quote</a>
+        </div>
+        <div style="flex:1 1 260px;display:grid;gap:var(--s3);align-content:start">
+          <p class="notice">Only 3 of Sesame Oil 5 L left. Please lower the quantity.</p>
+          <p class="notice" style="background:var(--ok-soft);color:var(--ok)">Pin saved. The delivery person will see your exact door.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ forms -->
+    <section id="forms">
+      <div class="sec-head">
+        <p class="eyebrow">08 · Forms</p>
+        <h2>Fields, pack sizes and quantity</h2>
+        <p class="muted">Inputs are 48px tall with 16px text, so phones never zoom in. The label sits above the field. Help text goes below in <code>small</code>, and an error replaces it in <code>.err</code>, saying what to fix.</p>
+      </div>
+      <div class="plate">
+        <div class="row" style="align-items:start">
+          <div class="field" style="flex:1 1 240px">
+            <label for="f-phone">Mobile number</label>
+            <input id="f-phone" inputmode="tel" value="98765 43210">
+            <small>We'll call only about this order.</small>
+          </div>
+          <div class="field invalid" style="flex:1 1 240px">
+            <label for="f-pin">Pincode</label>
+            <input id="f-pin" inputmode="numeric" value="5000" aria-invalid="true" aria-describedby="f-pin-err">
+            <span class="err" id="f-pin-err">Enter a 6-digit pincode.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <span style="font-weight:600;font-size:15px;margin-bottom:6px">Pack size</span>
+          <div class="sizes" role="radiogroup" aria-label="Pack size">
+            <input type="radio" name="size" id="s-500"><label for="s-500">500 ml<small>₹190</small></label>
+            <input type="radio" name="size" id="s-1l" checked><label for="s-1l">1 L<small>₹361</small></label>
+            <input type="radio" name="size" id="s-5l"><label for="s-5l">5 L<small>₹1,750</small></label>
+            <input type="radio" name="size" id="s-15l"><label for="s-15l">15 L<small>₹5,100</small></label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="qty" aria-label="Quantity"><button type="button" aria-label="One less">−</button><output id="q-out">2</output><button type="button" aria-label="One more">+</button></div>
+          <span class="muted" style="font-size:15px">Quantity stepper: 44px wide buttons, the number in <code>output</code>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ patterns -->
+    <section id="patterns">
+      <div class="sec-head">
+        <p class="eyebrow">09 · Patterns</p>
+        <h2>How the pieces combine</h2>
+      </div>
+
+      <h3 class="sub">Product tile</h3>
+      <div class="plate" style="background:var(--paper)">
+        <div class="tile">
+          <div class="arch" style="--oil:#b07a3c"><span class="bottle"></span><span class="arch-tag">Cold pressed</span></div>
+          <span class="chip chip-dot" style="--oil:#b07a3c">Cooking</span>
+          <h3>Sesame Oil <span lang="te" class="muted" style="font-size:17px;font-weight:600">నువ్వుల నూనె</span></h3>
+          <div class="price-row"><span class="price">₹420</span><span class="price-sub">1 L · ₹420/L</span></div>
+          <button class="btn btn-primary btn-block" type="button" style="width:100%">Add to basket</button>
+        </div>
+      </div>
+
+      <h3 class="sub">Wood band</h3>
+      <div class="wood-band on-wood">
+        <div class="inner">
+          <p class="eyebrow">How it's made</p>
+          <h2>A wooden ganuga turns for an hour to press one batch.</h2>
+          <p class="lede">No heat, no chemicals, no refining. We filter by settling, then bottle within the day.</p>
+          <div class="row">
+            <button class="btn btn-gold" type="button">Shop this week's batch</button>
+            <button class="btn btn-ghost" type="button">See the process</button>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:15px">Use at most one or two wood bands per page. Inside one, use gold for the eyebrow, links and main button, and <code>--on-wood-muted</code> for secondary text.</p>
+
+      <h3 class="sub">Footer · <code>Footer.tsx</code></h3>
+      <p class="muted" style="font-size:15px">Laid out like a bottle label, built around the logo, on a light ground so the logo keeps its own grey and teal. The ten oil colours run as a band along the top edge. The logo sits in the arched label frame in the centre, with the latest pressing date and the WhatsApp and call buttons under it; two link groups sit on each side of it, all starting on the same top line and left-aligned: Shop &amp; learn and Help &amp; business on the left (every page between them), Visit the press and Follow us (Instagram, Facebook and WhatsApp, each with its handle) on the right, like a label's side panels (stacked and centred on phones, logo first). Behind it, all ten bottles stand in a row along the bottom of the section like a shelf, each with its own seeds, cut from the product photos. Below: the delivery areas and the centred legal line.</p>
+
+      <h3 class="sub">Order summary</h3>
+      <div class="plate">
+        <div class="order-demo">
+          <div><span>Groundnut Oil 5 L × 1</span><span>₹1,750</span></div>
+          <div><span>Sesame Oil 1 L × 2</span><span>₹840</span></div>
+          <div class="muted"><span>Bundle saving (3+ packs)</span><span>−₹259</span></div>
+          <div class="muted"><span>Delivery to 500074</span><span>Free</span></div>
+          <div class="total"><span>Total</span><span>₹2,331</span></div>
+          <span class="badge ok" style="width:fit-content">Order IY-1042 placed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ copy -->
+    <section id="copy">
+      <div class="sec-head">
+        <p class="eyebrow">10 · Copy and numbers</p>
+        <h2>How INDYUG writes</h2>
+        <p class="muted">The full brand voice and FSSAI rules live in the client folder (<code>03_Brand/INDYUG_Brand_Voice.md</code>). These are the rules every screen needs.</p>
+      </div>
+      <div class="dd">
+        <div class="do"><b>Do</b><p>Talk about taste, smell, cooking and how the oil is pressed. "Nutty and golden, it still smells of groundnuts."</p></div>
+        <div class="dont"><b>Don't</b><p>Make health or disease claims ("lowers cholesterol", "cures", "boosts immunity"). FSSAI forbids them, and the review form blocks them.</p></div>
+        <div class="do"><b>Do</b><p>Say what went wrong and what to do: "Only 3 of Sesame Oil 5 L left. Please lower the quantity."</p></div>
+        <div class="dont"><b>Don't</b><p>Show raw errors or blame the shopper: "Error 500", "Invalid input".</p></div>
+      </div>
+      <div class="plate table-wrap">
+        <table>
+          <thead><tr><th>Thing</th><th>Write it as</th><th>Not</th></tr></thead>
+          <tbody>
+            <tr><td>Money</td><td><code>₹1,805</code> (Indian grouping, whole rupees)</td><td><code>Rs. 1805.00</code>, <code>INR 1,805</code></td></tr>
+            <tr><td>Pack sizes</td><td><code>50 ml</code> <code>500 ml</code> <code>1 L</code> <code>15 L</code></td><td><code>1l</code>, <code>1 Ltr</code>, <code>500ML</code></td></tr>
+            <tr><td>Per litre</td><td><code>₹361/L</code></td><td><code>₹361 per ltr</code></td></tr>
+            <tr><td>Order numbers</td><td><code>IY-1042</code> as written</td><td><code>#1042</code></td></tr>
+            <tr><td>Phone</td><td><code>91213 75668</code></td><td><code>+91-9121375668</code></td></tr>
+            <tr><td>Dates</td><td><code>26 Oct</code>, times in IST</td><td><code>10/26</code></td></tr>
+            <tr><td>Method</td><td>"Cold pressed" or "Wood pressed", as confirmed per oil</td><td>"Virgin", "Organic" without certification</td></tr>
+            <tr><td>Incubation</td><td>"Incubated, guided and supported by ABI, ICAR-IIOR"</td><td>"Certified" or "approved by ICAR"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:15px">In code, money is always stored in paise and formatted with <code>inr()</code> from <code>src/lib/sizes.ts</code>. Pack labels come from <code>PACK_SIZES</code>.</p>
+    </section>
+
+    <!-- ============================================================ a11y -->
+    <section id="a11y">
+      <div class="sec-head">
+        <p class="eyebrow">11 · Accessibility</p>
+        <h2>Checks before shipping a screen</h2>
+      </div>
+      <ul class="rules">
+        <li><span>Every text pair passes 4.5:1: teal on paper 8.5:1, muted on paper 5.5:1, gold-deep on gold-soft 5:1, ok and crit on their softs 5:1 or more.</span></li>
+        <li><span>White text goes only on <code>--teal</code>, <code>--crit</code> or <code>--wood</code>. Gold buttons take <code>--wood</code> text.</span></li>
+        <li><span>Keyboard focus is a 3px gold outline everywhere (<code>:focus-visible</code>). Inputs add a teal border and soft ring. Never remove either.</span></li>
+        <li><span>Touch targets are at least 44px; buttons and inputs are 48px.</span></li>
+        <li><span>Status always comes with words. Errors are tied to their field with <code>aria-describedby</code>.</span></li>
+        <li><span>Telugu text carries <code>lang="te"</code> so screen readers and the font switch correctly.</span></li>
+        <li><span>Motion respects <code>prefers-reduced-motion</code>; the 3D bottle and scroll story must still work without animation.</span></li>
+      </ul>
+    </section>
+
+    <!-- ============================================================ code -->
+    <section id="code">
+      <div class="sec-head">
+        <p class="eyebrow">12 · Using it in code</p>
+        <h2>Where things live</h2>
+      </div>
+      <div class="plate table-wrap">
+        <table>
+          <thead><tr><th>Need</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td>Colours, type sizes, spacing, radii, shadows, motion</td><td><code>src/styles/tokens.css</code></td></tr>
+            <tr><td>Fonts</td><td><code>src/lib/fonts.ts</code> (exposes <code>--font-*</code>, mapped to <code>--display</code> etc.)</td></tr>
+            <tr><td>Buttons</td><td><code>&lt;Button variant href? block?&gt;</code>, styles <code>.btn-*</code> in <code>store.css</code></td></tr>
+            <tr><td>Status pills</td><td><code>&lt;Badge tone&gt;</code></td></tr>
+            <tr><td>Product frames</td><td><code>&lt;ArchFrame tint ratio? tag?&gt;</code></td></tr>
+            <tr><td>Section headings</td><td><code>&lt;SectionHead eyebrow title lede? action?&gt;</code></td></tr>
+            <tr><td>Layout and text helpers</td><td><code>.wrap</code> <code>.section</code> <code>.stack</code> <code>.on-wood</code> <code>.band-soft</code> <code>.eyebrow</code> <code>.lede</code> <code>.muted</code></td></tr>
+            <tr><td>Live component check</td><td><code>/design-system</code> on the running site (not indexed)</td></tr>
+          </tbody>
+        </table>
+      </div>
+<pre>&lt;section className="section on-wood"&gt;
+  &lt;div className="wrap"&gt;
+    &lt;SectionHead eyebrow="How it's made" title="A wooden ganuga, no heat." /&gt;
+    &lt;ArchFrame tint={product.tint} tag="Cold pressed"&gt;
+      &lt;Image src={variant.image} alt={product.name} fill /&gt;
+    &lt;/ArchFrame&gt;
+    &lt;Button variant="gold" href="/shop"&gt;Shop this week's batch&lt;/Button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre>
+      <p class="muted" style="font-size:15px">Adding something new: put the value in <code>tokens.css</code> first, build the component from tokens, add it to <code>/design-system</code>, then document it here.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">INDYUG Cold Pressed Oils · Sri Vyshnavi Enterprises · L.B. Nagar, Hyderabad. Values mirror <code>src/styles/tokens.css</code>; the code wins if they differ.</div>
+</footer>
+
+<script>
+  // quantity stepper demo
+  (function () {
+    var out = document.getElementById("q-out");
+    var btns = out.parentNode.querySelectorAll("button");
+    btns[0].addEventListener("click", function () { out.value = Math.max(1, +out.value - 1); });
+    btns[1].addEventListener("click", function () { out.value = Math.min(20, +out.value + 1); });
+  })();
+</script>
+</body>
+</html>

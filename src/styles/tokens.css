@@ -15,10 +15,11 @@
   /* brand */
   --teal: #237f79;
   --teal-deep: #164f4b;
+  --teal-deep-hover: #184743; /* matte hover: darker, so white text stays above 4.5:1 */
   --teal-ink: #1d6e69; /* teal for small text: 5.5:1 on paper (plain teal is 4.4:1) */
   --teal-soft: #dcece9;
   --gold: #d99a1e;
-  --gold-hover: #e8ab33;
+  --gold-hover: #c48b1d; /* matte: gold darkened toward wood */
   --gold-deep: #a96f06;
   --gold-soft: #f8ebc8;
   --wood: #261b13;
@@ -37,10 +38,9 @@
   --crit-soft: #fbe6e4;
 
   /* type: font variables come from next/font (src/lib/fonts.ts) */
-  --display: var(--font-display), "Avenir Next", system-ui, sans-serif;
+  --display: var(--font-body), "Segoe UI", system-ui, sans-serif;
   --body: var(--font-body), "Segoe UI", system-ui, sans-serif;
   --telugu: var(--font-telugu), "Noto Sans Telugu", "Nirmala UI", "Gautami", sans-serif;
-  --mono: var(--font-mono), ui-monospace, Menlo, monospace;
 
   --fs-h1: clamp(38px, 6.2vw, 76px);
   --fs-h2: clamp(30px, 4vw, 48px);
@@ -67,18 +67,26 @@
   --s8: 72px;
 
   /* layout */
-  --max: 1200px;
-  --header-h: 52px;
+  --gutter: clamp(16px, 4vw, 80px); /* side padding: content runs full width, the gutter grows with the screen */
+  --header-h: 64px;
 
   /* elevation */
   --shadow-card: 0 18px 40px -24px rgba(38, 27, 19, 0.5);
   --shadow-pop: 0 12px 30px -16px rgba(0, 0, 0, 0.35);
   --shadow-arch: 0 30px 60px -30px rgba(38, 27, 19, 0.55);
+  --btn-edge: inset 0 -2px 0 rgba(38, 27, 19, 0.18); /* matte buttons: shaded lower edge */
+  --btn-press: inset 0 2px 4px rgba(38, 27, 19, 0.28); /* pressed in */
 
-  /* motion */
+  /* motion: arrive with --ease-out, travel with --ease-in-out, only feedback springs */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-fast: 0.15s;
-  --t-med: 0.25s;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --t-fast: 0.15s; /* press, colour */
+  --t-med: 0.25s; /* hover, small UI */
+  --t-slow: 0.8s; /* reveals */
+  --t-scene: 1.2s; /* image wipes, hero entrance */
+  --rise: 32px; /* how far a reveal travels */
+  --stagger: 90ms; /* gap between siblings revealing together */
 
   color-scheme: light;
 }
@@ -87,5 +95,8 @@
   :root {
     --t-fast: 0s;
     --t-med: 0s;
+    --t-slow: 0s;
+    --t-scene: 0s;
+    --rise: 0px;
   }
 }
