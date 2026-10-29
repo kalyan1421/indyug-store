@@ -1,5 +1,7 @@
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { Splash } from "@/components/layout/Splash";
+import { SPLASH_GATE } from "@/components/layout/splash-gate";
 import { CartDrawer } from "@/components/store/CartDrawer";
 import { CartProvider } from "@/components/store/CartProvider";
 import Link from "next/link";
@@ -14,6 +16,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   const banner = banners?.[0];
   return (
     <CartProvider catalog={{ products, zones, bundles, settings }}>
+      <script dangerouslySetInnerHTML={{ __html: SPLASH_GATE }} />
       {banner && (
         <div className="announce">
           <div className="wrap">
@@ -33,6 +36,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <CartDrawer />
       <Analytics />
       <Motion />
+      <Splash />
     </CartProvider>
   );
 }

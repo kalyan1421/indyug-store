@@ -18,6 +18,8 @@ const PATHS = {
   menu: <path {...stroke} d="M4 7h16M4 12h16M4 17h16" />,
   close: <path {...stroke} d="M6 6l12 12M18 6 6 18" />,
   chevron: <path {...stroke} d="m6 9 6 6 6-6" />,
+  arrow: <path {...stroke} d="M5 12h14m-5-5 5 5-5 5" />,
+  play: <path fill="currentColor" d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.4-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7Z" />,
   wa: (
     <path
       fill="currentColor"
@@ -39,6 +41,8 @@ const PATHS = {
     </g>
   ),
   therm: <path {...stroke} d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0Z" />,
+  drop: <path {...stroke} d="M12 3.5s6 6.4 6 10.8a6 6 0 0 1-12 0c0-4.4 6-10.8 6-10.8Z" />,
+  star: <path {...stroke} d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" />,
   search: (
     <g {...stroke}>
       <circle cx="11" cy="11" r="6.5" />

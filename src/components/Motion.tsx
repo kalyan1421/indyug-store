@@ -13,6 +13,15 @@ import { useEffect } from "react";
 const REVEAL = "[data-reveal]";
 const PARALLAX = "[data-parallax]";
 
+// This effect runs once the layout hydrates, but a streamed page can hydrate later. Touching the class or
+// style of an element React hasn't claimed yet is a hydration mismatch, so wait (up to ~3 s) for React's
+// fiber key on the node before marking it.
+const hydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber$"));
+function whenHydrated(el: Element, fn: () => void, tries = 180) {
+  if (tries <= 0 || hydrated(el)) fn();
+  else requestAnimationFrame(() => whenHydrated(el, fn, tries - 1));
+}
+
 export function Motion() {
   useEffect(() => {
     const root = document.documentElement;
@@ -30,8 +39,11 @@ export function Motion() {
           if (!e.isIntersecting) continue;
           io.unobserve(e.target);
           const el = (proxyOf.get(e.target) ?? e.target) as HTMLElement;
-          el.style.setProperty("--i", String(Math.min(batch++, 5))); // cap, so a full grid never waits long
-          el.classList.add("is-in");
+          const i = String(Math.min(batch++, 5)); // cap, so a full grid never waits long
+          whenHydrated(el, () => {
+            el.style.setProperty("--i", i);
+            el.classList.add("is-in");
+          });
         }
         cancelAnimationFrame(batchFrame);
         batchFrame = requestAnimationFrame(() => (batch = 0));
@@ -67,7 +79,7 @@ export function Motion() {
         }
         const targets = el.dataset.reveal === "stagger" ? [...el.children] : [el];
         // a box-less element (display: contents) never intersects, so show it at once
-        for (const t of targets) (getComputedStyle(t).display === "contents" ? t.classList.add("is-in") : io.observe(t));
+        for (const t of targets) (getComputedStyle(t).display === "contents" ? whenHydrated(t, () => t.classList.add("is-in")) : io.observe(t));
       });
       scope.querySelectorAll<HTMLElement>(PARALLAX).forEach((el) => {
         if (seen.has(el)) return;

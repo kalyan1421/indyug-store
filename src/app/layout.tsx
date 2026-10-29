@@ -30,7 +30,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={fontVariables}>
+    // The store's splash gate adds a class to <html> before hydration
+    <html lang="en-IN" className={fontVariables} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

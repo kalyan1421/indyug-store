@@ -3,8 +3,8 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { gaItem, rupees, track } from "@/lib/analytics";
 import { MAX_QTY, quote, type CartLineInput, type Quote } from "@/lib/pricing";
-import { PACK_SIZES } from "@/lib/sizes";
-import type { Catalog, PackSize } from "@/lib/types";
+import { inr, PACK_SIZES } from "@/lib/sizes";
+import type { Catalog, PackSize, Product } from "@/lib/types";
 
 export type PublicCatalog = Pick<Catalog, "products" | "bundles" | "settings" | "zones">;
 
@@ -88,8 +88,8 @@ export function CartProvider({ catalog, children }: { catalog: PublicCatalog; ch
       if (i >= 0) current[i] = { ...current[i], qty: Math.min(MAX_QTY, current[i].qty + qty) };
       else current.push({ slug, size, qty: Math.min(MAX_QTY, qty) });
       writeLines(current);
-      flyDrop(from);
       const product = catalog.products.find((p) => p.slug === slug);
+      if (product) flyCard(product, size, qty, from);
       const name = product?.name ?? "Oil";
       toast(`Added ${name}, ${PACK_SIZES[size].label}`);
       const unit = product?.variants.find((v) => v.size === size)?.pricePaise ?? 0;
@@ -142,33 +142,66 @@ export function useCart() {
   return c;
 }
 
-/** A drop in the oil's own colour arcs from the tapped button to the basket icon, which rings as it lands. */
-function flyDrop(from?: HTMLElement | null) {
+/**
+ * The added bottle pops out of the tapped button as a card, rests in the middle of the screen, then shrinks
+ * into the basket icon, which rings as it lands. Decorative only: the toast announces the add.
+ * Reduced motion: the card fades in and out in place.
+ */
+function flyCard(product: Product, size: PackSize, qty: number, from?: HTMLElement | null) {
   const to = document.querySelector<HTMLElement>("[data-cart-icon]");
-  if (!from || !to || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const variant = product.variants.find((v) => v.size === size);
+  const src = variant?.image ?? product.variants.find((v) => v.image)?.image;
+  document.querySelector(".add-pop")?.remove();
+
+  const card = document.createElement("div");
+  card.className = "add-pop";
+  card.setAttribute("aria-hidden", "true");
+  card.style.setProperty("--c", product.tint);
+  const frame = document.createElement("div");
+  frame.className = "ap-img";
+  if (src) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    frame.append(img);
+  }
+  const body = document.createElement("div");
+  body.className = "ap-body";
+  const tag = document.createElement("span");
+  tag.className = "ap-tag";
+  tag.textContent = "Added to basket";
+  const name = document.createElement("b");
+  name.textContent = product.name;
+  const meta = document.createElement("span");
+  meta.textContent = `${PACK_SIZES[size].label}${qty > 1 ? ` × ${qty}` : ""} · ${inr((variant?.pricePaise ?? 0) * qty)}`;
+  body.append(tag, name, meta);
+  card.append(frame, body);
+  document.body.append(card);
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rest = "translate(-50%,-50%) scale(1)";
+  if (still || !from || !to) {
+    card.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: 1800 }).onfinish = () => card.remove();
+    return;
+  }
+  // offsets from the screen centre, where the card rests
+  const cx = innerWidth / 2,
+    cy = innerHeight / 2;
   const a = from.getBoundingClientRect();
   const b = to.getBoundingClientRect();
-  const d = document.createElement("span");
-  d.className = "fly-drop";
-  const tint = getComputedStyle(from).getPropertyValue("--c").trim();
-  if (tint) {
-    d.style.setProperty("--drop", tint);
-    to.style.setProperty("--drop", tint);
-  }
-  document.body.append(d);
-  const x0 = a.left + a.width / 2,
-    y0 = a.top + a.height / 2,
-    x1 = b.left + b.width / 2,
-    y1 = b.top + b.height / 2;
-  d.animate(
+  const fromT = `translate(calc(-50% + ${a.left + a.width / 2 - cx}px), calc(-50% + ${a.top + a.height / 2 - cy}px)) scale(.3)`;
+  const toT = `translate(calc(-50% + ${b.left + b.width / 2 - cx}px), calc(-50% + ${b.top + b.height / 2 - cy}px)) scale(.08)`;
+  card.animate(
     [
-      { transform: `translate(${x0}px,${y0}px) scale(.6)`, opacity: 0.9 },
-      { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 80}px) scale(1)`, opacity: 1, offset: 0.5 },
-      { transform: `translate(${x1}px,${y1}px) scale(.4)`, opacity: 0.2 },
+      { transform: fromT, opacity: 0 },
+      { transform: rest, opacity: 1, offset: 0.24, easing: "ease-in-out" },
+      { transform: rest, opacity: 1, offset: 0.66, easing: "cubic-bezier(.6,0,.4,1)" },
+      { transform: toT, opacity: 0.4 },
     ],
-    { duration: 620, easing: "cubic-bezier(.5,0,.3,1)" },
+    { duration: 1700, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" },
   ).onfinish = () => {
-    d.remove();
+    card.remove();
+    to.style.setProperty("--drop", product.tint);
     to.classList.remove("bump");
     void to.offsetWidth;
     to.classList.add("bump");
