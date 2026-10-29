@@ -15,7 +15,7 @@ Open http://localhost:3000 and http://localhost:3000/design-system (token and co
 - Tokens: `src/styles/tokens.css` (colours, type scale, spacing, radii, shadows, motion)
 - Fonts: `src/lib/fonts.ts`, self-hosted through `next/font` (Bricolage Grotesque, Figtree, Anek Telugu, DM Mono)
 - Components: `src/components/ui` (Button, ArchFrame, Badge, SectionHead)
-- Rules: brand voice and FSSAI copy rules live in the client folder (`INDYUG_Brand_Voice.md`)
+- Rules: brand voice and FSSAI copy rules live in the client folder (`03_Brand/INDYUG_Brand_Voice.md`)
 
 ## Data (M1)
 - Schema and access rules: `supabase/migrations/` (money in paise, RLS per role: customer, owner, staff, delivery)
