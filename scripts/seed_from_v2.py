@@ -1,6 +1,6 @@
 """Generate supabase/seed.sql and src/data/catalog.seed.json from the v2 catalogue.
 
-Run from the repo root:  python3 scripts/seed_from_v2.py [path/to/v2/src]
+Run from the repo root:  python3 scripts/seed_from_v2.py [folder containing data.py]
 Prices are SAMPLE until Satish confirms them; re-run after updating data.py, or edit in admin.
 """
 import json
@@ -8,7 +8,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V2 = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "v2", "src"))
+# The v2 catalogue (data.py) is kept in scripts/v2_source/ since the old site was archived.
+V2 = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "scripts", "v2_source"))
 sys.path.insert(0, V2)
 import data  # noqa: E402
 
