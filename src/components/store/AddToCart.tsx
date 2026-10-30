@@ -1,9 +1,15 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { Icon } from "@/components/Icon";
+import { MAX_QTY } from "@/lib/pricing";
 import type { PackSize } from "@/lib/types";
 import { useCart } from "./CartProvider";
 
+/**
+ * Add button for a pack. Once that pack is in the basket it becomes a stepper (− 2 in basket +) that
+ * reads the cart itself, so it stays right after a reload, in other tabs and after drawer edits.
+ */
 export function AddToCart({
   slug,
   size,
@@ -19,24 +25,51 @@ export function AddToCart({
   onAdded?: () => void;
   children: ReactNode;
 }) {
-  const { add } = useCart();
-  const [added, setAdded] = useState(false);
+  const { add, setQty, lines } = useCart();
+  const inCart = lines.find((l) => l.slug === slug && l.size === size)?.qty ?? 0;
+  const plus = useRef<HTMLButtonElement>(null);
+  const addBtn = useRef<HTMLButtonElement>(null);
+  const moveFocus = useRef<"plus" | "add" | null>(null);
+  // the button under the keyboard focus is swapped out, so hand focus to its replacement
   useEffect(() => {
-    if (!added) return;
-    const t = setTimeout(() => setAdded(false), 1400);
-    return () => clearTimeout(t);
-  }, [added]);
+    if (moveFocus.current === "plus" && inCart > 0) plus.current?.focus();
+    if (moveFocus.current === "add" && inCart === 0) addBtn.current?.focus();
+    moveFocus.current = null;
+  }, [inCart]);
+
+  if (inCart > 0)
+    return (
+      <div className={`${className} cart-step`}>
+        <button
+          type="button"
+          aria-label={inCart === 1 ? "Remove from basket" : "One less"}
+          onClick={(e) => {
+            if (inCart === 1 && e.currentTarget === document.activeElement) moveFocus.current = "add";
+            setQty(slug, size, inCart - 1);
+          }}
+        >
+          <Icon name={inCart === 1 ? "close" : "minus"} />
+        </button>
+        <span aria-live="polite">
+          <b>{inCart}</b> in basket
+        </span>
+        <button ref={plus} type="button" aria-label="One more" disabled={inCart >= MAX_QTY} onClick={(e) => add(slug, size, 1, e.currentTarget)}>
+          <Icon name="plus" />
+        </button>
+      </div>
+    );
   return (
     <button
-      className={added ? `${className} added` : className}
+      ref={addBtn}
+      className={className}
       type="button"
       onClick={(e) => {
+        if (e.currentTarget === document.activeElement) moveFocus.current = "plus";
         add(slug, size, qty, e.currentTarget);
-        setAdded(true);
         onAdded?.();
       }}
     >
-      {added ? "Added" : children}
+      {children}
     </button>
   );
 }

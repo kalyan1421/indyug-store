@@ -22,7 +22,7 @@ const FILTERS: [UseFilter, string][] = [
 ];
 const matchesUse = (u: OilUse, f: UseFilter) => f === "all" || u === f || (u === "both" && (f === "cooking" || f === "care"));
 
-function RangeCard({ product }: { product: Product }) {
+export function RangeCard({ product }: { product: Product }) {
   const [size, setSize] = useState<PackSize>(defaultSize(product));
   const v = product.variants.find((x) => x.size === size)!;
   const href = `/oils/${product.slug}`;
@@ -69,7 +69,11 @@ function RangeCard({ product }: { product: Product }) {
           <span className="rc-cta rc-out">Sold out</span>
         ) : (
           <AddToCart slug={product.slug} size={size} className="rc-cta">
-            <Icon name="cart" /> Add to Cart <span className="sr-only">: {product.name}</span> · {PACK_SIZES[size].label}
+            <Icon name="cart" />
+            <span>
+              Add<span className="rc-long"> to Cart</span>
+              <span className="sr-only">: {product.name}</span> · {PACK_SIZES[size].label}
+            </span>
           </AddToCart>
         )}
       </div>

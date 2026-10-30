@@ -220,12 +220,12 @@ export default async function Home() {
                 <span className="muted">{GOOGLE.count} reviews on Google · we&apos;re just getting started</span>
               </div>
             </div>
-            <div className="hero-ctas" style={{ margin: 0 }}>
+            <div className="hero-ctas cta-pair" style={{ margin: 0 }}>
               <a className="btn btn-ghost" href={GOOGLE.url} rel="noopener">
                 Read the reviews
               </a>
               <a className="btn btn-primary" href={GOOGLE.url} rel="noopener">
-                Bought from us? Leave one
+                <span>Bought from us?</span> <span>Leave one</span>
               </a>
             </div>
           </div>

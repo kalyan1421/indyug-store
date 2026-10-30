@@ -93,11 +93,10 @@ export function CartProvider({ catalog, children }: { catalog: PublicCatalog; ch
       const image = product?.variants.find((v) => v.size === size)?.image;
       if (product) flyToBasket(product, size, image, from);
       const name = product?.name ?? "Oil";
-      toast(`Added ${name}, ${PACK_SIZES[size].label}`);
       const unit = product?.variants.find((v) => v.size === size)?.pricePaise ?? 0;
       track("add_to_cart", { currency: "INR", value: rupees(unit * qty), items: [gaItem(slug, name, size, unit, qty)] });
     },
-    [catalog.products, toast],
+    [catalog.products],
   );
 
   const setQty = useCallback<CartContext["setQty"]>(

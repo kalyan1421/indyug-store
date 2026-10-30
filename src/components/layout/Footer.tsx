@@ -159,6 +159,12 @@ export function Footer({ products, latest }: { products: Product[]; latest?: Bat
               </span>
               <span>Incubated, guided and supported by the ABI unit, ICAR-Indian Institute of Oilseeds Research, Hyderabad</span>
               <CookieSettingsLink />
+              <span>
+                Website made by{" "}
+                <a href="https://akvega.com" target="_blank" rel="noopener">
+                  Akvega
+                </a>
+              </span>
             </div>
           </div>
         </div>

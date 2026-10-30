@@ -10,6 +10,7 @@ import { useCart } from "@/components/store/CartProvider";
 import { SITE } from "@/lib/brand";
 import { MAIN_NAV, SHEET_NAV } from "@/lib/content";
 import { waLink } from "@/lib/format";
+import { LangSwitch } from "./LangSwitch";
 import { inr } from "@/lib/sizes";
 
 /** Highlights the current section. Reads the URL, so it sits in Suspense for pages with unknown paths. */
@@ -147,9 +148,7 @@ export function Header() {
             <Image src="/brand/indyug-mark.png" alt="INDYUG, home" width={120} height={53} preload />
           </Link>
           <div className="head-actions">
-            <Link className="lang" href="/te" lang="te" hrefLang="te">
-              తెలుగు
-            </Link>
+            <LangSwitch />
             <button className="icon-btn" type="button" aria-label="Search oils" aria-expanded={searchOpen} onClick={() => (setShopOpen(false), setSearchOpen(!searchOpen))}>
               <Icon name="search" />
             </button>
@@ -241,6 +240,7 @@ export function Header() {
         <nav className="sheet-panel" aria-label="Menu" role="dialog" aria-modal="true" ref={sheetRef}>
           <div className="sheet-head">
             <Image src="/brand/indyug-mark.png" alt="" width={90} height={40} />
+            <LangSwitch onPick={closeMenus} tabIndex={sheetOpen ? undefined : -1} />
             <button className="icon-btn" type="button" onClick={() => setSheetOpen(false)} aria-label="Close menu">
               <Icon name="close" />
             </button>
@@ -255,9 +255,6 @@ export function Header() {
             ))}
             <Link href="/account" onClick={closeMenus} tabIndex={sheetOpen ? undefined : -1}>
               Your account &amp; orders
-            </Link>
-            <Link href="/te" lang="te" hrefLang="te" onClick={closeMenus} tabIndex={sheetOpen ? undefined : -1}>
-              తెలుగు
             </Link>
           </div>
           <a className="btn btn-wa btn-block" href={waLink(SITE.whatsapp)} rel="noopener" tabIndex={sheetOpen ? undefined : -1}>

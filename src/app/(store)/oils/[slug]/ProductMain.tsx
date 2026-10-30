@@ -1,7 +1,7 @@
 "use client";
 
-// Product page, "the label, blown up": the first screen is drenched in the oil's own label colour, its Telugu name
-// is the headline, and the pack stands in a lit arch with its cap breaking out of the top. The pressing date is a
+// Product page, "the label, blown up": the first screen is drenched in the oil's own label colour, its name
+// is the headline (Telugu name under it), and the pack stands in a lit arch with its cap breaking out of the top. The pressing date is a
 // rubber stamp on the arch, because freshness is the one thing this page has to prove. The buy card floats over the
 // colour on wide screens and overlaps its foot on phones. Below: a "look closer" strip (3D, seeds, tub, sizes).
 
@@ -67,11 +67,12 @@ export function ProductMain({ product, batch, oils, crumbs }: { product: Product
         <div className="wrap ph-in">
           {crumbs}
           <div className="ph-copy">
+            {/* English site: the English name leads, the Telugu name sits under it */}
             <h1 id="pdp-title">
+              <span className="ph-en">{product.name}</span>
               <span className="ph-te" lang="te">
                 {product.nameTe}
               </span>
-              <span className="ph-en">{product.name}</span>
             </h1>
             <p className="ph-sub">
               {product.nameRoman} · {product.method} · {USE_LABEL[product.use]}
@@ -169,7 +170,7 @@ export function ProductMain({ product, batch, oils, crumbs }: { product: Product
           </div>
         </PackViewer>
         <figure className="oil-frame seed" style={tint}>
-          <Image src={`/seeds/${product.slug.replace("-oil", "")}.jpg`} alt={`${product.name.replace(" Oil", "")} seeds`} width={520} height={520} sizes="(min-width: 900px) 25vw, 60vw" />
+          <Image src={`/seeds/${product.slug.replace("-oil", "")}.webp`} alt={`${product.name.replace(" Oil", "")} seeds`} width={800} height={800} sizes="(min-width: 900px) 320px, 60vw" />
           <figcaption>The seed</figcaption>
         </figure>
         {product.variants.some((x) => x.size === "5l") && (
@@ -178,10 +179,13 @@ export function ProductMain({ product, batch, oils, crumbs }: { product: Product
             <span className="lc-cap">Show the 5 L tub</span>
           </button>
         )}
-        <figure className="oil-frame" style={tint}>
-          <Image src="/img/pack_sizes_groundnut.jpg" alt="INDYUG bottles in three sizes" width={1053} height={1400} sizes="(min-width: 900px) 25vw, 60vw" />
-          <figcaption>Three bottle sizes</figcaption>
-        </figure>
+        {/* the photo is of groundnut bottles, so it only belongs on groundnut's page */}
+        {product.slug === "groundnut-oil" && (
+          <figure className="oil-frame" style={tint}>
+            <Image src="/img/pack_sizes_groundnut.jpg" alt="INDYUG groundnut oil bottles in three sizes" width={1053} height={1400} sizes="(min-width: 900px) 25vw, 60vw" />
+            <figcaption>Three bottle sizes</figcaption>
+          </figure>
+        )}
       </section>
 
       {/* phones: while the add button is off screen, the pack and price stay at the thumb with their own add button */}

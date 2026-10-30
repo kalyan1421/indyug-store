@@ -5,7 +5,7 @@ import { FaqList } from "@/components/FaqList";
 import { Crumbs } from "@/components/seo/Crumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Stars } from "@/components/Stars";
-import { OilCard } from "@/components/store/OilCard";
+import { BENEFITS } from "@/lib/benefits";
 import { getCatalog, getProduct, latestBatch } from "@/lib/catalog";
 import { fmtDate } from "@/lib/format";
 import { packImage } from "@/lib/images";
@@ -13,6 +13,7 @@ import { getReviews } from "@/lib/reviews";
 import { faqLd, productLd } from "@/lib/seo";
 import { PACK_SIZES } from "@/lib/sizes";
 import type { Product } from "@/lib/types";
+import { RangeCard } from "../../HomeRange";
 import { ProductMain } from "./ProductMain";
 import { ReviewForm } from "./ReviewForm";
 
@@ -56,8 +57,9 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
 
   const [batch, reviews] = await Promise.all([latestBatch(slug), getReviews(slug)]);
   const faqs = productFaqs(product);
-  const related = products.filter((x) => x.slug !== slug && x.use === product.use).slice(0, 3);
-  const rotate = related.length ? related : products.filter((x) => x.slug !== slug).slice(0, 3);
+  const related = products.filter((x) => x.slug !== slug && x.use === product.use);
+  const rotate = [...related, ...products.filter((x) => x.slug !== slug && !related.includes(x))].slice(0, 4);
+  const benefits = BENEFITS[slug];
   const seedName = product.name.replace(" Oil", "");
   const oils = products.map((p) => ({ slug: p.slug, colour: p.tint, te: p.nameTe, key: p.slug.replace("-oil", "") }));
 
@@ -71,6 +73,39 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
       />
 
       {/* in the kitchen: what to cook with it beside what the bottle will be like */}
+      {benefits && (
+        <section className="section pdp-benefits" style={{ "--c": product.tint } as React.CSSProperties} aria-labelledby="benefits-title">
+          <div className="wrap">
+            <div className="bf-head">
+              <div>
+                <p className="eyebrow">Why {product.name.toLowerCase()}</p>
+                <h2 id="benefits-title">Benefits of {product.name.toLowerCase()}</h2>
+              </div>
+              <div className="bf-inside">
+                <span>What&apos;s in it</span>
+                <ul>
+                  {benefits.inside.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <ol className="bf-grid">
+              {benefits.points.map((b) => (
+                <li key={b.title}>
+                  <h3>{b.title}</h3>
+                  <p>{b.text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="bf-note">
+              Typical values for {product.name.toLowerCase()}, not a lab test of this batch. Traditional uses are shared as families practise them at
+              home, not as medical advice.
+            </p>
+          </div>
+        </section>
+      )}
+
       <section className="section pdp-kitchen" aria-label={`Using ${product.name.toLowerCase()}`}>
         <div className="wrap pk-grid">
           <div>
@@ -204,9 +239,9 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
               Why rotate oils
             </Link>
           </div>
-          <div className="oil-grid rotate-row">
+          <div className="range-grid rotate-row">
             {rotate.map((p) => (
-              <OilCard key={p.slug} product={p} />
+              <RangeCard key={p.slug} product={p} />
             ))}
           </div>
         </div>
