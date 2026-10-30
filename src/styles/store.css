@@ -1397,3 +1397,20 @@ body:has(.fly-basket) .foot-base .wrap{padding-bottom:140px}
   .hm-compare td.us{background:none}
   .hm-compare td.us::before{color:var(--teal-deep)}
 }
+
+/* Telugu pages: tracking pulls apart Telugu's joined letters, and uppercase does nothing for them */
+[lang="te-IN"] :is(h1, h2, h3, h4, p, span, small, b, a, button, label, li, summary, dt, dd, .eyebrow, .chip) {
+  letter-spacing: normal !important;
+}
+/* Telugu stacks vowel signs above and below the line: headings set solid for English need room */
+[lang="te-IN"] :is(h1, h2, h3, .ph-en, .st-name b) {
+  line-height: 1.3;
+}
+[lang="te-IN"] h1 {
+  line-height: 1.4;
+}
+@media (max-width: 899px) {
+  /* the hero's price and link are longer in Telugu: put them on their own line under the oil name */
+  [lang="te-IN"] .st-info { grid-template-columns: 1fr; }
+  [lang="te-IN"] .st-buy { grid-column: 1; grid-row: auto; }
+}

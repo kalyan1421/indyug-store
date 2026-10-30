@@ -10,6 +10,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useHref, useLang } from "@/components/LangProvider";
+import { home } from "@/i18n/home";
 
 export type HeroOil = { slug: string; name: string; te: string; tint: string; use: string; from: string };
 
@@ -32,6 +34,8 @@ const onCalmChange = (cb: () => void) => {
 };
 
 export function OilHero({ oils, intro, actions }: { oils: HeroOil[]; intro: ReactNode; actions: ReactNode }) {
+  const t = home[useLang()].hero;
+  const href = useHref();
   const section = useRef<HTMLElement>(null);
   const [cur, setCur] = useState(0);
   const [seen, setSeen] = useState(() => new Set([0, 1, oils.length - 1])); // the first oil and both neighbours
@@ -206,16 +210,16 @@ export function OilHero({ oils, intro, actions }: { oils: HeroOil[]; intro: Reac
             </p>
             <p className="st-use">{o.use}</p>
             <p className="st-buy">
-              <span>from {o.from}/L</span>
-              <Link className="link-arrow" href={`/oils/${o.slug}`}>
-                View oil
+              <span>{t.from(o.from)}</span>
+              <Link className="link-arrow" href={href(`/oils/${o.slug}`)}>
+                {t.view}
               </Link>
             </p>
           </div>
           <div className="st-picker">
             <div
               role="group"
-              aria-label="Choose an oil"
+              aria-label={t.choose}
               onKeyDown={(e) => {
                 if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
                 e.preventDefault();
@@ -242,7 +246,7 @@ export function OilHero({ oils, intro, actions }: { oils: HeroOil[]; intro: Reac
               ))}
             </div>
             {auto && (
-              <button type="button" className="st-pause" onClick={() => setStopped((v) => !v)} aria-label={stopped ? "Play the oils" : "Pause the oils"}>
+              <button type="button" className="st-pause" onClick={() => setStopped((v) => !v)} aria-label={stopped ? t.play : t.pause}>
                 {stopped ? "▶" : "❚❚"}
               </button>
             )}

@@ -9,9 +9,13 @@ import { waLink } from "@/lib/format";
 import { packImage } from "@/lib/images";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import { useCart } from "./CartProvider";
+import { useHref, useLang } from "@/components/LangProvider";
+import { common } from "@/i18n/common";
 
 export function CartDrawer() {
   const { catalog, totals, drawerOpen, closeDrawer, setQty, toastMessage, openDrawer } = useCart();
+  const t = common[useLang()];
+  const h = useHref();
   const panel = useRef<HTMLDivElement>(null);
   const lastFocus = useRef<Element | null>(null);
 
@@ -45,9 +49,9 @@ export function CartDrawer() {
   const merch = totals.merchandisePaise;
   const left = Math.max(0, free - merch);
   const text =
-    "Hi INDYUG, I'd like to order:\n" +
+    `${t.basketWa}\n` +
     totals.lines.map((l) => `• ${l.name} ${PACK_SIZES[l.size].label} × ${l.qty}`).join("\n") +
-    `\nSubtotal ${inr(merch)}`;
+    `\n${t.subtotal} ${inr(merch)}`;
 
   return (
     <>
@@ -55,18 +59,18 @@ export function CartDrawer() {
         <div className="drawer-shade" onClick={closeDrawer} />
         <div className="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" ref={panel}>
           <div className="drawer-head">
-            <h2 id="cart-title">Your basket</h2>
-            <button className="icon-btn" type="button" onClick={closeDrawer} aria-label="Close basket">
+            <h2 id="cart-title">{t.yourBasket}</h2>
+            <button className="icon-btn" type="button" onClick={closeDrawer} aria-label={t.closeBasket}>
               <Icon name="close" />
             </button>
           </div>
           <div className="drawer-body">
             {totals.lines.length === 0 ? (
               <div className="empty" style={{ marginTop: 24 }}>
-                <b>Your basket is empty.</b>
-                <p className="muted">Groundnut oil in 1 L is where most families start.</p>
-                <Link className="btn btn-primary" href="/shop" onClick={closeDrawer}>
-                  Shop oils
+                <b>{t.emptyBasket}</b>
+                <p className="muted">{t.emptyHint}</p>
+                <Link className="btn btn-primary" href={h("/shop")} onClick={closeDrawer}>
+                  {t.shopOils}
                 </Link>
               </div>
             ) : (
@@ -85,16 +89,16 @@ export function CartDrawer() {
                       </span>
                       <div style={{ marginTop: 6 }}>
                         <div className="qty">
-                          <button type="button" onClick={() => setQty(l.slug, l.size, l.qty - 1)} aria-label={`One less ${l.name}`}>
+                          <button type="button" onClick={() => setQty(l.slug, l.size, l.qty - 1)} aria-label={t.oneLessOf(l.name)}>
                             −
                           </button>
                           <span>{l.qty}</span>
-                          <button type="button" onClick={() => setQty(l.slug, l.size, l.qty + 1)} aria-label={`One more ${l.name}`}>
+                          <button type="button" onClick={() => setQty(l.slug, l.size, l.qty + 1)} aria-label={t.oneMoreOf(l.name)}>
                             +
                           </button>
                         </div>
                         <button className="remove" type="button" onClick={() => setQty(l.slug, l.size, 0)}>
-                          Remove
+                          {t.remove}
                         </button>
                       </div>
                     </div>
@@ -110,11 +114,11 @@ export function CartDrawer() {
                 <span style={{ fontSize: 14 }}>
                   {left ? (
                     <>
-                      Add <b>{inr(left)}</b> more for free delivery
+                      {t.addMore} <b>{inr(left)}</b> {t.moreForFree}
                     </>
                   ) : (
                     <>
-                      <b>Free delivery</b> unlocked
+                      <b>{t.freeDelivery}</b> {t.unlocked}
                     </>
                   )}
                 </span>
@@ -125,20 +129,20 @@ export function CartDrawer() {
               <div className="totals">
                 {totals.bundleDiscountPaise > 0 && (
                   <div style={{ color: "var(--ok)" }}>
-                    <span>Bundle savings</span>
+                    <span>{t.bundleSavings}</span>
                     <span>− {inr(totals.bundleDiscountPaise)}</span>
                   </div>
                 )}
                 <div className="grand">
-                  <span>Subtotal</span>
+                  <span>{t.subtotal}</span>
                   <span>{inr(merch)}</span>
                 </div>
               </div>
-              <Link className="btn btn-primary btn-block" href="/checkout" onClick={closeDrawer}>
-                Checkout
+              <Link className="btn btn-primary btn-block" href={h("/checkout")} onClick={closeDrawer}>
+                {t.checkout}
               </Link>
               <a className="btn btn-wa btn-block" href={waLink(SITE.whatsapp, text)} rel="noopener">
-                Send basket on WhatsApp
+                {t.sendBasket}
               </a>
             </div>
           )}
@@ -155,7 +159,7 @@ export function CartDrawer() {
                 openDrawer();
               }}
             >
-              View basket
+              {t.viewBasket}
             </a>
           </>
         )}

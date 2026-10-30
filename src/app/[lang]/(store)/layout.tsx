@@ -9,12 +9,14 @@ import Link from "next/link";
 import { Analytics } from "@/components/Analytics";
 import { Motion } from "@/components/Motion";
 import { getCatalog } from "@/lib/catalog";
+import { localize, type Locale } from "@/lib/i18n";
 
-// Storefront chrome: header, basket, footer. The admin (/admin) has its own layout without these.
-export default async function StoreLayout({ children }: { children: React.ReactNode }) {
-  const { products, zones, bundles, settings, banners, batches } = await getCatalog();
+// Storefront chrome: header, basket, footer, in the page's language. The admin (/admin) has its own layout.
+export default async function StoreLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const lang = (await params).lang as Locale; // checked in app/[lang]/layout.tsx
+  const { products, zones, bundles, settings, banners, batches } = await getCatalog(lang);
   const latest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0];
-  const banner = banners?.[0];
+  const banner = banners?.[0]; // written in the admin, shown as entered
   return (
     <CartProvider catalog={{ products, zones, bundles, settings }}>
       <script dangerouslySetInnerHTML={{ __html: SPLASH_GATE }} />
@@ -22,7 +24,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
         <div className="announce">
           <div className="wrap">
             {banner.link ? (
-              <Link href={banner.link} style={{ color: "inherit" }}>
+              <Link href={localize(banner.link, lang)} style={{ color: "inherit" }}>
                 {banner.message}
               </Link>
             ) : (
@@ -33,7 +35,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       )}
       <Header />
       <main id="main">{children}</main>
-      <Footer products={products} latest={latest} />
+      <Footer products={products} latest={latest} lang={lang} />
       <CartDrawer />
       <FloatingBasket />
       <Analytics />

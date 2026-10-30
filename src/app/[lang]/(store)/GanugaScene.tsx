@@ -6,13 +6,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Icon, type IconName } from "@/components/Icon";
+import { useHref, useLang } from "@/components/LangProvider";
+import { home } from "@/i18n/home";
 
-const STEPS: { n: string; icon: IconName; h: string; p: string }[] = [
-  { n: "01", icon: "leaf", h: "Cleaned by hand", p: "Seeds are sorted and cleaned before they go into the press." },
-  { n: "02", icon: "therm", h: "Turned slowly", p: "The press turns slowly and stays below about 45 °C. No heat, no solvents." },
-  { n: "03", icon: "drop", h: "Rested and filtered", p: "The oil rests and is filtered. Nothing is bleached or deodorised." },
-  { n: "04", icon: "truck", h: "Dated and delivered", p: "Bottled with the pressing date, delivered by our own team." },
-];
+// one icon per step; the words are in i18n/home.ts (process.steps), in the same order
+const ICONS: IconName[] = ["leaf", "therm", "drop", "truck"];
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 function subscribeReduced(cb: () => void) {
@@ -22,6 +20,8 @@ function subscribeReduced(cb: () => void) {
 }
 
 export function GanugaScene({ pressedOn, batch }: { pressedOn: string; batch: string }) {
+  const t = home[useLang()].process;
+  const href = useHref();
   const steps = useRef<HTMLOListElement>(null);
   const film = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(0);
@@ -52,13 +52,13 @@ export function GanugaScene({ pressedOn, batch }: { pressedOn: string; batch: st
     <div className="wrap ganuga">
       <div className="g-head">
         <div style={{ display: "grid", gap: 14 }}>
-          <p className="eyebrow">How it&apos;s made</p>
-          <h2 id="process-title">Seed in. Oil out. Nothing else.</h2>
+          <p className="eyebrow">{t.eyebrow}</p>
+          <h2 id="process-title">{t.title}</h2>
         </div>
         <div className="g-intro">
-          <p className="lede">A wooden ganuga turns the seed slowly, so the oil keeps the taste and smell of the seed. Four steps, nothing added.</p>
-          <Link className="link-arrow" href="/how-its-made">
-            The full process
+          <p className="lede">{t.lede}</p>
+          <Link className="link-arrow" href={href("/how-its-made")}>
+            {t.full}
           </Link>
         </div>
       </div>
@@ -71,30 +71,30 @@ export function GanugaScene({ pressedOn, batch }: { pressedOn: string; batch: st
               <Icon name="therm" />
             </span>
             <p>
-              <b>Below 45 °C</b>
-              <span>Pressing temperature · no added heat</span>
+              <b>{t.temp}</b>
+              <span>{t.tempText}</span>
             </p>
           </div>
           <div className="arch">
-            <video ref={film} muted loop playsInline preload="none" poster="/video/hero-press.jpg" aria-label="A wooden ganuga pressing oil">
+            <video ref={film} muted loop playsInline preload="none" poster="/video/hero-press.jpg" aria-label={t.film}>
               <source src="/video/hero-press.mp4" type="video/mp4" />
             </video>
             <div className="g-batch">
-              <small>Latest batch · {batch}</small>
-              <b>Pressed on {pressedOn}</b>
+              <small>{t.latest(batch)}</small>
+              <b>{t.pressedOn(pressedOn)}</b>
             </div>
           </div>
         </div>
 
         <ol className="g-steps" ref={steps}>
-          {STEPS.map((s, i) => (
-            <li key={s.n} className={still || i === active ? "on" : undefined}>
+          {t.steps.map((s, i) => (
+            <li key={i} className={still || i === active ? "on" : undefined}>
               <span className="g-num" aria-hidden="true">
-                {s.n}
+                {String(i + 1).padStart(2, "0")}
               </span>
               <div>
                 <h3>
-                  <Icon name={s.icon} /> {s.h}
+                  <Icon name={ICONS[i]} /> {s.h}
                 </h3>
                 <p>{s.p}</p>
               </div>
@@ -104,18 +104,12 @@ export function GanugaScene({ pressedOn, batch }: { pressedOn: string; batch: st
       </div>
 
       <ul className="g-proof">
-        <li>
-          <b>No heat</b>
-          <span>Pressed cold, below about 45 °C</span>
-        </li>
-        <li>
-          <b>No solvents</b>
-          <span>Never bleached or deodorised</span>
-        </li>
-        <li>
-          <b>Batch-dated</b>
-          <span>Every bottle says when it was pressed</span>
-        </li>
+        {t.proof.map((x) => (
+          <li key={x.b}>
+            <b>{x.b}</b>
+            <span>{x.s}</span>
+          </li>
+        ))}
       </ul>
     </div>
   );

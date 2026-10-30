@@ -5,14 +5,15 @@ import { FaqList } from "@/components/FaqList";
 import { Crumbs } from "@/components/seo/Crumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Stars } from "@/components/Stars";
-import { BENEFITS } from "@/lib/benefits";
+import { product as dict } from "@/i18n/product";
+import { benefitsFor } from "@/lib/benefits";
 import { getCatalog, getProduct, latestBatch } from "@/lib/catalog";
 import { fmtDate } from "@/lib/format";
+import { alternates, localize, type Locale } from "@/lib/i18n";
 import { packImage } from "@/lib/images";
 import { getReviews } from "@/lib/reviews";
 import { faqLd, productLd } from "@/lib/seo";
 import { PACK_SIZES } from "@/lib/sizes";
-import type { Product } from "@/lib/types";
 import { RangeCard } from "../../HomeRange";
 import { ProductMain } from "./ProductMain";
 import { ReviewForm } from "./ReviewForm";
@@ -22,45 +23,39 @@ export async function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/oils/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const p = await getProduct(slug);
+export async function generateMetadata({ params }: PageProps<"/[lang]/oils/[slug]">): Promise<Metadata> {
+  const { slug, lang: l } = await params;
+  const lang = l as Locale;
+  const p = await getProduct(slug, lang);
   if (!p) return {};
+  const t = dict[lang];
   const first = PACK_SIZES[p.variants[0].size].label;
   const last = PACK_SIZES[p.variants[p.variants.length - 1].size].label;
   return {
-    title: { absolute: `Cold Pressed ${p.name} (${p.nameRoman}) | INDYUG` },
-    description: `${p.name} ${p.method.toLowerCase()} in Hyderabad. ${p.uses[0]}, ${p.uses[1].toLowerCase()}. Packs ${first}–${last}. Delivered across L.B. Nagar; COD & UPI.`,
-    alternates: { canonical: `/oils/${p.slug}` },
-    openGraph: { images: [{ url: packImage(p, p.variants[0].size), alt: `INDYUG ${p.name}` }] },
+    title: { absolute: t.meta.title(p) },
+    description: t.meta.description(p, first, last),
+    alternates: alternates(`/oils/${p.slug}`, lang),
+    openGraph: { images: [{ url: packImage(p, p.variants[0].size), alt: `INDYUG ${p.name}` }], ...(lang === "te" ? { locale: "te_IN" } : {}) },
   };
 }
 
-function productFaqs(p: Product) {
-  const heatSafe = p.use === "cooking" || p.use === "both";
-  return [
-    {
-      q: `Is INDYUG ${p.name.toLowerCase()} ${p.method.toLowerCase().split(" (")[0]}?`,
-      a: `Yes. It is ${p.method.toLowerCase()} at our unit in L.B. Nagar, Hyderabad, with no heat, chemicals or refining.`,
-    },
-    { q: "How should I store it?", a: "Keep the bottle closed, away from sunlight and away from the stove. Use within 6 to 9 months of the pressing date." },
-    { q: p.use !== "care" ? "Can I fry with it?" : "Can I cook with it?", a: heatSafe ? (p.note ?? "") : `No. ${p.note ?? ""}` },
-    { q: "Do you deliver to my area?", a: "Our own team delivers across L.B. Nagar and nearby areas. Check your pincode on this page or at checkout." },
-  ];
-}
-
-export default async function ProductPage({ params }: PageProps<"/oils/[slug]">) {
-  const { slug } = await params;
-  const { products } = await getCatalog();
+export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[slug]">) {
+  const { slug, lang: l } = await params;
+  const lang = l as Locale;
+  const t = dict[lang];
+  const href = (path: string) => localize(path, lang);
+  const { products } = await getCatalog(lang);
   const product = products.find((p) => p.slug === slug);
   if (!product) notFound();
 
   const [batch, reviews] = await Promise.all([latestBatch(slug), getReviews(slug)]);
-  const faqs = productFaqs(product);
+  const faqs = t.faqs(product);
   const related = products.filter((x) => x.slug !== slug && x.use === product.use);
   const rotate = [...related, ...products.filter((x) => x.slug !== slug && !related.includes(x))].slice(0, 4);
-  const benefits = BENEFITS[slug];
-  const seedName = product.name.replace(" Oil", "");
+  const benefits = benefitsFor(slug, lang);
+  // the seed's name ("Groundnut" / "వేరుశెనగ") and the oil's name in the page language
+  const seedName = lang === "te" ? product.nameTe.replace(/\s*నూనె$/, "") : product.name.replace(" Oil", "");
+  const oilName = lang === "te" ? product.nameTe : product.name;
   const oils = products.map((p) => ({ slug: p.slug, colour: p.tint, te: p.nameTe, key: p.slug.replace("-oil", "") }));
 
   return (
@@ -69,7 +64,7 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
         product={product}
         batch={batch ?? null}
         oils={oils}
-        crumbs={<Crumbs items={[{ name: "Home", href: "/" }, { name: "Shop", href: "/shop" }, { name: product.name }]} />}
+        crumbs={<Crumbs lang={lang} items={[{ name: t.crumbs.home, href: href("/") }, { name: t.crumbs.shop, href: href("/shop") }, { name: oilName }]} />}
       />
 
       {/* in the kitchen: what to cook with it beside what the bottle will be like */}
@@ -78,11 +73,11 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
           <div className="wrap">
             <div className="bf-head">
               <div>
-                <p className="eyebrow">Why {product.name.toLowerCase()}</p>
-                <h2 id="benefits-title">Benefits of {product.name.toLowerCase()}</h2>
+                <p className="eyebrow">{t.benefits.eyebrow(oilName)}</p>
+                <h2 id="benefits-title">{t.benefits.title(oilName)}</h2>
               </div>
               <div className="bf-inside">
-                <span>What&apos;s in it</span>
+                <span>{t.benefits.inside}</span>
                 <ul>
                   {benefits.inside.map((x) => (
                     <li key={x}>{x}</li>
@@ -98,18 +93,15 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
                 </li>
               ))}
             </ol>
-            <p className="bf-note">
-              Typical values for {product.name.toLowerCase()}, not a lab test of this batch. Traditional uses are shared as families practise them at
-              home, not as medical advice.
-            </p>
+            <p className="bf-note">{t.benefits.note(oilName)}</p>
           </div>
         </section>
       )}
 
-      <section className="section pdp-kitchen" aria-label={`Using ${product.name.toLowerCase()}`}>
+      <section className="section pdp-kitchen" aria-label={t.kitchen.label(oilName)}>
         <div className="wrap pk-grid">
           <div>
-            <h2>Use it for</h2>
+            <h2>{t.kitchen.useFor}</h2>
             <ul className="use-list" style={{ "--c": product.tint } as React.CSSProperties}>
               {product.uses.map((u) => (
                 <li key={u}>{u}</li>
@@ -118,23 +110,23 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
             {product.note && <p className="muted">{product.note}</p>}
           </div>
           <div>
-            <h2>What to expect</h2>
+            <h2>{t.kitchen.expect}</h2>
             <dl className="expect-list">
               <div>
-                <dt>Smell</dt>
-                <dd>It smells of {seedName.toLowerCase()}. That is how you know it wasn&apos;t refined.</dd>
+                <dt>{t.kitchen.smell}</dt>
+                <dd>{t.kitchen.smellText(lang === "te" ? seedName : seedName.toLowerCase())}</dd>
               </div>
               <div>
-                <dt>Sediment</dt>
-                <dd>A little settling at the bottom is normal and comes from the press.</dd>
+                <dt>{t.kitchen.sediment}</dt>
+                <dd>{t.kitchen.sedimentText}</dd>
               </div>
               <div>
-                <dt>Colour</dt>
-                <dd>Changes slightly from batch to batch, because nothing is bleached.</dd>
+                <dt>{t.kitchen.colour}</dt>
+                <dd>{t.kitchen.colourText}</dd>
               </div>
               <div>
-                <dt>Damage</dt>
-                <dd>Leaking or broken on arrival? Send a photo on WhatsApp and we replace it.</dd>
+                <dt>{t.kitchen.damage}</dt>
+                <dd>{t.kitchen.damageText}</dd>
               </div>
             </dl>
           </div>
@@ -144,89 +136,85 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
       <section className="section on-wood pdp-press" aria-labelledby="press-title">
         <div className="wrap pp-grid">
           <div className="pp-copy">
-            <h2 id="press-title">How it&apos;s pressed</h2>
-            <p className="lede">
-              {seedName} seeds are cleaned and pressed slowly at our unit in Bairamalguda, L.B. Nagar. The oil rests, goes through a cloth filter
-              and is bottled. It is not bleached, deodorised or mixed with any other oil, so its colour and smell can change slightly from batch to
-              batch.
-            </p>
-            <Link className="link-arrow" href="/how-its-made">
-              The whole process
+            <h2 id="press-title">{t.press.title}</h2>
+            <p className="lede">{t.press.text(seedName)}</p>
+            <Link className="link-arrow" href={href("/how-its-made")}>
+              {t.press.process}
             </Link>
           </div>
           {batch && (
             <div className="pp-ledger">
               <dl>
                 <div>
-                  <dt>Batch</dt>
+                  <dt>{t.press.batch}</dt>
                   <dd>
                     <code>{batch.code}</code>
                   </dd>
                 </div>
                 <div>
-                  <dt>Pressed on</dt>
-                  <dd>{fmtDate(batch.pressedOn)}</dd>
+                  <dt>{t.press.pressedOn}</dt>
+                  <dd>{fmtDate(batch.pressedOn, lang)}</dd>
                 </div>
                 {batch.litres && (
                   <div>
-                    <dt>Batch size</dt>
+                    <dt>{t.press.size}</dt>
                     <dd>{batch.litres} L</dd>
                   </div>
                 )}
                 <div>
-                  <dt>Method</dt>
+                  <dt>{t.press.method}</dt>
                   <dd>{product.method}</dd>
                 </div>
                 <div>
-                  <dt>Pressed at</dt>
-                  <dd>Bairamalguda, L.B. Nagar</dd>
+                  <dt>{t.press.pressedAt}</dt>
+                  <dd>{t.press.place}</dd>
                 </div>
                 <div>
-                  <dt>Refined</dt>
-                  <dd>Never</dd>
+                  <dt>{t.press.refined}</dt>
+                  <dd>{t.press.never}</dd>
                 </div>
               </dl>
-              <Link className="link-arrow" href={`/trace#${batch.code}`}>
-                Trace this batch
+              <Link className="link-arrow" href={href(`/trace#${batch.code}`)}>
+                {t.press.trace}
               </Link>
             </div>
           )}
         </div>
       </section>
 
-      <section className="section" aria-label="Reviews and questions">
+      <section className="section" aria-label={t.reviews.label}>
         <div className="wrap rq-grid">
           <div className="reviews">
-            <h2>Reviews</h2>
+            <h2>{t.reviews.title}</h2>
             {reviews.length ? (
               <ul className="review-list">
                 {reviews.map((r, i) => (
                   <li className="review" key={i}>
                     <div className="review-head">
-                      <Stars value={r.rating} />
-                      <span className="sr-only">{r.rating} out of 5 stars</span>
+                      <Stars value={r.rating} lang={lang} />
+                      <span className="sr-only">{t.reviews.outOf(r.rating)}</span>
                       <b>{r.name}</b>
                       {r.area && <small>{r.area}</small>}
                     </div>
                     <p>{r.body}</p>
-                    <small>{fmtDate(r.createdAt)}</small>
+                    <small>{fmtDate(r.createdAt, lang)}</small>
                   </li>
                 ))}
               </ul>
             ) : (
               <div className="review-empty">
-                <Stars value={0} size={22} />
+                <Stars value={0} size={22} lang={lang} />
                 <p>
-                  <b>No reviews for this oil yet.</b>
-                  <span>Bought it? Tell your neighbours how it cooks.</span>
+                  <b>{t.reviews.none}</b>
+                  <span>{t.reviews.noneSub}</span>
                 </p>
               </div>
             )}
             <ReviewForm slug={slug} />
           </div>
           <div>
-            <h2>Questions</h2>
-            <FaqList faqs={faqs} />
+            <h2>{t.reviews.questions}</h2>
+            <FaqList faqs={faqs} lang={lang} />
           </div>
         </div>
       </section>
@@ -234,9 +222,9 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
       <section className="section pdp-rotate" aria-labelledby="rotate-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="rotate-title">Rotate it with</h2>
-            <Link className="link-arrow" href="/guide/rotate-the-seed">
-              Why rotate oils
+            <h2 id="rotate-title">{t.rotate.title}</h2>
+            <Link className="link-arrow" href={href("/guide/rotate-the-seed")}>
+              {t.rotate.why}
             </Link>
           </div>
           <div className="range-grid rotate-row">
@@ -246,7 +234,7 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
           </div>
         </div>
       </section>
-      <JsonLd data={[productLd(product, `/oils/${slug}`), faqLd(faqs)]} />
+      <JsonLd data={[productLd(product, href(`/oils/${slug}`), lang), faqLd(faqs, lang)]} />
     </>
   );
 }

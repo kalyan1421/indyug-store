@@ -1,22 +1,27 @@
 "use server";
 
+import { errorsInLang, inLang } from "@/i18n/checkout";
 import { getCoupon, getLiveCatalog } from "@/lib/catalog";
+import { isLocale, type Locale } from "@/lib/i18n";
 import { couponMessage, normalisePhone, placeOrder, type CheckoutInput, type PlaceOrderResult } from "@/lib/orders";
 import { orderDeps, recordPayment } from "@/lib/orders.server";
 import { quote, type CartLineInput } from "@/lib/pricing";
 import { fetchPayment, razorpayConfig, verifyPaymentSignature } from "@/lib/razorpay";
 import { authClient, currentUser } from "@/lib/supabase/auth";
 
-/** Guest checkout by default; a signed-in customer's order is linked to their account. */
-export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { saveAddress?: boolean } = {}): Promise<PlaceOrderResult> {
+const langOf = (v: unknown): Locale => (isLocale(v) ? v : "en");
+
+/** Guest checkout by default; a signed-in customer's order is linked to their account. Messages come back in `lang`. */
+export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { saveAddress?: boolean; lang?: Locale } = {}): Promise<PlaceOrderResult> {
+  const lang = langOf(opts.lang);
   try {
     const user = await currentUser();
     const r = await placeOrder(input, orderDeps(), user?.id ?? null);
     if (r.ok && user && opts.saveAddress) await saveCheckoutAddress(user.id, input).catch(() => {});
-    return r;
+    return r.ok ? r : { ...r, message: inLang(r.message, lang), errors: errorsInLang(r.errors, lang) };
   } catch (e) {
     console.error("placeOrder failed", e);
-    return { ok: false, message: "We couldn't place the order. Please try again, or WhatsApp us your basket." };
+    return { ok: false, message: inLang("We couldn't place the order. Please try again, or WhatsApp us your basket.", lang) };
   }
 }
 
@@ -25,7 +30,12 @@ export type CouponCheck =
   | { ok: false; message: string };
 
 /** Checks a coupon against the live basket so the summary can show the saving before ordering. */
-export async function checkCouponAction(code: string, lines: CartLineInput[], pincode: string): Promise<CouponCheck> {
+export async function checkCouponAction(code: string, lines: CartLineInput[], pincode: string, lang?: Locale): Promise<CouponCheck> {
+  const r = await checkCoupon(code, lines, pincode);
+  return { ...r, message: inLang(r.message, langOf(lang)) };
+}
+
+async function checkCoupon(code: string, lines: CartLineInput[], pincode: string): Promise<CouponCheck> {
   const c = String(code ?? "").trim().toUpperCase().slice(0, 30);
   if (!c) return { ok: false, message: "Enter a coupon code." };
   const catalog = await getLiveCatalog();
@@ -39,7 +49,12 @@ export async function checkCouponAction(code: string, lines: CartLineInput[], pi
 export type ConfirmResult = { ok: boolean; status: "placed" | "pending" | "failed"; message?: string };
 
 /** Razorpay checkout handler → verify the signature, then record what Razorpay says about the payment. */
-export async function confirmPaymentAction(p: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }): Promise<ConfirmResult> {
+export async function confirmPaymentAction(p: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }, lang?: Locale): Promise<ConfirmResult> {
+  const r = await confirmPayment(p);
+  return r.message ? { ...r, message: inLang(r.message, langOf(lang)) } : r;
+}
+
+async function confirmPayment(p: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }): Promise<ConfirmResult> {
   if (!razorpayConfig()) return { ok: false, status: "failed", message: "Online payment isn't set up." };
   if (!verifyPaymentSignature(p.razorpay_order_id, p.razorpay_payment_id, p.razorpay_signature))
     return { ok: false, status: "failed", message: "We couldn't verify this payment. If money was taken, WhatsApp us and we'll sort it out." };

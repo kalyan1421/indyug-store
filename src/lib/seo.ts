@@ -1,19 +1,20 @@
 // JSON-LD builders. Rendered with <JsonLd>.
 import { SITE } from "./brand";
 import { GOOGLE, SITE_EXTRA, type Faq } from "./content";
+import { LANG_TAG, localize, type Locale } from "./i18n";
 import { PACK_SIZES } from "./sizes";
 import type { Product, Zone } from "./types";
 
 export const abs = (path: string) => new URL(path, SITE.url).toString();
 
-export function localBusinessLd(zones: Zone[]) {
+export function localBusinessLd(zones: Zone[], lang: Locale = "en") {
   return {
     "@context": "https://schema.org",
     "@type": ["Store", "LocalBusiness"],
     "@id": abs("/#store"),
     name: SITE.name,
     legalName: SITE.legal,
-    url: abs("/"),
+    url: abs(localize("/", lang)),
     telephone: SITE.phoneE164,
     image: abs("/img/lineup_5_bottles_1L.jpg"),
     logo: abs("/brand/indyug-logo.png"),
@@ -43,10 +44,12 @@ export function localBusinessLd(zones: Zone[]) {
   };
 }
 
-export function productLd(p: Product, url: string) {
+/** `p` and `url` already in the page language (getCatalog(lang), localize()). */
+export function productLd(p: Product, url: string, lang: Locale = "en") {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
+    inLanguage: LANG_TAG[lang],
     name: `INDYUG ${p.name}`,
     description: p.blurb,
     brand: { "@type": "Brand", name: "INDYUG" },
@@ -70,10 +73,11 @@ export function productLd(p: Product, url: string) {
   };
 }
 
-export function faqLd(faqs: Faq[]) {
+export function faqLd(faqs: Faq[], lang: Locale = "en") {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage: LANG_TAG[lang],
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 }

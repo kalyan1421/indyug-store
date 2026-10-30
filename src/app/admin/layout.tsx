@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getStaff } from "@/lib/admin";
-import { signOutAction } from "../(store)/account/actions";
+import { signOutAction } from "../[lang]/(store)/account/actions";
 import { AdminNav } from "./AdminNav";
 import "./admin.css";
 

@@ -1,5 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { localizeProducts } from "@/i18n/products";
+import type { Locale } from "./i18n";
 import seed from "@/data/catalog.seed.json";
 import { publicClient, serviceClient } from "./supabase/server";
 import type { Catalog, Coupon, PackSize, Product } from "./types";
@@ -11,7 +13,13 @@ export const CATALOG_TAG = "catalog";
  * Cached and shared by every page; admin edits call revalidateTag(CATALOG_TAG).
  * Without Supabase env vars it serves the generated seed, so the site runs offline.
  */
-export async function getCatalog(): Promise<Catalog> {
+/** The catalog, with product text in the page's language (names stay bilingual). */
+export async function getCatalog(lang: Locale = "en"): Promise<Catalog> {
+  const c = await loadCatalog();
+  return lang === "en" ? c : { ...c, products: localizeProducts(c.products, lang) };
+}
+
+async function loadCatalog(): Promise<Catalog> {
   "use cache";
   cacheTag(CATALOG_TAG);
   cacheLife("hours");
@@ -92,8 +100,8 @@ async function readCatalog(db: NonNullable<ReturnType<typeof publicClient>>): Pr
   };
 }
 
-export async function getProduct(slug: string): Promise<Product | undefined> {
-  return (await getCatalog()).products.find((p) => p.slug === slug);
+export async function getProduct(slug: string, lang: Locale = "en"): Promise<Product | undefined> {
+  return (await getCatalog(lang)).products.find((p) => p.slug === slug);
 }
 
 /** Latest pressing for an oil, for "Pressed on" labels and the trace page. */

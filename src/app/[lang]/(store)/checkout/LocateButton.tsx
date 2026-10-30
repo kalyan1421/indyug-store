@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useLang } from "@/components/LangProvider";
+import { checkout } from "@/i18n/checkout";
 import type { Pin } from "@/lib/geo";
 
 export type Located = { pin: Pin; address: string; pincode: string | null; nearHyderabad: boolean; accuracy: number };
@@ -9,11 +11,13 @@ export type Located = { pin: Pin; address: string; pincode: string | null; nearH
 export function LocateButton({ onLocated }: { onLocated: (l: Located) => void }) {
   const [state, setState] = useState<"idle" | "locating" | "error">("idle");
   const [message, setMessage] = useState<string | null>(null);
+  const lang = useLang();
+  const t = checkout[lang];
 
   function locate() {
     if (!("geolocation" in navigator)) {
       setState("error");
-      setMessage("This browser can't share location. Please type your address.");
+      setMessage(t.noGeo);
       return;
     }
     setState("locating");
@@ -28,15 +32,14 @@ export function LocateButton({ onLocated }: { onLocated: (l: Located) => void })
           setState("idle");
         } catch (e) {
           setState("error");
-          setMessage(e instanceof Error && e.message ? e.message : "Couldn't look up that location. Please type your address.");
+          // the geocode API answers in English, so Telugu pages show their own message
+          setMessage(lang === "en" && e instanceof Error && e.message ? e.message : t.lookupFail);
         }
       },
       (err) => {
         setState("error");
         setMessage(
-          err.code === err.PERMISSION_DENIED
-            ? "Location is blocked for this site. Allow it in your browser settings, or type your address."
-            : "Couldn't get your location. Step near a window or type your address.",
+          err.code === err.PERMISSION_DENIED ? t.locDenied : t.locFailed,
         );
       },
       { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 },
@@ -51,7 +54,7 @@ export function LocateButton({ onLocated }: { onLocated: (l: Located) => void })
           <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
           <circle cx="12" cy="12" r="7.5" />
         </svg>
-        {state === "locating" ? "Finding you…" : "Use my current location"}
+        {state === "locating" ? t.finding : t.useLocation}
       </button>
       {message && (
         <small className="err" role="alert">

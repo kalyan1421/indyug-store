@@ -1,10 +1,14 @@
 // Date display, always in India time.
-const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+import type { Locale } from "./i18n";
+const dateFmt = {
+  en: new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }),
+  te: new Intl.DateTimeFormat("te-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }),
+};
 
-/** "26 Oct 2026" from an ISO date (yyyy-mm-dd) or timestamp. */
-export function fmtDate(iso: string): string {
+/** "26 Oct 2026" (or "26 అక్టో, 2026" in Telugu) from an ISO date (yyyy-mm-dd) or timestamp. */
+export function fmtDate(iso: string, lang: Locale = "en"): string {
   const d = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(`${iso}T00:00:00+05:30`) : new Date(iso);
-  return dateFmt.format(d);
+  return dateFmt[lang].format(d);
 }
 
 export const waLink = (number: string, text?: string) =>

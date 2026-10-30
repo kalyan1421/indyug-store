@@ -1,51 +1,54 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageBody, PageHead } from "@/components/PageHead";
+import { articlesFor, guide } from "@/i18n/guide";
 import { getCatalog } from "@/lib/catalog";
-import { ARTICLES, USE_LABEL } from "@/lib/content";
+import { alternates, localize, type Locale } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: { absolute: "Oil Guide: Cold Pressed Oil Explained | INDYUG" },
-  description: "Plain answers about cold pressed oil: what it means, which oil for what, and how to rotate oils in a Telugu kitchen.",
-  alternates: { canonical: "/guide" },
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/guide">): Promise<Metadata> {
+  const lang = (await params).lang as Locale;
+  const t = guide[lang];
+  return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/guide", lang) };
+}
 
-export default async function Guide() {
-  const { products } = await getCatalog();
+export default async function Guide({ params }: PageProps<"/[lang]/guide">) {
+  const lang = (await params).lang as Locale;
+  const t = guide[lang];
+  const { products } = await getCatalog(lang);
   return (
     <>
-      <PageHead eyebrow="Oil guide" title="Know your oil." lede="Plain answers about pressing, cooking and choosing oil. No miracle claims." />
+      <PageHead eyebrow={t.eyebrow} title={t.title} lede={t.lede} lang={lang} />
       <PageBody style={{ display: "grid", gap: 48 }}>
         <div className="cards-3" data-reveal="stagger">
-          {ARTICLES.map((a) => (
-            <Link key={a.slug} className="card" href={`/guide/${a.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
-              <p className="eyebrow">Guide</p>
+          {articlesFor(lang).map((a) => (
+            <Link key={a.slug} className="card" href={localize(`/guide/${a.slug}`, lang)} style={{ textDecoration: "none", color: "inherit" }}>
+              <p className="eyebrow">{t.card}</p>
               <h3>{a.title}</h3>
               <p className="muted">{a.summary}</p>
-              <span className="link-arrow">Read</span>
+              <span className="link-arrow">{t.read}</span>
             </Link>
           ))}
         </div>
         <div className="prose" style={{ maxWidth: "none" }}>
-          <h2>Which oil for what</h2>
+          <h2>{t.tableTitle}</h2>
           <div className="tablewrap">
             <table>
               <thead>
                 <tr>
-                  <th>Oil</th>
-                  <th>Telugu</th>
-                  <th>Type</th>
-                  <th>Best for</th>
+                  <th>{t.colOil}</th>
+                  <th>{t.colTe}</th>
+                  <th>{t.colType}</th>
+                  <th>{t.colBest}</th>
                 </tr>
               </thead>
               <tbody>
                 {products.map((p) => (
                   <tr key={p.slug}>
                     <td>
-                      <Link href={`/oils/${p.slug}`}>{p.name}</Link>
+                      <Link href={localize(`/oils/${p.slug}`, lang)}>{p.name}</Link>
                     </td>
                     <td lang="te">{p.nameTe}</td>
-                    <td>{USE_LABEL[p.use]}</td>
+                    <td>{t.use[p.use]}</td>
                     <td>{p.uses[0]}</td>
                   </tr>
                 ))}

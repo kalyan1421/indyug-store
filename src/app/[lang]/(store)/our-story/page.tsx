@@ -1,43 +1,38 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageBody, PageHead } from "@/components/PageHead";
+import { pages } from "@/i18n/pages";
+import { alternates, type Locale } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: { absolute: "Our Story: From JK Tyre to the Ganuga | INDYUG" },
-  description: "How Yelgoe Satish Kumar left JK Tyre to start INDYUG, incubated at ABI, ICAR-IIOR Hyderabad.",
-  alternates: { canonical: "/our-story" },
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/our-story">): Promise<Metadata> {
+  const lang = (await params).lang as Locale;
+  const t = pages[lang].story;
+  return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/our-story", lang) };
+}
 
-export default function OurStory() {
+export default async function OurStory({ params }: PageProps<"/[lang]/our-story">) {
+  const lang = (await params).lang as Locale;
+  const t = pages[lang].story;
   return (
     <>
-      <PageHead eyebrow="Our story" title="A sales manager who went back to the seed." lede="Watch the four-minute film about Satish, the ganuga and why INDYUG exists." />
+      <PageHead eyebrow={t.eyebrow} title={t.title} lede={t.lede} lang={lang} />
       <PageBody>
         <div className="video-frame">
           <video controls preload="none" poster="/img/founder_frame.jpg">
             <source src="/video/indyug-story.mp4" type="video/mp4" />
           </video>
         </div>
-        <p className="note-ai">The film uses some AI-generated voice and imagery, labelled as such where it appears.</p>
+        <p className="note-ai">{t.aiNote}</p>
         <div className="story" style={{ marginTop: 56 }}>
           <div className="portrait">
-            <Image src="/img/founder_frame.jpg" alt="Yelgoe Satish Kumar in his office" width={1400} height={788} sizes="(min-width: 900px) 50vw, 100vw" />
+            <Image src="/img/founder_frame.jpg" alt={t.portraitAlt} width={1400} height={788} sizes="(min-width: 900px) 50vw, 100vw" />
           </div>
           <div className="prose">
-            <h2>From tyres to the ganuga</h2>
-            <p>
-              Yelgoe Satish Kumar spent his career in sales, rising to All India Manager at JK Tyre. Travelling across the country, he kept
-              noticing the same thing: the oil in most kitchens had been refined until it had no smell, no colour and no story.
-            </p>
-            <p>
-              In 2021 he started INDYUG in Malakpet, Hyderabad, to press oil the slow way his family remembered. He joined the Agri-Business
-              Incubation unit of ICAR-Indian Institute of Oilseeds Research, which guided the choice of seeds and the pressing process.
-            </p>
-            <p>
-              Today INDYUG presses ten oils at its unit in Bairamalguda, L.B. Nagar, in packs from 50 ml to 15 litres, for families, restaurants
-              and shops across Hyderabad.
-            </p>
-            <p className="quote">Rotate the seed, not the brand.</p>
+            <h2>{t.heading}</h2>
+            {t.paragraphs.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+            <p className="quote">{t.quote}</p>
           </div>
         </div>
       </PageBody>

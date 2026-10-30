@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useState, useTransition } from "react";
 import { PhoneOtp } from "@/components/auth/PhoneOtp";
+import { useLang } from "@/components/LangProvider";
+import { account } from "@/i18n/account";
 import { claimOrdersAction, deleteAddressAction, saveAddressAction, saveNameAction, setDefaultAddressAction, type ActionState } from "./actions";
 
 export type Address = {
@@ -17,6 +19,8 @@ export type Address = {
 };
 
 export function NameForm({ name }: { name: string }) {
+  const lang = useLang();
+  const t = account[lang];
   const [state, action, pending] = useActionState<ActionState, FormData>(saveNameAction, null);
   return (
     <form className="checker" style={{ margin: 0, flexWrap: "wrap" }} onSubmit={(e) => {
@@ -25,11 +29,12 @@ export function NameForm({ name }: { name: string }) {
         startTransition(() => action(data));
       }}>
       <label htmlFor="acc-name" style={{ flexBasis: "100%", fontWeight: 700 }}>
-        Name
+        {t.name}
       </label>
+      <input type="hidden" name="lang" value={lang} />
       <input id="acc-name" name="name" defaultValue={name} autoComplete="name" required />
       <button className="btn btn-ghost" type="submit" disabled={pending}>
-        Save
+        {t.save}
       </button>
       {state && (
         <p className={`check-result ${state.ok ? "ok" : "no"}`} role="status" style={{ flexBasis: "100%", margin: 0 }}>
@@ -42,11 +47,13 @@ export function NameForm({ name }: { name: string }) {
 
 export function AddPhone() {
   const router = useRouter();
+  const t = account[useLang()];
   const [claimed, setClaimed] = useState<number | null>(null);
   if (claimed !== null)
     return (
       <p className="notice ok">
-        Mobile verified.{claimed ? ` ${claimed} past ${claimed === 1 ? "order" : "orders"} added to your account.` : ""}
+        {t.mobileVerified}
+        {claimed ? t.claimed(claimed) : ""}
       </p>
     );
   return (
@@ -61,6 +68,7 @@ export function AddPhone() {
 }
 
 export function AddressBook({ addresses, defaultName, defaultPhone }: { addresses: Address[]; defaultName: string; defaultPhone: string }) {
+  const t = account[useLang()];
   const [editing, setEditing] = useState<Address | "new" | null>(addresses.length ? null : "new");
   const [pending, start] = useTransition();
   return (
@@ -69,29 +77,29 @@ export function AddressBook({ addresses, defaultName, defaultPhone }: { addresse
         <div className="addr" key={a.id}>
           <b>
             {a.label}
-            {a.is_default && <span className="muted"> · default</span>}
+            {a.is_default && <span className="muted">{t.isDefault}</span>}
           </b>
           <span>
             {a.name}, {a.address}
-            {a.landmark && `, near ${a.landmark}`}, {a.pincode}
+            {a.landmark && t.near(a.landmark)}, {a.pincode}
           </span>
           <span className="muted">{a.phone.replace(/^\+91/, "")}</span>
           <div className="addr-actions">
             <button className="link-btn" type="button" onClick={() => setEditing(a)}>
-              Edit
+              {t.edit}
             </button>
             {!a.is_default && (
               <button className="link-btn" type="button" disabled={pending} onClick={() => start(() => setDefaultAddressAction(a.id))}>
-                Make default
+                {t.makeDefault}
               </button>
             )}
             <button
               className="link-btn"
               type="button"
               disabled={pending}
-              onClick={() => confirm(`Delete the ${a.label} address?`) && start(() => deleteAddressAction(a.id))}
+              onClick={() => confirm(t.confirmDelete(a.label)) && start(() => deleteAddressAction(a.id))}
             >
-              Delete
+              {t.delete}
             </button>
           </div>
         </div>
@@ -107,7 +115,7 @@ export function AddressBook({ addresses, defaultName, defaultPhone }: { addresse
       ) : (
         addresses.length < 5 && (
           <button className="btn btn-ghost" type="button" onClick={() => setEditing("new")}>
-            Add an address
+            {t.addAddress}
           </button>
         )
       )}
@@ -122,6 +130,8 @@ function AddressForm({ address, defaultName, defaultPhone, onDone }: { address: 
     return r;
   }, null);
   const a = address;
+  const lang = useLang();
+  const t = account[lang];
   return (
     <form className="form-grid two" onSubmit={(e) => {
         e.preventDefault();
@@ -129,33 +139,34 @@ function AddressForm({ address, defaultName, defaultPhone, onDone }: { address: 
         startTransition(() => action(data));
       }}>
       {a && <input type="hidden" name="id" value={a.id} />}
+      <input type="hidden" name="lang" value={lang} />
       <div className="field">
-        <label htmlFor="ad-label">Label</label>
-        <input id="ad-label" name="label" defaultValue={a?.label ?? "Home"} maxLength={30} />
+        <label htmlFor="ad-label">{t.label}</label>
+        <input id="ad-label" name="label" defaultValue={a?.label ?? t.home} maxLength={30} />
       </div>
       <div className="field">
-        <label htmlFor="ad-name">Name</label>
+        <label htmlFor="ad-name">{t.name}</label>
         <input id="ad-name" name="name" defaultValue={a?.name ?? defaultName} autoComplete="name" required />
       </div>
       <div className="field">
-        <label htmlFor="ad-phone">Mobile</label>
+        <label htmlFor="ad-phone">{t.mobile}</label>
         <input id="ad-phone" name="phone" type="tel" defaultValue={(a?.phone ?? defaultPhone).replace(/^\+91/, "")} autoComplete="tel" required />
       </div>
       <div className="field">
-        <label htmlFor="ad-pin">Pincode</label>
+        <label htmlFor="ad-pin">{t.pincode}</label>
         <input id="ad-pin" name="pincode" inputMode="numeric" maxLength={6} defaultValue={a?.pincode} autoComplete="postal-code" required />
       </div>
       <div className="field full">
-        <label htmlFor="ad-addr">House, street and area</label>
+        <label htmlFor="ad-addr">{t.houseStreet}</label>
         <textarea id="ad-addr" name="address" defaultValue={a?.address} autoComplete="street-address" required />
       </div>
       <div className="field full">
-        <label htmlFor="ad-landmark">Landmark (optional)</label>
+        <label htmlFor="ad-landmark">{t.landmark}</label>
         <input id="ad-landmark" name="landmark" defaultValue={a?.landmark ?? ""} />
       </div>
       {!a && (
         <label className="full" style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <input type="checkbox" name="default" /> Use this address by default
+          <input type="checkbox" name="default" /> {t.useDefault}
         </label>
       )}
       {state && !state.ok && (
@@ -165,10 +176,10 @@ function AddressForm({ address, defaultName, defaultPhone, onDone }: { address: 
       )}
       <div className="full" style={{ display: "flex", gap: 12 }}>
         <button className="btn btn-primary" type="submit" disabled={pending}>
-          {pending ? "Saving…" : "Save address"}
+          {pending ? t.saving : t.saveAddress}
         </button>
         <button className="btn btn-ghost" type="button" onClick={onDone}>
-          Cancel
+          {t.cancel}
         </button>
       </div>
     </form>

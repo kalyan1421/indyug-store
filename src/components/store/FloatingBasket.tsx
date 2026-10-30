@@ -8,6 +8,8 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useCart } from "./CartProvider";
+import { useHref, useLang } from "@/components/LangProvider";
+import { common } from "@/i18n/common";
 
 const SLOTS = [
   { x: 0, r: 0 },
@@ -42,7 +44,9 @@ function Bottle({ image, tint, slot, line }: { image: string; tint: string; slot
 export function FloatingBasket() {
   const { lines, count, catalog, drawerOpen, openDrawer } = useCart();
   const pathname = usePathname();
-  if (count === 0 || drawerOpen || pathname.startsWith("/checkout")) return null;
+  const t = common[useLang()];
+  const h = useHref();
+  if (count === 0 || drawerOpen || pathname.startsWith(h("/checkout"))) return null;
 
   // the three most recently added packs, newest in the middle
   const shown = lines
@@ -55,7 +59,7 @@ export function FloatingBasket() {
     });
 
   return (
-    <button type="button" className="fly-basket" data-float-basket onClick={openDrawer} aria-label={`Open basket, ${count} item${count === 1 ? "" : "s"}`}>
+    <button type="button" className="fly-basket" data-float-basket onClick={openDrawer} aria-label={t.openBasket(count)}>
       <svg viewBox="0 0 120 100" className="fb-back" aria-hidden="true">
         <path d="M24 48C24 8 96 8 96 48" fill="none" stroke="#7a4e2c" strokeWidth="7" strokeLinecap="round" />
         <path d="M24 48C24 8 96 8 96 48" fill="none" stroke="#c48b4a" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="6 5" />

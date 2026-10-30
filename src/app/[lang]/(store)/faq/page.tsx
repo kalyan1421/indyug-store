@@ -2,25 +2,30 @@ import type { Metadata } from "next";
 import { FaqList } from "@/components/FaqList";
 import { PageBody, PageHead } from "@/components/PageHead";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { FAQS } from "@/lib/content";
+import { faqsFor } from "@/i18n/faq";
+import { pages } from "@/i18n/pages";
+import { alternates, type Locale } from "@/lib/i18n";
 import { faqLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "FAQ: Cold Pressed Oil, Delivery & Payment | INDYUG" },
-  description: "Answers about cold pressed oil, storage, delivery areas, COD and UPI payment.",
-  alternates: { canonical: "/faq" },
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/faq">): Promise<Metadata> {
+  const lang = (await params).lang as Locale;
+  const t = pages[lang].faq;
+  return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/faq", lang) };
+}
 
-export default function Faq() {
+export default async function Faq({ params }: PageProps<"/[lang]/faq">) {
+  const lang = (await params).lang as Locale;
+  const t = pages[lang].faq;
+  const faqs = faqsFor(lang);
   return (
     <>
-      <PageHead eyebrow="FAQ" title="Questions, answered." lede="If yours isn't here, WhatsApp us." />
+      <PageHead eyebrow={t.eyebrow} title={t.title} lede={t.lede} lang={lang} />
       <PageBody>
         <div style={{ maxWidth: 860 }}>
-          <FaqList faqs={FAQS} />
+          <FaqList faqs={faqs} lang={lang} />
         </div>
       </PageBody>
-      <JsonLd data={faqLd(FAQS)} />
+      <JsonLd data={faqLd(faqs)} />
     </>
   );
 }

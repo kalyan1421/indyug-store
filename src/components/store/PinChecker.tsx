@@ -4,23 +4,26 @@ import { useId, useState } from "react";
 import { SITE } from "@/lib/brand";
 import { inr } from "@/lib/sizes";
 import { useCart } from "./CartProvider";
+import { useLang } from "@/components/LangProvider";
+import { common } from "@/i18n/common";
 
 type Variant = "hero" | "block" | "inline";
 
 /** Pincode check against delivery zones. "block" also lists every served pincode. */
 export function PinChecker({ variant = "block" }: { variant?: Variant }) {
   const { catalog } = useCart();
+  const t = common[useLang()];
   const id = useId();
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const free = inr(catalog.settings.freeDeliveryOverPaise);
 
   function check(pin: string) {
-    if (!/^\d{6}$/.test(pin)) return setResult({ ok: false, text: "Enter a 6-digit pincode." });
+    if (!/^\d{6}$/.test(pin)) return setResult({ ok: false, text: t.pinBad });
     const z = catalog.zones.find((x) => x.pincode === pin);
-    if (!z) return setResult({ ok: false, text: `We don't deliver to ${pin} yet. WhatsApp ${SITE.phone} and we'll see what we can do.` });
+    if (!z) return setResult({ ok: false, text: t.pinNo(pin, SITE.phone) });
     setResult({
       ok: true,
-      text: `Yes, we deliver to ${z.area}: ${z.days}${z.feePaise ? `, ${inr(z.feePaise)} delivery (free over ${free})` : ", free delivery"}.`,
+      text: t.pinYes(z.area, z.days, z.feePaise ? inr(z.feePaise) : null, free),
     });
   }
 
@@ -34,7 +37,7 @@ export function PinChecker({ variant = "block" }: { variant?: Variant }) {
       }}
     >
       <label className={variant === "block" ? undefined : "sr-only"} htmlFor={id}>
-        {variant === "block" ? "Check your pincode" : "Your pincode"}
+        {variant === "block" ? t.checkPin : t.yourPin}
       </label>
       <input
         id={id}
@@ -43,11 +46,11 @@ export function PinChecker({ variant = "block" }: { variant?: Variant }) {
         pattern="[0-9]{6}"
         maxLength={6}
         autoComplete="postal-code"
-        placeholder={variant === "inline" ? "Check delivery: your pincode" : variant === "hero" ? "Your pincode" : "e.g. 500074"}
+        placeholder={variant === "inline" ? t.pinInline : variant === "hero" ? t.yourPin : t.pinExample}
         required
       />
       <button className={`btn ${variant === "inline" ? "btn-ghost" : "btn-gold"}`} type="submit">
-        {variant === "hero" ? "Check delivery" : "Check"}
+        {variant === "hero" ? t.checkDelivery : t.check}
       </button>
     </form>
   );

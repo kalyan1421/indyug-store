@@ -1,30 +1,25 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { PageBody, PageHead } from "@/components/PageHead";
+import { pages } from "@/i18n/pages";
+import { alternates, type Locale } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: { absolute: "Franchise & Reseller Opportunity | Grow with INDYUG" },
-  description: "Become an INDYUG reseller, outlet or franchise partner in Telangana and Andhra Pradesh.",
-  alternates: { canonical: "/grow-with-indyug" },
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/grow-with-indyug">): Promise<Metadata> {
+  const lang = (await params).lang as Locale;
+  const t = pages[lang].grow;
+  return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/grow-with-indyug", lang) };
+}
 
-const MODELS = [
-  ["Reseller", "Sell from your home or shop", "Stock a few oils and sell to your neighbours, apartment or customers."],
-  ["Outlet", "An INDYUG counter", "A branded shelf or counter inside your store, supplied from L.B. Nagar."],
-  ["Franchise", "Your own INDYUG store", "A full store with our brand, training and supply. Terms are being finalised."],
-];
-
-export default function Grow() {
+export default async function Grow({ params }: PageProps<"/[lang]/grow-with-indyug">) {
+  const lang = (await params).lang as Locale;
+  const t = pages[lang].grow;
+  const f = t.fields;
   return (
     <>
-      <PageHead
-        eyebrow="Grow with INDYUG"
-        title="Sell oil you'd cook with yourself."
-        lede="Homemakers, shop owners and retired professionals across Telangana and Andhra Pradesh are welcome to apply."
-      />
+      <PageHead eyebrow={t.eyebrow} title={t.title} lede={t.lede} lang={lang} />
       <PageBody>
         <div className="cards-3" data-reveal="stagger" style={{ marginBottom: 48 }}>
-          {MODELS.map(([e, h, p]) => (
+          {t.models.map(([e, h, p]) => (
             <div className="card" key={e}>
               <p className="eyebrow">{e}</p>
               <h3>{h}</h3>
@@ -38,16 +33,16 @@ export default function Grow() {
           </video>
         </div>
         <p className="notice" style={{ marginBottom: 24 }}>
-          Investment, margins and support for each model will be shared on a call. We don&apos;t publish income promises.
+          {t.notice}
         </p>
         <EnquiryForm
           kind="grow"
-          title="I'd like to grow with INDYUG"
+          title={t.formTitle}
           fields={[
-            { name: "name", label: "Your name", required: true },
-            { name: "phone", label: "Mobile number", type: "tel", required: true },
-            { name: "city", label: "Area or town" },
-            { name: "model", label: "Interested in", placeholder: "Reseller, outlet or franchise" },
+            { name: "name", label: f.name, required: true },
+            { name: "phone", label: f.phone, type: "tel", required: true },
+            { name: "city", label: f.city },
+            { name: "model", label: f.model, placeholder: f.modelHint },
           ]}
         />
       </PageBody>

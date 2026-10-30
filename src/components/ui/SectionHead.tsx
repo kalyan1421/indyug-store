@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Locale } from "@/lib/i18n";
 import styles from "./SectionHead.module.css";
 
 export function SectionHead({
@@ -11,6 +12,7 @@ export function SectionHead({
   title: ReactNode;
   lede?: ReactNode;
   action?: ReactNode;
+  lang?: Locale; // text arrives already translated
 }) {
   return (
     <div className={styles.head}>

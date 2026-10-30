@@ -2,36 +2,49 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { account } from "@/i18n/account";
+import { isLocale, localize } from "@/lib/i18n";
 import { normalisePhone } from "@/lib/orders";
 import { authClient, currentUser } from "@/lib/supabase/auth";
 
 export type ActionState = { ok: boolean; message: string } | null;
+
+// Forms send a hidden `lang` field so messages come back in the page language.
+const textFor = (form?: FormData | null) => {
+  const l = form?.get("lang");
+  return account[isLocale(l) ? l : "en"];
+};
+// The account page renders per request; refresh it in both languages.
+const refreshAccount = () => revalidatePath("/[lang]/account", "page");
 
 /** After a phone sign-in or phone verification: attach guest orders placed with that number. */
 export async function claimOrdersAction(): Promise<number> {
   const db = await authClient();
   if (!db) return 0;
   const { data } = await db.rpc("claim_guest_orders");
-  if (data) revalidatePath("/account");
+  if (data) refreshAccount();
   return (data as number) ?? 0;
 }
 
-export async function signOutAction() {
+/** Store forms send `lang` so the shopper lands on the home page in their language; the admin sends none. */
+export async function signOutAction(form?: FormData) {
   const db = await authClient();
   await db?.auth.signOut();
-  redirect("/");
+  const l = form?.get("lang");
+  redirect(localize("/", isLocale(l) ? l : "en"));
 }
 
 export async function saveNameAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const t = textFor(form);
   const user = await currentUser();
   const db = await authClient();
-  if (!user || !db) return { ok: false, message: "Please sign in again." };
+  if (!user || !db) return { ok: false, message: t.signInAgain };
   const name = String(form.get("name") ?? "").trim().slice(0, 80);
-  if (name.length < 2) return { ok: false, message: "Please enter your name." };
+  if (name.length < 2) return { ok: false, message: t.enterName };
   const { error } = await db.from("profiles").update({ full_name: name }).eq("id", user.id);
-  if (error) return { ok: false, message: "Couldn't save. Please try again." };
-  revalidatePath("/account");
-  return { ok: true, message: "Saved." };
+  if (error) return { ok: false, message: t.couldntSave };
+  refreshAccount();
+  return { ok: true, message: t.saved };
 }
 
 function readAddress(form: FormData) {
@@ -47,40 +60,41 @@ function readAddress(form: FormData) {
 }
 
 export async function saveAddressAction(_prev: ActionState, form: FormData): Promise<ActionState> {
+  const t = textFor(form);
   const user = await currentUser();
   const db = await authClient();
-  if (!user || !db) return { ok: false, message: "Please sign in again." };
+  if (!user || !db) return { ok: false, message: t.signInAgain };
   const a = readAddress(form);
-  if (a.name.length < 2) return { ok: false, message: "Please add a name." };
-  if (!a.phone) return { ok: false, message: "Enter a 10-digit mobile number." };
-  if (a.address.length < 8) return { ok: false, message: "Please add house number, street and area." };
-  if (!/^\d{6}$/.test(a.pincode)) return { ok: false, message: "Enter a 6-digit pincode." };
+  if (a.name.length < 2) return { ok: false, message: t.addName };
+  if (!a.phone) return { ok: false, message: t.tenDigit };
+  if (a.address.length < 8) return { ok: false, message: t.addAddressLine };
+  if (!/^\d{6}$/.test(a.pincode)) return { ok: false, message: t.sixDigitPin };
 
   const id = String(form.get("id") ?? "");
   let savedId = id;
   if (id) {
     const { error } = await db.from("addresses").update(a).eq("id", id);
-    if (error) return { ok: false, message: "Couldn't save the address." };
+    if (error) return { ok: false, message: t.couldntSaveAddress };
   } else {
     const { data, error } = await db.from("addresses").insert({ ...a, user_id: user.id }).select("id").single();
-    if (error) return { ok: false, message: error.message.includes("address_limit") ? "You can keep up to 5 addresses." : "Couldn't save the address." };
+    if (error) return { ok: false, message: error.message.includes("address_limit") ? t.addressLimit : t.couldntSaveAddress };
     savedId = data.id;
   }
   // The first address, or one ticked as default, becomes the default.
   const { count } = await db.from("addresses").select("id", { count: "exact", head: true }).eq("is_default", true);
   if (form.get("default") === "on" || !count) await db.rpc("set_default_address", { p_id: savedId });
-  revalidatePath("/account");
-  return { ok: true, message: "Address saved." };
+  refreshAccount();
+  return { ok: true, message: t.addressSaved };
 }
 
 export async function deleteAddressAction(id: string) {
   const db = await authClient();
   await db?.from("addresses").delete().eq("id", id);
-  revalidatePath("/account");
+  refreshAccount();
 }
 
 export async function setDefaultAddressAction(id: string) {
   const db = await authClient();
   await db?.rpc("set_default_address", { p_id: id });
-  revalidatePath("/account");
+  refreshAccount();
 }

@@ -1,40 +1,27 @@
 "use client";
 
-// English / Telugu switch. The current language is marked; picking one stores it in the `lang` cookie for a
-// year, and proxy.ts sends someone who chose Telugu from / to /te on their next visit. Only the home page is
-// in Telugu so far, so the switch moves between / and /te.
+// English / Telugu switch: the same page in the other language (/oils/x <-> /te/oils/x), keeping any query. The current language is marked; picking one stores it in the `lang` cookie for a year, and proxy.ts sends
+// someone who chose Telugu from / to /te on their next visit.
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import { useLang } from "@/components/LangProvider";
+import { switchPath, type Locale } from "@/lib/i18n";
 
-export const isTelugu = (path: string) => path === "/te" || path.startsWith("/te/");
-
-const remember = (lang: "en" | "te") => {
+const remember = (lang: Locale) => {
   document.cookie = `lang=${lang}; path=/; max-age=31536000; samesite=lax`;
 };
 
-function Switch({ te, onPick, tabIndex }: { te: boolean | null; onPick?: () => void; tabIndex?: number }) {
+function Switch({ path, query = "", onPick, tabIndex }: { path: string; query?: string; onPick?: () => void; tabIndex?: number }) {
+  const lang = useLang();
+  const to = (l: Locale) => switchPath(path, l) + (query ? `?${query}` : "");
   return (
     <div className="lang-switch" role="group" aria-label="Language">
-      <Link
-        href="/"
-        lang="en"
-        hrefLang="en"
-        aria-current={te === false ? "true" : undefined}
-        onClick={() => (remember("en"), onPick?.())}
-        tabIndex={tabIndex}
-      >
+      <Link href={to("en")} lang="en" hrefLang="en" aria-current={lang === "en" ? "true" : undefined} onClick={() => (remember("en"), onPick?.())} tabIndex={tabIndex}>
         EN
       </Link>
-      <Link
-        href="/te"
-        lang="te"
-        hrefLang="te"
-        aria-current={te ? "true" : undefined}
-        onClick={() => (remember("te"), onPick?.())}
-        tabIndex={tabIndex}
-      >
+      <Link href={to("te")} lang="te" hrefLang="te" aria-current={lang === "te" ? "true" : undefined} onClick={() => (remember("te"), onPick?.())} tabIndex={tabIndex}>
         తెలుగు
       </Link>
     </div>
@@ -42,13 +29,13 @@ function Switch({ te, onPick, tabIndex }: { te: boolean | null; onPick?: () => v
 }
 
 function Current(props: { onPick?: () => void; tabIndex?: number }) {
-  return <Switch te={isTelugu(usePathname())} {...props} />;
+  return <Switch path={usePathname()} query={useSearchParams().toString()} {...props} />;
 }
 
-/** Reading the URL has to sit inside Suspense; until then neither language is marked. */
+/** Reading the URL has to sit inside Suspense; until then the switch points at the home pages. */
 export function LangSwitch(props: { onPick?: () => void; tabIndex?: number }) {
   return (
-    <Suspense fallback={<Switch te={null} {...props} />}>
+    <Suspense fallback={<Switch path="/" {...props} />}>
       <Current {...props} />
     </Suspense>
   );

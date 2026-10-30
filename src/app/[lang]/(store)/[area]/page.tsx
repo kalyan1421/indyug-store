@@ -5,60 +5,68 @@ import { Crumbs } from "@/components/seo/Crumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { OilCard } from "@/components/store/OilCard";
 import { PinChecker } from "@/components/store/PinChecker";
+import { areas, areasFor } from "@/i18n/areas";
+import { pages } from "@/i18n/pages";
 import { SITE } from "@/lib/brand";
 import { getCatalog } from "@/lib/catalog";
-import { AREA_PAGES, MAPS_URL, SITE_EXTRA } from "@/lib/content";
+import { AREA_PAGES, MAPS_URL } from "@/lib/content";
+import { alternates, localize, type Locale } from "@/lib/i18n";
 import { localBusinessLd } from "@/lib/seo";
 import { inr } from "@/lib/sizes";
 
-// Local SEO pages: /cold-pressed-oil-lb-nagar, /cold-pressed-oil-dilsukhnagar, ...
+// Local SEO pages: /cold-pressed-oil-lb-nagar, /cold-pressed-oil-dilsukhnagar, ... (and /te/... in Telugu)
 
 export function generateStaticParams() {
   return AREA_PAGES.map((a) => ({ area: a.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/[area]">): Promise<Metadata> {
-  const { area } = await params;
-  const a = AREA_PAGES.find((x) => x.slug === area);
+export async function generateMetadata({ params }: PageProps<"/[lang]/[area]">): Promise<Metadata> {
+  const { area, lang: l } = await params;
+  const lang = l as Locale;
+  const t = areas[lang];
+  const a = areasFor(lang).find((x) => x.slug === area);
   if (!a) return {};
   return {
-    title: { absolute: a.hub ? "Cold Pressed Oil in L.B. Nagar, Hyderabad | INDYUG" : `Cold Pressed Oil Delivery in ${a.area} | INDYUG` },
-    description: `Fresh cold pressed oils delivered to ${a.area} (${a.pins}) from our L.B. Nagar unit, ${a.km} away. COD & UPI.`,
-    alternates: { canonical: `/${a.slug}` },
+    title: { absolute: a.hub ? t.metaHub : t.metaTitle(a.area) },
+    description: t.metaDesc(a.area, a.pins, a.km),
+    alternates: alternates(`/${a.slug}`, lang),
   };
 }
 
-export default async function AreaPage({ params }: PageProps<"/[area]">) {
-  const { area } = await params;
-  const a = AREA_PAGES.find((x) => x.slug === area);
+export default async function AreaPage({ params }: PageProps<"/[lang]/[area]">) {
+  const { area, lang: l } = await params;
+  const lang = l as Locale;
+  const t = areas[lang];
+  const all = areasFor(lang);
+  const a = all.find((x) => x.slug === area);
   if (!a) notFound();
-  const { products, zones, settings } = await getCatalog();
+  const { products, zones, settings } = await getCatalog(lang);
+  const home = { name: t.home, href: localize("/", lang) };
+  const hub = all.find((x) => x.hub);
   const crumbs = a.hub
-    ? [{ name: "Home", href: "/" }, { name: "L.B. Nagar" }]
-    : [{ name: "Home", href: "/" }, { name: "Delivery areas", href: "/cold-pressed-oil-lb-nagar" }, { name: a.area }];
+    ? [home, { name: a.area }]
+    : [home, { name: t.areas, href: localize(`/${hub?.slug ?? "cold-pressed-oil-lb-nagar"}`, lang) }, { name: a.area }];
 
   return (
     <>
-      <Crumbs items={crumbs} />
+      <Crumbs items={crumbs} lang={lang} />
       <div className="wrap page-head">
-        <p className="eyebrow">
-          Delivery · {a.pins} · {a.km} from our unit
-        </p>
-        <h1>Cold pressed oil in {a.area}</h1>
+        <p className="eyebrow">{t.eyebrow(a.pins, a.km)}</p>
+        <h1>{t.title(a.area)}</h1>
         <p className="lede">{a.intro}</p>
       </div>
       <div className="wrap" style={{ display: "grid", gap: 48, paddingBottom: 72 }}>
         <div className="cta-band" style={{ alignItems: "start" }}>
           <div className="prose">
             <p>{a.note}</p>
-            <p>Pay cash on delivery or online. Free delivery over {inr(settings.freeDeliveryOverPaise)}.</p>
+            <p>{t.pay(inr(settings.freeDeliveryOverPaise))}</p>
             {a.hub && (
               <div className="card">
-                <h2 style={{ fontSize: "var(--fs-h3)" }}>Visit the unit</h2>
+                <h2 style={{ fontSize: "var(--fs-h3)" }}>{t.visit}</h2>
                 <p>{SITE.address}</p>
-                <p className="muted">{SITE_EXTRA.hours}</p>
+                <p className="muted">{pages[lang].shared.hours}</p>
                 <a className="link-arrow" href={MAPS_URL} rel="noopener">
-                  Directions
+                  {t.directions}
                 </a>
               </div>
             )}
@@ -68,21 +76,23 @@ export default async function AreaPage({ params }: PageProps<"/[area]">) {
           </div>
         </div>
         <div>
-          <h2 style={{ marginBottom: 24 }}>Most ordered in {a.area}</h2>
+          <h2 style={{ marginBottom: 24 }}>{t.popular(a.area)}</h2>
           <div className="oil-grid">
             {products.slice(0, 4).map((p) => (
-              <OilCard key={p.slug} product={p} />
+              <OilCard key={p.slug} product={p} lang={lang} />
             ))}
           </div>
         </div>
         <div className="prose">
-          <h2>We also deliver to</h2>
+          <h2>{t.also}</h2>
           <ul>
-            {AREA_PAGES.filter((x) => x.slug !== a.slug).map((x) => (
-              <li key={x.slug}>
-                <Link href={`/${x.slug}`}>{x.area}</Link>
-              </li>
-            ))}
+            {all
+              .filter((x) => x.slug !== a.slug)
+              .map((x) => (
+                <li key={x.slug}>
+                  <Link href={localize(`/${x.slug}`, lang)}>{x.area}</Link>
+                </li>
+              ))}
           </ul>
         </div>
       </div>

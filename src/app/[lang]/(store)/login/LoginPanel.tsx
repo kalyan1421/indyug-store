@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { PhoneOtp } from "@/components/auth/PhoneOtp";
+import { useHref, useLang } from "@/components/LangProvider";
+import { login } from "@/i18n/account";
 import { track } from "@/lib/analytics";
 import { safeNext } from "@/lib/format";
 import { browserClient } from "@/lib/supabase/browser";
@@ -11,18 +13,21 @@ import { claimOrdersAction } from "../account/actions";
 
 export function LoginPanel() {
   const router = useRouter();
+  const t = login[useLang()];
+  const href = useHref();
   const params = useSearchParams();
-  const next = safeNext(params.get("next"));
+  // where to go after signing in, in this page's language (an English ?next=/checkout becomes /te/checkout here)
+  const next = href(safeNext(params.get("next")));
   const db = browserClient();
   const [googleBusy, setGoogleBusy] = useState(false);
-  const [error, setError] = useState(params.get("error") ? "Google sign-in didn't finish. Please try again." : null);
+  const [error, setError] = useState(params.get("error") ? t.googleFailed : null);
 
   if (!db)
     return (
       <div className="card" style={{ padding: 24, display: "grid", gap: 12 }}>
-        <p className="notice">Accounts open when the store goes live. You can still order as a guest; no account is needed.</p>
-        <Link className="btn btn-primary" href="/shop">
-          Shop oils
+        <p className="notice">{t.notLive}</p>
+        <Link className="btn btn-primary" href={href("/shop")}>
+          {t.shopOils}
         </Link>
       </div>
     );
@@ -35,7 +40,7 @@ export function LoginPanel() {
     });
     if (error) {
       setGoogleBusy(false);
-      setError("Couldn't start Google sign-in. Please try again.");
+      setError(t.googleStartFailed);
     }
   }
 
@@ -48,10 +53,10 @@ export function LoginPanel() {
           <path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8l3.7-2.8Z" />
           <path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4Z" />
         </svg>
-        {googleBusy ? "Opening Google…" : "Continue with Google"}
+        {googleBusy ? t.openingGoogle : t.google}
       </button>
       <div className="or" aria-hidden="true">
-        or with your mobile
+        {t.orMobile}
       </div>
       <PhoneOtp
         mode="signin"
@@ -68,8 +73,9 @@ export function LoginPanel() {
         </p>
       )}
       <p className="muted" style={{ fontSize: 14, margin: 0 }}>
-        An account is optional. It keeps your addresses and order history; you can always{" "}
-        <Link href="/checkout">check out as a guest</Link>.
+        {t.optionalBefore}
+        <Link href={href("/checkout")}>{t.optionalLink}</Link>
+        {t.optionalAfter}
       </p>
     </div>
   );

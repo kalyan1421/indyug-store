@@ -3,28 +3,32 @@ import { Icon } from "@/components/Icon";
 import { PageBody, PageHead } from "@/components/PageHead";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PinChecker } from "@/components/store/PinChecker";
+import { pages } from "@/i18n/pages";
 import { SITE } from "@/lib/brand";
 import { getCatalog } from "@/lib/catalog";
 import { MAPS_URL, SITE_EXTRA } from "@/lib/content";
 import { waLink } from "@/lib/format";
+import { alternates, type Locale } from "@/lib/i18n";
 import { localBusinessLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Contact INDYUG | Cold Pressed Oil, L.B. Nagar, Hyderabad" },
-  description: `Call or WhatsApp ${SITE.phone}. Visit our unit in Bairamalguda, L.B. Nagar, Hyderabad.`,
-  alternates: { canonical: "/contact" },
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
+  const lang = (await params).lang as Locale;
+  const t = pages[lang].contact;
+  return { title: { absolute: t.metaTitle }, description: t.metaDesc(SITE.phone), alternates: alternates("/contact", lang) };
+}
 
-export default async function Contact() {
-  const { zones } = await getCatalog();
+export default async function Contact({ params }: PageProps<"/[lang]/contact">) {
+  const lang = (await params).lang as Locale;
+  const t = pages[lang].contact;
+  const { zones } = await getCatalog(lang);
   return (
     <>
-      <PageHead eyebrow="Contact" title="Talk to a person, not a form." lede="Call, WhatsApp or drop by the unit." />
+      <PageHead eyebrow={t.eyebrow} title={t.title} lede={t.lede} lang={lang} />
       <PageBody>
         <div className="cta-band" style={{ alignItems: "start" }}>
           <div className="cards-3" data-reveal="stagger" style={{ gridTemplateColumns: "1fr" }}>
             <div className="card">
-              <h3>Call or WhatsApp</h3>
+              <h3>{t.callTitle}</h3>
               <p>
                 <a href={`tel:${SITE.phoneE164}`} style={{ fontSize: 22, fontWeight: 700 }}>
                   {SITE.phone}
@@ -33,15 +37,15 @@ export default async function Contact() {
                 {SITE_EXTRA.phone2}
               </p>
               <a className="btn btn-wa" href={waLink(SITE.whatsapp)} rel="noopener">
-                <Icon name="wa" /> WhatsApp us
+                <Icon name="wa" /> {t.whatsapp}
               </a>
             </div>
             <div className="card">
-              <h3>Visit the unit</h3>
+              <h3>{t.visitTitle}</h3>
               <p>{SITE.address}</p>
-              <p className="muted">{SITE_EXTRA.hours}</p>
+              <p className="muted">{pages[lang].shared.hours}</p>
               <a className="link-arrow" href={MAPS_URL} rel="noopener">
-                Open in Google Maps
+                {t.maps}
               </a>
             </div>
           </div>

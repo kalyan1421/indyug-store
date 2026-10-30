@@ -4,45 +4,40 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PageHead } from "@/components/PageHead";
 import { Badge } from "@/components/ui/Badge";
+import { account } from "@/i18n/account";
 import { fmtDate } from "@/lib/format";
+import { localize, type Locale } from "@/lib/i18n";
 import { inr } from "@/lib/sizes";
 import { authClient, currentUser } from "@/lib/supabase/auth";
 import { signOutAction } from "./actions";
 import { AddPhone, AddressBook, NameForm, type Address } from "./AccountForms";
 
-export const metadata: Metadata = {
-  title: "Your account",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/account">): Promise<Metadata> {
+  const lang = (await params).lang as Locale;
+  return { title: account[lang].metaTitle, robots: { index: false, follow: false } };
+}
 
-const STATUS: Record<string, [string, "ok" | "warn" | "crit" | "teal" | "neutral"]> = {
-  pending_payment: ["Waiting for payment", "warn"],
-  placed: ["Placed", "ok"],
-  confirmed: ["Confirmed", "ok"],
-  packed: ["Packed", "teal"],
-  out_for_delivery: ["Out for delivery", "teal"],
-  delivered: ["Delivered", "ok"],
-  cancelled: ["Cancelled", "crit"],
-  returned: ["Returned", "neutral"],
-};
-
-export default function AccountPage() {
+export default async function AccountPage({ params }: PageProps<"/[lang]/account">) {
+  const lang = (await params).lang as Locale;
+  const t = account[lang];
   return (
     <>
-      <PageHead eyebrow="Your account" title="Orders and addresses" />
+      <PageHead eyebrow={t.eyebrow} title={t.title} lang={lang} />
       <div className="wrap">
-        <Suspense fallback={<p className="muted" style={{ paddingBottom: 72 }}>Loading your account…</p>}>
-          <AccountView />
+        <Suspense fallback={<p className="muted" style={{ paddingBottom: 72 }}>{t.loading}</p>}>
+          <AccountView lang={lang} />
         </Suspense>
       </div>
     </>
   );
 }
 
-async function AccountView() {
+async function AccountView({ lang }: { lang: Locale }) {
+  const t = account[lang];
+  const STATUS = t.status;
   const user = await currentUser();
   const db = await authClient();
-  if (!user || !db) redirect("/login?next=/account");
+  if (!user || !db) redirect(`${localize("/login", lang)}?next=${encodeURIComponent(localize("/account", lang))}`);
 
   // RLS limits every query to this customer's own rows.
   const [profile, orders, addresses] = await Promise.all([
@@ -57,16 +52,16 @@ async function AccountView() {
     <div className="account-grid">
       <section className="summary" aria-labelledby="orders-title">
         <h2 id="orders-title" style={{ fontSize: 24 }}>
-          Your orders
+          {t.yourOrders}
         </h2>
         {orders.data?.length ? (
           <div>
             {orders.data.map((o) => (
-              <Link key={o.id} className="order-row" href={`/order/${o.id}`}>
+              <Link key={o.id} className="order-row" href={localize(`/order/${o.id}`, lang)}>
                 <b>{o.number}</b>
                 <b style={{ fontVariantNumeric: "tabular-nums" }}>{inr(o.total_paise)}</b>
                 <span className="muted" style={{ fontSize: 14 }}>
-                  {fmtDate(o.placed_at)} · {o.order_items.map((i) => `${i.product_name} × ${i.qty}`).join(", ")}
+                  {fmtDate(o.placed_at, lang)} · {o.order_items.map((i) => `${i.product_name} × ${i.qty}`).join(", ")}
                 </span>
                 <span>
                   <Badge tone={(STATUS[o.status] ?? [o.status, "neutral"])[1]}>{(STATUS[o.status] ?? [o.status])[0]}</Badge>
@@ -76,14 +71,10 @@ async function AccountView() {
           </div>
         ) : (
           <div className="empty" style={{ margin: 0 }}>
-            <b>No orders yet.</b>
-            <p className="muted">
-              {phone
-                ? "Orders you place while signed in, or as a guest with this mobile number, show up here."
-                : "Add your mobile number to see orders you placed as a guest."}
-            </p>
-            <Link className="btn btn-primary" href="/shop">
-              Shop oils
+            <b>{t.noOrders}</b>
+            <p className="muted">{phone ? t.noOrdersWithPhone : t.noOrdersNoPhone}</p>
+            <Link className="btn btn-primary" href={localize("/shop", lang)}>
+              {t.shopOils}
             </Link>
           </div>
         )}
@@ -92,17 +83,19 @@ async function AccountView() {
       <div style={{ display: "grid", gap: 24 }}>
         <section className="summary" aria-labelledby="me-title">
           <h2 id="me-title" style={{ fontSize: 24 }}>
-            You
+            {t.you}
           </h2>
           <NameForm name={name} />
           <div>
-            <b>Mobile</b>
+            <b>{t.mobile}</b>
             {phone ? (
-              <p>{phone.replace(/^\+91/, "")} · verified</p>
+              <p>
+                {phone.replace(/^\+91/, "")} · {t.verified}
+              </p>
             ) : (
               <>
                 <p className="muted" style={{ fontSize: 14 }}>
-                  Add and verify your mobile to see orders you placed as a guest.
+                  {t.addMobileNote}
                 </p>
                 <AddPhone />
               </>
@@ -110,21 +103,22 @@ async function AccountView() {
           </div>
           {user.email && (
             <p>
-              <b>Email</b>
+              <b>{t.email}</b>
               <br />
               {user.email}
             </p>
           )}
           <form action={signOutAction}>
+            <input type="hidden" name="lang" value={lang} />
             <button className="btn btn-ghost" type="submit">
-              Sign out
+              {t.signOut}
             </button>
           </form>
         </section>
 
         <section className="summary" aria-labelledby="addr-title">
           <h2 id="addr-title" style={{ fontSize: 24 }}>
-            Addresses
+            {t.addresses}
           </h2>
           <AddressBook addresses={(addresses.data ?? []) as Address[]} defaultName={name} defaultPhone={phone ?? ""} />
         </section>

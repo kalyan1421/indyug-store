@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
+import { useHref, useLang } from "@/components/LangProvider";
 import { useCart } from "@/components/store/CartProvider";
+import { checkout } from "@/i18n/checkout";
 import { SITE } from "@/lib/brand";
 import { gaItem, rupees, track } from "@/lib/analytics";
 import { waLink } from "@/lib/format";
@@ -22,6 +24,9 @@ type Pending = { orderId: string; number: string; razorpay: Parameters<typeof op
 
 export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) {
   const router = useRouter();
+  const lang = useLang();
+  const href = useHref();
+  const t = checkout[lang];
   const { catalog, lines, clear } = useCart();
   const formRef = useRef<HTMLFormElement>(null);
   const [pincode, setPincode] = useState("");
@@ -42,7 +47,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     const f = formRef.current;
     if (!f) return;
     const box = f.elements.namedItem("address") as HTMLTextAreaElement;
-    if (l.address && (!box.value.trim() || window.confirm(`Replace the address you typed with:\n${l.address}?`))) {
+    if (l.address && (!box.value.trim() || window.confirm(t.replaceAddress(l.address)))) {
       box.value = l.address;
       box.focus();
       box.setSelectionRange(0, 0); // house / flat number goes first
@@ -114,7 +119,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const afterCoupon = q.merchandisePaise - couponOff;
   const deliveryFee = q.zone && q.lines.length && afterCoupon < catalog.settings.freeDeliveryOverPaise ? q.zone.feePaise : 0;
   const total = afterCoupon + deliveryFee;
-  const codBlocked = q.zone?.codOk === false ? "Cash on delivery isn't available for this pincode." : total > catalog.settings.codLimitPaise ? `Cash on delivery is available up to ${inr(catalog.settings.codLimitPaise)}.` : null;
+  const codBlocked = q.zone?.codOk === false ? t.codNoPincode : total > catalog.settings.codLimitPaise ? t.codLimit(inr(catalog.settings.codLimitPaise)) : null;
   const basketText =
     "Hi INDYUG, I'd like to order:\n" + q.lines.map((l) => `• ${l.name} ${PACK_SIZES[l.size].label} × ${l.qty}`).join("\n") + `\nTotal about ${inr(total)}`;
 
@@ -124,21 +129,21 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
       rzp.current = await openRazorpay(p.razorpay, {
         onSuccess: async (resp) => {
           setBusy(true);
-          const r = await confirmPaymentAction(resp);
+          const r = await confirmPaymentAction(resp, lang);
           if (r.ok) {
             clear();
-            router.push(`/order/${p.orderId}`);
+            router.push(href(`/order/${p.orderId}`));
           } else {
             setBusy(false);
-            setMessage({ text: r.message ?? "Payment failed." });
+            setMessage({ text: r.message ?? t.paymentFailed });
           }
         },
         onDismiss: () =>
-          setMessage({ text: `Payment not finished. Order ${p.number} is saved; pay now, or WhatsApp us to switch it to cash on delivery.` }),
-        onFailed: (reason) => setMessage({ text: `Payment failed: ${reason}. You can try again.` }),
+          setMessage({ text: t.payNotFinished(p.number) }),
+        onFailed: (reason) => setMessage({ text: t.payFailedReason(reason) }),
       });
     } catch {
-      setMessage({ text: "Couldn't open the payment window. Check your connection and try again." });
+      setMessage({ text: t.payWindow });
     }
   }
 
@@ -166,7 +171,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     setErrors({});
     setMessage(null);
     track("add_payment_info", { currency: "INR", value: rupees(total), payment_type: payment === "cod" ? "Cash on delivery" : "Razorpay" });
-    const r = await placeOrderAction(input, { saveAddress: !!account && !account.hasAddresses && saveAddress });
+    const r = await placeOrderAction(input, { saveAddress: !!account && !account.hasAddresses && saveAddress, lang });
     if (!r.ok) {
       setBusy(false);
       setErrors(r.errors ?? {});
@@ -180,7 +185,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     }
     if (r.payment === "cod") {
       clear();
-      router.push(`/order/${r.orderId}`);
+      router.push(href(`/order/${r.orderId}`));
       return;
     }
     const p = { orderId: r.orderId, number: r.number, razorpay: r.razorpay };
@@ -193,10 +198,10 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     return (
       <div className="wrap" style={{ paddingBottom: 72 }}>
         <div className="empty">
-          <b>Your basket is empty.</b>
-          <p className="muted">Add an oil to check out.</p>
-          <Link className="btn btn-primary" href="/shop">
-            Shop oils
+          <b>{t.emptyTitle}</b>
+          <p className="muted">{t.emptyText}</p>
+          <Link className="btn btn-primary" href={href("/shop")}>
+            {t.shopOils}
           </Link>
         </div>
       </div>
@@ -216,72 +221,75 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
         <p className="muted" style={{ margin: 0, fontSize: 15 }}>
           {account ? (
             <>
-              Signed in as {account.name || account.phone.replace(/^\+91/, "") || account.email}. This order will be saved to{" "}
-              <Link href="/account">your account</Link>.
+              {t.signedInBefore(account.name || account.phone.replace(/^\+91/, "") || account.email || "")}
+              <Link href={href("/account")}>{t.signedInLink}</Link>
+              {t.signedInAfter}
             </>
           ) : (
             <>
-              No account needed. <Link href="/login?next=/checkout">Sign in</Link> to use a saved address (optional).
+              {t.guestBefore}
+              <Link href={`${href("/login")}?next=${encodeURIComponent(href("/checkout"))}`}>{t.guestLink}</Link>
+              {t.guestAfter}
             </>
           )}
         </p>
         <fieldset disabled={!!pending}>
-          <legend>Your details</legend>
+          <legend>{t.yourDetails}</legend>
           <div className="form-grid two">
             <div className="field">
-              <label htmlFor="c-name">Full name</label>
+              <label htmlFor="c-name">{t.fullName}</label>
               <input id="c-name" name="name" autoComplete="name" required {...field("name")} />
               {err("name")}
             </div>
             <div className="field">
-              <label htmlFor="c-phone">Mobile number</label>
-              <input id="c-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="10-digit number" required {...field("phone")} />
-              <small>We confirm the order on WhatsApp.</small>
+              <label htmlFor="c-phone">{t.mobile}</label>
+              <input id="c-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder={t.tenDigit} required {...field("phone")} />
+              <small>{t.confirmOnWa}</small>
               {err("phone")}
             </div>
             <div className="field full">
-              <label htmlFor="c-email">Email (optional, for the receipt)</label>
+              <label htmlFor="c-email">{t.email}</label>
               <input id="c-email" name="email" type="email" autoComplete="email" {...field("email")} />
               {err("email")}
             </div>
           </div>
         </fieldset>
         <fieldset disabled={!!pending}>
-          <legend>Address</legend>
+          <legend>{t.address}</legend>
           <div className="form-grid two">
             <div className="field full">
               <LocateButton onLocated={applyLocation} />
               {located && (
                 <p className={`pin-note${located.nearHyderabad ? "" : " far"}`} role="status">
                   {located.nearHyderabad
-                    ? `📍 Location pinned (within about ${Math.max(located.accuracy, 10)} m). Our delivery person gets directions to this spot.`
-                    : "📍 This location looks outside Hyderabad. Check the pincode below."}{" "}
-                  {!located.address && "We couldn't read the street name, so please type it. "}
+                    ? t.pinned(Math.max(located.accuracy, 10))
+                    : t.farPin}{" "}
+                  {!located.address && t.noStreet}
                   <button type="button" className="link-btn" onClick={() => setLocated(null)}>
-                    Remove pin
+                    {t.removePin}
                   </button>
                 </p>
               )}
             </div>
             <div className="field full">
-              <label htmlFor="c-addr">House, street and area</label>
+              <label htmlFor="c-addr">{t.houseStreet}</label>
               <textarea
                 id="c-addr"
                 name="address"
                 autoComplete="street-address"
                 required
-                placeholder={located ? "Add your flat or house number first" : undefined}
+                placeholder={located ? t.flatFirstPlaceholder : undefined}
                 {...field("address")}
               />
-              {located && <small>Add your flat or house number at the start.</small>}
+              {located && <small>{t.flatFirstNote}</small>}
               {err("address")}
             </div>
             <div className="field">
-              <label htmlFor="c-landmark">Landmark (optional)</label>
+              <label htmlFor="c-landmark">{t.landmark}</label>
               <input id="c-landmark" name="landmark" />
             </div>
             <div className="field">
-              <label htmlFor="c-pin">Pincode</label>
+              <label htmlFor="c-pin">{t.pincode}</label>
               <input
                 id="c-pin"
                 name="pincode"
@@ -293,49 +301,49 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
                 onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 {...field("pincode")}
               />
-              <small>{q.zone ? `${q.zone.area} · delivery ${q.zone.days}` : pincode.length === 6 ? "We don't deliver here yet." : "We deliver across L.B. Nagar and nearby."}</small>
+              <small>{q.zone ? t.zoneLine(q.zone.area, q.zone.days) : pincode.length === 6 ? t.notServed : t.weDeliver}</small>
               {err("pincode")}
             </div>
             {account && !account.hasAddresses && (
               <label className="full" style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 15 }}>
-                <input type="checkbox" checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} /> Save this address to my account
+                <input type="checkbox" checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} /> {t.saveAddress}
               </label>
             )}
           </div>
         </fieldset>
         <fieldset disabled={!!pending}>
-          <legend>Delivery slot</legend>
-          <div className="slots filter-pills" role="radiogroup" aria-label="Delivery slot">
+          <legend>{t.slot}</legend>
+          <div className="slots filter-pills" role="radiogroup" aria-label={t.slot}>
             {SLOTS.map((s) => (
               <button key={s} className="pill" type="button" role="radio" aria-checked={slot === s} onClick={() => setSlot(s)}>
-                {s}
+                {t.slots[s] ?? s}
               </button>
             ))}
           </div>
           {err("slot")}
         </fieldset>
         <fieldset disabled={!!pending}>
-          <legend>Payment</legend>
+          <legend>{t.payment}</legend>
           <div className="pay-opts">
             <label className="pay-opt" aria-disabled={!onlineAvailable}>
               <input type="radio" name="pay" value="online" checked={payment === "online"} disabled={!onlineAvailable} onChange={() => setPayment("online")} />
               <div>
-                Pay now: UPI, card or netbanking
-                <span>{onlineAvailable ? "Secure Razorpay checkout. Your order is confirmed as soon as the payment goes through." : "Coming soon. Choose cash on delivery for now."}</span>
+                {t.payNowTitle}
+                <span>{onlineAvailable ? t.payNowOk : t.payNowSoon}</span>
               </div>
             </label>
             <label className="pay-opt" aria-disabled={!!codBlocked}>
               <input type="radio" name="pay" value="cod" checked={payment === "cod"} disabled={!!codBlocked && onlineAvailable} onChange={() => setPayment("cod")} />
               <div>
-                Cash on delivery
-                <span>{codBlocked ?? `Pay our delivery person in cash or UPI at the door. Up to ${inr(catalog.settings.codLimitPaise)}.`}</span>
+                {t.cod}
+                <span>{codBlocked ?? t.codText(inr(catalog.settings.codLimitPaise))}</span>
               </div>
             </label>
           </div>
           {err("payment")}
         </fieldset>
         <div className="field">
-          <label htmlFor="c-notes">Notes for the delivery person (optional)</label>
+          <label htmlFor="c-notes">{t.notes}</label>
           <input id="c-notes" name="notes" disabled={!!pending} />
         </div>
         {message && (
@@ -343,22 +351,24 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
             {message.text}{" "}
             {message.whatsapp && (
               <a className="btn btn-wa" style={{ marginTop: 10 }} href={waLink(SITE.whatsapp, basketText)} rel="noopener">
-                <Icon name="wa" /> Send basket on WhatsApp
+                <Icon name="wa" /> {t.sendBasket}
               </a>
             )}
           </div>
         )}
         <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
-          {busy ? "Placing order…" : pending ? `Pay ${inr(total)} for ${pending.number}` : payment === "online" ? `Pay ${inr(total)}` : `Place order · ${inr(total)}`}
+          {busy ? t.placing : pending ? t.payFor(inr(total), pending.number) : payment === "online" ? t.pay(inr(total)) : t.placeOrder(inr(total))}
         </button>
         <p className="muted" style={{ fontSize: 14, margin: 0 }}>
-          By ordering you agree to our <Link href="/policies">delivery and returns policy</Link>.
+          {t.agreeBefore}
+          <Link href={href("/policies")}>{t.agreeLink}</Link>
+          {t.agreeAfter}
         </p>
       </form>
 
       <aside className="summary" aria-labelledby="sum-title">
         <h2 id="sum-title" style={{ fontSize: 26 }}>
-          Order summary
+          {t.summary}
         </h2>
         <div>
           {q.lines.map((l) => {
@@ -386,15 +396,15 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
               style={{ margin: 0 }}
               onSubmit={async (e) => {
                 e.preventDefault();
-                setCoupon(await checkCouponAction(couponInput, lines, pincode));
+                setCoupon(await checkCouponAction(couponInput, lines, pincode, lang));
               }}
             >
               <label className="sr-only" htmlFor="coupon">
-                Coupon code
+                {t.couponCode}
               </label>
-              <input id="coupon" placeholder="Coupon code" autoCapitalize="characters" value={couponInput} onChange={(e) => setCouponInput(e.target.value)} />
+              <input id="coupon" placeholder={t.couponCode} autoCapitalize="characters" value={couponInput} onChange={(e) => setCouponInput(e.target.value)} />
               <button className="btn btn-ghost" type="submit">
-                Apply
+                {t.apply}
               </button>
             </form>
             {coupon && (
@@ -406,32 +416,32 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
         )}
         <div className="totals">
           <div>
-            <span>Subtotal</span>
+            <span>{t.subtotal}</span>
             <span>{inr(q.subtotalPaise)}</span>
           </div>
           {q.bundleDiscountPaise > 0 && (
             <div style={{ color: "var(--ok)" }}>
-              <span>Bundle savings</span>
+              <span>{t.bundle}</span>
               <span>− {inr(q.bundleDiscountPaise)}</span>
             </div>
           )}
           {couponOff > 0 && coupon?.ok && (
             <div style={{ color: "var(--ok)" }}>
-              <span>Coupon {coupon.code}</span>
+              <span>{t.couponLine(coupon.code)}</span>
               <span>− {inr(couponOff)}</span>
             </div>
           )}
           <div>
-            <span>Delivery</span>
-            <span>{q.zone ? (deliveryFee ? inr(deliveryFee) : "Free") : "Enter pincode"}</span>
+            <span>{t.delivery}</span>
+            <span>{q.zone ? (deliveryFee ? inr(deliveryFee) : t.free) : t.enterPincode}</span>
           </div>
           <div className="grand">
-            <span>Total</span>
+            <span>{t.total}</span>
             <span>{inr(total)}</span>
           </div>
         </div>
         <p className="muted" style={{ fontSize: 13, margin: 0 }}>
-          Prices are checked again when you place the order.
+          {t.recheck}
         </p>
       </aside>
     </div>
