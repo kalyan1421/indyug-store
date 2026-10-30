@@ -106,6 +106,12 @@
 .price{font:700 20px var(--body);font-variant-numeric:tabular-nums}
 .price-sub{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .chip{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--paper-2);color:var(--ink);width:fit-content}
+/* star rating (Stars.tsx): outlined row with a filled row on top, cut to the rating */
+.stars{position:relative;display:inline-block;line-height:0;color:var(--gold-deep);vertical-align:middle}
+.stars>span{display:flex;gap:1px}
+.stars svg{width:var(--size,16px);height:var(--size,16px)}
+.stars>span+span{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--fill)) 0 0)}
+.stars>span+span path{fill:currentColor}
 .chip-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--teal))}
 .oil-card .quick{position:relative;z-index:2}
 
@@ -247,26 +253,129 @@ legend{font-family:var(--display);font-size:20px;padding:0 6px}
 /* ---------- product page ---------- */
 .crumbs{font-size:14px;color:var(--muted);padding-block:var(--s4) 0}
 .crumbs a{color:var(--muted)}
-.pdp{display:grid;gap:var(--s6);padding-block:var(--s5) var(--s7)}
-@media (min-width:900px){.pdp{grid-template-columns:1fr 1fr;align-items:start}}
-.gallery{display:grid;gap:var(--s3)}
-@media (min-width:900px){.gallery{position:sticky;top:90px}}
-.gallery .oil-frame{margin:0;aspect-ratio:4/5}
-.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
-.thumbs .oil-frame{border-radius:var(--r-m);aspect-ratio:1}
-.buy{display:grid;gap:var(--s4)}
-.buy h1{font-size:clamp(34px,4.4vw,54px)}
+/* product page (oils/[slug]), "the label, blown up": the oil's label colour owns the first screen, its Telugu name is
+   the headline, the pack stands in a lit arch with its cap above the arch, and the pressing date is a rubber stamp.
+   The ground mixes the tint with near-black so cream text clears 4.5:1 on every oil's colour. */
+.pdp-hero{--ground:color-mix(in srgb,var(--c) 58%,#120d09);--arch-c:color-mix(in srgb,var(--c) 28%,#f4f5f0);position:relative;isolation:isolate;background:var(--ground);color:var(--on-wood);padding-bottom:var(--s7)}
+.pdp-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 65% at 55% 60%,color-mix(in srgb,var(--c) 55%,transparent),transparent 72%);pointer-events:none}
+.ph-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(360px,.95fr);grid-template-rows:auto auto 1fr;grid-template-areas:"crumbs crumbs crumbs" "copy stage buy" "blurb stage buy";column-gap:clamp(24px,3vw,56px)}
+.pdp-hero .crumbs{grid-area:crumbs;padding:var(--s4) 0 var(--s6);color:var(--on-wood)}
+.pdp-hero .crumbs a{color:var(--on-wood)}
+.ph-copy{grid-area:copy;display:grid;gap:var(--s3);align-self:end}
+.ph-copy h1{margin:0;display:grid;gap:var(--s2)}
+.ph-te{font:700 clamp(52px,7vw,120px)/1.08 var(--telugu);letter-spacing:0;color:#fff;text-wrap:balance}
+.ph-en{font:800 clamp(24px,2.4vw,34px)/1.1 var(--display);letter-spacing:-.02em;color:var(--on-wood)}
+.ph-sub{margin:0;font:600 15px var(--body);color:var(--on-wood)}
+.ph-blurb{grid-area:blurb;align-self:start;margin:var(--s4) 0 0;max-width:38ch;font-size:var(--fs-lede);line-height:1.5;color:var(--on-wood)}
+/* the stage is a fixed 4:5 box: the arch sits low in it and the pack is tall enough to rise past the arch's top */
+.ph-stage{grid-area:stage;position:relative;align-self:center;aspect-ratio:4/5}
+.ph-stage::before{content:"";position:absolute;inset:20% 5% 7%;border-radius:var(--arch);background:linear-gradient(to bottom,color-mix(in srgb,var(--arch-c) 82%,#fff),var(--arch-c));box-shadow:inset 0 -40px 60px -30px rgba(18,13,9,.25)}
+.ph-pack{position:absolute;left:0;right:0;bottom:9%;margin-inline:auto;width:62%;animation:ph-rise 1s var(--ease-out) both}
+.ph-pack img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 24px rgba(18,13,9,.35))}
+/* 5 L tubs have no cut-out: the studio shot sits inside the arch and its white melts into the arch colour */
+.ph-pack.is-framed{width:56%;bottom:8%}
+.ph-pack.is-framed img{mix-blend-mode:multiply;filter:none}
+.ph-stamp{position:absolute;z-index:2;left:-2%;bottom:14%;width:clamp(116px,9.5vw,136px);aspect-ratio:1;display:grid;place-content:center;justify-items:center;gap:2px;border-radius:50%;background:var(--ground);border:2px solid var(--gold);box-shadow:inset 0 0 0 4px var(--ground),inset 0 0 0 5.5px var(--gold),0 10px 24px -10px rgba(0,0,0,.6);color:var(--gold);text-align:center;text-decoration:none;rotate:-12deg;transition:rotate .3s var(--ease-out),scale .3s var(--ease-out);animation:ph-stamp .45s cubic-bezier(.2,.9,.3,1) .75s both}
+.ph-stamp:hover{rotate:-5deg;scale:1.04;color:var(--gold)}
+.ph-stamp:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.ph-stamp small{font:700 10px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase}
+.ph-stamp small+b+small{font-size:9px;letter-spacing:.04em}
+.ph-stamp b{font:800 clamp(22px,2vw,28px)/1 var(--display);letter-spacing:-.02em}
+.ph-note{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font-size:12px;color:var(--on-wood)}
+@keyframes ph-rise{from{translate:0 7%}}
+@keyframes ph-stamp{from{opacity:0;scale:1.7}}
+@media (prefers-reduced-motion:reduce){.ph-pack,.ph-stamp{animation:none}}
+.buy-card{grid-area:buy;align-self:center;padding:var(--s5);border-radius:var(--r-m);background:var(--card);color:var(--ink);box-shadow:0 30px 60px -28px rgba(0,0,0,.65)}
+/* look closer: the 3D viewer, the seed, the tub and the sizes as a row of arches under the colour */
+.look-closer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);padding-block:var(--s7) 0}
+.look-closer>*{position:relative;margin:0;aspect-ratio:4/5;border-radius:var(--arch);overflow:hidden}
+.look-closer .oil-frame{margin:0}
+.look-closer button.oil-frame{padding:0;border:0;cursor:pointer;font:inherit}
+.look-closer figcaption,.lc-cap{position:absolute;left:50%;bottom:14px;translate:-50% 0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font:700 12px var(--body);white-space:nowrap}
+@media (max-width:1199px){
+  .ph-in{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-areas:"crumbs crumbs" "copy stage" "blurb stage" "buy buy"}
+  .buy-card{margin-top:var(--s5)}
+}
+@media (max-width:767px){
+  .pdp-hero{padding-bottom:var(--s5)}
+  .ph-in{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"crumbs" "copy" "stage" "blurb" "buy"}
+  .pdp-hero .crumbs{padding-bottom:var(--s3)}
+  .ph-stage{width:min(100%,400px);justify-self:center;margin-top:var(--s2)}
+  .ph-stamp{left:0;bottom:16%}
+  .ph-blurb{margin-top:var(--s3)}
+  .buy-card{padding:var(--s4)}
+  .look-closer{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:60%;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:var(--s6)}
+  .look-closer>*{scroll-snap-align:start}
+}
+
+/* product page (oils/[slug]): buy box */
+.buy{display:grid;gap:var(--s4);min-width:0}
+.buy .pack-tiles{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))} /* fill the row, line up with the add button */
+.buy-row{margin-top:var(--s1)}
+.buy-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:calc(-1 * var(--s1)) 0 0;font-size:14px}
+.buy-alt>span{font-weight:700;color:var(--gold-deep)}
+.wa-link{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--whatsapp);text-decoration:none}
+.wa-link:hover{color:var(--whatsapp-hover);text-decoration:underline;text-underline-offset:4px}
+.wa-link svg{width:18px;height:18px}
+.assure{list-style:none;margin:var(--s2) 0 0;padding:var(--s4) 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px var(--s4);font-size:14px;color:var(--muted)}
+.assure li{display:flex;align-items:center;gap:8px}
+.assure svg{flex:none;width:20px;height:20px;color:var(--teal)}
+/* phones and tablets (where the buy card sits below the hero): pack and price stay at the thumb while the add button is off screen */
+.buy-bar{display:none}
+@media (max-width:1199px){
+  .buy-bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(38,27,19,.4);translate:0 110%;transition:translate .3s var(--ease-out)}
+  .buy-bar.on{translate:0 0}
+  .buy-bar p{margin:0;display:grid;line-height:1.25}
+  .buy-bar b{font-size:15px}
+  .buy-bar span{font:700 17px var(--body);font-variant-numeric:tabular-nums}
+  .buy-bar .btn{min-height:44px;padding-inline:var(--s5)}
+  body:has(.buy-bar.on) .wa-float{translate:0 -72px}
+}
+@media (max-width:420px){.assure{grid-template-columns:1fr}}
+
+/* product page: below the buy box, full-width bands */
+.pdp-kitchen{padding-top:var(--s6)}
+.pk-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.pk-grid h2,.rq-grid h2{font-size:clamp(26px,3vw,36px);margin-bottom:var(--s4)}
+.use-list{list-style:none;margin:0 0 var(--s4);padding:0;border-top:1px solid var(--line)}
+.use-list li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font:600 clamp(19px,1.8vw,22px)/1.3 var(--display)}
+.use-list li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.expect-list{margin:0;border-top:1px solid var(--line)}
+.expect-list div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:var(--s4);padding:16px 0;border-bottom:1px solid var(--line)}
+.expect-list dt{font-weight:700}
+.expect-list dd{margin:0;color:var(--muted)}
+.pp-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
+.pp-copy{display:grid;gap:var(--s4);justify-items:start}
+.pp-copy .lede{max-width:58ch}
+.pp-ledger{display:grid;gap:var(--s4);justify-items:start;padding:var(--s5);border:1px solid rgba(243,233,218,.16);border-radius:var(--r-m);background:var(--wood-2)}
+.pp-ledger dl{margin:0;width:100%}
+.pp-ledger dl div{display:flex;justify-content:space-between;gap:var(--s4);padding:10px 0;border-bottom:1px dashed rgba(243,233,218,.18)}
+.pp-ledger dl div:first-child{padding-top:0}
+.pp-ledger dt{color:var(--on-wood-muted);font-size:15px}
+.pp-ledger dd{margin:0;font-weight:700;text-align:right}
+.pp-ledger code{font:600 15px ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--gold)}
+.rq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.review-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.review-head small{color:var(--muted)}
+.review-empty{display:flex;align-items:center;gap:var(--s4);padding:var(--s5);border:1.5px dashed var(--line);border-radius:var(--r-m)}
+.review-empty .stars{color:var(--line)}
+.review-empty p{margin:0;display:grid;gap:2px}
+.review-empty span{color:var(--muted)}
+.pdp-rotate{background:var(--paper-2)}
+.rotate-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:899px){
+  .pk-grid,.pp-grid,.rq-grid{grid-template-columns:1fr}
+  .expect-list div{grid-template-columns:6.5rem minmax(0,1fr)}
+  /* three tall cards stack badly on a phone: swipe them instead */
+  .rotate-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(72%,280px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:var(--s2)}
+  .rotate-row>*{scroll-snap-align:start}
+}
 .price-row{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
 .price-row .price{font-size:30px}
 .price-row s{color:var(--muted)}
 .save{background:var(--ok-soft);color:#24663a;font-weight:700;font-size:13px;padding:3px 8px;border-radius:999px}
 .buy-row{display:flex;gap:var(--s3);flex-wrap:wrap}
 .buy-row .btn{flex:1 1 200px}
-.assure{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:var(--s4);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);font-size:14px}
-.assure div{display:flex;gap:8px;align-items:flex-start}
-.assure svg{flex:none;width:20px;height:20px;color:var(--teal)}
-.uses{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(170px,1fr));padding:0;list-style:none}
-.uses li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--r-s);padding:10px 12px;font-weight:600}
 .prose{max-width:68ch;display:grid;gap:var(--s4)}
 .prose h2{font-size:clamp(26px,3vw,36px);margin-top:var(--s4)}
 .prose ul,.prose ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
@@ -466,11 +575,6 @@ details.faq p{padding-bottom:var(--s4);color:var(--muted);max-width:70ch}
 .proof-list b{display:flex;align-items:center;gap:10px;font:700 19px/1.25 var(--display);color:var(--ink)}
 .proof-list p>span{font-size:15px;color:var(--muted)}
 .proof-strip .link-arrow{font-size:15px;color:var(--teal-ink);white-space:nowrap}
-.stars{position:relative;line-height:0;color:var(--gold-deep)}
-.stars>span{display:flex;gap:1px}
-.stars svg{width:16px;height:16px}
-.stars>span+span{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--fill)) 0 0)}
-.stars>span+span path{fill:currentColor}
 @media (max-width:860px){.proof-in{grid-template-columns:1fr}}
 @media (max-width:480px){.proof-list li{grid-template-columns:28px minmax(0,1fr)}.proof-list li>.link-arrow{grid-column:2}}
 
@@ -523,10 +627,6 @@ details.faq p{padding-bottom:var(--s4);color:var(--muted);max-width:70ch}
 .viewer .vt{position:absolute;top:14px;right:14px;display:flex;gap:6px}
 .viewer .vt button{font:600 12px var(--body);padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.85);cursor:pointer}
 .pressed{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);color:var(--teal-deep);background:var(--teal-soft);padding:6px 10px;border-radius:999px;width:fit-content;text-decoration:none}
-.promise{font-size:14px;color:var(--ok);font-weight:600}
-.expect{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
-.expect div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 16px}
-.expect b{display:block;margin-bottom:4px}
 
 /* how it's made: press film in an arch (pinned on desktop) beside the four steps */
 .ganuga{display:grid;gap:var(--s7)}
@@ -566,7 +666,7 @@ details.faq p{padding-bottom:var(--s4);color:var(--muted);max-width:70ch}
 /* reviews */
 .rating{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .rating .big{font:700 56px/1 var(--display)}
-.stars{color:var(--gold);font-size:22px;letter-spacing:2px}
+.rating .stars{margin-bottom:6px}
 
 /* basket icon bump */
 .bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
@@ -603,7 +703,6 @@ body{font-size:17px}
 .reviews{display:grid;gap:16px;max-width:860px}
 .review-list{display:grid;gap:12px;list-style:none;margin:0;padding:0}
 .review{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px}
-.review .stars{font-size:16px}
 .review p{margin-top:6px}
 .review small{color:var(--muted)}
 .review-form summary{list-style:none;width:fit-content}
@@ -1088,12 +1187,20 @@ body:has(.studio) .site-header:not(.scrolled):not(.has-panel){background:transpa
 .faq-home details.faq p{margin:0;padding:0 0 var(--s5) calc(2.2em + var(--s4));font-size:16px;line-height:1.65}
 @media (max-width:640px){.faq-home details.faq{padding:0 var(--s4)}.faq-home details.faq p{padding-left:0}}
 
-/* add-to-basket card (CartProvider flyCard): rests mid-screen, then shrinks into the basket icon */
-.add-pop{position:fixed;left:50%;top:50%;z-index:95;transform:translate(-50%,-50%);pointer-events:none;display:grid;grid-template-columns:96px 1fr;gap:var(--s4);align-items:center;width:min(340px,calc(100vw - 32px));padding:14px 18px 14px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 70px -20px rgba(38,27,19,.45),0 0 0 6px color-mix(in srgb,var(--c) 14%,transparent)}
-.ap-img{aspect-ratio:3/4;border-radius:999px 999px 10px 10px;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,#fff)}
-.ap-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:6px 2px 0}
-.ap-body{display:grid;gap:4px;min-width:0}
-.ap-tag{display:inline-flex;align-items:center;gap:6px;width:fit-content;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
-.ap-tag::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
-.ap-body b{font:700 19px/1.2 var(--display);color:var(--ink)}
-.ap-body span:last-child{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* floating basket (FloatingBasket.tsx): bottom centre while the cart has items; new packs fly in (flyToBasket.ts) */
+.fly-basket{position:fixed;left:calc(50% - 64px);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:58;width:128px;height:106px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 18px 22px rgba(38,27,19,.35));animation:fb-rise .45s cubic-bezier(.2,.8,.2,1);transition:translate .3s}
+@keyframes fb-rise{from{translate:0 160%}70%{translate:0 -6%}}
+.fly-basket:hover .fb-front{translate:0 -2px}
+.fly-basket:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:16px}
+.fly-basket svg{position:absolute;inset:0;width:100%;height:100%}
+.fb-back{z-index:0}
+.fb-front{z-index:2;transform-origin:50% 100%;transition:translate .2s}
+.fb-in,.fb-fly{position:absolute;z-index:1;left:50%;top:6px;width:0;height:0}
+.fb-item{position:absolute;left:-22px;top:0;width:44px;max-width:none;height:72px;object-fit:contain;object-position:50% 100%;transform:translate(var(--x,0),0) rotate(var(--r,0));transform-origin:50% 100%}
+.fb-item.framed{border-radius:999px 999px 8px 8px;background:color-mix(in srgb,var(--c) 22%,#fff);padding:4px 2px 0;box-shadow:0 0 0 2px #fff}
+.fb-count{position:absolute;z-index:3;right:2px;top:30px;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--gold);color:var(--wood);font:800 14px/26px var(--body);text-align:center;box-shadow:0 0 0 3px var(--card)}
+/* make room: toast above it, product buy bar below it, and the footer's last line clear of it */
+body:has(.fly-basket) .toast{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+body:has(.buy-bar.on) .fly-basket{translate:0 -72px}
+body:has(.fly-basket) .foot-base .wrap{padding-bottom:140px}
+@media (prefers-reduced-motion:reduce){.fly-basket{animation:none}}

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { Icon } from "@/components/Icon";
+import { Stars } from "@/components/Stars";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DeliveryMap } from "@/components/store/DeliveryMap";
 import { getCatalog } from "@/lib/catalog";
@@ -85,16 +86,7 @@ export default async function Home() {
               <p>
                 <b>
                   {GOOGLE.rating} on Google
-                  {/* outlined row, with a filled row on top cut to the rating */}
-                  <span className="stars" style={{ "--fill": `${(Number(GOOGLE.rating) / 5) * 100}%` } as React.CSSProperties} aria-hidden="true">
-                    {[0, 1].map((row) => (
-                      <span key={row}>
-                        {[0, 1, 2, 3, 4].map((i) => (
-                          <Icon key={i} name="star" />
-                        ))}
-                      </span>
-                    ))}
-                  </span>
+                  <Stars value={Number(GOOGLE.rating)} />
                 </b>
                 <span>From {GOOGLE.count} reviews</span>
               </p>
@@ -224,9 +216,7 @@ export default async function Home() {
             <div className="rating">
               <span className="big">{GOOGLE.rating}</span>
               <div>
-                <div className="stars" aria-hidden="true">
-                  ★★★★★
-                </div>
+                <Stars value={Number(GOOGLE.rating)} size={22} />
                 <span className="muted">{GOOGLE.count} reviews on Google · we&apos;re just getting started</span>
               </div>
             </div>

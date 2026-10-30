@@ -8,6 +8,15 @@ export function packImage(product: Product, size: PackSize, small = false): stri
   return small && src.startsWith("/") ? src.replace(/\.webp$/, "-sm.webp") : src;
 }
 
+/**
+ * The pack cut out of its white studio background (public/products/hero, scripts/make_cutouts.py), so it can stand
+ * over the label colour on the product page. Null for the 5 L tubs (white plastic on white) and admin uploads.
+ */
+export function heroCutout(product: Product, size: PackSize): string | null {
+  const src = packImage(product, size);
+  return /^\/products\/[^/]+\.webp$/.test(src) && !src.includes("-5l") ? src.replace("/products/", "/products/hero/") : null;
+}
+
 export function defaultSize(product: Product): PackSize {
   return product.variants.some((v) => v.size === "1l") ? "1l" : product.variants[product.variants.length - 1].size;
 }

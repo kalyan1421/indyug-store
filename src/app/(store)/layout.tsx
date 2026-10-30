@@ -4,6 +4,7 @@ import { Splash } from "@/components/layout/Splash";
 import { SPLASH_GATE } from "@/components/layout/splash-gate";
 import { CartDrawer } from "@/components/store/CartDrawer";
 import { CartProvider } from "@/components/store/CartProvider";
+import { FloatingBasket } from "@/components/store/FloatingBasket";
 import Link from "next/link";
 import { Analytics } from "@/components/Analytics";
 import { Motion } from "@/components/Motion";
@@ -34,6 +35,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <main id="main">{children}</main>
       <Footer products={products} latest={latest} />
       <CartDrawer />
+      <FloatingBasket />
       <Analytics />
       <Motion />
       <Splash />

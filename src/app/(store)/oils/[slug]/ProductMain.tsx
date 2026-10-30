@@ -1,8 +1,13 @@
 "use client";
 
+// Product page, "the label, blown up": the first screen is drenched in the oil's own label colour, its Telugu name
+// is the headline, and the pack stands in a lit arch with its cap breaking out of the top. The pressing date is a
+// rubber stamp on the arch, because freshness is the one thing this page has to prove. The buy card floats over the
+// colour on wide screens and overlaps its foot on phones. Below: a "look closer" strip (3D, seeds, tub, sizes).
+
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gaItem, rupees, track } from "@/lib/analytics";
 import { Icon } from "@/components/Icon";
 import { useCart } from "@/components/store/CartProvider";
@@ -11,16 +16,18 @@ import { PackViewer, type OilMeta } from "@/components/three/PackViewer";
 import { SITE } from "@/lib/brand";
 import { USE_LABEL } from "@/lib/content";
 import { fmtDate, waLink } from "@/lib/format";
-import { defaultSize, imageNote, packImage } from "@/lib/images";
+import { defaultSize, heroCutout, imageNote, packImage } from "@/lib/images";
 import { MAX_QTY } from "@/lib/pricing";
 import { inr, PACK_SIZES, perLitrePaise } from "@/lib/sizes";
 import type { Batch, PackSize, Product } from "@/lib/types";
 
-export function ProductMain({ product, batch, oils }: { product: Product; batch: Batch | null; oils: OilMeta[] }) {
+export function ProductMain({ product, batch, oils, crumbs }: { product: Product; batch: Batch | null; oils: OilMeta[]; crumbs: ReactNode }) {
   const { add, catalog } = useCart();
   const [size, setSize] = useState<PackSize>(defaultSize(product));
   const [qty, setQty] = useState(1);
   const [slosh, setSlosh] = useState(0);
+  const [barOn, setBarOn] = useState(false);
+  const buyRow = useRef<HTMLDivElement>(null);
   const v = product.variants.find((x) => x.size === size)!;
   const best = product.variants.length > 2 ? product.variants.reduce((a, b) => (perLitrePaise(b.pricePaise, b.size) < perLitrePaise(a.pricePaise, a.size) ? b : a)).size : null;
   const save = v.mrpPaise - v.pricePaise;
@@ -28,6 +35,26 @@ export function ProductMain({ product, batch, oils }: { product: Product; batch:
   const bundle = [...catalog.bundles].sort((a, b) => a.minQty - b.minQty)[0];
   const tint = { "--c": product.tint } as React.CSSProperties;
   const label = `INDYUG ${product.name.toLowerCase()} pack`;
+  const alt = `INDYUG cold pressed ${product.name.toLowerCase()}, ${PACK_SIZES[size].label}`;
+  const cutout = heroCutout(product, size);
+  // "26 Oct 2026" → stamp lines "26 Oct" / "2026"
+  const pressed = batch ? fmtDate(batch.pressedOn) : null;
+  const [stampDay, stampYear] = pressed ? [pressed.replace(/\s\d{4}$/, ""), pressed.slice(-4)] : ["", ""];
+
+  const addToBasket = (e: React.MouseEvent<HTMLButtonElement>) => {
+    add(product.slug, size, qty, e.currentTarget);
+    setSlosh((n) => n + 1);
+  };
+
+  // Phones: the bar is up whenever the buy row is off screen, above or below, so price and Add stay at the thumb
+  // from the first screen (the hero is mostly the name and the pack there). Wide screens hide the bar in CSS.
+  useEffect(() => {
+    const row = buyRow.current;
+    if (!row) return;
+    const io = new IntersectionObserver(([e]) => setBarOn(!e.isIntersecting));
+    io.observe(row);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const d = product.variants.find((x) => x.size === defaultSize(product))!;
@@ -35,113 +62,140 @@ export function ProductMain({ product, batch, oils }: { product: Product; batch:
   }, [product]);
 
   return (
-    <div className="wrap pdp" style={tint}>
-      <div className="gallery">
-        <PackViewer slug={product.slug} size={size} oils={oils} pressedOn={batch ? fmtDate(batch.pressedOn).toUpperCase() : null} sloshKey={slosh} label={label}>
+    <>
+      <section className="pdp-hero" style={tint} aria-labelledby="pdp-title">
+        <div className="wrap ph-in">
+          {crumbs}
+          <div className="ph-copy">
+            <h1 id="pdp-title">
+              <span className="ph-te" lang="te">
+                {product.nameTe}
+              </span>
+              <span className="ph-en">{product.name}</span>
+            </h1>
+            <p className="ph-sub">
+              {product.nameRoman} · {product.method} · {USE_LABEL[product.use]}
+            </p>
+          </div>
+          <p className="ph-blurb">{product.blurb}</p>
+
+          <div className="ph-stage">
+            {/* the key makes a new pack rise into the arch when the size changes */}
+            <div className={`ph-pack${cutout ? "" : " is-framed"}`} key={size}>
+              <Image src={cutout ?? packImage(product, size)} alt={alt} width={cutout ? 641 : 1024} height={cutout ? 1100 : 1536} sizes="(min-width: 1200px) 30vw, (min-width: 900px) 40vw, 80vw" preload fetchPriority="high" />
+            </div>
+            {batch && (
+              <Link className="ph-stamp" href={`/trace#${batch.code}`} aria-label={`Pressed on ${pressed}, batch ${batch.code}. Trace this batch`}>
+                <small>Pressed on</small>
+                <b>{stampDay}</b>
+                <small>
+                  {stampYear} · {batch.code}
+                </small>
+              </Link>
+            )}
+            <p className="ph-note">{imageNote(product, size)}</p>
+          </div>
+
+          <div className="buy buy-card">
+            <div className="price-row">
+              <span className="price">{inr(v.pricePaise)}</span>
+              {save > 0 && <s>{inr(v.mrpPaise)}</s>}
+              {save > 0 && <span className="save">Save {inr(save)}</span>}
+              <span className="price-sub">{inr(perLitrePaise(v.pricePaise, size))}/L</span>
+            </div>
+            <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+              <legend className="sr-only">Pack size</legend>
+              <div className="pack-tiles">
+                {product.variants.map((x) => (
+                  <span key={x.size} style={{ display: "contents" }}>
+                    <input type="radio" name="size" id={`s-${x.size}`} value={x.size} checked={size === x.size} onChange={() => setSize(x.size)} />
+                    <label htmlFor={`s-${x.size}`}>
+                      {best === x.size && <span className="best">Best value</span>}
+                      <b>{PACK_SIZES[x.size].label}</b>
+                      <span className="pp">{inr(x.pricePaise)}</span>
+                      <small>{x.stock === 0 ? "Sold out" : `${inr(perLitrePaise(x.pricePaise, x.size))}/L`}</small>
+                    </label>
+                  </span>
+                ))}
+              </div>
+            </fieldset>
+            <div className="buy-row" ref={buyRow}>
+              <div className="qty" aria-label="Quantity">
+                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="One less">
+                  −
+                </button>
+                <output aria-live="polite">{qty}</output>
+                <button type="button" onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))} aria-label="One more">
+                  +
+                </button>
+              </div>
+              <button className="btn btn-primary" type="button" disabled={soldOut} onClick={addToBasket}>
+                <Icon name="cart" /> {soldOut ? "Sold out" : "Add to basket"}
+              </button>
+            </div>
+            <p className="buy-alt">
+              {bundle && (
+                <span>
+                  Buy {bundle.minQty}, save {bundle.pct}%
+                </span>
+              )}
+              <a className="wa-link" href={waLink(SITE.whatsapp, `Hi INDYUG, I'd like ${qty} × ${product.name} ${PACK_SIZES[size].label}`)} rel="noopener">
+                <Icon name="wa" /> Or order on WhatsApp
+              </a>
+            </p>
+            <ul className="assure">
+              <li>
+                <Icon name="therm" /> Pressed below 45 °C, never refined
+              </li>
+              <li>
+                <Icon name="truck" /> Same-day in L.B. Nagar
+              </li>
+              <li>
+                <Icon name="cash" /> Cash on delivery or UPI
+              </li>
+              <li>
+                <Icon name="shield" /> FSSAI licensed
+              </li>
+            </ul>
+            <PinChecker variant="inline" />
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap look-closer" aria-label="Look closer">
+        <PackViewer slug={product.slug} size={size} oils={oils} pressedOn={pressed ? pressed.toUpperCase() : null} sloshKey={slosh} label={label}>
           <div className="oil-frame shot viewer-fallback" style={tint}>
-            <Image src={packImage(product, size)} alt={`INDYUG cold pressed ${product.name.toLowerCase()}, ${PACK_SIZES[size].label}`} width={1024} height={1536} sizes="(min-width: 900px) 50vw, 100vw" preload fetchPriority="high" />
+            <Image src={packImage(product, size, true)} alt="" width={520} height={780} sizes="(min-width: 900px) 25vw, 60vw" />
           </div>
         </PackViewer>
-        <p className="note-ai">{imageNote(product, size)}</p>
-        <div className="thumbs">
-          <div className="oil-frame seed" style={tint}>
-            <Image src={`/seeds/${product.slug.replace("-oil", "")}.jpg`} alt={`${product.name.replace(" Oil", "")} seeds`} width={520} height={520} sizes="160px" />
-          </div>
-          {product.variants.some((x) => x.size === "5l") && (
-            <button type="button" className="oil-frame" style={{ ...tint, padding: 0, border: 0, cursor: "pointer" }} onClick={() => setSize("5l")} aria-label="Show the 5 L tub">
-              <Image src={packImage(product, "5l", true)} alt="" width={520} height={780} sizes="160px" />
-            </button>
-          )}
-          <div className="oil-frame" style={tint}>
-            <Image src="/img/pack_sizes_groundnut.jpg" alt="INDYUG bottles in three sizes" width={1053} height={1400} sizes="160px" />
-          </div>
-        </div>
-      </div>
-
-      <div className="buy">
-        <span className="chip chip-dot" style={tint}>
-          {product.method} · {USE_LABEL[product.use]}
-        </span>
-        <h1>{product.name}</h1>
-        <p className="oil-te" lang="te" style={{ fontSize: 20 }}>
-          {product.nameTe} <span className="muted">· {product.nameRoman}</span>
-        </p>
-        <p className="lede">{product.blurb}</p>
-        <div className="price-row">
-          <span className="price">{inr(v.pricePaise)}</span>
-          {save > 0 && <s>{inr(v.mrpPaise)}</s>}
-          {save > 0 && <span className="save">Save {inr(save)}</span>}
-          <span className="price-sub">{inr(perLitrePaise(v.pricePaise, size))}/L</span>
-        </div>
-        {batch && (
-          <Link className="pressed" href={`/trace#${batch.code}`}>
-            Pressed on {fmtDate(batch.pressedOn)} · Batch {batch.code}
-          </Link>
-        )}
-        <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="sr-only">Pack size</legend>
-          <div className="pack-tiles">
-            {product.variants.map((x) => (
-              <span key={x.size} style={{ display: "contents" }}>
-                <input type="radio" name="size" id={`s-${x.size}`} value={x.size} checked={size === x.size} onChange={() => setSize(x.size)} />
-                <label htmlFor={`s-${x.size}`}>
-                  {best === x.size && <span className="best">Best value</span>}
-                  <b>{PACK_SIZES[x.size].label}</b>
-                  <span className="pp">{inr(x.pricePaise)}</span>
-                  <small>{x.stock === 0 ? "Sold out" : `${inr(perLitrePaise(x.pricePaise, x.size))}/L`}</small>
-                </label>
-              </span>
-            ))}
-          </div>
-        </fieldset>
-        <div className="buy-row">
-          <div className="qty" aria-label="Quantity">
-            <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="One less">
-              −
-            </button>
-            <output aria-live="polite">{qty}</output>
-            <button type="button" onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))} aria-label="One more">
-              +
-            </button>
-          </div>
-          <button
-            className="btn btn-primary"
-            type="button"
-            disabled={soldOut}
-            onClick={(e) => {
-              add(product.slug, size, qty, e.currentTarget);
-              setSlosh((n) => n + 1);
-            }}
-          >
-            <Icon name="cart" /> {soldOut ? "Sold out" : "Add to basket"}
+        <figure className="oil-frame seed" style={tint}>
+          <Image src={`/seeds/${product.slug.replace("-oil", "")}.jpg`} alt={`${product.name.replace(" Oil", "")} seeds`} width={520} height={520} sizes="(min-width: 900px) 25vw, 60vw" />
+          <figcaption>The seed</figcaption>
+        </figure>
+        {product.variants.some((x) => x.size === "5l") && (
+          <button type="button" className="oil-frame" style={tint} onClick={() => setSize("5l")}>
+            <Image src={packImage(product, "5l", true)} alt="" width={520} height={780} sizes="(min-width: 900px) 25vw, 60vw" />
+            <span className="lc-cap">Show the 5 L tub</span>
           </button>
-        </div>
-        <p className="promise">
-          ✓ Same-day in L.B. Nagar &amp; nearby · Cash on delivery &amp; UPI{bundle ? ` · Buy ${bundle.minQty} save ${bundle.pct}%` : ""}
+        )}
+        <figure className="oil-frame" style={tint}>
+          <Image src="/img/pack_sizes_groundnut.jpg" alt="INDYUG bottles in three sizes" width={1053} height={1400} sizes="(min-width: 900px) 25vw, 60vw" />
+          <figcaption>Three bottle sizes</figcaption>
+        </figure>
+      </section>
+
+      {/* phones: while the add button is off screen, the pack and price stay at the thumb with their own add button */}
+      <div className={`buy-bar${barOn ? " on" : ""}`} aria-hidden={!barOn}>
+        <p>
+          <b>
+            {product.name.replace(/ Oil$/, "")} · {PACK_SIZES[size].label}
+          </b>
+          <span>{inr(v.pricePaise * qty)}</span>
         </p>
-        <a className="btn btn-wa btn-block" href={waLink(SITE.whatsapp, `Hi INDYUG, I'd like ${qty} × ${product.name} ${PACK_SIZES[size].label}`)} rel="noopener">
-          <Icon name="wa" /> Order this on WhatsApp
-        </a>
-        <div className="assure">
-          <div>
-            <Icon name="therm" />
-            <span>Pressed below 45 °C, never refined</span>
-          </div>
-          <div>
-            <Icon name="truck" />
-            <span>Same-day in L.B. Nagar</span>
-          </div>
-          <div>
-            <Icon name="cash" />
-            <span>Cash on delivery or UPI</span>
-          </div>
-          <div>
-            <Icon name="shield" />
-            <span>FSSAI licensed</span>
-          </div>
-        </div>
-        <PinChecker variant="inline" />
+        <button className="btn btn-primary" type="button" disabled={soldOut} onClick={addToBasket} tabIndex={barOn ? undefined : -1}>
+          <Icon name="cart" /> {soldOut ? "Sold out" : "Add"}
+        </button>
       </div>
-    </div>
+    </>
   );
 }

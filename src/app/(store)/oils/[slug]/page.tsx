@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaqList } from "@/components/FaqList";
 import { Crumbs } from "@/components/seo/Crumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Stars } from "@/components/Stars";
 import { OilCard } from "@/components/store/OilCard";
 import { getCatalog, getProduct, latestBatch } from "@/lib/catalog";
 import { fmtDate } from "@/lib/format";
 import { packImage } from "@/lib/images";
 import { getReviews } from "@/lib/reviews";
 import { faqLd, productLd } from "@/lib/seo";
-import { inr, PACK_SIZES, perLitrePaise } from "@/lib/sizes";
+import { PACK_SIZES } from "@/lib/sizes";
 import type { Product } from "@/lib/types";
 import { ProductMain } from "./ProductMain";
 import { ReviewForm } from "./ReviewForm";
@@ -61,14 +63,19 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
 
   return (
     <>
-      <Crumbs items={[{ name: "Home", href: "/" }, { name: "Shop", href: "/shop" }, { name: product.name }]} />
-      <ProductMain product={product} batch={batch ?? null} oils={oils} />
+      <ProductMain
+        product={product}
+        batch={batch ?? null}
+        oils={oils}
+        crumbs={<Crumbs items={[{ name: "Home", href: "/" }, { name: "Shop", href: "/shop" }, { name: product.name }]} />}
+      />
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap" style={{ display: "grid", gap: 48 }}>
-          <div className="prose">
+      {/* in the kitchen: what to cook with it beside what the bottle will be like */}
+      <section className="section pdp-kitchen" aria-label={`Using ${product.name.toLowerCase()}`}>
+        <div className="wrap pk-grid">
+          <div>
             <h2>Use it for</h2>
-            <ul className="uses" style={{ "--c": product.tint } as React.CSSProperties}>
+            <ul className="use-list" style={{ "--c": product.tint } as React.CSSProperties}>
               {product.uses.map((u) => (
                 <li key={u}>{u}</li>
               ))}
@@ -76,71 +83,95 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
             {product.note && <p className="muted">{product.note}</p>}
           </div>
           <div>
-            <h2 style={{ marginBottom: 16 }}>What to expect</h2>
-            <div className="expect">
+            <h2>What to expect</h2>
+            <dl className="expect-list">
               <div>
-                <b>Smell</b>It smells of {seedName.toLowerCase()}. That is how you know it wasn&apos;t refined.
+                <dt>Smell</dt>
+                <dd>It smells of {seedName.toLowerCase()}. That is how you know it wasn&apos;t refined.</dd>
               </div>
               <div>
-                <b>Sediment</b>A little settling at the bottom is normal and comes from the press.
+                <dt>Sediment</dt>
+                <dd>A little settling at the bottom is normal and comes from the press.</dd>
               </div>
               <div>
-                <b>Colour</b>Changes slightly from batch to batch, because nothing is bleached.
+                <dt>Colour</dt>
+                <dd>Changes slightly from batch to batch, because nothing is bleached.</dd>
               </div>
               <div>
-                <b>Damage</b>Leaking or broken on arrival? Send a photo on WhatsApp and we replace it.
+                <dt>Damage</dt>
+                <dd>Leaking or broken on arrival? Send a photo on WhatsApp and we replace it.</dd>
               </div>
-            </div>
+            </dl>
           </div>
-          <div className="prose">
-            <h2>How it&apos;s pressed</h2>
-            <p>
+        </div>
+      </section>
+
+      <section className="section on-wood pdp-press" aria-labelledby="press-title">
+        <div className="wrap pp-grid">
+          <div className="pp-copy">
+            <h2 id="press-title">How it&apos;s pressed</h2>
+            <p className="lede">
               {seedName} seeds are cleaned and pressed slowly at our unit in Bairamalguda, L.B. Nagar. The oil rests, goes through a cloth filter
               and is bottled. It is not bleached, deodorised or mixed with any other oil, so its colour and smell can change slightly from batch to
               batch.
-              {batch && ` The current batch, ${batch.code}, was pressed on ${fmtDate(batch.pressedOn)}.`}
             </p>
+            <Link className="link-arrow" href="/how-its-made">
+              The whole process
+            </Link>
           </div>
-          <div className="prose">
-            <h2>Pack sizes and prices</h2>
-            <div className="tablewrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Pack</th>
-                    <th className="num">Price</th>
-                    <th className="num">MRP</th>
-                    <th className="num">Per litre</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {product.variants.map((v) => (
-                    <tr key={v.size}>
-                      <td>{PACK_SIZES[v.size].label}</td>
-                      <td className="num">{inr(v.pricePaise)}</td>
-                      <td className="num">
-                        <s>{inr(v.mrpPaise)}</s>
-                      </td>
-                      <td className="num">{inr(perLitrePaise(v.pricePaise, v.size))}/L</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          {batch && (
+            <div className="pp-ledger">
+              <dl>
+                <div>
+                  <dt>Batch</dt>
+                  <dd>
+                    <code>{batch.code}</code>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Pressed on</dt>
+                  <dd>{fmtDate(batch.pressedOn)}</dd>
+                </div>
+                {batch.litres && (
+                  <div>
+                    <dt>Batch size</dt>
+                    <dd>{batch.litres} L</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Method</dt>
+                  <dd>{product.method}</dd>
+                </div>
+                <div>
+                  <dt>Pressed at</dt>
+                  <dd>Bairamalguda, L.B. Nagar</dd>
+                </div>
+                <div>
+                  <dt>Refined</dt>
+                  <dd>Never</dd>
+                </div>
+              </dl>
+              <Link className="link-arrow" href={`/trace#${batch.code}`}>
+                Trace this batch
+              </Link>
             </div>
-          </div>
+          )}
+        </div>
+      </section>
+
+      <section className="section" aria-label="Reviews and questions">
+        <div className="wrap rq-grid">
           <div className="reviews">
             <h2>Reviews</h2>
             {reviews.length ? (
               <ul className="review-list">
                 {reviews.map((r, i) => (
                   <li className="review" key={i}>
-                    <div>
-                      <span className="stars" aria-label={`${r.rating} out of 5 stars`}>
-                        {"★".repeat(r.rating)}
-                        {"☆".repeat(5 - r.rating)}
-                      </span>{" "}
+                    <div className="review-head">
+                      <Stars value={r.rating} />
+                      <span className="sr-only">{r.rating} out of 5 stars</span>
                       <b>{r.name}</b>
-                      {r.area && <small> · {r.area}</small>}
+                      {r.area && <small>{r.area}</small>}
                     </div>
                     <p>{r.body}</p>
                     <small>{fmtDate(r.createdAt)}</small>
@@ -148,21 +179,35 @@ export default async function ProductPage({ params }: PageProps<"/oils/[slug]">)
                 ))}
               </ul>
             ) : (
-              <p className="muted">No reviews for this oil yet. Bought it? Tell your neighbours how it cooks.</p>
+              <div className="review-empty">
+                <Stars value={0} size={22} />
+                <p>
+                  <b>No reviews for this oil yet.</b>
+                  <span>Bought it? Tell your neighbours how it cooks.</span>
+                </p>
+              </div>
             )}
             <ReviewForm slug={slug} />
           </div>
-          <div className="prose">
+          <div>
             <h2>Questions</h2>
             <FaqList faqs={faqs} />
           </div>
-          <div>
-            <h2 style={{ marginBottom: 24 }}>Rotate it with</h2>
-            <div className="oil-grid">
-              {rotate.map((p) => (
-                <OilCard key={p.slug} product={p} />
-              ))}
-            </div>
+        </div>
+      </section>
+
+      <section className="section pdp-rotate" aria-labelledby="rotate-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="rotate-title">Rotate it with</h2>
+            <Link className="link-arrow" href="/guide/rotate-the-seed">
+              Why rotate oils
+            </Link>
+          </div>
+          <div className="oil-grid rotate-row">
+            {rotate.map((p) => (
+              <OilCard key={p.slug} product={p} />
+            ))}
           </div>
         </div>
       </section>
