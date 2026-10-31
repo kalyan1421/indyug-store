@@ -23,6 +23,14 @@ const en = {
   home: "Home",
   shortAnswer: "Short answer:",
   shop: "Shop the oils",
+  minRead: (n: number) => `${n} min read`,
+  updated: "Updated",
+  inThisGuide: "Oils in this guide",
+  howMade: "See how we press it",
+  plan: "Your four-month plan",
+  planLede: "One oil a month, in this order. Then start again.",
+  reel: "Satish on rotating the seed",
+  more: "Keep reading",
 };
 
 const te: typeof en = {
@@ -43,6 +51,14 @@ const te: typeof en = {
   home: "హోమ్",
   shortAnswer: "క్లుప్తంగా:",
   shop: "నూనెలు చూడండి",
+  minRead: (n: number) => `${n} నిమిషాల చదువు`,
+  updated: "నవీకరించింది",
+  inThisGuide: "ఈ గైడ్‌లోని నూనెలు",
+  howMade: "మేం ఎలా ఆడిస్తామో చూడండి",
+  plan: "మీ నాలుగు నెలల ప్రణాళిక",
+  planLede: "నెలకు ఒక నూనె, ఈ క్రమంలో. తర్వాత మళ్లీ మొదటి నుండి.",
+  reel: "గింజను మార్చడం గురించి సతీష్",
+  more: "ఇంకా చదవండి",
 };
 
 export const guide = { en, te };

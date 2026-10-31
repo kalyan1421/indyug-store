@@ -4,11 +4,12 @@ import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { Icon } from "@/components/Icon";
 import { Stars } from "@/components/Stars";
+import { RotationPlan } from "@/components/RotationPlan";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DeliveryMap } from "@/components/store/DeliveryMap";
 import { getCatalog } from "@/lib/catalog";
 import { SITE } from "@/lib/brand";
-import { GOOGLE, HERO_STORY, ROTATION } from "@/lib/content";
+import { GOOGLE, HERO_STORY } from "@/lib/content";
 import { fmtDate, waLink } from "@/lib/format";
 import { alternates, localize, type Locale } from "@/lib/i18n";
 import { faqsFor } from "@/i18n/faq";
@@ -189,38 +190,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {t.rotate.guide}
             </Link>
           </div>
-          <ol className="rotate" data-reveal="stagger">
-            {ROTATION.filter((r) => by[r.slug]).map((r, i, all) => {
-              const p = by[r.slug];
-              return (
-                <li key={r.month} className="rot" style={{ "--c": p.tint } as React.CSSProperties}>
-                  <p className="rot-step" aria-hidden="true">
-                    <span className="rot-dot">{i + 1}</span>
-                    {i === all.length - 1 && <span className="rot-loop">{t.rotate.again}</span>}
-                  </p>
-                  <Link className="rot-card" href={h(`/oils/${p.slug}`)}>
-                    <span className="rot-num" aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="rot-bottle">
-                      <Image src={`/hero/oils/${p.slug.replace(/-oil$/, "")}.webp`} alt="" fill sizes="120px" />
-                    </span>
-                    <span className="rot-copy">
-                      <small>{t.rotate.month(i + 1)}</small>
-                      <b>{p.name}</b>
-                      <span lang="te" className="te">
-                        {p.nameTe}
-                      </span>
-                      <span className="rot-use">{p.uses[0]}</span>
-                      <span className="rot-go">
-                        {t.rotate.shop({ name: p.name, te: p.nameTe })} <Icon name="arrow" />
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
+          <RotationPlan products={products} lang={lang} />
         </div>
       </section>
 

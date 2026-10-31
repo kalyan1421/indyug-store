@@ -4,7 +4,7 @@
 // its seeds and flowers floating at two depths around the bottle (public/hero/oils/<key>-ing.webp),
 // and its name set large behind the bottle. It moves on by itself every few seconds: the active
 // thumbnail's progress bar is a CSS animation whose end is the cue for the next oil, so pausing is just
-// pausing that animation (hover, focus, off screen, a hidden tab, or the pause button).
+// pausing that animation (hover, focus, off screen, a hidden tab). Choosing a thumbnail stops it for good.
 // Reduced motion: no auto-play, no drift; the thumbnails still work.
 
 import Image from "next/image";
@@ -40,7 +40,7 @@ export function OilHero({ oils, intro, actions }: { oils: HeroOil[]; intro: Reac
   const [cur, setCur] = useState(0);
   const [seen, setSeen] = useState(() => new Set([0, 1, oils.length - 1])); // the first oil and both neighbours
   const [held, setHeld] = useState(false); // hover, focus, off screen or hidden tab
-  const [stopped, setStopped] = useState(false); // the shopper chose an oil or pressed pause
+  const [stopped, setStopped] = useState(false); // the shopper chose an oil
   // auto-play only where motion is welcome (and not during server render)
   const auto = useSyncExternalStore(onCalmChange, () => !matchMedia(calm).matches, () => false);
 
@@ -245,11 +245,6 @@ export function OilHero({ oils, intro, actions }: { oils: HeroOil[]; intro: Reac
                 </button>
               ))}
             </div>
-            {auto && (
-              <button type="button" className="st-pause" onClick={() => setStopped((v) => !v)} aria-label={stopped ? t.play : t.pause}>
-                {stopped ? "▶" : "❚❚"}
-              </button>
-            )}
           </div>
         </div>
       </div>

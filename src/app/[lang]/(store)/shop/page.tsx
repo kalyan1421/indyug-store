@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { OilCard } from "@/components/store/OilCard";
 import { shop as dict } from "@/i18n/shop";
 import { getCatalog } from "@/lib/catalog";
 import { alternates, localize, type Locale } from "@/lib/i18n";
 import { abs } from "@/lib/seo";
-import { PACK_SIZES } from "@/lib/sizes";
+import { RangeCard } from "../HomeRange";
 import { ShopGrid } from "./ShopGrid";
+
+// The banner's bottles; each has a cut-out in public/hero/oils.
+const SHELF = ["coconut-oil", "groundnut-oil", "sesame-oil", "safflower-oil", "mustard-oil"];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/shop">): Promise<Metadata> {
   const lang = (await params).lang as Locale;
@@ -18,14 +21,30 @@ export default async function ShopPage({ params }: PageProps<"/[lang]/shop">) {
   const lang = (await params).lang as Locale;
   const t = dict[lang];
   const { products } = await getCatalog(lang);
-  const cards = Object.fromEntries(products.map((p) => [p.slug, <OilCard key={p.slug} product={p} lang={lang} />]));
-  const sizes = products.flatMap((p) => p.variants.map((v) => v.size));
+  const cards = Object.fromEntries(products.map((p) => [p.slug, <RangeCard key={p.slug} product={p} />]));
+  const tint = Object.fromEntries(products.map((p) => [p.slug, p.tint]));
   return (
     <>
       <div className="wrap page-head">
-        <p className="eyebrow">{t.eyebrow}</p>
-        <h1>{t.title(products.length)}</h1>
-        <p className="lede">{t.lede(PACK_SIZES[sizes.includes("50ml") ? "50ml" : "200ml"].label)}</p>
+        <section className="shop-banner" aria-labelledby="shop-banner-title">
+          <div className="shop-banner-copy">
+            <p className="eyebrow">{t.bannerKicker}</p>
+            <h1 id="shop-banner-title">{t.bannerTitle}</h1>
+            <p className="lede">{t.bannerText}</p>
+            <ul className="shop-facts">
+              {t.bannerFacts.map((fact) => <li key={fact}>{fact}</li>)}
+            </ul>
+            <a className="link-arrow" href={localize("/guide", lang)}>{t.guide}</a>
+          </div>
+          {/* five bottles on a shelf, the middle one forward */}
+          <div className="shop-shelf" aria-hidden="true">
+            {SHELF.map((slug, i) => (
+              <span key={slug} className="shop-bottle" style={{ "--i": i, "--c": tint[slug] } as React.CSSProperties}>
+                <Image src={`/hero/oils/${slug.replace(/-oil$/, "")}.webp`} alt="" width={297} height={1000} sizes="120px" priority={i === 2} />
+              </span>
+            ))}
+          </div>
+        </section>
       </div>
       <ShopGrid products={products} cards={cards} />
       <JsonLd

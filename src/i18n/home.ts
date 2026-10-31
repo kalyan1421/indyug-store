@@ -27,8 +27,6 @@ const en = {
     from: (price: string) => `from ${price}/L`,
     view: "View oil",
     choose: "Choose an oil",
-    play: "Play the oils",
-    pause: "Pause the oils",
   },
   range: {
     eyebrow: "The range",
@@ -184,8 +182,6 @@ const te: typeof en = {
     from: (price: string) => `లీటరు ${price} నుండి`,
     view: "నూనె చూడండి",
     choose: "నూనెను ఎంచుకోండి",
-    play: "నూనెలను ప్లే చేయండి",
-    pause: "నూనెలను ఆపండి",
   },
   range: {
     eyebrow: "మా నూనెలు",
