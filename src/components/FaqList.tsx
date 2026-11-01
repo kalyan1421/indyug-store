@@ -1,6 +1,8 @@
 import type { Faq } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
 
-export function FaqList({ faqs, openFirst = false }: { faqs: Faq[]; openFirst?: boolean }) {
+/** Callers pass FAQs already in the page language (faqsFor(lang) in i18n/faq); `lang` is accepted for symmetry. */
+export function FaqList({ faqs, openFirst = false }: { faqs: Faq[]; openFirst?: boolean; lang?: Locale }) {
   return (
     <>
       {faqs.map((f, i) => (

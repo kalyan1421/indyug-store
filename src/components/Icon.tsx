@@ -19,6 +19,8 @@ const PATHS = {
   close: <path {...stroke} d="M6 6l12 12M18 6 6 18" />,
   chevron: <path {...stroke} d="m6 9 6 6 6-6" />,
   arrow: <path {...stroke} d="M5 12h14m-5-5 5 5-5 5" />,
+  plus: <path {...stroke} d="M12 5v14M5 12h14" />,
+  minus: <path {...stroke} d="M5 12h14" />,
   play: <path fill="currentColor" d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.4-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7Z" />,
   wa: (
     <path

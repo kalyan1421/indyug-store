@@ -5,13 +5,18 @@ import { Icon } from "@/components/Icon";
 import { SITE } from "@/lib/brand";
 import { AREA_PAGES, MAPS_URL, SITE_EXTRA } from "@/lib/content";
 import { fmtDate, waLink } from "@/lib/format";
+import { common } from "@/i18n/common";
+import { LangSwitch } from "./LangSwitch";
+import { localize, type Locale } from "@/lib/i18n";
 import type { Batch, Product } from "@/lib/types";
 
 // The footer reads top to bottom like the back of a bottle: the oils' colours as a band, an order strip
 // with the latest pressing date, the brand and link columns, all ten bottles standing on a shelf
 // (public/footer/bottles.webp), then a dark base with delivery areas and the legal line (store.css, "footer").
 
-export function Footer({ products, latest }: { products: Product[]; latest?: Batch }) {
+export function Footer({ products, latest, lang = "en" }: { products: Product[]; latest?: Batch; lang?: Locale }) {
+  const t = common[lang];
+  const h = (href: string) => localize(href, lang);
   return (
     <>
       <footer className="site-footer">
@@ -25,104 +30,102 @@ export function Footer({ products, latest }: { products: Product[]; latest?: Bat
           <div>
             {latest && (
               <p className="foot-pressed">
-                <span className="dot" aria-hidden="true" /> Last pressed <b>{fmtDate(latest.pressedOn)}</b> · Batch {latest.code}
+                <span className="dot" aria-hidden="true" /> {t.lastPressed} <b>{fmtDate(latest.pressedOn, lang)}</b> · {t.batch} {latest.code}
               </p>
             )}
-            <h2 className="foot-order-title">Fresh oil, from our press to your door.</h2>
+            <h2 className="foot-order-title">{t.footTitle}</h2>
           </div>
           <div className="foot-ctas">
-            <a className="btn btn-primary" href={waLink(SITE.whatsapp, "Hi INDYUG, I'd like to order")} rel="noopener">
-              <Icon name="wa" /> Order on WhatsApp
+            <a className="btn btn-primary" href={waLink(SITE.whatsapp, t.orderMsg)} rel="noopener">
+              <Icon name="wa" /> {t.orderWa}
             </a>
             <a className="btn btn-ghost" href={`tel:${SITE.phoneE164}`}>
-              Call {SITE.phone}
+              {t.call(SITE.phone)}
             </a>
           </div>
         </div>
 
         <div className="wrap foot-main">
           <div className="foot-brand">
-            <Link href="/" aria-label="INDYUG home" className="foot-logo">
+            <Link href={h("/")} aria-label={t.logoHome} className="foot-logo">
               <Image src="/brand/indyug-logo.png" alt="INDYUG · 100% Desi 100% Pure · Cold Pressed Oils" width={989} height={624} sizes="220px" />
             </Link>
-            <p>Wood and cold pressed oils from our own press in L.B. Nagar, Hyderabad. Batch-dated, delivered by our own team.</p>
+            <p>{t.footAbout}</p>
             <ul className="foot-social">
               <li>
-                <a href={SITE.instagram} rel="noopener" aria-label="INDYUG on Instagram">
+                <a href={SITE.instagram} rel="noopener" aria-label={t.on("Instagram")}>
                   <Icon name="instagram" />
                 </a>
               </li>
               <li>
-                <a href={SITE.facebook} rel="noopener" aria-label="INDYUG on Facebook">
+                <a href={SITE.facebook} rel="noopener" aria-label={t.on("Facebook")}>
                   <Icon name="facebook" />
                 </a>
               </li>
               <li>
-                <a href={waLink(SITE.whatsapp, "Hi INDYUG")} rel="noopener" aria-label="INDYUG on WhatsApp">
+                <a href={waLink(SITE.whatsapp, "Hi INDYUG")} rel="noopener" aria-label={t.on("WhatsApp")}>
                   <Icon name="wa" />
                 </a>
               </li>
             </ul>
           </div>
 
-          <nav className="foot-col" aria-label="Shop and learn">
-            <h2>Shop &amp; learn</h2>
+          <nav className="foot-col" aria-label={t.shopLearn}>
+            <h2>{t.shopLearn}</h2>
             <ul>
               <li>
-                <Link href="/shop">Shop all {products.length} oils</Link>
+                <Link href={h("/shop")}>{t.shopAllOils(products.length)}</Link>
               </li>
               <li>
-                <Link href="/guide">Oil guide</Link>
+                <Link href={h("/guide")}>{t.oilGuide}</Link>
               </li>
               <li>
-                <Link href="/how-its-made">How it&apos;s made</Link>
+                <Link href={h("/how-its-made")}>{t.howMade}</Link>
               </li>
               <li>
-                <Link href="/our-story">Our story</Link>
+                <Link href={h("/our-story")}>{t.ourStory}</Link>
               </li>
               <li>
-                <Link href="/trace">Trace your bottle</Link>
+                <Link href={h("/trace")}>{t.traceBottle}</Link>
               </li>
               <li>
-                <Link href="/te" lang="te" hrefLang="te">
-                  తెలుగు
-                </Link>
+                <LangSwitch />
               </li>
             </ul>
           </nav>
 
-          <nav className="foot-col" aria-label="Help and business">
-            <h2>Help &amp; business</h2>
+          <nav className="foot-col" aria-label={t.helpBusiness}>
+            <h2>{t.helpBusiness}</h2>
             <ul>
               <li>
-                <Link href="/bulk-orders">Bulk &amp; white label</Link>
+                <Link href={h("/bulk-orders")}>{t.bulkWhite}</Link>
               </li>
               <li>
-                <Link href="/grow-with-indyug">Become a reseller</Link>
+                <Link href={h("/grow-with-indyug")}>{t.reseller}</Link>
               </li>
               <li>
-                <Link href="/contact">Contact</Link>
+                <Link href={h("/contact")}>{t.contact}</Link>
               </li>
               <li>
-                <Link href="/faq">FAQ</Link>
+                <Link href={h("/faq")}>{t.faq}</Link>
               </li>
               <li>
-                <Link href="/policies">Delivery &amp; returns</Link>
+                <Link href={h("/policies")}>{t.deliveryReturns}</Link>
               </li>
               <li>
-                <Link href="/account">Your account</Link>
+                <Link href={h("/account")}>{t.account}</Link>
               </li>
             </ul>
           </nav>
 
           <div className="foot-col">
-            <h2>Visit the press</h2>
+            <h2>{t.visitPress}</h2>
             <ul>
-              <li>{SITE.address}</li>
+              <li>{lang === "en" ? SITE.address : t.address}</li>
               <li>
-                {SITE_EXTRA.hours.split(" · ").map((h) => (
-                  <span key={h} className="foot-line">
-                    {h}
+                {(lang === "en" ? SITE_EXTRA.hours.split(" · ") : t.hours).map((line) => (
+                  <span key={line} className="foot-line">
+                    {line}
                   </span>
                 ))}
               </li>
@@ -131,7 +134,7 @@ export function Footer({ products, latest }: { products: Product[]; latest?: Bat
               </li>
               <li>
                 <a className="link-arrow" href={MAPS_URL} rel="noopener">
-                  Get directions
+                  {t.directions}
                 </a>
               </li>
             </ul>
@@ -145,11 +148,11 @@ export function Footer({ products, latest }: { products: Product[]; latest?: Bat
         <div className="foot-base">
           <div className="wrap">
             <p className="foot-areas">
-              <span>We deliver to</span>{" "}
+              <span>{t.deliverTo}</span>{" "}
               {AREA_PAGES.map((a, i) => (
                 <span key={a.slug}>
                   {i > 0 && " · "}
-                  <Link href={`/${a.slug}`}>{a.area}</Link>
+                  <Link href={h(`/${a.slug}`)}>{a.area}</Link>
                 </span>
               ))}
             </p>
@@ -157,13 +160,19 @@ export function Footer({ products, latest }: { products: Product[]; latest?: Bat
               <span>
                 © 2026 {SITE.legal} · FSSAI Lic. {SITE.fssai}
               </span>
-              <span>Incubated, guided and supported by the ABI unit, ICAR-Indian Institute of Oilseeds Research, Hyderabad</span>
+              <span>{t.incubated}</span>
               <CookieSettingsLink />
+              <span>
+                {t.madeBy}{" "}
+                <a href="https://akvega.com" target="_blank" rel="noopener">
+                  Akvega
+                </a>
+              </span>
             </div>
           </div>
         </div>
       </footer>
-      <a className="wa-float" href={waLink(SITE.whatsapp, "Hi INDYUG, I'd like to order")} aria-label="Order on WhatsApp" rel="noopener">
+      <a className="wa-float" href={waLink(SITE.whatsapp, t.orderMsg)} aria-label={t.orderWa} rel="noopener">
         <Icon name="wa" />
       </a>
     </>

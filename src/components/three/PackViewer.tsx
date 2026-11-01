@@ -1,9 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLang } from "@/components/LangProvider";
 import type { PackSize } from "@/lib/types";
 
 export type OilMeta = { slug: string; colour: string; te: string; key: string };
+// Telugu is a draft awaiting native review.
+const TEXT = {
+  en: { canvas: (label: string) => `3D view of the ${label}; drag to turn`, drag: "Drag to turn", loading: "Loading 3D…", failed: "3D not available", view: "View in 3D" },
+  te: { canvas: (label: string) => `${label} 3D వ్యూ; తిప్పడానికి లాగండి`, drag: "తిప్పడానికి లాగండి", loading: "3D లోడ్ అవుతోంది…", failed: "3D అందుబాటులో లేదు", view: "3Dలో చూడండి" },
+};
+
 type Controller = { setSize: (s: PackSize) => Promise<void>; slosh: (n?: number) => void; dispose: () => void };
 
 /** Studio photo first; the three.js viewer downloads only when the shopper asks for it. */
@@ -28,6 +35,7 @@ export function PackViewer({
   const pack = useRef<Controller | null>(null);
   const [state, setState] = useState<"photo" | "loading" | "3d" | "failed">("photo");
   const [can3d, setCan3d] = useState(false);
+  const t = TEXT[useLang()];
 
   useEffect(() => {
     import("./capability").then((m) => setCan3d(m.canRun3D()));
@@ -62,12 +70,12 @@ export function PackViewer({
 
   return (
     <div className={`viewer${state === "3d" ? " is-3d" : ""}`}>
-      <canvas ref={canvas} aria-label={`3D view of the ${label}; drag to turn`} hidden={state === "photo" || state === "failed"} style={{ opacity: state === "3d" ? 1 : 0, transition: "opacity .5s" }} />
+      <canvas ref={canvas} aria-label={t.canvas(label)} hidden={state === "photo" || state === "failed"} style={{ opacity: state === "3d" ? 1 : 0, transition: "opacity .5s" }} />
       {state !== "3d" && children}
-      {state === "3d" && <span className="hint">Drag to turn</span>}
+      {state === "3d" && <span className="hint">{t.drag}</span>}
       {can3d && state !== "3d" && (
         <button className="view3d" type="button" onClick={start} disabled={state === "loading" || state === "failed"}>
-          {state === "loading" ? "Loading 3D…" : state === "failed" ? "3D not available" : "View in 3D"}
+          {state === "loading" ? t.loading : state === "failed" ? t.failed : t.view}
         </button>
       )}
     </div>

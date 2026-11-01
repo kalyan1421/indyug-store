@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
+import type { Locale } from "@/lib/i18n";
 
-export function PageHead({ eyebrow, title, lede }: { eyebrow: string; title: ReactNode; lede?: ReactNode }) {
+// Text arrives already in the page language; `lang` is accepted so every page can pass it the same way.
+
+export function PageHead({ eyebrow, title, lede }: { eyebrow: string; title: ReactNode; lede?: ReactNode; lang?: Locale }) {
   return (
     <div className="wrap page-head" data-reveal="stagger">
       <p className="eyebrow">{eyebrow}</p>
@@ -10,7 +13,7 @@ export function PageHead({ eyebrow, title, lede }: { eyebrow: string; title: Rea
   );
 }
 
-export function PageBody({ children, style }: { children: ReactNode; style?: React.CSSProperties }) {
+export function PageBody({ children, style }: { children: ReactNode; style?: React.CSSProperties; lang?: Locale }) {
   return (
     <div className="wrap" style={{ paddingBottom: 72, ...style }}>
       {children}

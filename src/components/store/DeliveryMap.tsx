@@ -5,6 +5,8 @@ import { Icon } from "@/components/Icon";
 import { SITE } from "@/lib/brand";
 import { inr } from "@/lib/sizes";
 import { useCart } from "./CartProvider";
+import { useLang } from "@/components/LangProvider";
+import { common } from "@/i18n/common";
 
 // Approximate centre of each served pincode. A zone added in the admin without an entry here
 // still works at checkout; it just has no pin on the map until it is added.
@@ -74,6 +76,7 @@ function hull(pts: [number, number][]): [number, number][] {
 /** Delivery band: the copy, a pincode checker, and a real map with a pin for every area we serve. */
 export function DeliveryMap({ children }: { children: ReactNode }) {
   const { catalog } = useCart();
+  const t = common[useLang()];
   const [sel, setSel] = useState<string | null>(null);
   // A pincode that was checked but isn't served (or isn't a pincode), shown instead of a zone.
   const [miss, setMiss] = useState<string | null>(null);
@@ -109,7 +112,7 @@ export function DeliveryMap({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <figure ref={stage} className={`dmap-stage${seen ? " is-in" : ""}`} aria-label="Map of the areas we deliver to">
+      <figure ref={stage} className={`dmap-stage${seen ? " is-in" : ""}`} aria-label={t.mapLabel}>
         <div className="dmap-canvas">
           {tiles.map((t) => (
             // eslint-disable-next-line @next/next/no-img-element -- map tiles are already optimised by the tile server
@@ -159,7 +162,7 @@ export function DeliveryMap({ children }: { children: ReactNode }) {
               <span>
                 {active.zone.pincode} · {active.zone.days}
               </span>
-              <span>{active.zone.feePaise ? `${inr(active.zone.feePaise)} delivery, free over ${free}` : "Free delivery"}</span>
+              <span>{active.zone.feePaise ? t.feeLine(inr(active.zone.feePaise), free) : t.freeDelivery}</span>
             </div>
           )}
         </div>
@@ -181,11 +184,11 @@ export function DeliveryMap({ children }: { children: ReactNode }) {
               check(String(new FormData(e.currentTarget).get("pin") ?? "").trim());
             }}
           >
-            <label htmlFor={inputId}>Check your pincode</label>
+            <label htmlFor={inputId}>{t.checkPin}</label>
             <div className="dmap-field">
-              <input id={inputId} name="pin" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="postal-code" placeholder="e.g. 500074" required />
+              <input id={inputId} name="pin" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="postal-code" placeholder={t.pinExample} required />
               <button className="btn btn-gold" type="submit">
-                Check
+                {t.check}
               </button>
             </div>
           </form>
@@ -198,7 +201,7 @@ export function DeliveryMap({ children }: { children: ReactNode }) {
                     ✓
                   </span>
                   <span>
-                    We deliver to <b>{zone.area}</b>
+                    {t.weDeliverTo} <b>{zone.area}</b>
                     <small>{zone.pincode}</small>
                   </span>
                 </p>
@@ -209,11 +212,11 @@ export function DeliveryMap({ children }: { children: ReactNode }) {
                   </li>
                   <li>
                     <Icon name="cash" />
-                    {zone.feePaise ? `${inr(zone.feePaise)} delivery · free over ${free}` : "Free delivery"}
+                    {zone.feePaise ? t.feeShort(inr(zone.feePaise), free) : t.freeDelivery}
                   </li>
                   <li>
                     <Icon name="shield" />
-                    {zone.codOk ? "Cash on delivery or UPI" : "UPI or card"}
+                    {zone.codOk ? t.codOrUpi : t.upiOrCard}
                   </li>
                 </ul>
               </div>
@@ -226,32 +229,32 @@ export function DeliveryMap({ children }: { children: ReactNode }) {
                         !
                       </span>
                       <span>
-                        <b>Not in our area yet</b>
-                        <small>{miss} · tell us, we add new areas often</small>
+                        <b>{t.notYet}</b>
+                        <small>{t.tellUs(miss)}</small>
                       </span>
                     </p>
-                    <a className="dmap-wa" href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hi, do you deliver to ${miss}?`)}`} target="_blank" rel="noreferrer">
+                    <a className="dmap-wa" href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t.askPinWa(miss))}`} target="_blank" rel="noreferrer">
                       <Icon name="wa" />
-                      Ask us on WhatsApp
+                      {t.askUsWa}
                     </a>
                   </>
                 ) : (
-                  <p className="dmap-result-head">Enter a 6-digit pincode.</p>
+                  <p className="dmap-result-head">{t.pinBad}</p>
                 )}
               </div>
             ) : (
-              <p className="dmap-hint">Or tap a pin on the map.</p>
+              <p className="dmap-hint">{t.tapPin}</p>
             )}
           </div>
 
           <ul className="dmap-legend">
             <li>
               <i className="lg-press" aria-hidden="true" />
-              Our press, Bairamalguda
+              {t.ourPress}
             </li>
             <li>
               <i className="lg-pin" aria-hidden="true" />
-              {catalog.zones.length} areas we deliver to
+              {t.areasCount(catalog.zones.length)}
             </li>
           </ul>
         </div>
