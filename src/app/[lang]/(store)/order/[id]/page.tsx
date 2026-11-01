@@ -11,6 +11,7 @@ import { LANG_TAG, localize, type Locale } from "@/lib/i18n";
 import { getOrderView } from "@/lib/orders.server";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
+import { OrderLoading } from "./OrderLoading";
 import { PendingRefresh } from "./PendingRefresh";
 import { PurchaseTracker } from "./PurchaseTracker";
 
@@ -24,19 +25,9 @@ const placedFmt = (lang: Locale) =>
 
 export default function OrderPage({ params }: PageProps<"/[lang]/order/[id]">) {
   return (
-    <Suspense fallback={<OrderLoading params={params} />}>
+    <Suspense fallback={<OrderLoading />}>
       <OrderDetails params={params} />
     </Suspense>
-  );
-}
-
-async function OrderLoading({ params }: { params: PageProps<"/[lang]/order/[id]">["params"] }) {
-  const t = order[(await params).lang as Locale];
-  return (
-    <div className="wrap page-head">
-      <p className="eyebrow">{t.loadingEyebrow}</p>
-      <h1>{t.loading}</h1>
-    </div>
   );
 }
 
