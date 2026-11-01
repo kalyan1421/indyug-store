@@ -6,6 +6,7 @@ import { CartDrawer } from "@/components/store/CartDrawer";
 import { CartProvider } from "@/components/store/CartProvider";
 import { FloatingBasket } from "@/components/store/FloatingBasket";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Analytics } from "@/components/Analytics";
 import { Motion } from "@/components/Motion";
 import { getCatalog } from "@/lib/catalog";
@@ -35,7 +36,10 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <main id="main">{children}</main>
       <Footer products={products} latest={latest} />
       <CartDrawer />
-      <FloatingBasket />
+      {/* reads the pathname, which is only known at request time */}
+      <Suspense fallback={null}>
+        <FloatingBasket />
+      </Suspense>
       <Analytics />
       <Motion />
       <Splash />
