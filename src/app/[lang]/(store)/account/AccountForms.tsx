@@ -1,11 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { startTransition, useActionState, useState, useTransition } from "react";
-import { PhoneOtp } from "@/components/auth/PhoneOtp";
 import { useLang } from "@/components/LangProvider";
 import { account } from "@/i18n/account";
-import { claimOrdersAction, deleteAddressAction, saveAddressAction, saveNameAction, setDefaultAddressAction, type ActionState } from "./actions";
+import { deleteAddressAction, saveAddressAction, saveNameAction, setDefaultAddressAction, type ActionState } from "./actions";
 
 export type Address = {
   id: string;
@@ -42,28 +40,6 @@ export function NameForm({ name }: { name: string }) {
         </p>
       )}
     </form>
-  );
-}
-
-export function AddPhone() {
-  const router = useRouter();
-  const t = account[useLang()];
-  const [claimed, setClaimed] = useState<number | null>(null);
-  if (claimed !== null)
-    return (
-      <p className="notice ok">
-        {t.mobileVerified}
-        {claimed ? t.claimed(claimed) : ""}
-      </p>
-    );
-  return (
-    <PhoneOtp
-      mode="add"
-      onVerified={async () => {
-        setClaimed(await claimOrdersAction());
-        router.refresh();
-      }}
-    />
   );
 }
 

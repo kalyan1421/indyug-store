@@ -55,11 +55,11 @@ Open http://localhost:3000 and http://localhost:3000/design-system (token and co
 
 ### Auth setup (hosted Supabase)
 1. Authentication → Providers → Google: OAuth client from Google Cloud (redirect `https://<project>.supabase.co/auth/v1/callback`).
-2. Authentication → URL configuration: site URL `https://<domain>`, redirect `https://<domain>/auth/callback`.
-3. Authentication → Providers → Phone: SMS provider (Twilio Verify, MSG91 via Send SMS hook, …). Indian SMS needs DLT
-   registration of the sender ID and the template "{{ .Code }} is your INDYUG sign-in code…". Until then, launch with
-   Google only; guest checkout needs no OTP.
-4. Local: `supabase start` accepts 9876543210 with code 123456 (see `supabase/config.toml`).
+2. Authentication → URL configuration: site URL `https://<domain>`, redirect `https://<domain>/auth/callback**`.
+3. Authentication → Providers → Email: on, as a magic link (no password). Authentication → SMTP: Resend
+   (`smtp.resend.com`, port 465, user `resend`, password = the Resend API key) so links don't hit Supabase's
+   built-in rate limit. Phone sign-in is off: sign-in is Google or an email link; checkout asks for the mobile.
+4. Local: sign in with any email; the link lands in Mailpit at http://127.0.0.1:54324 (no real email is sent).
 
 ## Admin (M5)
 `/admin`, for the team only. Roles: **owner** (everything), **staff** (orders, stock, batches, reviews, leads, reports),
@@ -70,8 +70,9 @@ Batches, Reviews, Offers (coupons, bundles, banners), Delivery areas, Leads, Rep
   cancel/return and frees coupon uses; staff can't edit order totals or prices).
 - Catalogue edits refresh the shop immediately (`updateTag("catalog")`).
 - CSV export is formula-safe (`src/lib/csv.ts`).
-- First owner: sign in once on the shop, then in the Supabase SQL editor:
-  `update profiles set role = 'owner' where phone = '+91XXXXXXXXXX';` After that, add people from Team & settings.
+- First owner: sign in once on the shop (Google or email link), then in the Supabase SQL editor:
+  `update profiles set role = 'owner' where id = (select id from auth.users where email = 'owner@example.com');`
+  After that, add people from Team & settings (they sign in once first, by email or Google).
 
 ### Local development with Supabase
 ```bash
@@ -79,7 +80,8 @@ supabase start          # needs Docker; prints local keys
 supabase db reset       # migrations + seed
 npm run db:test         # 98 SQL checks (RLS, orders, accounts, admin)
 ```
-`.env.local` points the app at the local stack. Phone sign-in: 9876543210, code 123456.
+`.env.local` points the app at the local stack. Sign in with any email and open the link from Mailpit
+(http://127.0.0.1:54324). The local owner account is `owner@indyug.test`.
 
 ## Launch prep (M6)
 - **Sentry** (`src/instrumentation*.ts`, `src/lib/sentry-options.ts`): on only with a DSN; errors only; phones, emails,

@@ -10,7 +10,7 @@ import { langOf, type Locale, localize } from "@/lib/i18n";
 import { inr } from "@/lib/sizes";
 import { authClient, currentUser } from "@/lib/supabase/auth";
 import { signOutAction } from "./actions";
-import { AddPhone, AddressBook, NameForm, type Address } from "./AccountForms";
+import { AddressBook, NameForm, type Address } from "./AccountForms";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
@@ -92,15 +92,14 @@ async function AccountView({ lang }: { lang: Locale }) {
             <b>{t.mobile}</b>
             {phone ? (
               <p>
-                {phone.replace(/^\+91/, "")} · {t.verified}
+                {phone.replace(/^\+91/, "")}
+                <br />
+                <small className="muted">{t.mobileFromCheckout}</small>
               </p>
             ) : (
-              <>
-                <p className="muted" style={{ fontSize: 14 }}>
-                  {t.addMobileNote}
-                </p>
-                <AddPhone />
-              </>
+              <p className="muted" style={{ fontSize: 14 }}>
+                {t.noMobile}
+              </p>
             )}
           </div>
           {user.email && (

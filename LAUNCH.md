@@ -14,7 +14,7 @@ Owner of each step: **S** = Satish (business documents, payments), **A** = Akveg
 | 6 | Sentry project (Next.js) | A | Free plan is enough |
 | 7 | GA4 property (India, INR, Asia/Kolkata) | A | Turn off Google signals and ads personalisation |
 | 8 | Google Cloud OAuth client for "Continue with Google" | A | Redirect: `https://<project>.supabase.co/auth/v1/callback` |
-| 9 | SMS for phone sign-in: MSG91 or Twilio + **DLT registration** (sender ID and template) | S + A | Can launch without it: Google sign-in + guest checkout |
+| 9 | Resend account + domain for sign-in and order emails (SPF/DKIM DNS records); set as Supabase custom SMTP | A | Until the domain is verified, emails go from `onboarding@resend.dev` (delivers only to the Resend account owner) |
 
 ## 2. Data to confirm (before step 4 of section 3)
 - Real prices and MRP for every pack; which packs are on sale; starting stock (or leave untracked)
@@ -28,7 +28,7 @@ Owner of each step: **S** = Satish (business documents, payments), **A** = Akveg
 
 ## 3. Set up production (A)
 1. Supabase: `supabase link --project-ref <ref>` then `supabase db push` (all migrations). Load real catalogue (admin, or an updated `seed.sql`).
-2. Supabase → Authentication: site URL `https://<domain>`; redirect `https://<domain>/auth/callback`; enable Google (client from step 8); Phone only when SMS is ready.
+2. Supabase → Authentication: site URL `https://<domain>`; redirect `https://<domain>/auth/callback**` (the `**` lets `?next=` through); enable Google (client from step 8) and Email (magic link). Phone sign-in stays off: sign-in is Google or email link only.
 3. Supabase → Storage: bucket `product-images` exists (created by migration); upload real photos from the admin.
 4. Vercel environment variables (Production):
 
@@ -47,7 +47,7 @@ Owner of each step: **S** = Satish (business documents, payments), **A** = Akveg
 5. Domain: add it in Vercel, point DNS (A/CNAME as Vercel shows), wait for HTTPS.
 6. Razorpay → Settings → Webhooks: `https://<domain>/api/razorpay/webhook`, events `payment.authorized`, `payment.captured`, `payment.failed`, `order.paid`; copy the secret into `RAZORPAY_WEBHOOK_SECRET`. Payment capture: automatic.
 7. First owner: Satish signs in once on the site, then in Supabase SQL editor:
-   `update profiles set role = 'owner' where phone = '+91XXXXXXXXXX';` Then add staff and delivery people from **Admin → Team & settings**.
+   `update profiles set role = 'owner' where id = (select id from auth.users where email = 'satish@…');` Then add staff and delivery people from **Admin → Team & settings**.
 
 ## 4. Test on the live domain before announcing (A + S)
 - [ ] Place a cash-on-delivery order; see it in Admin → Today; walk it to Delivered

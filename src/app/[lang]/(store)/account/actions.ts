@@ -17,15 +17,6 @@ const textFor = (form?: FormData | null) => {
 // The account page renders per request; refresh it in both languages.
 const refreshAccount = () => revalidatePath("/[lang]/account", "page");
 
-/** After a phone sign-in or phone verification: attach guest orders placed with that number. */
-export async function claimOrdersAction(): Promise<number> {
-  const db = await authClient();
-  if (!db) return 0;
-  const { data } = await db.rpc("claim_guest_orders");
-  if (data) refreshAccount();
-  return (data as number) ?? 0;
-}
-
 /** Store forms send `lang` so the shopper lands on the home page in their language; the admin sends none. */
 export async function signOutAction(form?: FormData) {
   const db = await authClient();

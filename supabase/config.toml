@@ -149,7 +149,8 @@ enabled = true
 # in emails.
 site_url = "http://127.0.0.1:3000"
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-additional_redirect_urls = ["http://localhost:3000/auth/callback", "http://127.0.0.1:3000/auth/callback", "http://localhost:3100/auth/callback"]
+# The ** lets /auth/callback?next=… through (the page to return to after sign-in).
+additional_redirect_urls = ["http://localhost:3000/auth/callback**", "http://127.0.0.1:3000/auth/callback**", "http://localhost:3100/auth/callback**"]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
 # JWT issuer URL. If not set, defaults to the local API URL (http://127.0.0.1:<port>/auth/v1).
@@ -235,7 +236,7 @@ otp_expiry = 3600
 
 [auth.sms]
 # Allow/disallow new user signups via SMS to your project.
-enable_signup = true
+enable_signup = false
 # If enabled, users need to confirm their phone number before signing in.
 enable_confirmations = false
 # Template for sending OTP to users
@@ -269,7 +270,7 @@ max_frequency = "5s"
 # Local only: a provider must be on for phone sign-in, even with test_otp. The test number never sends an SMS.
 # The hosted project uses the real provider set in the Supabase dashboard.
 [auth.sms.twilio]
-enabled = true
+enabled = false
 account_sid = "local-test-only"
 message_service_sid = "local-test-only"
 # DO NOT commit your Twilio auth token to git. Use environment variable substitution instead:
