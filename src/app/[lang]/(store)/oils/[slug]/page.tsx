@@ -9,7 +9,7 @@ import { product as dict } from "@/i18n/product";
 import { benefitsFor } from "@/lib/benefits";
 import { getCatalog, getProduct, latestBatch } from "@/lib/catalog";
 import { fmtDate } from "@/lib/format";
-import { alternates, localize, type Locale } from "@/lib/i18n";
+import { alternates, langOf, localize } from "@/lib/i18n";
 import { packImage } from "@/lib/images";
 import { getReviews } from "@/lib/reviews";
 import { faqLd, productLd } from "@/lib/seo";
@@ -18,14 +18,16 @@ import { RangeCard } from "../../HomeRange";
 import { ProductMain } from "./ProductMain";
 import { ReviewForm } from "./ReviewForm";
 
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
+
 export async function generateStaticParams() {
   const { products } = await getCatalog();
   return products.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/oils/[slug]">): Promise<Metadata> {
-  const { slug, lang: l } = await params;
-  const lang = l as Locale;
+  const { slug } = await params;
+  const lang = await langOf(params);
   const p = await getProduct(slug, lang);
   if (!p) return {};
   const t = dict[lang];
@@ -40,8 +42,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/oils/[slug
 }
 
 export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[slug]">) {
-  const { slug, lang: l } = await params;
-  const lang = l as Locale;
+  const { slug } = await params;
+  const lang = await langOf(params);
   const t = dict[lang];
   const href = (path: string) => localize(path, lang);
   const { products } = await getCatalog(lang);

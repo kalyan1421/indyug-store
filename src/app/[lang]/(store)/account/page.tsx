@@ -6,19 +6,21 @@ import { PageHead } from "@/components/PageHead";
 import { Badge } from "@/components/ui/Badge";
 import { account } from "@/i18n/account";
 import { fmtDate } from "@/lib/format";
-import { localize, type Locale } from "@/lib/i18n";
+import { langOf, type Locale, localize } from "@/lib/i18n";
 import { inr } from "@/lib/sizes";
 import { authClient, currentUser } from "@/lib/supabase/auth";
 import { signOutAction } from "./actions";
 import { AddPhone, AddressBook, NameForm, type Address } from "./AccountForms";
 
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/account">): Promise<Metadata> {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   return { title: account[lang].metaTitle, robots: { index: false, follow: false } };
 }
 
 export default async function AccountPage({ params }: PageProps<"/[lang]/account">) {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = account[lang];
   return (
     <>

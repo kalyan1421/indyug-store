@@ -10,9 +10,11 @@ import { pages } from "@/i18n/pages";
 import { SITE } from "@/lib/brand";
 import { getCatalog } from "@/lib/catalog";
 import { AREA_PAGES, MAPS_URL } from "@/lib/content";
-import { alternates, localize, type Locale } from "@/lib/i18n";
+import { alternates, langOf, localize } from "@/lib/i18n";
 import { localBusinessLd } from "@/lib/seo";
 import { inr } from "@/lib/sizes";
+
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
 // Local SEO pages: /cold-pressed-oil-lb-nagar, /cold-pressed-oil-dilsukhnagar, ... (and /te/... in Telugu)
 
@@ -21,8 +23,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/[area]">): Promise<Metadata> {
-  const { area, lang: l } = await params;
-  const lang = l as Locale;
+  const { area } = await params;
+  const lang = await langOf(params);
   const t = areas[lang];
   const a = areasFor(lang).find((x) => x.slug === area);
   if (!a) return {};
@@ -34,8 +36,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[area]">):
 }
 
 export default async function AreaPage({ params }: PageProps<"/[lang]/[area]">) {
-  const { area, lang: l } = await params;
-  const lang = l as Locale;
+  const { area } = await params;
+  const lang = await langOf(params);
   const t = areas[lang];
   const all = areasFor(lang);
   const a = all.find((x) => x.slug === area);

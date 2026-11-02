@@ -3,16 +3,18 @@ import Link from "next/link";
 import { PageBody, PageHead } from "@/components/PageHead";
 import { articlesFor, guide } from "@/i18n/guide";
 import { getCatalog } from "@/lib/catalog";
-import { alternates, localize, type Locale } from "@/lib/i18n";
+import { alternates, langOf, localize } from "@/lib/i18n";
+
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/guide">): Promise<Metadata> {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = guide[lang];
   return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/guide", lang) };
 }
 
 export default async function Guide({ params }: PageProps<"/[lang]/guide">) {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = guide[lang];
   const { products } = await getCatalog(lang);
   return (

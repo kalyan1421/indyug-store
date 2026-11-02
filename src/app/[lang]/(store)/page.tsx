@@ -11,7 +11,7 @@ import { getCatalog } from "@/lib/catalog";
 import { SITE } from "@/lib/brand";
 import { GOOGLE, HERO_STORY } from "@/lib/content";
 import { fmtDate, waLink } from "@/lib/format";
-import { alternates, localize, type Locale } from "@/lib/i18n";
+import { alternates, langOf, localize } from "@/lib/i18n";
 import { faqsFor } from "@/i18n/faq";
 import { home } from "@/i18n/home";
 import { faqLd, localBusinessLd } from "@/lib/seo";
@@ -21,8 +21,10 @@ import { HomeRange } from "./HomeRange";
 import { OilHero, type HeroOil } from "./OilHero";
 import { QuickPack } from "./QuickPack";
 
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
+
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = home[lang].meta;
   return {
     title: { absolute: t.title },
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
 }
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = home[lang];
   const h = (href: string) => localize(href, lang);
   const faqs = faqsFor(lang).slice(0, 5);

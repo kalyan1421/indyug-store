@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageBody, PageHead } from "@/components/PageHead";
 import { pages } from "@/i18n/pages";
-import { alternates, type Locale } from "@/lib/i18n";
+import { alternates, langOf } from "@/lib/i18n";
+
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/our-story">): Promise<Metadata> {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = pages[lang].story;
   return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/our-story", lang) };
 }
 
 export default async function OurStory({ params }: PageProps<"/[lang]/our-story">) {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = pages[lang].story;
   return (
     <>

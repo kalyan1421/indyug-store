@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { PageBody, PageHead } from "@/components/PageHead";
 import { pages } from "@/i18n/pages";
-import { alternates, type Locale } from "@/lib/i18n";
+import { alternates, langOf } from "@/lib/i18n";
+
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/grow-with-indyug">): Promise<Metadata> {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = pages[lang].grow;
   return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/grow-with-indyug", lang) };
 }
 
 export default async function Grow({ params }: PageProps<"/[lang]/grow-with-indyug">) {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = pages[lang].grow;
   const f = t.fields;
   return (

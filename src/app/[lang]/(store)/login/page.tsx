@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHead } from "@/components/PageHead";
 import { login } from "@/i18n/account";
-import type { Locale } from "@/lib/i18n";
+import { langOf } from "@/lib/i18n";
 import { LoginPanel } from "./LoginPanel";
 
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/login">): Promise<Metadata> {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   return { title: login[lang].metaTitle, robots: { index: false, follow: false } };
 }
 
 export default async function LoginPage({ params }: PageProps<"/[lang]/login">) {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = login[lang];
   return (
     <>

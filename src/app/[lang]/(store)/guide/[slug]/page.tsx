@@ -10,8 +10,10 @@ import { articlesFor, guide } from "@/i18n/guide";
 import { getCatalog } from "@/lib/catalog";
 import { ARTICLES, ROTATION } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
-import { alternates, localize, type Locale } from "@/lib/i18n";
+import { alternates, langOf, localize } from "@/lib/i18n";
 import { articleLd } from "@/lib/seo";
+
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
 // An article reads as: a header with the short answer up front, the body beside a sticky aside (the oils it
 // talks about, and the way to buy them), anything extra the article has (the rotation plan and Satish's reel),
@@ -28,8 +30,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/guide/[slug]">): Promise<Metadata> {
-  const { slug, lang: l } = await params;
-  const lang = l as Locale;
+  const { slug } = await params;
+  const lang = await langOf(params);
   const a = articlesFor(lang).find((x) => x.slug === slug);
   if (!a) return {};
   return {
@@ -41,8 +43,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guide/[slu
 }
 
 export default async function Article({ params }: PageProps<"/[lang]/guide/[slug]">) {
-  const { slug, lang: l } = await params;
-  const lang = l as Locale;
+  const { slug } = await params;
+  const lang = await langOf(params);
   const t = guide[lang];
   const all = articlesFor(lang);
   const a = all.find((x) => x.slug === slug);

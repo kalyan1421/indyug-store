@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/Badge";
 import { checkout, order } from "@/i18n/checkout";
 import { SITE } from "@/lib/brand";
 import { waLink } from "@/lib/format";
-import { LANG_TAG, localize, type Locale } from "@/lib/i18n";
+import { LANG_TAG, langOf, type Locale, localize } from "@/lib/i18n";
 import { getOrderView } from "@/lib/orders.server";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
@@ -15,8 +15,10 @@ import { OrderLoading } from "./OrderLoading";
 import { PendingRefresh } from "./PendingRefresh";
 import { PurchaseTracker } from "./PurchaseTracker";
 
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/order/[id]">): Promise<Metadata> {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   return { title: order[lang].metaTitle, robots: { index: false, follow: false } };
 }
 
@@ -32,8 +34,8 @@ export default function OrderPage({ params }: PageProps<"/[lang]/order/[id]">) {
 }
 
 async function OrderDetails({ params }: { params: PageProps<"/[lang]/order/[id]">["params"] }) {
-  const { id, lang: l } = await params;
-  const lang = l as Locale;
+  const { id } = await params;
+  const lang = await langOf(params);
   const t = order[lang];
   const o = await getOrderView(id);
   if (!o) notFound();

@@ -6,12 +6,14 @@ import { LoopVideo } from "@/components/LoopVideo";
 import { how } from "@/i18n/how";
 import { getCatalog } from "@/lib/catalog";
 import { fmtDate } from "@/lib/format";
-import { alternates, localize, type Locale } from "@/lib/i18n";
+import { alternates, langOf, localize } from "@/lib/i18n";
 import { PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
 
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/how-its-made">): Promise<Metadata> {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = how[lang];
   return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/how-its-made", lang) };
 }
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/how-its-ma
 // claim: the seeds, a temperature scale, what is and isn't done to the oil, and the latest dated batch.
 
 export default async function HowItsMade({ params }: PageProps<"/[lang]/how-its-made">) {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = how[lang];
   const { products, batches } = await getCatalog(lang);
   const latest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0];
