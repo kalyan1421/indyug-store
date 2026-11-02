@@ -116,6 +116,17 @@ for b in data.BATCHES:
     )
     catalog["batches"].append({"code": b["code"], "slug": b["slug"], "pressedOn": b["pressed_on"], "litres": b["litres"]})
 
+sql += [
+    "",
+    "-- Shop categories for the seeded oils (the categories migration runs before this seed, so it found no products).",
+    "insert into public.product_categories (product_id, category_id)",
+    "select p.id, c.id from public.products p join public.categories c",
+    "  on (c.slug = 'cooking' and p.use in ('cooking', 'both'))",
+    "  or (c.slug = 'hair-skin' and p.use in ('care', 'both'))",
+    "  or (c.slug = 'specialty' and p.use = 'specialty')",
+    "on conflict do nothing;",
+]
+
 with open(os.path.join(ROOT, "supabase", "seed.sql"), "w") as f:
     f.write("\n".join(sql) + "\n")
 os.makedirs(os.path.join(ROOT, "src", "data"), exist_ok=True)

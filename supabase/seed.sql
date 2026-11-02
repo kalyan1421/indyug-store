@@ -89,3 +89,11 @@ insert into public.batches (code, product_id, pressed_on, litres) select 'FL-191
 insert into public.batches (code, product_id, pressed_on, litres) select 'KA-1810-A', id, '2026-10-18', 5 from public.products where slug = 'kalonji-oil';
 insert into public.batches (code, product_id, pressed_on, litres) select 'BA-1810-A', id, '2026-10-18', 5 from public.products where slug = 'badam-oil';
 insert into public.batches (code, product_id, pressed_on, litres) select 'CA-1710-A', id, '2026-10-17', 15 from public.products where slug = 'castor-oil';
+
+-- Shop categories for the seeded oils (the categories migration runs before this seed, so it found no products).
+insert into public.product_categories (product_id, category_id)
+select p.id, c.id from public.products p join public.categories c
+  on (c.slug = 'cooking' and p.use in ('cooking', 'both'))
+  or (c.slug = 'hair-skin' and p.use in ('care', 'both'))
+  or (c.slug = 'specialty' and p.use = 'specialty')
+on conflict do nothing;
