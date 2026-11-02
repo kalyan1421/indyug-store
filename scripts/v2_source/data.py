@@ -160,7 +160,7 @@ AREA_PAGES = [
 
 FAQS = [
     ("What is the difference between wood pressed and cold pressed?",
-     "Both press the seed without heat or chemicals. Wood pressed (ganuga or ghani) uses a slow wooden press; cold pressed uses a steel expeller kept below about 45 °C. We tell you which method each oil uses on its page."),
+     "Both press the seed without heat or chemicals. Wood pressed (ganuga or ghani) uses a slow wooden press; cold pressed uses a steel expeller kept below about 50 °C. We tell you which method each oil uses on its page."),
     ("Why does cold pressed oil cost more than refined oil?",
      "A wooden press gets less oil from each kilo of seed, it runs slowly, and nothing is added to stretch the oil. You also tend to use less, because the flavour is stronger."),
     ("How long does the oil keep?",
