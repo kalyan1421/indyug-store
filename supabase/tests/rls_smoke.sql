@@ -71,7 +71,7 @@ insert into public.reviews (product_id, name, rating, body) select id, 'RLS Test
 select pg_temp.expect('anon cannot see own pending review', (select count(*) = 0 from public.reviews where name = 'RLS Tester'));
 select pg_temp.expect_error('anon cannot post an approved review',
   $$insert into public.reviews (product_id, name, rating, body, status) select id, 'x', 5, 'y', 'approved' from public.products limit 1$$);
-update public.variants set price_paise = 100 where true; -- RLS filters every row, so this updates nothing
+select pg_temp.expect_error('anon cannot update prices', $$update public.variants set price_paise = 100 where true$$); -- no update grant since 20261102_hardening
 select pg_temp.reset_user();
 select pg_temp.expect('anon price update touched nothing', (select min(price_paise) > 100 from public.variants));
 
