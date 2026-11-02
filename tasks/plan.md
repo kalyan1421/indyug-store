@@ -35,11 +35,11 @@ Ten changes from Kalyan on 2026-11-02: delivery across all of Hyderabad with fre
 - [x] `npm run lint`, `npm test`, `npm run build` pass; no Instant errors in dev; EN at `/shop` and TE at `/te/shop` both render
 
 ### Phase 2: Checkout and messages
-- [ ] Task 4: All-Hyderabad delivery areas
-- [ ] Task 5: Free delivery from 5 L or ₹999
-- [ ] Task 6: Replace OTP with an email magic link; phone required at checkout
-- [ ] Task 7: Email field at checkout and Resend order confirmation
-- [ ] Task 8: Welcome email on first sign-in
+- [x] Task 4: All-Hyderabad delivery areas
+- [x] Task 5: Free delivery from 5 L or ₹999
+- [x] Task 6: Replace OTP with an email magic link; phone required at checkout
+- [x] Task 7: Email field at checkout and Resend order confirmation
+- [x] Task 8: Welcome email on first sign-in
 
 ### Checkpoint B: Checkout
 - [ ] COD and test-Razorpay orders placed end to end; fees right below and above 5 L; emails arrive (Resend test mode)

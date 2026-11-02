@@ -44,8 +44,8 @@ Standard verification for every task: `npm run lint && npm test && npm run build
 ## Task 4: All-Hyderabad delivery areas
 **Description:** Seed delivery areas for every GHMC pincode plus the outskirts (decided), with area names and fee, and update the delivery map and area copy that says "L.B. Nagar only".
 **Acceptance criteria:**
-- [ ] Every agreed pincode is accepted at checkout and in the pincode checker
-- [ ] Admin → Delivery areas lists them, and they can still be paused one by one
+- [x] Every agreed pincode is accepted at checkout and in the pincode checker
+- [x] Admin → Delivery areas lists them, and they can still be paused one by one
 **Verification:** standard checks; a pincode test in `pricing.test.ts`; a check of 3 far pincodes in the browser
 **Dependencies:** None (per-area fees, higher for far areas; next-day for outskirts)
 **Files likely touched:** new migration `supabase/migrations/2026110x_hyderabad_zones.sql`, `supabase/seed.sql`, `src/components/store/DeliveryMap.tsx`, area copy in `src/i18n`
@@ -54,9 +54,9 @@ Standard verification for every task: `npm run lint && npm test && npm run build
 ## Task 5: Free delivery from 5 L or ₹999
 **Description:** Delivery is free when the order is at least `settings.free_delivery_min_ml` (5000 ml) **or** at least `free_delivery_over_paise` (₹999) after discounts (decided). Cart, checkout and server all use `pricing.ts`. The admin can edit the threshold in litres.
 **Acceptance criteria:**
-- [ ] A 4.5 L order under ₹999 pays the fee; 5 L (one tin, or five 1 L bottles) is free; a ₹999+ order under 5 L is free — in the cart, at checkout and on the stored order
-- [ ] The cart shows the nearer goal ("Add 1 L or ₹120 more for free delivery"); site copy says "Free delivery from 5 L or ₹999" (EN and TE)
-- [ ] The admin can change both thresholds under Team & settings
+- [x] A 4.5 L order under ₹999 pays the fee; 5 L (one tin, or five 1 L bottles) is free; a ₹999+ order under 5 L is free — in the cart, at checkout and on the stored order
+- [x] The cart shows the nearer goal ("Add 1 L or ₹120 more for free delivery"); site copy says "Free delivery from 5 L or ₹999" (EN and TE)
+- [x] The admin can change both thresholds under Team & settings
 **Verification:** new unit tests in `src/lib/pricing.test.ts`; COD order with 4.5 L and with 5 L
 **Dependencies:** None (Task 4 sets the fees themselves)
 **Files likely touched:** `src/lib/pricing.ts`, `src/lib/pricing.test.ts`, `src/lib/sizes.ts`, `src/lib/types.ts`, `src/lib/catalog.ts`, migration (settings column), `src/app/admin/team/page.tsx`, `src/app/admin/actions.ts`, `src/components/store/CartDrawer.tsx`, `src/i18n/*`
@@ -65,9 +65,9 @@ Standard verification for every task: `npm run lint && npm test && npm run build
 ## Task 6: Replace OTP with an email magic link; phone required at checkout
 **Description:** Sign-in becomes Google or an email magic link (decided) for customers and the team. Phone OTP is removed. Checkout keeps the mobile number required and validated. Supabase sends magic links through Resend as custom SMTP.
 **Acceptance criteria:**
-- [ ] The login page shows "Continue with Google" and an email field that sends a sign-in link; no phone or code fields; `PhoneOtp` deleted
-- [ ] Checkout cannot be submitted without a valid 10-digit mobile number (client and server), with a clear message in EN and TE
-- [ ] The owner signs in to `/admin` by Google and by email link before OTP is switched off (existing profile keeps the `owner` role)
+- [x] The login page shows "Continue with Google" and an email field that sends a sign-in link; no phone or code fields; `PhoneOtp` deleted
+- [x] Checkout cannot be submitted without a valid 10-digit mobile number (client and server), with a clear message in EN and TE
+- [x] The owner signs in to `/admin` by Google and by email link before OTP is switched off (existing profile keeps the `owner` role)
 **Verification:** standard checks; `orders.test.ts` covers a missing or invalid phone; local magic link arrives in Inbucket (`supabase start` mail UI) and signs in
 **Dependencies:** Task 7's Resend setup for live SMTP (locally Inbucket is enough)
 **Files likely touched:** `src/app/[lang]/(store)/login/LoginPanel.tsx`, `src/components/auth/PhoneOtp.tsx`, `src/app/auth/callback/route.ts`, `src/lib/orders.ts`, `src/app/[lang]/(store)/checkout/CheckoutForm.tsx`, `supabase/config.toml`, `src/i18n/account.ts`
@@ -76,9 +76,9 @@ Standard verification for every task: `npm run lint && npm test && npm run build
 ## Task 7: Email field at checkout and Resend order confirmation
 **Description:** Add an optional email field at checkout. Send an order confirmation through Resend (COD on create, online on capture), and a new-order alert to the owner if wanted.
 **Acceptance criteria:**
-- [ ] An order with an email sends one confirmation with order number, items, total, delivery slot and a link to the order page; no email field means no send
-- [ ] Online orders send only after payment is captured, and never twice (idempotent on order id)
-- [ ] A Resend failure never fails the order; it is logged to Sentry
+- [x] An order with an email sends one confirmation with order number, items, total, delivery slot and a link to the order page; no email field means no send
+- [x] Online orders send only after payment is captured, and never twice (idempotent on order id)
+- [x] A Resend failure never fails the order; it is logged to Sentry
 **Verification:** unit test for the email builder; a local order with Resend's test address shows the message in the Resend dashboard
 **Dependencies:** Sending from `onboarding@resend.dev` until launch; `RESEND_API_KEY` and `EMAIL_FROM` in `.env.local` and Vercel
 **Files likely touched:** `package.json` (resend), `src/lib/email.ts` (new), `src/lib/emails/order-confirmation.tsx` (new), `src/lib/orders.server.ts`, `src/app/api/razorpay/webhook/route.ts`, `src/app/[lang]/(store)/checkout/CheckoutForm.tsx`, `.env.example`
@@ -87,15 +87,18 @@ Standard verification for every task: `npm run lint && npm test && npm run build
 ## Task 8: Welcome email on first sign-in
 **Description:** Send one welcome email the first time an account with an email signs in.
 **Acceptance criteria:**
-- [ ] First sign-in sends the welcome email; later sign-ins do not (`profiles.welcomed_at` set)
-- [ ] An account without an email is skipped without an error
+- [x] First sign-in sends the welcome email; later sign-ins do not (`profiles.welcomed_at` set)
+- [x] An account without an email is skipped without an error
 **Verification:** sign in twice locally; one email in Resend
 **Dependencies:** Task 7 (email helper)
 **Files likely touched:** `src/app/auth/callback/route.ts`, migration (`profiles.welcomed_at`), `src/lib/emails/welcome.tsx` (new)
 **Estimated scope:** Small
 
 ## Checkpoint B
-- [ ] COD and test-Razorpay orders end to end; fee correct under and over 5 L; both emails received; review with Kalyan
+- [x] COD order end to end (IY-1172, Shamshabad, ₹100 fee, email built and skipped without a key)
+- [ ] Test-Razorpay order end to end (needs the webhook secret locally and a test payment)
+- [ ] Emails actually delivered (needs RESEND_API_KEY)
+- [ ] Review with Kalyan
 
 ## Phase 3: Catalogue, admin, content
 

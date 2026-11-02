@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
+import { sendWelcomeEmail } from "@/lib/email.server";
 import { safeNext } from "@/lib/format";
 import { authClient } from "@/lib/supabase/auth";
 
@@ -8,9 +9,12 @@ export async function GET(request: NextRequest) {
   const next = safeNext(request.nextUrl.searchParams.get("next"));
   const db = await authClient();
   if (code && db) {
-    const { error } = await db.auth.exchangeCodeForSession(code);
+    const { data, error } = await db.auth.exchangeCodeForSession(code);
     if (!error) {
       await db.rpc("claim_guest_orders"); // guest orders placed with this (confirmed) email, or an older verified mobile
+      const user = data.user;
+      const lang = next === "/te" || next.startsWith("/te/") || request.cookies.get("lang")?.value === "te" ? "te" : "en";
+      if (user) after(() => sendWelcomeEmail(user.id, user.email, lang)); // first sign-in only
       return NextResponse.redirect(new URL(next, request.url));
     }
   }
