@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/shop">): P
 export default async function ShopPage({ params }: PageProps<"/[lang]/shop">) {
   const lang = await langOf(params);
   const t = dict[lang];
-  const { products } = await getCatalog(lang);
+  const { products, categories } = await getCatalog(lang);
   const cards = Object.fromEntries(products.map((p) => [p.slug, <RangeCard key={p.slug} product={p} />]));
   const tint = Object.fromEntries(products.map((p) => [p.slug, p.tint]));
   return (
@@ -48,7 +48,7 @@ export default async function ShopPage({ params }: PageProps<"/[lang]/shop">) {
           </div>
         </section>
       </div>
-      <ShopGrid products={products} cards={cards} />
+      <ShopGrid products={products} categories={categories} cards={cards} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

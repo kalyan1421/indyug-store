@@ -14,6 +14,19 @@ const rupeesToPaise = (v: string) => {
   return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : NaN;
 };
 const intOrNull = (v: string) => (v === "" ? null : Number.isInteger(Number(v)) && Number(v) >= 0 ? Number(v) : NaN);
+/** "Cold Pressed Ghee!" → "cold-pressed-ghee" (URL part for products and categories). */
+const slugify = (v: string) =>
+  v
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/[\s-]+/g, "-")
+    .slice(0, 50)
+    .replace(/-$/, "");
+const SIZES = ["50ml", "200ml", "500ml", "1l", "5l", "15l"];
+const USES = ["cooking", "both", "specialty", "care"];
+const HEX = /^#[0-9a-f]{6}$/i;
 
 /** Catalogue data changed: store pages refresh on the next visit. */
 function catalogChanged(...paths: string[]) {
@@ -113,13 +126,111 @@ export async function saveProduct(_p: FormState, f: FormData): Promise<FormState
     blurb: str(f, "blurb", 400),
     note: str(f, "note", 300) || null,
     uses,
+    use: str(f, "use", 20),
+    tint: str(f, "tint", 7),
     active: f.get("active") === "on",
   };
   if (!patch.name || !patch.method) return fail("Name and method are needed.");
-  const { error } = await db.from("products").update(patch).eq("slug", str(f, "slug", 60));
+  if (!USES.includes(patch.use)) return fail("Choose how the oil is used.");
+  if (!HEX.test(patch.tint)) return fail("Pick a label colour.");
+  const { data: product, error } = await db.from("products").update(patch).eq("slug", str(f, "slug", 60)).select("id").single();
   if (error) return fail(dbMessage(error));
+  const cats = await setProductCategories(db, product.id, f);
+  if (cats) return fail(cats);
   catalogChanged("/admin/products");
   return ok("Saved. Shop updated.");
+}
+
+type Db = Awaited<ReturnType<typeof requireTeam>>["db"];
+
+/** Replace a product's categories with the ticked boxes (name="cat", value = category id). */
+async function setProductCategories(db: Db, productId: number, f: FormData): Promise<string | null> {
+  const ids = f.getAll("cat").map(Number).filter((n) => Number.isInteger(n) && n > 0);
+  const del = await db.from("product_categories").delete().eq("product_id", productId);
+  if (del.error) return dbMessage(del.error);
+  if (!ids.length) return null;
+  const ins = await db.from("product_categories").insert(ids.map((category_id) => ({ product_id: productId, category_id })));
+  return ins.error ? dbMessage(ins.error) : null;
+}
+
+/** A new oil with its first pack. It shows on the shop straight away unless "show on shop" is unticked. */
+export async function addProduct(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const name = str(f, "name", 60);
+  const slug = slugify(str(f, "slug", 60) || name);
+  const use = str(f, "use", 20);
+  const tint = str(f, "tint", 7);
+  const size = str(f, "size", 10);
+  const price = rupeesToPaise(str(f, "price", 12));
+  const mrp = rupeesToPaise(str(f, "mrp", 12) || str(f, "price", 12));
+  if (!name || !slug) return fail("Give the product an English name.");
+  if (!str(f, "method", 60)) return fail("Say how it is pressed, e.g. Cold pressed.");
+  if (!USES.includes(use)) return fail("Choose how the oil is used.");
+  if (!HEX.test(tint)) return fail("Pick a label colour.");
+  if (!SIZES.includes(size)) return fail("Choose the first pack size.");
+  if (!price || Number.isNaN(price) || Number.isNaN(mrp)) return fail("Enter the price (and MRP) in rupees.");
+  if (mrp < price) return fail("MRP can't be lower than the price.");
+
+  const { data: last } = await db.from("products").select("sort").order("sort", { ascending: false }).limit(1).maybeSingle();
+  const { data: product, error } = await db
+    .from("products")
+    .insert({
+      slug,
+      name,
+      name_te: str(f, "name_te", 60) || null,
+      method: str(f, "method", 60),
+      use,
+      tint,
+      blurb: str(f, "blurb", 400),
+      uses: [],
+      sort: (last?.sort ?? 0) + 1,
+      active: f.get("active") === "on",
+    })
+    .select("id")
+    .single();
+  if (error) return fail(/duplicate key/.test(error.message) ? `A product at /oils/${slug} already exists. Change the name.` : dbMessage(error));
+  const v = await db.from("variants").insert({ product_id: product.id, size, price_paise: price, mrp_paise: mrp });
+  if (v.error) return fail(dbMessage(v.error));
+  const cats = await setProductCategories(db, product.id, f);
+  if (cats) return fail(cats);
+  catalogChanged("/admin/products");
+  return ok(`Added. It's at /oils/${slug}. Add a photo and more pack sizes below.`);
+}
+
+/** Another pack size for an existing oil. */
+export async function addVariant(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const slug = str(f, "slug", 60);
+  const size = str(f, "size", 10);
+  const price = rupeesToPaise(str(f, "price", 12));
+  const mrp = rupeesToPaise(str(f, "mrp", 12) || str(f, "price", 12));
+  if (!SIZES.includes(size)) return fail("Choose a pack size.");
+  if (!price || Number.isNaN(price) || Number.isNaN(mrp)) return fail("Enter the price (and MRP) in rupees.");
+  if (mrp < price) return fail("MRP can't be lower than the price.");
+  const { data: product } = await db.from("products").select("id").eq("slug", slug).single();
+  if (!product) return fail("Product not found.");
+  const { error } = await db.from("variants").insert({ product_id: product.id, size, price_paise: price, mrp_paise: mrp });
+  if (error) return fail(/duplicate key/.test(error.message) ? "That pack size already exists for this oil." : dbMessage(error));
+  catalogChanged("/admin/products");
+  return ok("Pack added. Shop updated.");
+}
+
+// ---------------------------------------------------------------- categories
+
+export async function saveCategory(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const id = Number(str(f, "id", 20)) || null;
+  const name = str(f, "name", 40);
+  const sort = Number(str(f, "sort", 4) || "0");
+  if (!name) return fail("Give the category a name.");
+  if (!Number.isInteger(sort)) return fail("Order must be a whole number.");
+  const row = { name, name_te: str(f, "name_te", 40) || null, sort, active: id ? f.get("active") === "on" : true };
+  const slug = slugify(name);
+  if (!id && !slug) return fail("Use an English name (it becomes the filter's web address).");
+  const { error } = id ? await db.from("categories").update(row).eq("id", id) : await db.from("categories").insert({ ...row, slug });
+  if (error) return fail(/duplicate key/.test(error.message) ? "A category with that name already exists." : dbMessage(error));
+  catalogChanged("/admin/categories", "/admin/products");
+  return ok(id ? "Saved. Shop updated." : "Added. Tick it on products in Products & stock.");
 }
 
 // ---------------------------------------------------------------- batches

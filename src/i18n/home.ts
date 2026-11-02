@@ -33,7 +33,7 @@ const en = {
     count: (n: number) => `${n} oils.`,
     colour: "One colour each.",
     showFor: "Show oils for",
-    filters: { all: "All oils", cooking: "Cooking", care: "Hair & skin", specialty: "Specialty" },
+    filters: { all: "All oils" }, // the rest are categories from the admin
     shopAll: "Shop all",
     save: (pct: number) => `Save ${pct}%`,
     packSize: (name: string) => `${name} pack size`,
@@ -188,7 +188,7 @@ const te: typeof en = {
     count: (n: number) => `${n} నూనెలు.`,
     colour: "ఒక్కోదానికి ఒక్కో రంగు.",
     showFor: "వీటికి నూనెలు చూపించు",
-    filters: { all: "అన్ని నూనెలు", cooking: "వంటకు", care: "జుట్టు & చర్మం", specialty: "ప్రత్యేకం" },
+    filters: { all: "అన్ని నూనెలు" },
     shopAll: "అన్నీ చూడండి",
     save: (pct: number) => `${pct}% ఆదా`,
     packSize: (name: string) => `${name} ప్యాక్ సైజు`,

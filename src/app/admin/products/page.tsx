@@ -2,14 +2,77 @@ import Image from "next/image";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { requireTeam } from "@/lib/admin";
 import { PACK_SIZES } from "@/lib/sizes";
-import type { PackSize } from "@/lib/types";
-import { saveProduct, saveVariant, uploadVariantPhoto } from "../actions";
+import type { OilUse, PackSize } from "@/lib/types";
+import { addProduct, addVariant, saveProduct, saveVariant, uploadVariantPhoto } from "../actions";
 
 export const metadata = { title: "Products & stock" };
 export const instant = false; // reads the session per request (see admin/layout.tsx)
 
 type V = { id: number; size: PackSize; price_paise: number; mrp_paise: number; stock: number | null; image_path: string | null; image_is_concept: boolean; active: boolean };
-type P = { slug: string; name: string; name_te: string | null; method: string; blurb: string; uses: string[]; note: string | null; tint: string; active: boolean; variants: V[] };
+type P = {
+  slug: string;
+  name: string;
+  name_te: string | null;
+  method: string;
+  use: OilUse;
+  blurb: string;
+  uses: string[];
+  note: string | null;
+  tint: string;
+  active: boolean;
+  variants: V[];
+  product_categories: { category_id: number }[];
+};
+type Cat = { id: number; name: string; active: boolean };
+
+// How an oil is used: drives facts such as "Can I fry with it?". Categories (below) are the shop filters.
+const USE_LABEL: Record<OilUse, string> = { cooking: "Cooking", both: "Cooking and hair/skin", specialty: "Specialty", care: "Hair and skin only (not for cooking)" };
+
+function UseSelect({ value }: { value?: OilUse }) {
+  return (
+    <label>
+      How it&apos;s used
+      <select name="use" defaultValue={value ?? "cooking"}>
+        {(Object.keys(USE_LABEL) as OilUse[]).map((u) => (
+          <option key={u} value={u}>
+            {USE_LABEL[u]}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function CategoryChecks({ cats, checked }: { cats: Cat[]; checked: number[] }) {
+  if (!cats.length) return null;
+  return (
+    <fieldset className="adm-row" style={{ gap: 12, flexWrap: "wrap", border: 0, padding: 0, margin: 0 }}>
+      <legend style={{ fontWeight: 600 }}>Categories</legend>
+      {cats.map((c) => (
+        <label key={c.id} style={{ display: "flex", gap: 6, alignItems: "center" }}>
+          <input type="checkbox" name="cat" value={c.id} defaultChecked={checked.includes(c.id)} /> {c.name}
+          {!c.active && <span className="adm-muted">(hidden)</span>}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+function PackFields({ sizes }: { sizes: PackSize[] }) {
+  return (
+    <>
+      <select name="size" required aria-label="Pack size" defaultValue={sizes.includes("1l") ? "1l" : sizes[0]}>
+        {sizes.map((s) => (
+          <option key={s} value={s}>
+            {PACK_SIZES[s].label}
+          </option>
+        ))}
+      </select>
+      <input name="price" type="number" min="1" step="1" placeholder="price ₹" aria-label="Price in rupees" required />
+      <input name="mrp" type="number" min="1" step="1" placeholder="MRP ₹ (optional)" aria-label="MRP in rupees" />
+    </>
+  );
+}
 
 const ORDER: PackSize[] = ["50ml", "200ml", "500ml", "1l", "5l", "15l"];
 const rupees = (paise: number) => String(paise / 100);
@@ -17,11 +80,17 @@ const rupees = (paise: number) => String(paise / 100);
 export default async function Products() {
   const { db, role } = await requireTeam();
   const owner = role === "owner";
-  const { data } = await db
-    .from("products")
-    .select("slug, name, name_te, method, blurb, uses, note, tint, active, variants(id, size, price_paise, mrp_paise, stock, image_path, image_is_concept, active)")
-    .order("sort");
+  const [{ data }, { data: catRows }] = await Promise.all([
+    db
+      .from("products")
+      .select(
+        "slug, name, name_te, method, use, blurb, uses, note, tint, active, variants(id, size, price_paise, mrp_paise, stock, image_path, image_is_concept, active), product_categories(category_id)",
+      )
+      .order("sort"),
+    db.from("categories").select("id, name, active").order("sort").order("name"),
+  ]);
   const products = (data ?? []) as P[];
+  const cats = (catRows ?? []) as Cat[];
 
   return (
     <>
@@ -34,6 +103,47 @@ export default async function Products() {
           </p>
         </div>
       </div>
+      {owner && (
+        <details className="adm-card">
+          <summary style={{ cursor: "pointer", fontWeight: 600 }}>+ Add a product</summary>
+          <ActionForm action={addProduct} submit="Add product" resetOnSuccess className="adm-form">
+            <div className="adm-grid">
+              <label>
+                Name (English)
+                <input name="name" required maxLength={60} placeholder="e.g. Cold Pressed Ghee" />
+              </label>
+              <label>
+                Telugu name
+                <input name="name_te" maxLength={60} lang="te" />
+              </label>
+              <label>
+                Method
+                <input name="method" required maxLength={60} defaultValue="Cold pressed" />
+              </label>
+              <UseSelect />
+              <label>
+                Label colour
+                <input name="tint" type="color" defaultValue="#c48b4a" />
+              </label>
+            </div>
+            <label>
+              Description (no health claims)
+              <textarea name="blurb" maxLength={400} />
+            </label>
+            <CategoryChecks cats={cats} checked={[]} />
+            <div className="adm-inline" style={{ gap: 8 }}>
+              <b>First pack</b>
+              <PackFields sizes={ORDER} />
+            </div>
+            <label style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <input type="checkbox" name="active" defaultChecked /> Show on shop now
+            </label>
+            <p className="adm-muted" style={{ margin: 0 }}>
+              The web address comes from the name (/oils/cold-pressed-ghee). Add a photo and more pack sizes after saving; until then the shop shows a plain bottle.
+            </p>
+          </ActionForm>
+        </details>
+      )}
       {products.map((p) => (
         <section key={p.slug} className="adm-card" style={{ borderLeft: `5px solid ${p.tint}` }}>
           <div className="adm-row" style={{ justifyContent: "space-between" }}>
@@ -100,9 +210,18 @@ export default async function Products() {
               </tbody>
             </table>
           </div>
+          {owner && p.variants.length < ORDER.length && (
+            <details>
+              <summary style={{ cursor: "pointer", fontWeight: 600 }}>+ Add a pack size</summary>
+              <ActionForm action={addVariant} submit="Add pack" resetOnSuccess className="adm-inline">
+                <input type="hidden" name="slug" value={p.slug} />
+                <PackFields sizes={ORDER.filter((s) => !p.variants.some((v) => v.size === s))} />
+              </ActionForm>
+            </details>
+          )}
           {owner && (
             <details>
-              <summary style={{ cursor: "pointer", fontWeight: 600 }}>Edit name, description and uses</summary>
+              <summary style={{ cursor: "pointer", fontWeight: 600 }}>Edit name, description, categories and uses</summary>
               <ActionForm action={saveProduct} className="adm-form">
                 <input type="hidden" name="slug" value={p.slug} />
                 <div className="adm-grid">
@@ -118,7 +237,13 @@ export default async function Products() {
                     Method
                     <input name="method" defaultValue={p.method} required />
                   </label>
+                  <UseSelect value={p.use} />
+                  <label>
+                    Label colour
+                    <input name="tint" type="color" defaultValue={p.tint} />
+                  </label>
                 </div>
+                <CategoryChecks cats={cats} checked={p.product_categories.map((c) => c.category_id)} />
                 <label>
                   Description (no health claims)
                   <textarea name="blurb" defaultValue={p.blurb} maxLength={400} />

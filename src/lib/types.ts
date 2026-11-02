@@ -23,8 +23,12 @@ export type Product = {
   uses: string[];
   note: string | null;
   tint: string;
+  categories: string[]; // category slugs, in the admin's order
   variants: Variant[];
 };
+
+/** A shop category (Admin → Categories). Telugu name falls back to English. */
+export type Category = { slug: string; name: string; nameTe: string };
 
 export type Zone = {
   pincode: string;
@@ -45,6 +49,7 @@ export type Banner = { message: string; link: string | null };
 
 export type Catalog = {
   banners?: Banner[];
+  categories: Category[];
   products: Product[];
   zones: Zone[];
   bundles: Bundle[];

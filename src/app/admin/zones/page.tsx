@@ -38,7 +38,7 @@ export default async function Zones() {
         <div>
           <p className="eyebrow">Delivery areas</p>
           <h1>Pincodes, fees and days</h1>
-          <p className="adm-muted">Free delivery above the threshold in Team &amp; settings applies everywhere. Untick &ldquo;we deliver&rdquo; to pause an area.</p>
+          <p className="adm-muted">Free delivery from the amount or litres in Team &amp; settings applies everywhere. Untick &ldquo;we deliver&rdquo; to pause an area.</p>
         </div>
       </div>
       <section className="adm-card">

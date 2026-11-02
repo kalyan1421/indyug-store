@@ -39,7 +39,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const t = home[lang];
   const h = (href: string) => localize(href, lang);
   const faqs = faqsFor(lang).slice(0, 5);
-  const { products, batches, zones, settings } = await getCatalog(lang);
+  const { products, categories, batches, zones, settings } = await getCatalog(lang);
   const by = Object.fromEntries(products.map((p) => [p.slug, p]));
   const newest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0];
 
@@ -83,7 +83,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <OilHero oils={heroOils} intro={heroIntro} actions={heroActions} />
 
-      <HomeRange products={products} />
+      <HomeRange products={products} categories={categories} />
 
       {/* The pressing date leads as a batch ticket; the other proofs read as a ledger beside it */}
       <section className="proof-strip" aria-label={t.proof.label}>
