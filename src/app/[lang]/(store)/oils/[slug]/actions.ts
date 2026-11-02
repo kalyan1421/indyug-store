@@ -2,6 +2,7 @@
 
 import { product as dict } from "@/i18n/product";
 import { isLocale } from "@/lib/i18n";
+import { LIMITS, withinLimit } from "@/lib/rate-limit";
 import { hasHealthClaim } from "@/lib/reviews";
 import { publicClient } from "@/lib/supabase/server";
 
@@ -20,6 +21,7 @@ export async function submitReview(slug: string, lang: string, _prev: ReviewStat
   if (hasHealthClaim(body))
     return { ok: false, message: m.health };
 
+  if (!(await withinLimit("review", LIMITS.review))) return { ok: false, message: m.failed };
   const db = publicClient();
   if (!db) return { ok: false, message: m.notLive };
 

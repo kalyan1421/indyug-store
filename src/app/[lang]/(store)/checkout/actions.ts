@@ -6,6 +6,7 @@ import { isLocale, type Locale } from "@/lib/i18n";
 import { couponMessage, normalisePhone, placeOrder, type CheckoutInput, type PlaceOrderResult } from "@/lib/orders";
 import { orderDeps, recordPayment } from "@/lib/orders.server";
 import { quote, type CartLineInput } from "@/lib/pricing";
+import { LIMITS, withinLimit } from "@/lib/rate-limit";
 import { fetchPayment, razorpayConfig, verifyPaymentSignature } from "@/lib/razorpay";
 import { authClient, currentUser } from "@/lib/supabase/auth";
 
@@ -14,6 +15,8 @@ const langOf = (v: unknown): Locale => (isLocale(v) ? v : "en");
 /** Guest checkout by default; a signed-in customer's order is linked to their account. Messages come back in `lang`. */
 export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { saveAddress?: boolean; lang?: Locale } = {}): Promise<PlaceOrderResult> {
   const lang = langOf(opts.lang);
+  if (!(await withinLimit("order", LIMITS.order)))
+    return { ok: false, message: inLang("Too many orders from this device. Please wait a while, or WhatsApp us your basket.", lang) };
   try {
     const user = await currentUser();
     const r = await placeOrder(input, orderDeps(), user?.id ?? null);
