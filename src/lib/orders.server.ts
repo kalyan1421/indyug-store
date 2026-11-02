@@ -1,9 +1,11 @@
 import "server-only";
 import { revalidateTag } from "next/cache";
+import { after } from "next/server";
 import { CATALOG_TAG, getCoupon, getLiveCatalog } from "./catalog";
 import type { OrderDeps } from "./orders";
 import { createRazorpayOrder, razorpayConfig, toPaymentStatus } from "./razorpay";
 import { serviceClient } from "./supabase/server";
+import type { Locale } from "./i18n";
 
 /** Real dependencies for placeOrder: Supabase (service role) and Razorpay. */
 export function orderDeps(): OrderDeps {
@@ -46,7 +48,18 @@ export async function recordPayment(p: { razorpayOrderId: string; paymentId: str
   if (error) throw error;
   const row = (data as { order_id: string | null; outcome: PaymentOutcome }[])[0];
   if (row.outcome === "placed" || row.outcome === "paid_needs_attention") revalidateTag(CATALOG_TAG, "max");
+  // Paid: confirm by email after the response (sendOrderEmails sends once, whichever caller gets here first).
+  if (row.order_id && (row.outcome === "placed" || row.outcome === "already_placed")) {
+    const id = row.order_id;
+    after(async () => (await import("./email.server")).sendOrderEmails(id));
+  }
   return row;
+}
+
+/** The checkout language, so the confirmation email can be sent in it later (online orders confirm on payment). */
+export async function setOrderLang(orderId: string, lang: Locale) {
+  if (lang === "en") return; // the column default
+  await serviceClient()?.from("orders").update({ lang }).eq("id", orderId);
 }
 
 export type OrderView = {

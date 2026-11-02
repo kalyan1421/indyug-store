@@ -15,9 +15,10 @@
 .adm h1{font-size:clamp(26px,3vw,34px)}
 .adm h2{font-size:20px}
 .adm-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--s3)}
-.adm-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s4);display:grid;gap:var(--s3);min-width:0}
+.adm-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s4);display:grid;gap:var(--s3);min-width:0;align-content:start}
 .adm-grid{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.adm-stats{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.adm-stats{display:grid;gap:var(--s3);grid-template-columns:repeat(2,1fr)}
+@media (min-width:900px){.adm-stats{grid-template-columns:repeat(4,1fr)}} /* 8 tiles: two even rows */
 .adm-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:var(--s4);text-decoration:none;color:inherit;display:grid;gap:2px}
 .adm-stat b{font:800 28px/1.1 var(--display);font-variant-numeric:tabular-nums}
 .adm-stat span{color:var(--muted);font-size:13px}
@@ -52,4 +53,17 @@
 .adm-timeline{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
 .adm-timeline li{display:grid;grid-template-columns:130px 1fr;gap:8px}
 .adm-thumb{width:44px;height:56px;object-fit:cover;border-radius:6px;background:var(--paper)}
+/* Order lists on a phone: each row becomes a card (number + total, customer + status, items). */
+.adm-wa{font-weight:600;white-space:nowrap}
+@media (max-width:640px){
+.adm-cards thead{display:none}
+.adm-cards,.adm-cards tbody{display:block}
+.adm-cards tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"order total" "cust status" "items items";gap:6px 12px;padding:12px;border-bottom:1px solid var(--line)}
+.adm-cards tr:last-child{border-bottom:0}
+.adm-cards td{padding:0;border:0;max-width:none!important}
+.adm-cards .c-order{grid-area:order}.adm-cards .c-total{grid-area:total}.adm-cards .c-cust{grid-area:cust}.adm-cards .c-status{grid-area:status;text-align:right}.adm-cards .c-items{grid-area:items;color:var(--muted)}
+.adm-cards .c-order a{font-size:16px}
+.adm-cards .c-order .adm-muted{display:inline;margin-left:8px}
+}
+.adm-preview{max-width:66ch;line-height:1.6}.adm-preview h2{font-size:20px;margin:1em 0 .3em}.adm-preview ul,.adm-preview ol{padding-left:1.3em}
 @media print{.adm-top,.adm-noprint{display:none!important}.adm{background:#fff}}

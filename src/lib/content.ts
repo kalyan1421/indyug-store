@@ -60,10 +60,10 @@ export const ARTICLES: Article[] = [
   {
     slug: "what-is-cold-pressed",
     title: "What does cold pressed really mean?",
-    summary: "Cold pressed oil is pressed from the seed without added heat or chemicals, staying below about 45 °C.",
+    summary: "Cold pressed oil is pressed from the seed without added heat or chemicals, staying below about 50 °C.",
     published: "2026-11-01",
     paragraphs: [
-      "Cold pressed means the oil is squeezed out of the seed mechanically, with no added heat and no solvent. The press creates some friction, so the seed warms a little, but a slow press keeps it below about 45 °C.",
+      "Cold pressed means the oil is squeezed out of the seed mechanically, with no added heat and no solvent. The press creates some friction, so the seed warms a little, but a slow press keeps it below about 50 °C.",
       "Wood pressed is a kind of cold pressing. The ganuga, or ghani, is a wooden mortar and pestle that turns slowly. A steel expeller can also cold press if it is run slowly and kept cool.",
       "Refined oil starts the same way, but the leftover cake is soaked in a solvent to pull out the last of the oil. The oil is then bleached and deodorised at high heat. It keeps longer on a shelf and has almost no smell.",
       "Cold pressed oil keeps the colour and smell of its seed. It costs more because a slow press gets less oil out of every kilo of seed.",

@@ -36,23 +36,29 @@ export async function getLiveCatalog(): Promise<Catalog | null> {
 }
 
 async function readCatalog(db: NonNullable<ReturnType<typeof publicClient>>): Promise<Catalog> {
-  const [products, zones, bundles, batches, settings, banners] = await Promise.all([
+  const [products, zones, bundles, batches, settings, banners, categories] = await Promise.all([
     db
       .from("products")
-      .select("slug, name, name_te, name_roman, method, use, blurb, uses, note, tint, variants(size, price_paise, mrp_paise, image_path, image_is_concept, stock, active)")
+      .select(
+        "slug, name, name_te, name_roman, method, use, blurb, uses, note, tint, variants(size, price_paise, mrp_paise, image_path, image_is_concept, stock, active), product_categories(categories(slug))",
+      )
       .eq("active", true)
       .order("sort"),
     db.from("zones").select("pincode, area, ring, fee_paise, days, cod_ok").eq("active", true).order("ring"),
     db.from("bundles").select("min_qty, pct").eq("active", true).order("min_qty", { ascending: false }),
     db.from("batches").select("code, pressed_on, litres, products(slug)").order("pressed_on", { ascending: false }).limit(100),
-    db.from("settings").select("free_delivery_over_paise, cod_limit_paise").single(),
+    db.from("settings").select("free_delivery_over_paise, free_delivery_min_ml, cod_limit_paise").single(),
     db.from("banners").select("message, link").order("id", { ascending: false }).limit(1), // RLS returns live ones only
+    db.from("categories").select("slug, name, name_te").eq("active", true).order("sort").order("name"),
   ]);
-  for (const r of [products, zones, bundles, batches, settings, banners]) if (r.error) throw r.error;
+  for (const r of [products, zones, bundles, batches, settings, banners, categories]) if (r.error) throw r.error;
 
   const sizeOrder: PackSize[] = ["50ml", "200ml", "500ml", "1l", "5l", "15l"];
+  const cats = categories.data!.map((c) => ({ slug: c.slug, name: c.name, nameTe: c.name_te ?? "" }));
+  const catOrder = cats.map((c) => c.slug); // hidden categories are not in the list, so they drop off products too
   return {
     banners: banners.data ?? [],
+    categories: cats,
     products: products.data!.map(
       (p): Product => ({
         slug: p.slug,
@@ -65,6 +71,10 @@ async function readCatalog(db: NonNullable<ReturnType<typeof publicClient>>): Pr
         uses: p.uses,
         note: p.note,
         tint: p.tint,
+        categories: (p.product_categories as unknown as { categories: { slug: string } | null }[])
+          .map((pc) => pc.categories?.slug ?? "")
+          .filter((s) => catOrder.includes(s))
+          .sort((a, b) => catOrder.indexOf(a) - catOrder.indexOf(b)),
         variants: p.variants
           .filter((v) => v.active)
           .map((v) => ({
@@ -95,6 +105,7 @@ async function readCatalog(db: NonNullable<ReturnType<typeof publicClient>>): Pr
     })),
     settings: {
       freeDeliveryOverPaise: settings.data!.free_delivery_over_paise,
+      freeDeliveryMinMl: settings.data!.free_delivery_min_ml,
       codLimitPaise: settings.data!.cod_limit_paise,
     },
   };

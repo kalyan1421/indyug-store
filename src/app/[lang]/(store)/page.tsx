@@ -11,18 +11,20 @@ import { getCatalog } from "@/lib/catalog";
 import { SITE } from "@/lib/brand";
 import { GOOGLE, HERO_STORY } from "@/lib/content";
 import { fmtDate, waLink } from "@/lib/format";
-import { alternates, localize, type Locale } from "@/lib/i18n";
+import { alternates, langOf, localize } from "@/lib/i18n";
 import { faqsFor } from "@/i18n/faq";
 import { home } from "@/i18n/home";
 import { faqLd, localBusinessLd } from "@/lib/seo";
-import { inr, perLitrePaise } from "@/lib/sizes";
+import { freeDeliveryRule, inr, perLitrePaise } from "@/lib/sizes";
 import { GanugaScene } from "./GanugaScene";
 import { HomeRange } from "./HomeRange";
 import { OilHero, type HeroOil } from "./OilHero";
 import { QuickPack } from "./QuickPack";
 
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
+
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = home[lang].meta;
   return {
     title: { absolute: t.title },
@@ -33,11 +35,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
 }
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = home[lang];
   const h = (href: string) => localize(href, lang);
   const faqs = faqsFor(lang).slice(0, 5);
-  const { products, batches, zones, settings } = await getCatalog(lang);
+  const { products, categories, batches, zones, settings } = await getCatalog(lang);
   const by = Object.fromEntries(products.map((p) => [p.slug, p]));
   const newest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0];
 
@@ -81,7 +83,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <OilHero oils={heroOils} intro={heroIntro} actions={heroActions} />
 
-      <HomeRange products={products} />
+      <HomeRange products={products} categories={categories} />
 
       {/* The pressing date leads as a batch ticket; the other proofs read as a ledger beside it */}
       <section className="proof-strip" aria-label={t.proof.label}>
@@ -186,7 +188,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <h2 id="rotate-title">{t.rotate.title}</h2>
               <p className="lede">{t.rotate.lede}</p>
             </div>
-            <Link className="link-arrow" href={h("/guide/rotate-the-seed")}>
+            <Link className="link-arrow" href={h("/blog/rotate-the-seed")}>
               {t.rotate.guide}
             </Link>
           </div>
@@ -231,7 +233,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p className="eyebrow">{t.delivery.eyebrow}</p>
             <h2 id="delivery-title">{t.delivery.title}</h2>
             <p className="lede" style={{ color: "#cfe6e2" }}>
-              {t.delivery.lede(inr(settings.freeDeliveryOverPaise))}
+              {t.delivery.lede(freeDeliveryRule(settings, lang))}
             </p>
         </DeliveryMap>
       </section>

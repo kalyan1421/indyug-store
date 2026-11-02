@@ -160,13 +160,13 @@ AREA_PAGES = [
 
 FAQS = [
     ("What is the difference between wood pressed and cold pressed?",
-     "Both press the seed without heat or chemicals. Wood pressed (ganuga or ghani) uses a slow wooden press; cold pressed uses a steel expeller kept below about 45 °C. We tell you which method each oil uses on its page."),
+     "Both press the seed without heat or chemicals. Wood pressed (ganuga or ghani) uses a slow wooden press; cold pressed uses a steel expeller kept below about 50 °C. We tell you which method each oil uses on its page."),
     ("Why does cold pressed oil cost more than refined oil?",
      "A wooden press gets less oil from each kilo of seed, it runs slowly, and nothing is added to stretch the oil. You also tend to use less, because the flavour is stronger."),
     ("How long does the oil keep?",
      "Use it within 6 to 9 months of the pressing date on the label. Keep it closed, away from sunlight and away from the stove."),
     ("Which areas do you deliver to?",
-     "Our own team delivers across L.B. Nagar and nearby areas: Dilsukhnagar, Kothapet, Saroornagar, Vanasthalipuram, Nagole, Hayathnagar, Uppal and more. Enter your pincode at checkout to see your delivery day."),
+     "Our own team delivers across Hyderabad and its outskirts: the same day around L.B. Nagar (Dilsukhnagar, Kothapet, Saroornagar, Vanasthalipuram, Nagole and nearby), and the next day everywhere else, from Kukatpally and Gachibowli to Medchal and Shamshabad. Enter your pincode at checkout to see your delivery day."),
     ("How do I pay?",
      "Cash on delivery, or UPI. If you choose UPI we show a QR code for the exact amount; once we see the payment we confirm the order on WhatsApp."),
     ("Can I order 15 litre tins for my restaurant or sweet shop?",

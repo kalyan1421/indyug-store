@@ -74,6 +74,35 @@ describe("basic totals and delivery", () => {
     expect(r.freeDeliveryShortfallPaise).toBe(0);
   });
 
+  describe("free delivery by volume (5 L or the amount, whichever comes first)", () => {
+    // Amount threshold out of reach, so only the volume decides.
+    const byVolume: Catalog = { ...catalog, settings: { ...catalog.settings, freeDeliveryOverPaise: 10_000_000 } };
+
+    it("charges the fee at 4.5 L and reports the litres still needed", () => {
+      const r = q({ lines: [{ slug: "groundnut-oil", size: "1l", qty: 4 }, { slug: "groundnut-oil", size: "500ml", qty: 1 }], pincode: FAR }, undefined, byVolume);
+      expect(r.volumeMl).toBe(4500);
+      expect(r.deliveryFeePaise).toBe(4000);
+      expect(r.freeDeliveryShortfallMl).toBe(500);
+    });
+
+    it("is free at exactly 5 L, from one tin or from five bottles", () => {
+      for (const lines of [[{ slug: "groundnut-oil", size: "5l" as const, qty: 1 }], [{ slug: "sesame-oil", size: "1l" as const, qty: 5 }]]) {
+        const r = q({ lines, pincode: FAR }, undefined, byVolume);
+        expect(r.volumeMl).toBe(5000);
+        expect(r.deliveryFeePaise).toBe(0);
+        expect(r.freeDeliveryShortfallMl).toBe(0);
+        expect(r.freeDeliveryShortfallPaise).toBe(0);
+      }
+    });
+
+    it("is still free on the amount alone, under 5 L", () => {
+      const r = q({ lines: [{ slug: "groundnut-oil", size: "1l", qty: 3 }], pincode: FAR });
+      expect(r.volumeMl).toBe(3000);
+      expect(r.merchandisePaise).toBeGreaterThanOrEqual(99900);
+      expect(r.deliveryFeePaise).toBe(0);
+    });
+  });
+
   it("flags a missing or unserved pincode and blocks ordering", () => {
     const line = [{ slug: "groundnut-oil", size: "1l" as const, qty: 1 }];
     expect(q({ lines: line }).zoneProblem).toBe("missing_pincode");

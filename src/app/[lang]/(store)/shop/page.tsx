@@ -3,24 +3,26 @@ import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { shop as dict } from "@/i18n/shop";
 import { getCatalog } from "@/lib/catalog";
-import { alternates, localize, type Locale } from "@/lib/i18n";
+import { alternates, langOf, localize } from "@/lib/i18n";
 import { abs } from "@/lib/seo";
 import { RangeCard } from "../HomeRange";
 import { ShopGrid } from "./ShopGrid";
+
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
 // The banner's bottles; each has a cut-out in public/hero/oils.
 const SHELF = ["coconut-oil", "groundnut-oil", "sesame-oil", "safflower-oil", "mustard-oil"];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/shop">): Promise<Metadata> {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = dict[lang].meta;
   return { title: { absolute: t.title }, description: t.description, alternates: alternates("/shop", lang) };
 }
 
 export default async function ShopPage({ params }: PageProps<"/[lang]/shop">) {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = dict[lang];
-  const { products } = await getCatalog(lang);
+  const { products, categories } = await getCatalog(lang);
   const cards = Object.fromEntries(products.map((p) => [p.slug, <RangeCard key={p.slug} product={p} />]));
   const tint = Object.fromEntries(products.map((p) => [p.slug, p.tint]));
   return (
@@ -46,7 +48,7 @@ export default async function ShopPage({ params }: PageProps<"/[lang]/shop">) {
           </div>
         </section>
       </div>
-      <ShopGrid products={products} cards={cards} />
+      <ShopGrid products={products} categories={categories} cards={cards} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

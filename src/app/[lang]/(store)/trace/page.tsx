@@ -3,17 +3,19 @@ import { PageHead } from "@/components/PageHead";
 import { pages } from "@/i18n/pages";
 import { getCatalog } from "@/lib/catalog";
 import { fmtDate } from "@/lib/format";
-import { alternates, type Locale } from "@/lib/i18n";
+import { alternates, langOf } from "@/lib/i18n";
 import { TraceLookup } from "./TraceLookup";
 
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/trace">): Promise<Metadata> {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = pages[lang].trace;
   return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/trace", lang) };
 }
 
 export default async function Trace({ params }: PageProps<"/[lang]/trace">) {
-  const lang = (await params).lang as Locale;
+  const lang = await langOf(params);
   const t = pages[lang].trace;
   const { batches, products } = await getCatalog(lang);
   const rows = [...batches]

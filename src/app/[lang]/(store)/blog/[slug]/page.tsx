@@ -6,63 +6,66 @@ import { Icon } from "@/components/Icon";
 import { RotationPlan } from "@/components/RotationPlan";
 import { Crumbs } from "@/components/seo/Crumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { articlesFor, guide } from "@/i18n/guide";
+import { blog, guide } from "@/i18n/guide";
+import { getPost, getPosts } from "@/lib/blog";
 import { getCatalog } from "@/lib/catalog";
-import { ARTICLES, ROTATION } from "@/lib/content";
+import { ROTATION } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
-import { alternates, localize, type Locale } from "@/lib/i18n";
+import { alternates, langOf, localize } from "@/lib/i18n";
+import { plainText, renderMarkdown } from "@/lib/markdown";
 import { articleLd } from "@/lib/seo";
 
-// An article reads as: a header with the short answer up front, the body beside a sticky aside (the oils it
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
+
+// A blog post (Admin → Blog; the old guide articles live here too, /guide/<slug> redirects). It reads as: a header with the short answer up front, the body beside a sticky aside (the oils it
 // talks about, and the way to buy them), anything extra the article has (the rotation plan and Satish's reel),
 // then the other articles.
 
-/** The oils each article is about, shown in the aside. */
+/** The oils some posts are about, shown in the aside (other posts show "how we press" instead). */
 const ARTICLE_OILS: Record<string, string[]> = {
   "rotate-the-seed": ROTATION.map((r) => r.slug),
   "which-oil-for-deepam": ["sesame-oil"],
 };
 
-export function generateStaticParams() {
-  return ARTICLES.map((a) => ({ slug: a.slug }));
+export async function generateStaticParams() {
+  return (await getPosts("en")).map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/guide/[slug]">): Promise<Metadata> {
-  const { slug, lang: l } = await params;
-  const lang = l as Locale;
-  const a = articlesFor(lang).find((x) => x.slug === slug);
+export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const lang = await langOf(params);
+  const a = await getPost(slug, lang);
   if (!a) return {};
   return {
-    title: { absolute: guide[lang].articleMeta(a.title) },
+    title: { absolute: blog[lang].articleMeta(a.title) },
     description: a.summary,
-    alternates: alternates(`/guide/${a.slug}`, lang),
-    openGraph: { type: "article" },
+    alternates: alternates(`/blog/${a.slug}`, lang),
+    openGraph: { type: "article", publishedTime: a.publishedAt, modifiedTime: a.updatedAt, ...(a.cover ? { images: [{ url: a.cover }] } : {}) },
   };
 }
 
-export default async function Article({ params }: PageProps<"/[lang]/guide/[slug]">) {
-  const { slug, lang: l } = await params;
-  const lang = l as Locale;
+export default async function Article({ params }: PageProps<"/[lang]/blog/[slug]">) {
+  const { slug } = await params;
+  const lang = await langOf(params);
   const t = guide[lang];
-  const all = articlesFor(lang);
-  const a = all.find((x) => x.slug === slug);
+  const b = blog[lang];
+  const [a, all, { products }] = await Promise.all([getPost(slug, lang), getPosts(lang), getCatalog(lang)]);
   if (!a) notFound();
-  const { products } = await getCatalog(lang);
   const oils = (ARTICLE_OILS[a.slug] ?? []).map((s) => products.find((p) => p.slug === s)).filter((p) => p !== undefined);
-  const words = [a.summary, ...a.paragraphs].join(" ").split(/\s+/).length;
+  const words = plainText(`${a.summary} ${a.body}`).split(/\s+/).length;
   const minutes = Math.max(1, Math.round(words / 200));
-  const others = all.filter((x) => x.slug !== a.slug);
+  const others = all.filter((x) => x.slug !== a.slug).slice(0, 3);
 
   return (
     <>
       <header className="art-head">
-        <Crumbs items={[{ name: t.home, href: "/" }, { name: t.eyebrow, href: "/guide" }, { name: a.title }]} lang={lang} />
+        <Crumbs items={[{ name: t.home, href: "/" }, { name: b.eyebrow, href: "/blog" }, { name: a.title }]} lang={lang} />
         <div className="wrap art-head-inner" data-reveal="stagger">
           <p className="art-meta">
-            <span className="eyebrow">{t.eyebrow}</span>
+            <span className="eyebrow">{b.eyebrow}</span>
             <span>{t.minRead(minutes)}</span>
             <span>
-              {t.updated} <time dateTime={a.published}>{fmtDate(a.published, lang)}</time>
+              {t.updated} <time dateTime={a.updatedAt}>{fmtDate(a.updatedAt.slice(0, 10), lang)}</time>
             </span>
           </p>
           <h1>{a.title}</h1>
@@ -78,12 +81,14 @@ export default async function Article({ params }: PageProps<"/[lang]/guide/[slug
       </header>
 
       <div className="wrap art-body">
-        <article className="art-prose" lang={lang}>
-          {a.paragraphs.map((p, i) => (
-            <p key={p.slice(0, 24)} className={i === 0 ? "art-first" : undefined}>
-              {p}
-            </p>
-          ))}
+        <article className="art-prose" lang={a.translated ? lang : "en"}>
+          {a.cover && (
+            <figure className="art-cover">
+              <Image src={a.cover} alt="" width={1200} height={675} sizes="(min-width: 900px) 760px, 100vw" priority />
+            </figure>
+          )}
+          {!a.translated && <p className="notice">{b.inEnglish}</p>}
+          {renderMarkdown(a.body, lang, "art-first")}
         </article>
 
         <aside className="art-aside">
@@ -148,8 +153,8 @@ export default async function Article({ params }: PageProps<"/[lang]/guide/[slug
             </h2>
             <div className="art-more">
               {others.map((o) => (
-                <Link key={o.slug} className="art-next" href={localize(`/guide/${o.slug}`, lang)}>
-                  <span className="eyebrow">{t.card}</span>
+                <Link key={o.slug} className="art-next" href={localize(`/blog/${o.slug}`, lang)}>
+                  <span className="eyebrow">{b.eyebrow}</span>
                   <b>{o.title}</b>
                   <span className="muted">{o.summary}</span>
                   <span className="link-arrow">{t.read}</span>
@@ -160,7 +165,7 @@ export default async function Article({ params }: PageProps<"/[lang]/guide/[slug
         </section>
       )}
 
-      <JsonLd data={articleLd(a, localize(`/guide/${a.slug}`, lang))} />
+      <JsonLd data={articleLd(a, localize(`/blog/${a.slug}`, lang))} />
     </>
   );
 }

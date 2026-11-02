@@ -7,11 +7,13 @@
 //   3. merchandise   = Σ gross − Σ bundle
 //   4. coupon        = checked against merchandise; applies to merchandise, or to the
 //                      net of eligible pack sizes when the coupon is size-scoped
-//   5. delivery fee  = zone fee unless (merchandise − coupon) ≥ free-delivery threshold
+//   5. delivery fee  = zone fee unless (merchandise − coupon) ≥ free-delivery amount, or the order holds
+//                      at least the free-delivery volume (5 L), whichever comes first
 //   6. total         = merchandise − coupon + delivery
 //   7. COD allowed   = zone allows COD and total ≤ COD limit
 
-import type { Catalog, Coupon, PackSize, Zone } from "./types";
+import { PACK_SIZES } from "./sizes";
+import type { Catalog, Coupon, PackSize, StoreSettings, Zone } from "./types";
 
 export type CartLineInput = { slug: string; size: PackSize; qty: number };
 
@@ -54,7 +56,9 @@ export type Quote = {
   zone: Zone | null;
   zoneProblem: "missing_pincode" | "not_served" | null;
   deliveryFeePaise: number;
-  freeDeliveryShortfallPaise: number; // how much more to add for free delivery; 0 if already free
+  volumeMl: number; // oil in the order, for the free-delivery volume
+  freeDeliveryShortfallPaise: number; // how much more to spend for free delivery; 0 if already free
+  freeDeliveryShortfallMl: number; // or how much more oil; 0 if already free
   totalPaise: number;
   codAllowed: boolean;
 };
@@ -73,6 +77,14 @@ export type QuoteContext = {
 };
 
 export const MAX_QTY = 99;
+
+/** Pack volume in whole millilitres. */
+export const packMl = (size: PackSize) => Math.round(PACK_SIZES[size].litres * 1000);
+
+/** Free delivery from either threshold: the order value after discounts, or its volume. */
+export function deliveryIsFree(afterDiscountsPaise: number, volumeMl: number, settings: StoreSettings): boolean {
+  return afterDiscountsPaise >= settings.freeDeliveryOverPaise || volumeMl >= settings.freeDeliveryMinMl;
+}
 
 // Percentage discounts round to whole rupees so every total is payable in cash.
 const pctOf = (paise: number, pct: number) => Math.round((paise * pct) / 100 / 100) * 100;
@@ -178,10 +190,13 @@ export function quote(input: QuoteInput, ctx: QuoteContext): Quote {
   const zoneProblem = !pin ? "missing_pincode" : zone ? null : "not_served";
 
   const afterDiscounts = merchandisePaise - couponDiscountPaise;
-  const freeOver = catalog.settings.freeDeliveryOverPaise;
-  const qualifiesFree = afterDiscounts >= freeOver;
+  const volumeMl = lines.reduce((s, l) => s + packMl(l.size) * l.qty, 0);
+  const { settings } = catalog;
+  const qualifiesFree = deliveryIsFree(afterDiscounts, volumeMl, settings);
   const deliveryFeePaise = zone && lines.length && !qualifiesFree ? zone.feePaise : 0;
-  const freeDeliveryShortfallPaise = qualifiesFree || !lines.length ? 0 : freeOver - afterDiscounts;
+  const short = qualifiesFree || !lines.length;
+  const freeDeliveryShortfallPaise = short ? 0 : settings.freeDeliveryOverPaise - afterDiscounts;
+  const freeDeliveryShortfallMl = short ? 0 : settings.freeDeliveryMinMl - volumeMl;
 
   const totalPaise = afterDiscounts + deliveryFeePaise;
   const codAllowed = !!zone && zone.codOk && totalPaise <= catalog.settings.codLimitPaise;
@@ -197,7 +212,9 @@ export function quote(input: QuoteInput, ctx: QuoteContext): Quote {
     zone,
     zoneProblem,
     deliveryFeePaise,
+    volumeMl,
     freeDeliveryShortfallPaise,
+    freeDeliveryShortfallMl,
     totalPaise,
     codAllowed,
   };

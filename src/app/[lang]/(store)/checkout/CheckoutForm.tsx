@@ -13,7 +13,7 @@ import { gaItem, rupees, track } from "@/lib/analytics";
 import { waLink } from "@/lib/format";
 import { packImage } from "@/lib/images";
 import { SLOTS, type FieldErrors, type PaymentChoice } from "@/lib/orders";
-import { quote } from "@/lib/pricing";
+import { deliveryIsFree, quote } from "@/lib/pricing";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import { checkCouponAction, checkoutProfileAction, confirmPaymentAction, placeOrderAction, type CheckoutProfile, type CouponCheck } from "./actions";
 import { LocateButton, type Located } from "./LocateButton";
@@ -117,7 +117,8 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const q = quote({ lines, pincode }, { catalog });
   const couponOff = coupon?.ok ? coupon.discountPaise : 0;
   const afterCoupon = q.merchandisePaise - couponOff;
-  const deliveryFee = q.zone && q.lines.length && afterCoupon < catalog.settings.freeDeliveryOverPaise ? q.zone.feePaise : 0;
+  // The coupon is checked on the server, so the fee is worked out again here with it applied (same rule as pricing.ts).
+  const deliveryFee = q.zone && q.lines.length && !deliveryIsFree(afterCoupon, q.volumeMl, catalog.settings) ? q.zone.feePaise : 0;
   const total = afterCoupon + deliveryFee;
   const codBlocked = q.zone?.codOk === false ? t.codNoPincode : total > catalog.settings.codLimitPaise ? t.codLimit(inr(catalog.settings.codLimitPaise)) : null;
   const basketText =

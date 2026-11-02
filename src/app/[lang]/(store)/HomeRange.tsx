@@ -13,11 +13,8 @@ import { home } from "@/i18n/home";
 import { AddToCart } from "@/components/store/AddToCart";
 import { defaultSize, packImage } from "@/lib/images";
 import { inr, PACK_SIZES } from "@/lib/sizes";
-import type { OilUse, PackSize, Product } from "@/lib/types";
-
-type UseFilter = "all" | "cooking" | "care" | "specialty";
-const FILTERS: UseFilter[] = ["all", "cooking", "care", "specialty"];
-const matchesUse = (u: OilUse, f: UseFilter) => f === "all" || u === f || (u === "both" && (f === "cooking" || f === "care"));
+import { categoryName, inCategory } from "@/lib/categories";
+import type { Category, PackSize, Product } from "@/lib/types";
 
 export function RangeCard({ product }: { product: Product }) {
   const t = home[useLang()].range;
@@ -80,11 +77,15 @@ export function RangeCard({ product }: { product: Product }) {
   );
 }
 
-export function HomeRange({ products }: { products: Product[] }) {
-  const t = home[useLang()].range;
+export function HomeRange({ products, categories }: { products: Product[]; categories: Category[] }) {
+  const lang = useLang();
+  const t = home[lang].range;
   const href = useHref();
-  const [filter, setFilter] = useState<UseFilter>("all");
-  const shown = products.filter((p) => matchesUse(p.use, filter));
+  const [filter, setFilter] = useState("all");
+  const shown = products.filter((p) => inCategory(p, filter));
+  // Categories with no oil in them yet stay out of the filter row.
+  const filters = ["all", ...categories.filter((c) => products.some((p) => inCategory(p, c.slug))).map((c) => c.slug)];
+  const label = (slug: string) => (slug === "all" ? t.filters.all : categoryName(categories.find((c) => c.slug === slug)!, lang));
   return (
     <section className="section range" id="range" aria-labelledby="range-title">
       <div className="wrap">
@@ -97,9 +98,9 @@ export function HomeRange({ products }: { products: Product[] }) {
           </div>
           <div className="range-tools">
             <div className="range-filters" role="group" aria-label={t.showFor}>
-              {FILTERS.map((f) => (
+              {filters.map((f) => (
                 <button key={f} type="button" className="pill" aria-pressed={filter === f} onClick={() => setFilter(f)}>
-                  {t.filters[f]} <small>{products.filter((p) => matchesUse(p.use, f)).length}</small>
+                  {label(f)} <small>{products.filter((p) => inCategory(p, f)).length}</small>
                 </button>
               ))}
             </div>

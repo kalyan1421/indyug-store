@@ -80,6 +80,9 @@ export function Footer({ products, latest, lang = "en" }: { products: Product[];
                 <Link href={h("/guide")}>{t.oilGuide}</Link>
               </li>
               <li>
+                <Link href={h("/blog")}>{t.blog}</Link>
+              </li>
+              <li>
                 <Link href={h("/how-its-made")}>{t.howMade}</Link>
               </li>
               <li>

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { getPosts } from "@/lib/blog";
 import { getCatalog } from "@/lib/catalog";
-import { AREA_PAGES, ARTICLES } from "@/lib/content";
+import { AREA_PAGES } from "@/lib/content";
 import { localize } from "@/lib/i18n";
 import { abs } from "@/lib/seo";
 
@@ -8,7 +9,7 @@ const CONTENT_UPDATED = "2026-10-28"; // bump when page copy changes
 
 // Every page in English and Telugu, each listing both versions as alternates.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { products, batches } = await getCatalog();
+  const [{ products, batches }, posts] = await Promise.all([getCatalog(), getPosts("en")]);
   const pressed = (slug?: string) =>
     batches
       .filter((b) => !slug || b.slug === slug)
@@ -32,7 +33,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...page("/how-its-made", 0.6),
     ...page("/our-story", 0.6),
     ...page("/guide", 0.6),
-    ...ARTICLES.flatMap((a) => page(`/guide/${a.slug}`, 0.5, a.published)),
+    ...page("/blog", 0.6, posts[0]?.publishedAt.slice(0, 10)),
+    ...posts.flatMap((p) => page(`/blog/${p.slug}`, 0.5, p.updatedAt.slice(0, 10))),
     ...page("/bulk-orders", 0.6),
     ...page("/grow-with-indyug", 0.5),
     ...page("/contact", 0.5),

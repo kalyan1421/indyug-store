@@ -1,16 +1,20 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
+import { sendWelcomeEmail } from "@/lib/email.server";
 import { safeNext } from "@/lib/format";
 import { authClient } from "@/lib/supabase/auth";
 
-// Google sign-in returns here with ?code=… (PKCE). Exchange it for a session cookie, then go on.
+// Google sign-in and the email sign-in link return here with ?code=… (PKCE). Exchange it for a session cookie, then go on.
 export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
   const next = safeNext(request.nextUrl.searchParams.get("next"));
   const db = await authClient();
   if (code && db) {
-    const { error } = await db.auth.exchangeCodeForSession(code);
+    const { data, error } = await db.auth.exchangeCodeForSession(code);
     if (!error) {
-      await db.rpc("claim_guest_orders"); // only matches if the account also has a verified mobile
+      await db.rpc("claim_guest_orders"); // guest orders placed with this (confirmed) email, or an older verified mobile
+      const user = data.user;
+      const lang = next === "/te" || next.startsWith("/te/") || request.cookies.get("lang")?.value === "te" ? "te" : "en";
+      if (user) after(() => sendWelcomeEmail(user.id, user.email, lang)); // first sign-in only
       return NextResponse.redirect(new URL(next, request.url));
     }
   }

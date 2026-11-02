@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { SITE } from "@/lib/brand";
-import { inr } from "@/lib/sizes";
+import { freeDeliveryRule, inr } from "@/lib/sizes";
 import { useCart } from "./CartProvider";
 import { useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
@@ -12,10 +12,11 @@ type Variant = "hero" | "block" | "inline";
 /** Pincode check against delivery zones. "block" also lists every served pincode. */
 export function PinChecker({ variant = "block" }: { variant?: Variant }) {
   const { catalog } = useCart();
-  const t = common[useLang()];
+  const lang = useLang();
+  const t = common[lang];
   const id = useId();
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
-  const free = inr(catalog.settings.freeDeliveryOverPaise);
+  const free = freeDeliveryRule(catalog.settings, lang);
 
   function check(pin: string) {
     if (!/^\d{6}$/.test(pin)) return setResult({ ok: false, text: t.pinBad });

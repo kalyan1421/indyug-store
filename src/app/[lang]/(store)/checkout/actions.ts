@@ -4,7 +4,9 @@ import { errorsInLang, inLang } from "@/i18n/checkout";
 import { getCoupon, getLiveCatalog } from "@/lib/catalog";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { couponMessage, normalisePhone, placeOrder, type CheckoutInput, type PlaceOrderResult } from "@/lib/orders";
-import { orderDeps, recordPayment } from "@/lib/orders.server";
+import { after } from "next/server";
+import { sendOrderEmails } from "@/lib/email.server";
+import { orderDeps, recordPayment, setOrderLang } from "@/lib/orders.server";
 import { quote, type CartLineInput } from "@/lib/pricing";
 import { LIMITS, withinLimit } from "@/lib/rate-limit";
 import { fetchPayment, razorpayConfig, verifyPaymentSignature } from "@/lib/razorpay";
@@ -21,6 +23,10 @@ export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { sa
     const user = await currentUser();
     const r = await placeOrder(input, orderDeps(), user?.id ?? null);
     if (r.ok && user && opts.saveAddress) await saveCheckoutAddress(user.id, input).catch(() => {});
+    if (r.ok) {
+      await setOrderLang(r.orderId, lang).catch(() => {});
+      if (r.payment === "cod") after(() => sendOrderEmails(r.orderId)); // online orders confirm once paid (recordPayment)
+    }
     return r.ok ? r : { ...r, message: inLang(r.message, lang), errors: errorsInLang(r.errors, lang) };
   } catch (e) {
     console.error("placeOrder failed", e);

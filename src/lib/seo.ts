@@ -90,13 +90,16 @@ export function breadcrumbLd(items: { name: string; href?: string }[]) {
   };
 }
 
-export function articleLd(a: { title: string; summary: string; published: string }, url: string) {
+/** BlogPosting for a post (Article's more specific type), with the cover as its image when it has one. */
+export function articleLd(a: { title: string; summary: string; publishedAt: string; updatedAt: string; cover: string | null }, url: string) {
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: a.title,
     description: a.summary,
-    datePublished: a.published,
+    datePublished: a.publishedAt,
+    dateModified: a.updatedAt,
+    image: a.cover ? [a.cover] : [abs("/img/lineup_5_bottles_1L.jpg")],
     author: { "@type": "Organization", name: "INDYUG" },
     publisher: { "@id": abs("/#store") },
     mainEntityOfPage: abs(url),

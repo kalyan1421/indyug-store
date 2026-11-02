@@ -6,15 +6,12 @@ import { useLang } from "@/components/LangProvider";
 import { shop as dict } from "@/i18n/shop";
 import { defaultSize } from "@/lib/images";
 import { PACK_SIZES } from "@/lib/sizes";
-import type { OilUse, PackSize, Product } from "@/lib/types";
+import { categoryName, inCategory } from "@/lib/categories";
+import type { Category, PackSize, Product } from "@/lib/types";
 
-type UseFilter = "all" | "cooking" | "care" | "specialty";
 type Sort = "default" | "low" | "high" | "az";
 
-const USES = ["all", "cooking", "care", "specialty"] as const;
 const SORTS = ["default", "low", "high", "az"] as const;
-
-const matchesUse = (u: OilUse, f: UseFilter) => f === "all" || u === f || (u === "both" && (f === "cooking" || f === "care"));
 
 /** Closes a popover on a click outside `ref` or on Escape (focus goes back to the trigger). */
 function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
@@ -36,14 +33,16 @@ function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, close: ()
 }
 
 /** Filters and sorts server-rendered cards (passed in as children by slug) without re-rendering them. */
-export function ShopGrid({ products, cards }: { products: Product[]; cards: Record<string, ReactNode> }) {
-  const [use, setUse] = useState<UseFilter>("all");
+export function ShopGrid({ products, categories, cards }: { products: Product[]; categories: Category[]; cards: Record<string, ReactNode> }) {
+  const [use, setUse] = useState("all");
   const [size, setSize] = useState<PackSize | null>(null);
   const [sort, setSort] = useState<Sort>("default");
   const [query, setQuery] = useState("");
   const [panel, setPanel] = useState<"filters" | "sort" | null>(null);
   const lang = useLang();
   const t = dict[lang];
+  const uses = ["all", ...categories.filter((c) => products.some((p) => inCategory(p, c.slug))).map((c) => c.slug)];
+  const catLabel = (slug: string) => (slug === "all" ? t.uses.all : categoryName(categories.find((c) => c.slug === slug)!, lang));
   const ids = useId();
 
   const filtersRef = useRef<HTMLDivElement>(null);
@@ -62,7 +61,7 @@ export function ShopGrid({ products, cards }: { products: Product[]; cards: Reco
   let shown = products.filter((p) => {
     const q = query.trim().toLocaleLowerCase();
     const matchesSearch = !q || `${p.name} ${p.nameTe}`.toLocaleLowerCase().includes(q);
-    return matchesSearch && matchesUse(p.use, use) && (!size || p.variants.some((v) => v.size === size));
+    return matchesSearch && inCategory(p, use) && (!size || p.variants.some((v) => v.size === size));
   });
   if (sort === "low") shown = [...shown].sort((a, b) => price(a) - price(b));
   if (sort === "high") shown = [...shown].sort((a, b) => price(b) - price(a));
@@ -120,9 +119,9 @@ export function ShopGrid({ products, cards }: { products: Product[]; cards: Reco
               <fieldset>
                 <legend>{t.use}</legend>
                 <div className="dd-chips">
-                  {USES.map((k) => (
+                  {uses.map((k) => (
                     <button key={k} type="button" aria-pressed={use === k} onClick={() => setUse(k)}>
-                      {t.uses[k]}
+                      {catLabel(k)}
                     </button>
                   ))}
                 </div>
@@ -188,7 +187,7 @@ export function ShopGrid({ products, cards }: { products: Product[]; cards: Reco
           <p aria-live="polite">{t.showing(shown.length)}</p>
           {use !== "all" && (
             <button className="result-chip" type="button" onClick={() => setUse("all")}>
-              {t.uses[use]} <Icon name="close" />
+              {catLabel(use)} <Icon name="close" />
             </button>
           )}
           {size && (

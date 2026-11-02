@@ -10,11 +10,13 @@ import { Suspense } from "react";
 import { Analytics } from "@/components/Analytics";
 import { Motion } from "@/components/Motion";
 import { getCatalog } from "@/lib/catalog";
-import { localize, type Locale } from "@/lib/i18n";
+import { langOf, localize } from "@/lib/i18n";
 
 // Storefront chrome: header, basket, footer, in the page's language. The admin (/admin) has its own layout.
+export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
+
 export default async function StoreLayout({ children, params }: LayoutProps<"/[lang]">) {
-  const lang = (await params).lang as Locale; // checked in app/[lang]/layout.tsx
+  const lang = await langOf(params);
   const { products, zones, bundles, settings, banners, batches } = await getCatalog(lang);
   const latest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0];
   const banner = banners?.[0]; // written in the admin, shown as entered

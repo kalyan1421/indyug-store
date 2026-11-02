@@ -1,18 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { PhoneOtp } from "@/components/auth/PhoneOtp";
+import { EmailLink } from "@/components/auth/EmailLink";
 import { useHref, useLang } from "@/components/LangProvider";
 import { login } from "@/i18n/account";
-import { track } from "@/lib/analytics";
 import { safeNext } from "@/lib/format";
 import { browserClient } from "@/lib/supabase/browser";
-import { claimOrdersAction } from "../account/actions";
 
 export function LoginPanel() {
-  const router = useRouter();
   const t = login[useLang()];
   const href = useHref();
   const params = useSearchParams();
@@ -56,17 +53,9 @@ export function LoginPanel() {
         {googleBusy ? t.openingGoogle : t.google}
       </button>
       <div className="or" aria-hidden="true">
-        {t.orMobile}
+        {t.orEmail}
       </div>
-      <PhoneOtp
-        mode="signin"
-        onVerified={async () => {
-          track("login", { method: "phone" });
-          await claimOrdersAction(); // past guest orders on this number appear in the account
-          router.replace(next);
-          router.refresh();
-        }}
-      />
+      <EmailLink next={next} />
       {error && (
         <p className="notice err" role="alert" style={{ margin: 0 }}>
           {error}

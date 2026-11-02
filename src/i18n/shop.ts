@@ -12,7 +12,7 @@ const en = {
   filters: "Filters",
   search: "Search oils",
   use: "Use",
-  uses: { all: "All", cooking: "Cooking", care: "Hair & skin", specialty: "Specialty" },
+  uses: { all: "All" }, // the rest are categories from the admin
   packSize: "Pack size",
   unsure: "Not sure which oil?",
   unsureText: "Start with groundnut for everyday cooking and sesame for pickles.",
@@ -38,7 +38,7 @@ const te: typeof en = {
   filters: "ఫిల్టర్లు",
   search: "నూనెలను వెతకండి",
   use: "వాడకం",
-  uses: { all: "అన్నీ", cooking: "వంట", care: "జుట్టు & చర్మం", specialty: "ప్రత్యేకం" },
+  uses: { all: "అన్నీ" },
   packSize: "ప్యాక్ సైజు",
   unsure: "ఏ నూనె తీసుకోవాలో తెలియట్లేదా?",
   unsureText: "రోజువారీ వంటకు వేరుశెనగ నూనెతో, ఊరగాయలకు నువ్వుల నూనెతో మొదలుపెట్టండి.",
