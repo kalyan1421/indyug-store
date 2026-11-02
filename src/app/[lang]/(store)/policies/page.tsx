@@ -3,7 +3,7 @@ import { PageBody, PageHead } from "@/components/PageHead";
 import { pages } from "@/i18n/pages";
 import { getCatalog } from "@/lib/catalog";
 import { alternates, langOf } from "@/lib/i18n";
-import { inr } from "@/lib/sizes";
+import { freeDeliveryRule, inr } from "@/lib/sizes";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
@@ -26,7 +26,7 @@ export default async function Policies({ params }: PageProps<"/[lang]/policies">
         </p>
         <div className="prose">
           <h2 id="delivery">{t.deliveryH}</h2>
-          <p>{t.delivery(inr(settings.freeDeliveryOverPaise))}</p>
+          <p>{t.delivery(freeDeliveryRule(settings, lang))}</p>
           <h2 id="returns">{t.returnsH}</h2>
           <p>{t.returns}</p>
           <h2 id="payment">{t.paymentH}</h2>

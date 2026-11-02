@@ -3,13 +3,13 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { SITE } from "@/lib/brand";
-import { inr } from "@/lib/sizes";
+import { freeDeliveryRule, inr } from "@/lib/sizes";
 import { useCart } from "./CartProvider";
 import { useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
 
-// Approximate centre of each served pincode. A zone added in the admin without an entry here
-// still works at checkout; it just has no pin on the map until it is added.
+// Approximate centre of each pincode near the press. The map shows only these; the rest of Hyderabad
+// (rings 3–4) is served too and works in the checker and at checkout, counted in the legend instead.
 const PIN_COORDS: Record<string, [number, number]> = {
   "500074": [17.3457, 78.5522],
   "500079": [17.3425, 78.5285],
@@ -76,14 +76,15 @@ function hull(pts: [number, number][]): [number, number][] {
 /** Delivery band: the copy, a pincode checker, and a real map with a pin for every area we serve. */
 export function DeliveryMap({ children }: { children: ReactNode }) {
   const { catalog } = useCart();
-  const t = common[useLang()];
+  const lang = useLang();
+  const t = common[lang];
   const [sel, setSel] = useState<string | null>(null);
   // A pincode that was checked but isn't served (or isn't a pincode), shown instead of a zone.
   const [miss, setMiss] = useState<string | null>(null);
   const inputId = useId();
   const stage = useRef<HTMLElement>(null);
   const [seen, setSeen] = useState(false);
-  const free = inr(catalog.settings.freeDeliveryOverPaise);
+  const free = freeDeliveryRule(catalog.settings, lang);
 
   // Pins drop in the first time the map scrolls into view.
   useEffect(() => {
@@ -254,8 +255,9 @@ export function DeliveryMap({ children }: { children: ReactNode }) {
             </li>
             <li>
               <i className="lg-pin" aria-hidden="true" />
-              {t.areasCount(catalog.zones.length)}
+              {t.areasCount(pins.length)}
             </li>
+            {catalog.zones.length > pins.length && <li>{t.moreAreas(catalog.zones.length - pins.length)}</li>}
           </ul>
         </div>
       </div>

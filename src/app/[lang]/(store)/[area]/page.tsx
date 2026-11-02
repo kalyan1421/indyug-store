@@ -12,7 +12,7 @@ import { getCatalog } from "@/lib/catalog";
 import { AREA_PAGES, MAPS_URL } from "@/lib/content";
 import { alternates, langOf, localize } from "@/lib/i18n";
 import { localBusinessLd } from "@/lib/seo";
-import { inr } from "@/lib/sizes";
+import { freeDeliveryRule } from "@/lib/sizes";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
@@ -61,7 +61,7 @@ export default async function AreaPage({ params }: PageProps<"/[lang]/[area]">) 
         <div className="cta-band" style={{ alignItems: "start" }}>
           <div className="prose">
             <p>{a.note}</p>
-            <p>{t.pay(inr(settings.freeDeliveryOverPaise))}</p>
+            <p>{t.pay(freeDeliveryRule(settings, lang))}</p>
             {a.hub && (
               <div className="card">
                 <h2 style={{ fontSize: "var(--fs-h3)" }}>{t.visit}</h2>

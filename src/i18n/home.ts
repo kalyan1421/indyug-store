@@ -125,7 +125,7 @@ const en = {
     eyebrow: "Delivery",
     title: "From our press to your kitchen, same day.",
     lede: (free: string) =>
-      `Our own team delivers across L.B. Nagar and nearby areas. Pay cash when it arrives, or UPI. Free delivery over ${free}.`,
+      `Our own team delivers across Hyderabad: same day around L.B. Nagar, next day everywhere else. Pay cash when it arrives, or UPI. Free delivery from ${free}.`,
   },
   more: {
     title: "More from INDYUG",
@@ -280,7 +280,7 @@ const te: typeof en = {
     eyebrow: "డెలివరీ",
     title: "మా గానుగ నుండి మీ వంటింటికి, అదే రోజు.",
     lede: (free: string) =>
-      `ఎల్.బి. నగర్, చుట్టుపక్కల ప్రాంతాలకు మా సిబ్బందే తెస్తారు. వచ్చినప్పుడు నగదు ఇవ్వండి, లేదా UPI. ${free} పైన ఉచిత డెలివరీ.`,
+      `హైదరాబాద్ అంతటా మా సిబ్బందే తెస్తారు: ఎల్.బి. నగర్ చుట్టుపక్కల అదే రోజు, మిగతా చోట్ల మరుసటి రోజు. వచ్చినప్పుడు నగదు ఇవ్వండి, లేదా UPI. ${free} పైన ఉచిత డెలివరీ.`,
   },
   more: {
     title: "INDYUG నుండి మరిన్ని",

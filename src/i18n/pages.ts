@@ -93,7 +93,7 @@ const en = {
     draft: "Draft wording. INDYUG needs to confirm these terms before launch.",
     deliveryH: "Delivery",
     delivery: (free: string) =>
-      `Our own team delivers to the pincodes listed at checkout. Delivery is free on orders over ${free}; below that a small fee applies by area. Orders placed before 1 pm usually arrive the same day in L.B. Nagar and nearby areas.`,
+      `Our own team delivers to the pincodes listed at checkout. Delivery is free from ${free}, whichever comes first; below that a small fee applies by area. Orders placed before 1 pm usually arrive the same day around L.B. Nagar, and the next day across the rest of Hyderabad.`,
     returnsH: "Returns and replacements",
     returns:
       "If a bottle arrives damaged, leaking or wrong, tell us within 48 hours on WhatsApp with a photo and we will replace it. Opened oil cannot be returned for taste reasons, but we'll always talk it through.",
@@ -219,7 +219,7 @@ const te: typeof en = {
     draft: "ఇది డ్రాఫ్ట్. లాంచ్‌కి ముందు INDYUG ఈ నిబంధనలను ఖరారు చేయాలి.",
     deliveryH: "డెలివరీ",
     delivery: (free: string) =>
-      `చెక్అవుట్‌లో చూపించిన పిన్‌కోడ్‌లకు మా సొంత టీమ్ డెలివరీ చేస్తుంది. ${free} పైబడిన ఆర్డర్లకు డెలివరీ ఉచితం; దాని కంటే తక్కువకు ప్రాంతాన్ని బట్టి చిన్న ఫీజు ఉంటుంది. మధ్యాహ్నం 1 లోపు ఇచ్చిన ఆర్డర్లు సాధారణంగా ఎల్.బి. నగర్, చుట్టుపక్కల ప్రాంతాలకు అదే రోజు చేరతాయి.`,
+      `చెక్అవుట్‌లో చూపించిన పిన్‌కోడ్‌లకు మా సొంత టీమ్ డెలివరీ చేస్తుంది. ${free} పైబడిన ఆర్డర్లకు డెలివరీ ఉచితం; దాని కంటే తక్కువకు ప్రాంతాన్ని బట్టి చిన్న ఫీజు ఉంటుంది. మధ్యాహ్నం 1 లోపు ఇచ్చిన ఆర్డర్లు సాధారణంగా ఎల్.బి. నగర్ చుట్టుపక్కల అదే రోజు, మిగతా హైదరాబాద్‌కు మరుసటి రోజు చేరతాయి.`,
     returnsH: "రిటర్న్స్, రీప్లేస్‌మెంట్",
     returns:
       "బాటిల్ పగిలి, లీక్ అయి లేదా తప్పుగా వస్తే, 48 గంటల్లో ఫోటోతో WhatsApp లో చెప్పండి, మార్చి ఇస్తాం. రుచి నచ్చలేదని తెరిచిన నూనెను తిరిగి తీసుకోలేం, కానీ ఎప్పుడైనా మాతో మాట్లాడవచ్చు.",

@@ -15,7 +15,7 @@ import { alternates, langOf, localize } from "@/lib/i18n";
 import { faqsFor } from "@/i18n/faq";
 import { home } from "@/i18n/home";
 import { faqLd, localBusinessLd } from "@/lib/seo";
-import { inr, perLitrePaise } from "@/lib/sizes";
+import { freeDeliveryRule, inr, perLitrePaise } from "@/lib/sizes";
 import { GanugaScene } from "./GanugaScene";
 import { HomeRange } from "./HomeRange";
 import { OilHero, type HeroOil } from "./OilHero";
@@ -233,7 +233,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p className="eyebrow">{t.delivery.eyebrow}</p>
             <h2 id="delivery-title">{t.delivery.title}</h2>
             <p className="lede" style={{ color: "#cfe6e2" }}>
-              {t.delivery.lede(inr(settings.freeDeliveryOverPaise))}
+              {t.delivery.lede(freeDeliveryRule(settings, lang))}
             </p>
         </DeliveryMap>
       </section>

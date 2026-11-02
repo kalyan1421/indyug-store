@@ -260,8 +260,13 @@ export async function saveSettings(_p: FormState, f: FormData): Promise<FormStat
   const { db } = await requireTeam(["owner"]);
   const free = rupeesToPaise(str(f, "free_over", 8));
   const cod = rupeesToPaise(str(f, "cod_limit", 8));
+  const litres = Number(str(f, "free_litres", 6));
   if (!free || !cod || Number.isNaN(free) || Number.isNaN(cod)) return fail("Enter both amounts in rupees.");
-  const { error } = await db.from("settings").update({ free_delivery_over_paise: free, cod_limit_paise: cod }).eq("id", true);
+  if (!(litres > 0) || litres > 100) return fail("Enter the free-delivery volume in litres, e.g. 5.");
+  const { error } = await db
+    .from("settings")
+    .update({ free_delivery_over_paise: free, free_delivery_min_ml: Math.round(litres * 1000), cod_limit_paise: cod })
+    .eq("id", true);
   if (error) return fail(dbMessage(error));
   catalogChanged("/admin/team");
   return ok("Saved. Shop updated.");

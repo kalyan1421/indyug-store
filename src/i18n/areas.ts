@@ -14,7 +14,7 @@ const en = {
   areas: "Delivery areas",
   eyebrow: (pins: string, km: string) => `Delivery · ${pins} · ${km} from our unit`,
   title: (area: string) => `Cold pressed oil in ${area}`,
-  pay: (free: string) => `Pay cash on delivery or online. Free delivery over ${free}.`,
+  pay: (free: string) => `Pay cash on delivery or online. Free delivery from ${free}.`,
   visit: "Visit the unit",
   directions: "Directions",
   popular: (area: string) => `Most ordered in ${area}`,

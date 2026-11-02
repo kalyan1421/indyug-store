@@ -7,7 +7,7 @@ const en = {
   meta: {
     title: (p: Product) => `Cold Pressed ${p.name} (${p.nameRoman}) | INDYUG`,
     description: (p: Product, first: string, last: string) =>
-      `${p.name} ${p.method.toLowerCase()} in Hyderabad. ${p.uses[0]}, ${p.uses[1].toLowerCase()}. Packs ${first}–${last}. Delivered across L.B. Nagar; COD & UPI.`,
+      `${p.name} ${p.method.toLowerCase()} in Hyderabad. ${p.uses[0]}, ${p.uses[1].toLowerCase()}. Packs ${first}–${last}. Delivered across Hyderabad; COD & UPI.`,
   },
   faqs: (p: Product) => {
     const heatSafe = p.use === "cooking" || p.use === "both";
@@ -18,7 +18,7 @@ const en = {
       },
       { q: "How should I store it?", a: "Keep the bottle closed, away from sunlight and away from the stove. Use within 6 to 9 months of the pressing date." },
       { q: p.use !== "care" ? "Can I fry with it?" : "Can I cook with it?", a: heatSafe ? (p.note ?? "") : `No. ${p.note ?? ""}` },
-      { q: "Do you deliver to my area?", a: "Our own team delivers across L.B. Nagar and nearby areas. Check your pincode on this page or at checkout." },
+      { q: "Do you deliver to my area?", a: "Our own team delivers across Hyderabad: same day around L.B. Nagar, next day elsewhere. Check your pincode on this page or at checkout." },
     ];
   },
   benefits: {
@@ -120,7 +120,7 @@ const te: typeof en = {
   meta: {
     title: (p: Product) => `కోల్డ్ ప్రెస్డ్ ${p.nameTe} (${p.name}) | INDYUG`,
     description: (p: Product, first: string, last: string) =>
-      `హైదరాబాద్‌లో ఆడించిన ${p.nameTe}. ${p.uses[0]}, ${p.uses[1]}. ${first} నుంచి ${last} ప్యాక్‌లు. ఎల్.బి. నగర్ అంతటా డెలివరీ; క్యాష్ ఆన్ డెలివరీ & UPI.`,
+      `హైదరాబాద్‌లో ఆడించిన ${p.nameTe}. ${p.uses[0]}, ${p.uses[1]}. ${first} నుంచి ${last} ప్యాక్‌లు. హైదరాబాద్ అంతటా డెలివరీ; క్యాష్ ఆన్ డెలివరీ & UPI.`,
   },
   faqs: (p: Product) => {
     const heatSafe = p.use === "cooking" || p.use === "both";
@@ -131,7 +131,7 @@ const te: typeof en = {
       },
       { q: "ఎలా నిల్వ చేయాలి?", a: "సీసా మూత పెట్టి, ఎండ తగలకుండా, పొయ్యికి దూరంగా ఉంచండి. ఆడించిన తేదీ నుంచి 6 నుంచి 9 నెలల్లో వాడేయండి." },
       { q: p.use !== "care" ? "దీనితో వేయించవచ్చా?" : "దీనితో వంట చేయవచ్చా?", a: heatSafe ? (p.note ?? "") : `లేదు. ${p.note ?? ""}` },
-      { q: "మా ఏరియాకి డెలివరీ ఉందా?", a: "ఎల్.బి. నగర్, చుట్టుపక్కల ప్రాంతాలకు మా సొంత సిబ్బందే డెలివరీ చేస్తారు. ఈ పేజీలో లేదా చెక్‌అవుట్‌లో మీ పిన్‌కోడ్ చెక్ చేసుకోండి." },
+      { q: "మా ఏరియాకి డెలివరీ ఉందా?", a: "హైదరాబాద్ అంతటా మా సొంత సిబ్బందే డెలివరీ చేస్తారు: ఎల్.బి. నగర్ చుట్టుపక్కల అదే రోజు, మిగతా చోట్ల మరుసటి రోజు. ఈ పేజీలో లేదా చెక్‌అవుట్‌లో మీ పిన్‌కోడ్ చెక్ చేసుకోండి." },
     ];
   },
   benefits: {

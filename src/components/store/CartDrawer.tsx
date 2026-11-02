@@ -7,7 +7,7 @@ import { Icon } from "@/components/Icon";
 import { SITE } from "@/lib/brand";
 import { waLink } from "@/lib/format";
 import { packImage } from "@/lib/images";
-import { inr, PACK_SIZES } from "@/lib/sizes";
+import { inr, litres, PACK_SIZES } from "@/lib/sizes";
 import { useCart } from "./CartProvider";
 import { useHref, useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
@@ -45,9 +45,12 @@ export function CartDrawer() {
     };
   }, [drawerOpen, closeDrawer]);
 
-  const free = catalog.settings.freeDeliveryOverPaise;
+  const { freeDeliveryOverPaise: free, freeDeliveryMinMl: freeMl } = catalog.settings;
   const merch = totals.merchandisePaise;
-  const left = Math.max(0, free - merch);
+  const left = totals.freeDeliveryShortfallPaise;
+  const leftMl = totals.freeDeliveryShortfallMl;
+  // Free delivery comes from whichever threshold is nearer: the order value or 5 L of oil.
+  const progress = Math.min(100, Math.max(merch / free, totals.volumeMl / freeMl) * 100);
   const text =
     `${t.basketWa}\n` +
     totals.lines.map((l) => `• ${l.name} ${PACK_SIZES[l.size].label} × ${l.qty}`).join("\n") +
@@ -114,7 +117,7 @@ export function CartDrawer() {
                 <span style={{ fontSize: 14 }}>
                   {left ? (
                     <>
-                      {t.addMore} <b>{inr(left)}</b> {t.moreForFree}
+                      {t.addMore} <b>{inr(left)}</b> {t.orAmount} <b>{litres(leftMl)}</b> {t.moreForFree}
                     </>
                   ) : (
                     <>
@@ -122,7 +125,7 @@ export function CartDrawer() {
                     </>
                   )}
                 </span>
-                <div className="progress" style={{ "--p": `${Math.min(100, (merch / free) * 100)}%` } as React.CSSProperties}>
+                <div className="progress" style={{ "--p": `${progress}%` } as React.CSSProperties}>
                   <i />
                 </div>
               </div>

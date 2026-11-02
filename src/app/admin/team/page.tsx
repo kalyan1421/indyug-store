@@ -75,13 +75,17 @@ export default async function Team() {
                 <input name="free_over" type="number" min="0" defaultValue={settings ? settings.free_delivery_over_paise / 100 : ""} required />
               </label>
               <label>
+                …or from this much oil (litres)
+                <input name="free_litres" type="number" min="0.5" max="100" step="0.5" defaultValue={settings ? settings.free_delivery_min_ml / 1000 : ""} required />
+              </label>
+              <label>
                 Cash on delivery limit (₹)
                 <input name="cod_limit" type="number" min="0" defaultValue={settings ? settings.cod_limit_paise / 100 : ""} required />
               </label>
             </ActionForm>
           ) : (
             <p>
-              Free delivery above ₹{settings ? settings.free_delivery_over_paise / 100 : "—"} · COD up to ₹{settings ? settings.cod_limit_paise / 100 : "—"}
+              Free delivery above ₹{settings ? settings.free_delivery_over_paise / 100 : "—"} or from {settings ? settings.free_delivery_min_ml / 1000 : "—"} L · COD up to ₹{settings ? settings.cod_limit_paise / 100 : "—"}
             </p>
           )}
         </section>

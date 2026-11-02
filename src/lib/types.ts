@@ -39,7 +39,7 @@ export type Bundle = { minQty: number; pct: number };
 
 export type Batch = { code: string; slug: string; pressedOn: string; litres: number | null };
 
-export type StoreSettings = { freeDeliveryOverPaise: number; codLimitPaise: number };
+export type StoreSettings = { freeDeliveryOverPaise: number; freeDeliveryMinMl: number; codLimitPaise: number };
 
 export type Banner = { message: string; link: string | null };
 

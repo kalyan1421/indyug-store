@@ -656,6 +656,7 @@
   ],
   "settings": {
     "freeDeliveryOverPaise": 99900,
+    "freeDeliveryMinMl": 5000,
     "codLimitPaise": 500000
   }
 }

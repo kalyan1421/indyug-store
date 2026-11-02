@@ -39,7 +39,7 @@ const en = {
   ourOils: "Our oils",
   accountOrders: "Your account & orders",
   orderWa: "Order on WhatsApp",
-  sheetNote: (free: string, phone: string) => `Free delivery over ${free} · Cash on delivery & UPI · ${phone}`,
+  sheetNote: (free: string, phone: string) => `Free delivery from ${free} · Cash on delivery & UPI · ${phone}`,
 
   // basket button, drawer and stepper
   basket: "Basket",
@@ -53,6 +53,7 @@ const en = {
   oneMoreOf: (name: string) => `One more ${name}`,
   remove: "Remove",
   addMore: "Add",
+  orAmount: "or",
   moreForFree: "more for free delivery",
   freeDelivery: "Free delivery",
   unlocked: "unlocked",
@@ -76,7 +77,7 @@ const en = {
   pinBad: "Enter a 6-digit pincode.",
   pinNo: (pin: string, phone: string) => `We don't deliver to ${pin} yet. WhatsApp ${phone} and we'll see what we can do.`,
   pinYes: (area: string, days: string, fee: string | null, free: string) =>
-    `Yes, we deliver to ${area}: ${days}${fee ? `, ${fee} delivery (free over ${free})` : ", free delivery"}.`,
+    `Yes, we deliver to ${area}: ${days}${fee ? `, ${fee} delivery (free from ${free})` : ", free delivery"}.`,
   checkPin: "Check your pincode",
   yourPin: "Your pincode",
   pinInline: "Check delivery: your pincode",
@@ -84,8 +85,8 @@ const en = {
   check: "Check",
   checkDelivery: "Check delivery",
   mapLabel: "Map of the areas we deliver to",
-  feeLine: (fee: string, free: string) => `${fee} delivery, free over ${free}`,
-  feeShort: (fee: string, free: string) => `${fee} delivery · free over ${free}`,
+  feeLine: (fee: string, free: string) => `${fee} delivery, free from ${free}`,
+  feeShort: (fee: string, free: string) => `${fee} delivery · free from ${free}`,
   weDeliverTo: "We deliver to",
   codOrUpi: "Cash on delivery or UPI",
   upiOrCard: "UPI or card",
@@ -95,7 +96,8 @@ const en = {
   askUsWa: "Ask us on WhatsApp",
   tapPin: "Or tap a pin on the map.",
   ourPress: "Our press, Bairamalguda",
-  areasCount: (n: number) => `${n} areas we deliver to`,
+  areasCount: (n: number) => `${n} areas near our press`,
+  moreAreas: (n: number) => `+ ${n} more across Hyderabad, next day`,
 
   // footer
   lastPressed: "Last pressed",
@@ -204,6 +206,7 @@ const te: typeof en = {
   oneMoreOf: (name) => `${name} ఇంకొకటి`,
   remove: "తీసేయండి",
   addMore: "ఇంకా",
+  orAmount: "లేదా",
   moreForFree: "కొంటే ఉచిత డెలివరీ",
   freeDelivery: "ఉచిత డెలివరీ",
   unlocked: "వచ్చేసింది",
@@ -243,7 +246,8 @@ const te: typeof en = {
   askUsWa: "WhatsAppలో అడగండి",
   tapPin: "లేదా మ్యాప్‌లో ఒక పిన్ నొక్కండి.",
   ourPress: "మా గానుగ, బైరామల్‌గూడ",
-  areasCount: (n) => `మేము డెలివరీ చేసే ${n} ప్రాంతాలు`,
+  areasCount: (n) => `మా గానుగ దగ్గర ${n} ప్రాంతాలు`,
+  moreAreas: (n) => `+ హైదరాబాద్ అంతటా మరో ${n} ప్రాంతాలు, మరుసటి రోజు`,
 
   lastPressed: "చివరిగా ఆడించింది",
   batch: "బ్యాచ్",

@@ -45,7 +45,7 @@ async function readCatalog(db: NonNullable<ReturnType<typeof publicClient>>): Pr
     db.from("zones").select("pincode, area, ring, fee_paise, days, cod_ok").eq("active", true).order("ring"),
     db.from("bundles").select("min_qty, pct").eq("active", true).order("min_qty", { ascending: false }),
     db.from("batches").select("code, pressed_on, litres, products(slug)").order("pressed_on", { ascending: false }).limit(100),
-    db.from("settings").select("free_delivery_over_paise, cod_limit_paise").single(),
+    db.from("settings").select("free_delivery_over_paise, free_delivery_min_ml, cod_limit_paise").single(),
     db.from("banners").select("message, link").order("id", { ascending: false }).limit(1), // RLS returns live ones only
   ]);
   for (const r of [products, zones, bundles, batches, settings, banners]) if (r.error) throw r.error;
@@ -95,6 +95,7 @@ async function readCatalog(db: NonNullable<ReturnType<typeof publicClient>>): Pr
     })),
     settings: {
       freeDeliveryOverPaise: settings.data!.free_delivery_over_paise,
+      freeDeliveryMinMl: settings.data!.free_delivery_min_ml,
       codLimitPaise: settings.data!.cod_limit_paise,
     },
   };

@@ -13,7 +13,7 @@ import { waLink } from "@/lib/format";
 import { LangSwitch } from "./LangSwitch";
 import { useHref, useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
-import { inr } from "@/lib/sizes";
+import { freeDeliveryRule } from "@/lib/sizes";
 
 /** Highlights the current section. Reads the URL, so it sits in Suspense for pages with unknown paths. */
 function MainNav({ highlight }: { highlight: boolean }) {
@@ -40,7 +40,8 @@ function NavLinks({ pathname }: { pathname: string | null }) {
 
 export function Header() {
   const { catalog } = useCart();
-  const t = common[useLang()];
+  const lang = useLang();
+  const t = common[lang];
   const h = useHref();
   const [scrolled, setScrolled] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -266,7 +267,7 @@ export function Header() {
           <a className="btn btn-wa btn-block" href={waLink(SITE.whatsapp)} rel="noopener" tabIndex={sheetOpen ? undefined : -1}>
             <Icon name="wa" /> {t.orderWa}
           </a>
-          <p className="sheet-note">{t.sheetNote(inr(catalog.settings.freeDeliveryOverPaise), SITE.phone)}</p>
+          <p className="sheet-note">{t.sheetNote(freeDeliveryRule(catalog.settings, lang), SITE.phone)}</p>
         </nav>
       </div>
     </>
