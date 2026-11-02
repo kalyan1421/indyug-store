@@ -4,7 +4,9 @@
 // row-level security and the database's checked functions have the final say.
 
 import { revalidatePath, updateTag } from "next/cache";
+import { redirect } from "next/navigation";
 import { dbMessage, fail, ok, requireTeam, type FormState } from "@/lib/admin";
+import { BLOG_TAG } from "@/lib/blog";
 import { CATALOG_TAG } from "@/lib/catalog";
 import { REVIEWS_TAG } from "@/lib/reviews";
 
@@ -402,4 +404,81 @@ export async function publishNow(_p: FormState, _f: FormData): Promise<FormState
   updateTag(CATALOG_TAG);
   updateTag(REVIEWS_TAG);
   return ok("Shop pages will show the latest data on the next visit.");
+}
+
+// ---------------------------------------------------------------- blog
+
+/** "2026-11-03T10:00" from a datetime-local field, read as India time. */
+const istToIso = (v: string) => (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v) ? new Date(`${v}:00+05:30`).toISOString() : null);
+
+function blogChanged(id?: number) {
+  updateTag(BLOG_TAG);
+  revalidatePath("/admin/blog");
+  if (id) revalidatePath(`/admin/blog/${id}`);
+}
+
+/** New draft from a title, then on to its edit page. */
+export async function createPost(_p: FormState, f: FormData): Promise<FormState> {
+  const { db, user } = await requireTeam(["owner", "staff"]);
+  const title = str(f, "title", 120);
+  const slug = slugify(title);
+  if (title.length < 3 || !slug) return fail("Give the post an English title (it becomes the web address).");
+  const { data, error } = await db.from("posts").insert({ title, slug, author_id: user.id }).select("id").single();
+  if (error) return fail(/duplicate key/.test(error.message) ? `There's already a post at /blog/${slug}. Change the title.` : dbMessage(error));
+  blogChanged();
+  redirect(`/admin/blog/${data.id}`);
+}
+
+export async function savePost(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner", "staff"]);
+  const id = Number(str(f, "id", 20));
+  const status = str(f, "status", 10) === "published" ? "published" : "draft";
+  const slug = slugify(str(f, "slug", 80));
+  const when = istToIso(str(f, "published_at", 16));
+  const row = {
+    title: str(f, "title", 120),
+    title_te: str(f, "title_te", 120) || null,
+    slug,
+    summary: str(f, "summary", 300),
+    summary_te: str(f, "summary_te", 300) || null,
+    body: str(f, "body", 40000),
+    body_te: str(f, "body_te", 40000) || null,
+    status,
+    published_at: status === "published" ? (when ?? new Date().toISOString()) : when,
+  };
+  if (row.title.length < 3) return fail("The title is too short.");
+  if (!slug) return fail("The web address can only use English letters, numbers and dashes.");
+  if (status === "published" && (!row.summary || row.body.length < 50)) return fail("Add a summary and the article text before publishing.");
+  const { error } = await db.from("posts").update(row).eq("id", id);
+  if (error) return fail(/duplicate key/.test(error.message) ? "Another post already uses that web address." : dbMessage(error));
+  blogChanged(id);
+  const live = status === "published" && new Date(row.published_at!) <= new Date();
+  return ok(status === "draft" ? "Draft saved." : live ? `Published at /blog/${slug}.` : "Saved. It goes live at the date and time set.");
+}
+
+export async function uploadPostCover(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner", "staff"]);
+  const id = Number(str(f, "id", 20));
+  const file = f.get("cover");
+  if (!(file instanceof File) || !file.size) return fail("Choose a photo.");
+  const ext = IMAGE_TYPES[file.type];
+  if (!ext) return fail("Use a WebP, JPG or PNG photo.");
+  if (file.size > 4 * 1024 * 1024) return fail("Photo must be under 4 MB.");
+  const path = `blog/${id}-${Date.now()}.${ext}`;
+  const up = await db.storage.from("product-images").upload(path, file, { contentType: file.type, cacheControl: "31536000" });
+  if (up.error) return fail("Upload failed. Please try again.");
+  const url = db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+  const { error } = await db.from("posts").update({ cover_url: url }).eq("id", id);
+  if (error) return fail(dbMessage(error));
+  blogChanged(id);
+  return ok("Cover updated.");
+}
+
+export async function deletePost(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam(["owner"]);
+  const id = Number(str(f, "id", 20));
+  const { error } = await db.from("posts").delete().eq("id", id);
+  if (error) return fail(dbMessage(error));
+  blogChanged();
+  redirect("/admin/blog");
 }

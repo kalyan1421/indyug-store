@@ -63,6 +63,35 @@ const te: typeof en = {
 
 export const guide = { en, te };
 
+// Blog (posts from the admin; the guide articles live there now).
+const blogEn = {
+  metaTitle: "Blog: Cold Pressed Oil, Cooking and Pressing | INDYUG",
+  metaDesc: "Notes from our press in L.B. Nagar: cold pressed oil explained, which oil for which dish, festivals and the seeds we press.",
+  eyebrow: "Blog",
+  title: "From the press.",
+  lede: "Plain writing about oil, seeds and Telugu kitchens. No miracle claims.",
+  read: "Read",
+  empty: "The first posts are on their way.",
+  allPosts: "All articles",
+  articleMeta: (title: string) => `${title} | INDYUG`,
+  inEnglish: "This article is in English for now.",
+};
+
+const blogTe: typeof blogEn = {
+  metaTitle: "బ్లాగ్: గానుగ నూనె, వంట, ఆడించడం | INDYUG",
+  metaDesc: "ఎల్.బి. నగర్‌లోని మా గానుగ నుంచి: గానుగ నూనె అంటే ఏంటి, ఏ వంటకు ఏ నూనె, పండుగలు, మేం ఆడించే గింజలు.",
+  eyebrow: "బ్లాగ్",
+  title: "గానుగ నుంచి.",
+  lede: "నూనె, గింజలు, తెలుగు వంటిల్లు గురించి సూటిగా. అద్భుతాల హామీలు లేవు.",
+  read: "చదవండి",
+  empty: "మొదటి వ్యాసాలు త్వరలో.",
+  allPosts: "అన్ని వ్యాసాలు",
+  articleMeta: (title: string) => `${title} | INDYUG`,
+  inEnglish: "ఈ వ్యాసం ప్రస్తుతానికి ఇంగ్లీష్‌లో ఉంది.",
+};
+
+export const blog = { en: blogEn, te: blogTe };
+
 type ArticleText = Pick<Article, "title" | "summary" | "paragraphs">;
 
 const ARTICLES_TE: Record<string, ArticleText> = {

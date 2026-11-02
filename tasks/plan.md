@@ -45,11 +45,11 @@ Ten changes from Kalyan on 2026-11-02: delivery across all of Hyderabad with fre
 - [ ] COD and test-Razorpay orders placed end to end; fees right below and above 5 L; emails arrive (Resend test mode)
 
 ### Phase 3: Catalogue, admin, content
-- [ ] Task 9: Categories table, managed in the admin
-- [ ] Task 10: Add new products and pack sizes from the admin
-- [ ] Task 11: Admin fixes (Kalyan's list plus the Low stock layout)
-- [ ] Task 12: Blog: schema and admin editor
-- [ ] Task 13: Blog: public pages and SEO
+- [x] Task 9: Categories table, managed in the admin
+- [x] Task 10: Add new products and pack sizes from the admin
+- [x] Task 11: Admin fixes (Kalyan's list plus the Low stock layout)
+- [x] Task 12: Blog: schema and admin editor
+- [x] Task 13: Blog: public pages and SEO
 
 ### Checkpoint C: Complete
 - [ ] All acceptance criteria met; migrations applied locally with `supabase db reset`; RLS smoke test passes; PR opened

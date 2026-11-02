@@ -188,7 +188,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <h2 id="rotate-title">{t.rotate.title}</h2>
               <p className="lede">{t.rotate.lede}</p>
             </div>
-            <Link className="link-arrow" href={h("/guide/rotate-the-seed")}>
+            <Link className="link-arrow" href={h("/blog/rotate-the-seed")}>
               {t.rotate.guide}
             </Link>
           </div>

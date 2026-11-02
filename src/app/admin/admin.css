@@ -65,4 +65,5 @@
 .adm-cards .c-order a{font-size:16px}
 .adm-cards .c-order .adm-muted{display:inline;margin-left:8px}
 }
+.adm-preview{max-width:66ch;line-height:1.6}.adm-preview h2{font-size:20px;margin:1em 0 .3em}.adm-preview ul,.adm-preview ol{padding-left:1.3em}
 @media print{.adm-top,.adm-noprint{display:none!important}.adm{background:#fff}}

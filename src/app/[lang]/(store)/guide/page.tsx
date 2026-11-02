@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageBody, PageHead } from "@/components/PageHead";
-import { articlesFor, guide } from "@/i18n/guide";
+import { blog, guide } from "@/i18n/guide";
+import { getPosts } from "@/lib/blog";
 import { getCatalog } from "@/lib/catalog";
 import { alternates, langOf, localize } from "@/lib/i18n";
 
@@ -16,14 +17,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/guide">): 
 export default async function Guide({ params }: PageProps<"/[lang]/guide">) {
   const lang = await langOf(params);
   const t = guide[lang];
-  const { products } = await getCatalog(lang);
+  const [{ products }, posts] = await Promise.all([getCatalog(lang), getPosts(lang)]);
   return (
     <>
       <PageHead eyebrow={t.eyebrow} title={t.title} lede={t.lede} lang={lang} />
       <PageBody style={{ display: "grid", gap: 48 }}>
         <div className="cards-3" data-reveal="stagger">
-          {articlesFor(lang).map((a) => (
-            <Link key={a.slug} className="card" href={localize(`/guide/${a.slug}`, lang)} style={{ textDecoration: "none", color: "inherit" }}>
+          {posts.slice(0, 3).map((a) => (
+            <Link key={a.slug} className="card" href={localize(`/blog/${a.slug}`, lang)} style={{ textDecoration: "none", color: "inherit" }}>
               <p className="eyebrow">{t.card}</p>
               <h3>{a.title}</h3>
               <p className="muted">{a.summary}</p>
@@ -31,6 +32,11 @@ export default async function Guide({ params }: PageProps<"/[lang]/guide">) {
             </Link>
           ))}
         </div>
+        {posts.length > 3 && (
+          <Link className="link-arrow" href={localize("/blog", lang)}>
+            {blog[lang].allPosts}
+          </Link>
+        )}
         <div className="prose" style={{ maxWidth: "none" }}>
           <h2>{t.tableTitle}</h2>
           <div className="tablewrap">

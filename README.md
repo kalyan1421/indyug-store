@@ -65,7 +65,11 @@ Open http://localhost:3000 and http://localhost:3000/design-system (token and co
 `/admin`, for the team only. Roles: **owner** (everything), **staff** (orders, stock, batches, reviews, leads, reports),
 **delivery** (their assigned deliveries). Pages: Today, Orders (+ detail: next step, assign, notes, WhatsApp/call,
 packing slip), Deliveries (phone-first), Products & stock (prices, MRP, stock, on-sale, photo upload to Storage),
-Batches, Reviews, Offers (coupons, bundles, banners), Delivery areas, Leads, Reports (+ CSV export), Team & settings.
+Categories (shop filters), Batches, Reviews, Blog (posts in English and Telugu, drafts, scheduling, cover photo),
+Offers (coupons, bundles, banners), Delivery areas, Leads, Reports (+ CSV export), Team & settings.
+- Products & stock also adds new oils and pack sizes; an oil without a photo shows a plain branded bottle.
+- Blog posts use light formatting (blank line, `## `, `- `, `**bold**`, `[text](/path)`), rendered without raw HTML
+  (`src/lib/markdown.tsx`). The old `/guide/<slug>` articles redirect to `/blog/<slug>`.
 - Writes go through the signed-in user, so RLS and checked SQL functions decide (`admin_set_status` restocks on
   cancel/return and frees coupon uses; staff can't edit order totals or prices).
 - Catalogue edits refresh the shop immediately (`updateTag("catalog")`).

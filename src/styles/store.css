@@ -1510,6 +1510,14 @@ body:has(.fly-basket) .foot-base .wrap{padding-bottom:140px}
 .art-prose{max-width:66ch}
 .art-prose p{margin:0 0 1.2em;font-size:clamp(17px,1.25vw,19px);line-height:1.75;color:var(--ink)}
 .art-prose .art-first::first-letter{float:left;margin:6px 4px 0 0;font:800 3.4em/.8 var(--display);color:var(--teal-deep)}
+/* blog posts: headings and lists from the admin's light formatting, and the cover */
+.art-prose h2{margin:1.6em 0 .5em;font:800 clamp(24px,2vw,30px)/1.2 var(--display)}
+.art-prose h3{margin:1.4em 0 .4em;font:700 clamp(20px,1.6vw,24px)/1.25 var(--display)}
+.art-prose ul,.art-prose ol{margin:0 0 1.2em;padding-left:1.3em;font-size:clamp(17px,1.25vw,19px);line-height:1.7}
+.art-prose li{margin:.3em 0}
+.art-cover{margin:0 0 28px}
+.art-cover img{display:block;width:100%;height:auto;border-radius:var(--r-m)}
+.blog-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-s);margin-bottom:8px}
 /* a drop cap would split Telugu letters from their vowel signs */
 .art-prose:lang(te) .art-first::first-letter{float:none;margin:0;font:inherit;color:inherit}
 .art-aside{align-self:start}

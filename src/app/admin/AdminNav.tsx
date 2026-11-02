@@ -11,6 +11,7 @@ const TABS: { href: string; label: string; roles: string[] }[] = [
   { href: "/admin/categories", label: "Categories", roles: ["owner"] },
   { href: "/admin/batches", label: "Batches", roles: ["owner", "staff"] },
   { href: "/admin/reviews", label: "Reviews", roles: ["owner", "staff"] },
+  { href: "/admin/blog", label: "Blog", roles: ["owner", "staff"] },
   { href: "/admin/offers", label: "Offers", roles: ["owner"] },
   { href: "/admin/zones", label: "Delivery areas", roles: ["owner"] },
   { href: "/admin/leads", label: "Leads", roles: ["owner", "staff"] },

@@ -105,9 +105,9 @@ Standard verification for every task: `npm run lint && npm test && npm run build
 ## Task 9: Categories table, managed in the admin
 **Description:** Replace the `oil_use` enum with a `categories` table. The admin can add, rename, reorder and hide categories, and pick one per product. Shop filters come from the table.
 **Acceptance criteria:**
-- [ ] Existing products keep their category after the migration
-- [ ] A new category added in the admin appears as a shop filter after "Refresh shop pages"
-- [ ] RLS: anyone can read active categories; only owner and staff can write
+- [x] Existing products keep their category after the migration
+- [x] A new category added in the admin appears as a shop filter after "Refresh shop pages"
+- [x] RLS: anyone can read active categories; only owner and staff can write
 **Verification:** `supabase db reset`, `npm run db:test`, standard checks
 **Dependencies:** Checkpoint A
 **Files likely touched:** new migration plus rollback, `supabase/seed.sql`, `src/lib/catalog.ts`, `src/lib/types.ts`, `src/app/admin/categories/page.tsx` (new), `src/app/admin/actions.ts`, `src/app/admin/AdminNav.tsx`, shop filter component
@@ -116,9 +116,9 @@ Standard verification for every task: `npm run lint && npm test && npm run build
 ## Task 10: Add new products and pack sizes from the admin
 **Description:** An "Add product" form (name, Telugu name, category, method, blurb, tint, photo) and "Add pack size" on each product, so a new oil goes live without code.
 **Acceptance criteria:**
-- [ ] A product created in the admin appears in the shop with its own page (`/oils/<slug>`) after a refresh
-- [ ] Slugs are unique and generated from the name; duplicate names show an error
-- [ ] Product pages that use hard-coded per-oil content fall back cleanly for new oils
+- [x] A product created in the admin appears in the shop with its own page (`/oils/<slug>`) after a refresh
+- [x] Slugs are unique and generated from the name; duplicate names show an error
+- [x] Product pages that use hard-coded per-oil content fall back cleanly for new oils
 **Verification:** create a test oil locally, buy it in a COD order
 **Dependencies:** Task 9
 **Files likely touched:** `src/app/admin/products/page.tsx`, `src/app/admin/products/NewProduct.tsx` (new), `src/app/admin/actions.ts`, `src/app/[lang]/(store)/oils/[slug]/page.tsx`, `src/lib/content.ts` (fallbacks)
@@ -127,9 +127,9 @@ Standard verification for every task: `npm run lint && npm test && npm run build
 ## Task 11: Admin fixes
 **Description:** Kalyan's four areas (decided): mobile layout for every admin screen; orders workflow (status filters, printable packing slip, WhatsApp-the-customer button); dashboard tidy-up (Low stock card, clearer Today). Product editing is covered by Tasks 9–10. Split into one commit per area.
 **Acceptance criteria:**
-- [ ] Orders can be filtered by status, printed as a packing slip, and the customer messaged on WhatsApp in one tap
-- [ ] The Today page has no empty gaps; Low stock lists items compactly
-- [ ] Every admin page is usable at 375 px wide (no horizontal scroll, tappable buttons)
+- [x] Orders can be filtered by status, printed as a packing slip, and the customer messaged on WhatsApp in one tap
+- [x] The Today page has no empty gaps; Low stock lists items compactly
+- [x] Every admin page is usable at 375 px wide (no horizontal scroll, tappable buttons)
 **Verification:** screenshots of each admin page at desktop and mobile width
 **Dependencies:** None
 **Files likely touched:** `src/app/admin/**`, `src/styles/admin*.css`
@@ -138,8 +138,8 @@ Standard verification for every task: `npm run lint && npm test && npm run build
 ## Task 12: Blog: schema and admin editor
 **Description:** A `posts` table and an admin Blog screen to write, preview, schedule and publish markdown posts with a cover image.
 **Acceptance criteria:**
-- [ ] Owner and staff can create, edit, publish and unpublish; drafts are never public (RLS)
-- [ ] Cover images upload to Supabase Storage
+- [x] Owner and staff can create, edit, publish and unpublish; drafts are never public (RLS)
+- [x] Cover images upload to Supabase Storage
 **Verification:** `npm run db:test` with a new RLS test for drafts; create a draft and publish it locally
 **Dependencies:** Checkpoint A
 **Files likely touched:** new migration, `supabase/tests/posts.sql`, `src/app/admin/blog/page.tsx`, `src/app/admin/blog/[id]/page.tsx`, `src/app/admin/actions.ts`, `src/app/admin/AdminNav.tsx`
@@ -148,12 +148,15 @@ Standard verification for every task: `npm run lint && npm test && npm run build
 ## Task 13: Blog: public pages and SEO
 **Description:** `/blog` (list) and `/blog/[slug]` (post) with title and description metadata, Article and Breadcrumb JSON-LD, Open Graph image, sitemap entries and links from the footer and guide.
 **Acceptance criteria:**
-- [ ] A published post appears on `/blog` and in `sitemap.xml`; a draft does not
-- [ ] Each post has one H1, a meta description, canonical URL and valid Article JSON-LD (Rich Results test)
+- [x] A published post appears on `/blog` and in `sitemap.xml`; a draft does not
+- [x] Each post has one H1, a meta description, canonical URL and valid Article JSON-LD (Rich Results test)
 **Verification:** standard checks; view source of a post; Lighthouse SEO 100 locally
 **Dependencies:** Task 12
 **Files likely touched:** `src/app/[lang]/(store)/blog/page.tsx`, `src/app/[lang]/(store)/blog/[slug]/page.tsx`, `src/lib/seo.ts`, `src/app/sitemap.ts`, `src/components/layout/Footer.tsx`
 **Estimated scope:** Medium
 
 ## Checkpoint C
-- [ ] All acceptance criteria met; `supabase db reset` and `npm run db:test` pass; LAUNCH.md updated (Resend DNS, new env vars, migrations); PR opened for review
+- [x] Unit tests (109), SQL tests, lint (0 errors) and production build pass
+- [x] LAUNCH.md updated (Resend, sign-in, redirect allow-list)
+- [ ] `supabase db reset` from scratch (migrations were applied one by one locally)
+- [ ] PR opened for review

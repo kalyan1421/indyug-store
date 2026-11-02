@@ -184,7 +184,7 @@ export function Header() {
               <div className="shop-oils">{catalog.products.map((p) => oilLink(p, "shop-oil"))}</div>
             </div>
             <div className="shop-side">
-              <Link className="shop-card" href={h("/guide/rotate-the-seed")} onClick={closeMenus}>
+              <Link className="shop-card" href={h("/blog/rotate-the-seed")} onClick={closeMenus}>
                 <small>{t.guideTag}</small>
                 <b>{t.guideCard}</b>
               </Link>

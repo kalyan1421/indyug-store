@@ -225,7 +225,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[s
         <div className="wrap">
           <div className="section-head">
             <h2 id="rotate-title">{t.rotate.title}</h2>
-            <Link className="link-arrow" href={href("/guide/rotate-the-seed")}>
+            <Link className="link-arrow" href={href("/blog/rotate-the-seed")}>
               {t.rotate.why}
             </Link>
           </div>

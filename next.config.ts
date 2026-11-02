@@ -54,6 +54,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // The Oil guide articles moved to the blog (2026-11). /guide itself stays: the "which oil for what" page.
+  async redirects() {
+    return [
+      { source: "/guide/:slug", destination: "/blog/:slug", permanent: true },
+      { source: "/te/guide/:slug", destination: "/te/blog/:slug", permanent: true },
+    ];
+  },
 };
 
 // Sentry wraps the build: error reporting through /monitoring (not blocked by ad blockers), and source maps
