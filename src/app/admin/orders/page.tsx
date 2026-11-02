@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { requireTeam } from "@/lib/admin";
+import { waLink } from "@/lib/format";
 import { ORDER_STATUS, statusInfo, type OrderStatus } from "@/lib/order-status";
 import { inr } from "@/lib/sizes";
 
@@ -60,7 +61,7 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
       </nav>
       {error && <p className="notice err">Couldn&apos;t load orders.</p>}
       <div className="adm-table-wrap">
-        <table className="adm-table">
+        <table className="adm-table adm-cards">
           <thead>
             <tr>
               <th>Order</th>
@@ -75,23 +76,33 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
               const s = statusInfo(o.status);
               return (
                 <tr key={o.id}>
-                  <td>
+                  <td className="c-order">
                     <Link href={`/admin/orders/${o.id}`}>{o.number}</Link>
                     <div className="adm-muted">{time.format(new Date(o.placed_at))}</div>
                   </td>
-                  <td>
+                  <td className="c-cust">
                     {o.name}
                     <div className="adm-muted">
                       {o.phone.replace(/^\+91/, "")} · {o.pincode}
                       {o.slot && ` · ${o.slot}`}
                     </div>
+                    <a
+                      className="adm-wa"
+                      href={waLink(o.phone.replace("+", ""), `Namaste ${o.name.split(" ")[0]}, this is INDYUG about your order ${o.number}. `)}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      WhatsApp
+                    </a>
                   </td>
-                  <td style={{ maxWidth: 280 }}>{o.order_items.map((i) => `${i.product_name} ${i.size} × ${i.qty}`).join(", ")}</td>
-                  <td>
+                  <td className="c-items" style={{ maxWidth: 280 }}>
+                    {o.order_items.map((i) => `${i.product_name} ${i.size} × ${i.qty}`).join(", ")}
+                  </td>
+                  <td className="c-status">
                     <Badge tone={s.tone}>{s.label}</Badge>
                     {!o.assigned_to && ["packed", "confirmed"].includes(o.status) && <div className="adm-muted">not assigned</div>}
                   </td>
-                  <td className="num">
+                  <td className="num c-total">
                     {inr(o.total_paise)}
                     <div className="adm-muted">{o.payment_method === "cod" ? "COD" : "Online"}</div>
                   </td>

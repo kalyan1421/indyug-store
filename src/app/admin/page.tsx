@@ -78,21 +78,21 @@ export default async function Today() {
           <h2>Latest orders</h2>
           {recent.data?.length ? (
             <div className="adm-table-wrap">
-              <table className="adm-table">
+              <table className="adm-table adm-cards">
                 <tbody>
                   {recent.data.map((o) => {
                     const s = statusInfo(o.status);
                     return (
                       <tr key={o.id}>
-                        <td>
+                        <td className="c-order">
                           <Link href={`/admin/orders/${o.id}`}>{o.number}</Link>
                           <div className="adm-muted">{time.format(new Date(o.placed_at))}</div>
                         </td>
-                        <td>{o.name}</td>
-                        <td>
+                        <td className="c-cust">{o.name}</td>
+                        <td className="c-status">
                           <Badge tone={s.tone}>{s.label}</Badge>
                         </td>
-                        <td className="num">
+                        <td className="num c-total">
                           {inr(o.total_paise)}
                           <div className="adm-muted">{o.payment_method === "cod" ? "COD" : "Online"}</div>
                         </td>
