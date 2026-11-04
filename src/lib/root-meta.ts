@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { INDEXABLE, SITE } from "@/lib/brand";
-import { fontVariables } from "@/lib/fonts";
-import "./globals.css";
+import { INDEXABLE, SITE } from "./brand";
+import { OG_IMAGE } from "./seo";
 
-export const metadata: Metadata = {
+// Shared by the two root layouts: the store (app/[lang]/layout.tsx, <html lang> per language) and the admin
+// (app/admin/layout.tsx). Pages add their own title, description, canonical and Open Graph through seo.ts.
+
+export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: "Cold Pressed Oils in L.B. Nagar, Hyderabad | INDYUG", template: "%s | INDYUG" },
   description:
@@ -15,24 +17,11 @@ export const metadata: Metadata = {
     google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
     other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
   },
-  openGraph: {
-    type: "website",
-    siteName: SITE.name,
-    locale: "en_IN",
-    images: [{ url: "/img/lineup_5_bottles_1L.jpg", alt: "INDYUG cold pressed oil bottles" }],
-  },
+  openGraph: { type: "website", siteName: SITE.name, locale: "en_IN", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = {
+export const rootViewport: Viewport = {
   themeColor: "#261b13",
   viewportFit: "cover",
 };
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    // The store's splash gate adds a class to <html> before hydration
-    <html lang="en-IN" className={fontVariables} suppressHydrationWarning>
-      <body>{children}</body>
-    </html>
-  );
-}

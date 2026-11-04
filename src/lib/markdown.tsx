@@ -3,6 +3,7 @@
 //   **bold** · [text](https://… or /path) → link (internal links get the page language)
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { isSitePath } from "./format";
 import { localize, type Locale } from "./i18n";
 
 type Block = { kind: "p" | "h2" | "h3"; text: string } | { kind: "ul" | "ol"; items: string[] };
@@ -21,7 +22,8 @@ export function parseBlocks(src: string): Block[] {
   return blocks;
 }
 
-const SAFE_URL = /^(https?:\/\/|\/(?!\/))/;
+// Links in posts: another site over http(s), or a path on this one (isSitePath refuses "//x" and "/\\x").
+const safeUrl = (u: string) => /^https?:\/\//.test(u) || isSitePath(u);
 
 function inline(text: string, lang: Locale, key: string): ReactNode[] {
   const out: ReactNode[] = [];
@@ -32,7 +34,7 @@ function inline(text: string, lang: Locale, key: string): ReactNode[] {
     if (m.index > last) out.push(text.slice(last, m.index));
     const k = `${key}-${m.index}`;
     if (m[1] !== undefined) out.push(<strong key={k}>{m[1]}</strong>);
-    else if (SAFE_URL.test(m[3]))
+    else if (safeUrl(m[3]))
       out.push(
         m[3].startsWith("/") ? (
           <Link key={k} href={localize(m[3], lang)}>

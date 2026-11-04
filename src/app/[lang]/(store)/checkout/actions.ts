@@ -3,7 +3,7 @@
 import { errorsInLang, inLang } from "@/i18n/checkout";
 import { getCoupon, getLiveCatalog } from "@/lib/catalog";
 import { isLocale, type Locale } from "@/lib/i18n";
-import { couponMessage, normalisePhone, placeOrder, type CheckoutInput, type PlaceOrderResult } from "@/lib/orders";
+import { couponMessage, normalisePhone, placeOrder, validateCheckout, type CheckoutInput, type PlaceOrderResult } from "@/lib/orders";
 import { after } from "next/server";
 import { sendOrderEmails } from "@/lib/email.server";
 import { orderDeps, recordPayment, setOrderLang } from "@/lib/orders.server";
@@ -17,6 +17,10 @@ const langOf = (v: unknown): Locale => (isLocale(v) ? v : "en");
 /** Guest checkout by default; a signed-in customer's order is linked to their account. Messages come back in `lang`. */
 export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { saveAddress?: boolean; lang?: Locale } = {}): Promise<PlaceOrderResult> {
   const lang = langOf(opts.lang);
+  // Form mistakes are answered before the limiter, so fixing a typo doesn't use up the visitor's order attempts.
+  const { errors } = validateCheckout(input);
+  if (Object.keys(errors).length)
+    return { ok: false, message: inLang(errors.lines ?? "Please check the highlighted fields.", lang), errors: errorsInLang(errors, lang) };
   if (!(await withinLimit("order", LIMITS.order)))
     return { ok: false, message: inLang("Too many orders from this device. Please wait a while, or WhatsApp us your basket.", lang) };
   try {
@@ -47,9 +51,13 @@ export async function checkCouponAction(code: string, lines: CartLineInput[], pi
 async function checkCoupon(code: string, lines: CartLineInput[], pincode: string): Promise<CouponCheck> {
   const c = String(code ?? "").trim().toUpperCase().slice(0, 30);
   if (!c) return { ok: false, message: "Enter a coupon code." };
+  if (!(await withinLimit("coupon", LIMITS.coupon))) return { ok: false, message: "Too many coupon tries from this device. Please wait a few minutes." };
+  // One cheap lookup first: a wrong guess never loads the catalogue.
+  const coupon = await getCoupon(c);
+  if (!coupon) return { ok: false, message: couponMessage("unknown") };
   const catalog = await getLiveCatalog();
   if (!catalog) return { ok: false, message: "Coupons work once online ordering is switched on." };
-  const q = quote({ lines: Array.isArray(lines) ? lines.slice(0, 30) : [], pincode, couponCode: c }, { catalog, coupon: await getCoupon(c), now: new Date() });
+  const q = quote({ lines: Array.isArray(lines) ? lines.slice(0, 30) : [], pincode, couponCode: c }, { catalog, coupon, now: new Date() });
   if (!q.coupon) return { ok: false, message: "Enter a coupon code." };
   if (!q.coupon.ok) return { ok: false, message: couponMessage(q.coupon.reason, q.coupon.minOrderPaise) };
   return { ok: true, code: q.coupon.code, discountPaise: q.coupon.discountPaise, message: q.coupon.description || "Coupon applied." };
@@ -71,8 +79,14 @@ async function confirmPayment(p: { razorpay_order_id: string; razorpay_payment_i
     const pay = await fetchPayment(p.razorpay_payment_id);
     if (pay.order_id !== p.razorpay_order_id) return { ok: false, status: "failed", message: "Payment and order don't match." };
     const r = await recordPayment({ razorpayOrderId: pay.order_id, paymentId: pay.id, amount: pay.amount, status: pay.status, method: pay.method, raw: pay });
-    if (r.outcome === "placed" || r.outcome === "already_placed" || r.outcome === "paid_needs_attention") return { ok: true, status: "placed" };
+    // duplicate_payment: the order is paid; the extra payment is refunded by the team (recordPayment alerts them).
+    if (["placed", "already_placed", "paid_needs_attention", "duplicate_payment"].includes(r.outcome)) return { ok: true, status: "placed" };
     if (r.outcome === "noted") return { ok: true, status: "pending" }; // authorised, waiting for capture (webhook finishes it)
+    // Money was taken but can't go to this order: say so, never "didn't go through".
+    if (r.outcome === "paid_after_cancel")
+      return { ok: false, status: "failed", message: "We received your payment, but this order had already been cancelled. We'll refund it in full; WhatsApp us if you have questions." };
+    if (r.outcome === "amount_mismatch")
+      return { ok: false, status: "failed", message: "The amount paid didn't match the order, so the order wasn't placed. We'll refund the payment in full; WhatsApp us if you have questions." };
     return { ok: false, status: "failed", message: "The payment didn't go through. You can try again or choose cash on delivery." };
   } catch (e) {
     console.error("confirmPayment failed", e);

@@ -3,8 +3,8 @@ import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { shop as dict } from "@/i18n/shop";
 import { getCatalog } from "@/lib/catalog";
-import { alternates, langOf, localize } from "@/lib/i18n";
-import { abs } from "@/lib/seo";
+import { langOf, localize } from "@/lib/i18n";
+import { abs, pageMeta } from "@/lib/seo";
 import { RangeCard } from "../HomeRange";
 import { ShopGrid } from "./ShopGrid";
 
@@ -16,7 +16,7 @@ const SHELF = ["coconut-oil", "groundnut-oil", "sesame-oil", "safflower-oil", "m
 export async function generateMetadata({ params }: PageProps<"/[lang]/shop">): Promise<Metadata> {
   const lang = await langOf(params);
   const t = dict[lang].meta;
-  return { title: { absolute: t.title }, description: t.description, alternates: alternates("/shop", lang) };
+  return { title: { absolute: t.title }, description: t.description, ...pageMeta("/shop", lang) };
 }
 
 export default async function ShopPage({ params }: PageProps<"/[lang]/shop">) {

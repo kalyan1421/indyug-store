@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import seed from "@/data/catalog.seed.json";
-import { normalisePhone, placeOrder, validateCheckout, type CheckoutInput, type OrderDeps } from "./orders";
+import { dbErrorMessage, normalisePhone, placeOrder, validateCheckout, type CheckoutInput, type OrderDeps } from "./orders";
 import type { Catalog, Coupon } from "./types";
 
 const catalog = seed as Catalog;
@@ -134,5 +134,11 @@ describe("placeOrder", () => {
   it("falls back to WhatsApp when the store isn't connected", async () => {
     const r = await placeOrder(form(), deps({ loadCatalog: async () => null }));
     expect(r).toMatchObject({ ok: false, message: expect.stringContaining("WhatsApp") });
+  });
+});
+
+describe("dbErrorMessage", () => {
+  it("explains a first-order coupon used again", () => {
+    expect(dbErrorMessage({ message: "coupon_first_order_only: FIRST10" })).toBe("This coupon is for first orders only. Remove it to place the order.");
   });
 });

@@ -11,10 +11,10 @@ import { getCatalog } from "@/lib/catalog";
 import { SITE } from "@/lib/brand";
 import { GOOGLE, HERO_STORY } from "@/lib/content";
 import { fmtDate, waLink } from "@/lib/format";
-import { alternates, langOf, localize } from "@/lib/i18n";
+import { langOf, localize } from "@/lib/i18n";
 import { faqsFor } from "@/i18n/faq";
 import { home } from "@/i18n/home";
-import { faqLd, localBusinessLd } from "@/lib/seo";
+import { faqLd, localBusinessLd, pageMeta } from "@/lib/seo";
 import { freeDeliveryRule, inr, perLitrePaise } from "@/lib/sizes";
 import { GanugaScene } from "./GanugaScene";
 import { HomeRange } from "./HomeRange";
@@ -29,8 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return {
     title: { absolute: t.title },
     description: t.description,
-    alternates: alternates("/", lang),
-    openGraph: { locale: lang === "te" ? "te_IN" : "en_IN" },
+    ...pageMeta("/", lang),
   };
 }
 
@@ -41,10 +40,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const faqs = faqsFor(lang).slice(0, 5);
   const { products, categories, batches, zones, settings } = await getCatalog(lang);
   const by = Object.fromEntries(products.map((p) => [p.slug, p]));
-  const newest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0];
+  const newest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0] as (typeof batches)[number] | undefined; // none before the first pressing is logged
 
   const groundnut = by["groundnut-oil"];
-  const heroOils: HeroOil[] = HERO_STORY.filter((s) => by[s.slug]).map(({ slug, use }) => {
+  const heroOils: HeroOil[] = HERO_STORY.filter((s) => by[s.slug]?.variants.length).map(({ slug, use }) => {
     const p = by[slug];
     return { slug, use: t.hero.use[slug] ?? use, name: p.name, te: p.nameTe, tint: p.tint, from: inr(Math.min(...p.variants.map((v) => perLitrePaise(v.pricePaise, v.size)))) };
   });
@@ -88,6 +87,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       {/* The pressing date leads as a batch ticket; the other proofs read as a ledger beside it */}
       <section className="proof-strip" aria-label={t.proof.label}>
         <div className="wrap proof-in">
+          {newest && (
           <div className="batch-ticket" data-reveal="up">
             <p className="bt-date">
               <span>{t.proof.lastPressed}</span>
@@ -102,6 +102,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </Link>
             </p>
           </div>
+          )}
           <ul className="proof-list" data-reveal="stagger">
             <li>
               <Icon name="star" />
@@ -147,7 +148,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       )}
 
       <section className="section on-wood" id="process" aria-labelledby="process-title">
-        <GanugaScene pressedOn={fmtDate(newest.pressedOn, lang)} batch={newest.code} />
+        <GanugaScene pressedOn={newest ? fmtDate(newest.pressedOn, lang) : ""} batch={newest?.code ?? ""} />
       </section>
 
       <section className="section" id="story" aria-labelledby="story-title">
@@ -320,7 +321,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <JsonLd data={[localBusinessLd(zones), faqLd(faqs)]} />
+      <JsonLd data={[localBusinessLd(zones, lang), faqLd(faqs, lang)]} />
     </>
   );
 }

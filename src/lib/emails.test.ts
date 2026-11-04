@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { newOrderAlertEmail, orderConfirmationEmail, welcomeEmail } from "./emails";
+import { newOrderAlertEmail, orderConfirmationEmail, refundAlertEmail, welcomeEmail } from "./emails";
 import type { OrderView } from "./orders.server";
 
 const order: OrderView = {
@@ -64,5 +64,16 @@ describe("team alert and welcome", () => {
   it("welcome falls back to a friendly greeting without a name", () => {
     expect(welcomeEmail(null, "en", SITE).text).toMatch(/^Namaste there,/);
     expect(welcomeEmail("Ravi", "te", SITE).text).toContain(`${SITE}/te/shop`);
+  });
+});
+
+describe("refund alert", () => {
+  it("names the payment, the amount, why, and where to refund it", () => {
+    const m = refundAlertEmail(order, { id: "pay_ABC", amountPaise: 88900 }, "paid_after_cancel", SITE);
+    expect(m.subject).toBe("Refund needed: ₹889 on order IY-1201");
+    expect(m.text).toContain("Payment pay_ABC (₹889) was paid after the order had been cancelled.");
+    expect(m.text).toContain("Razorpay");
+    expect(m.text).toContain(`${SITE}/admin/orders/${order.id}`);
+    expect(m.html).not.toContain("<b>Devi</b>"); // customer text is escaped
   });
 });

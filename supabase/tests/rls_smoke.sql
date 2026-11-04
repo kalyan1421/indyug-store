@@ -5,7 +5,7 @@ begin;
 -- Start from the seed prices whatever the admin has changed locally (rolled back at the end).
 update public.variants set price_paise = 38000, mrp_paise = 42500, stock = null, active = true
 where size = '1l' and product_id = (select id from public.products where slug = 'groundnut-oil');
-update public.coupons set used = 0, max_uses = null, active = true where code in ('FIRST10', 'KARTHIKA');
+update public.coupons set used = 0, max_uses = null, active = true, first_order_only = false where code in ('FIRST10', 'KARTHIKA');
 
 create function pg_temp.as_user(p_role text, p_uid uuid) returns void language plpgsql as $$
 begin
@@ -67,10 +67,13 @@ select pg_temp.expect('anon reads variants', (select count(*) = 35 from public.v
 select pg_temp.expect('anon cannot list coupons', (select count(*) = 0 from public.coupons));
 select pg_temp.expect('anon cannot read orders', (select count(*) = 0 from public.orders));
 select pg_temp.expect('anon reads settings', (select count(*) = 1 from public.settings));
+-- reviews come in through the server only (20261104_launch_fixes); the server inserts as the service role
+select pg_temp.expect_error('anon cannot post a review directly',
+  $$insert into public.reviews (product_id, name, rating, body) select id, 'x', 5, 'y' from public.products limit 1$$);
+select pg_temp.reset_user();
 insert into public.reviews (product_id, name, rating, body) select id, 'RLS Tester', 5, 'Smells like groundnuts.' from public.products where slug = 'groundnut-oil';
-select pg_temp.expect('anon cannot see own pending review', (select count(*) = 0 from public.reviews where name = 'RLS Tester'));
-select pg_temp.expect_error('anon cannot post an approved review',
-  $$insert into public.reviews (product_id, name, rating, body, status) select id, 'x', 5, 'y', 'approved' from public.products limit 1$$);
+select pg_temp.as_user('anon', null);
+select pg_temp.expect('anon cannot see a pending review', (select count(*) = 0 from public.reviews where name = 'RLS Tester'));
 select pg_temp.expect_error('anon cannot update prices', $$update public.variants set price_paise = 100 where true$$); -- no update grant since 20261102_hardening
 select pg_temp.reset_user();
 select pg_temp.expect('anon price update touched nothing', (select min(price_paise) > 100 from public.variants));

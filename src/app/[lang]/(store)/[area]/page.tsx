@@ -9,9 +9,9 @@ import { areas, areasFor } from "@/i18n/areas";
 import { pages } from "@/i18n/pages";
 import { SITE } from "@/lib/brand";
 import { getCatalog } from "@/lib/catalog";
-import { AREA_PAGES, MAPS_URL } from "@/lib/content";
-import { alternates, langOf, localize } from "@/lib/i18n";
-import { localBusinessLd } from "@/lib/seo";
+import { AREA_PAGES, INDEXED_AREAS, MAPS_URL } from "@/lib/content";
+import { langOf, localize } from "@/lib/i18n";
+import { localBusinessLd, pageMeta } from "@/lib/seo";
 import { freeDeliveryRule } from "@/lib/sizes";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
@@ -31,7 +31,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[area]">):
   return {
     title: { absolute: a.hub ? t.metaHub : t.metaTitle(a.area) },
     description: t.metaDesc(a.area, a.pins, a.km),
-    alternates: alternates(`/${a.slug}`, lang),
+    ...pageMeta(`/${a.slug}`, lang),
+    ...(INDEXED_AREAS.has(a.slug) ? {} : { robots: { index: false, follow: true } }), // see INDEXED_AREAS
   };
 }
 
@@ -98,7 +99,7 @@ export default async function AreaPage({ params }: PageProps<"/[lang]/[area]">) 
           </ul>
         </div>
       </div>
-      <JsonLd data={localBusinessLd(zones)} />
+      <JsonLd data={localBusinessLd(zones, lang)} />
     </>
   );
 }

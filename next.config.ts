@@ -1,4 +1,4 @@
-import { withSentryConfig } from "@sentry/nextjs";
+import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
 const dev = process.env.NODE_ENV !== "production";
@@ -36,6 +36,11 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }, // Razorpay may open bank pages
 ];
 
+// Search engines see one copy of the store: on any other host (Vercel previews, and indyug-store.vercel.app once
+// the real domain is live) every response says noindex. Vercel → Domains should also 308 those hosts to the domain.
+const siteHost = https ? new URL(process.env.NEXT_PUBLIC_SITE_URL!).hostname : null;
+const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow" };
+
 // Product photos uploaded in the admin are served from Supabase Storage.
 const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL) : null;
 
@@ -50,9 +55,17 @@ const nextConfig: NextConfig = {
     // local `supabase start` serves images from 127.0.0.1; never allowed in production
     dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production" && supabaseHost?.hostname === "127.0.0.1",
   },
-  experimental: { serverActions: { bodySizeLimit: "5mb" } }, // admin photo uploads
+  // serverActions: admin photo uploads. globalNotFound: app/global-not-found.tsx, since the store and the admin
+  // have separate root layouts.
+  experimental: { serverActions: { bodySizeLimit: "5mb" }, globalNotFound: true },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // an order link opens the customer's details: never indexed, whatever the page markup says
+      { source: "/order/:id*", headers: [noindex] },
+      { source: "/te/order/:id*", headers: [noindex] },
+      ...(siteHost ? [{ source: "/:path*", missing: [{ type: "host" as const, value: siteHost }], headers: [noindex] }] : []),
+    ];
   },
   // The Oil guide articles moved to the blog (2026-11). /guide itself stays: the "which oil for what" page.
   async redirects() {
@@ -73,4 +86,6 @@ export default withSentryConfig(nextConfig, {
   tunnelRoute: "/monitoring",
   silent: !process.env.CI,
   telemetry: false,
+  // Errors and light tracing only (src/lib/sentry-options.ts): leave out debug logging and Session Replay code.
+  bundleSizeOptimizations: { excludeDebugStatements: true, excludeReplayIframe: true, excludeReplayShadowDom: true, excludeReplayWorker: true },
 });

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageBody, PageHead } from "@/components/PageHead";
 import { blog, guide } from "@/i18n/guide";
 import { getPosts } from "@/lib/blog";
 import { getCatalog } from "@/lib/catalog";
-import { alternates, langOf, localize } from "@/lib/i18n";
+import { langOf, localize } from "@/lib/i18n";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/guide">): Promise<Metadata> {
   const lang = await langOf(params);
   const t = guide[lang];
-  return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/guide", lang) };
+  return { title: { absolute: t.metaTitle }, description: t.metaDesc, ...pageMeta("/guide", lang) };
 }
 
 export default async function Guide({ params }: PageProps<"/[lang]/guide">) {

@@ -9,10 +9,10 @@ import { product as dict } from "@/i18n/product";
 import { benefitsFor } from "@/lib/benefits";
 import { getCatalog, getProduct, latestBatch } from "@/lib/catalog";
 import { fmtDate } from "@/lib/format";
-import { alternates, langOf, localize } from "@/lib/i18n";
+import { langOf, localize } from "@/lib/i18n";
 import { packImage } from "@/lib/images";
 import { getReviews } from "@/lib/reviews";
-import { faqLd, productLd } from "@/lib/seo";
+import { faqLd, productLd, pageMeta } from "@/lib/seo";
 import { PACK_SIZES } from "@/lib/sizes";
 import { RangeCard } from "../../HomeRange";
 import { ProductMain } from "./ProductMain";
@@ -29,15 +29,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/oils/[slug
   const { slug } = await params;
   const lang = await langOf(params);
   const p = await getProduct(slug, lang);
-  if (!p) return {};
+  if (!p?.variants.length) return {};
   const t = dict[lang];
   const first = PACK_SIZES[p.variants[0].size].label;
   const last = PACK_SIZES[p.variants[p.variants.length - 1].size].label;
   return {
     title: { absolute: t.meta.title(p) },
     description: t.meta.description(p, first, last),
-    alternates: alternates(`/oils/${p.slug}`, lang),
-    openGraph: { images: [{ url: packImage(p, p.variants[0].size), alt: `INDYUG ${p.name}` }], ...(lang === "te" ? { locale: "te_IN" } : {}) },
+    ...pageMeta(`/oils/${p.slug}`, lang, { images: [{ url: packImage(p, p.variants[0].size), alt: `INDYUG ${lang === "te" ? p.nameTe : p.name}` }] }),
   };
 }
 
@@ -46,9 +45,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[s
   const lang = await langOf(params);
   const t = dict[lang];
   const href = (path: string) => localize(path, lang);
-  const { products } = await getCatalog(lang);
+  const { products, zones, settings } = await getCatalog(lang);
   const product = products.find((p) => p.slug === slug);
-  if (!product) notFound();
+  if (!product?.variants.length) notFound(); // every pack switched off in the admin: no page to show
 
   const [batch, reviews] = await Promise.all([latestBatch(slug), getReviews(slug)]);
   const faqs = t.faqs(product);
@@ -65,6 +64,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[s
       <ProductMain
         product={product}
         batch={batch ?? null}
+        pressedLabel={batch ? fmtDate(batch.pressedOn, lang) : null}
         oils={oils}
         crumbs={<Crumbs lang={lang} items={[{ name: t.crumbs.home, href: href("/") }, { name: t.crumbs.shop, href: href("/shop") }, { name: oilName }]} />}
       />
@@ -236,7 +236,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[s
           </div>
         </div>
       </section>
-      <JsonLd data={[productLd(product, href(`/oils/${slug}`), lang), faqLd(faqs, lang)]} />
+      <JsonLd data={[productLd(product, href(`/oils/${slug}`), lang, { zones, settings }), faqLd(faqs, lang)]} />
     </>
   );
 }

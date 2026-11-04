@@ -103,6 +103,29 @@ export function newOrderAlertEmail(o: OrderView, siteUrl: string): Email {
   return { subject, html, text };
 }
 
+export type RefundReason = "paid_after_cancel" | "duplicate_payment" | "amount_mismatch";
+
+const REFUND_WHY: Record<RefundReason, string> = {
+  paid_after_cancel: "was paid after the order had been cancelled",
+  duplicate_payment: "is a second payment on an order that was already paid",
+  amount_mismatch: "does not match the order total, so the order was not placed",
+};
+
+/** Team alert (ORDER_ALERT_EMAIL) when money was taken that has to go back: refund it in the Razorpay dashboard. */
+export function refundAlertEmail(o: OrderView, payment: { id: string; amountPaise: number }, reason: RefundReason, siteUrl: string): Email {
+  const link = new URL(`/admin/orders/${o.id}`, siteUrl).toString();
+  const subject = `Refund needed: ${inr(payment.amountPaise)} on order ${o.number}`;
+  const why = `Payment ${payment.id} (${inr(payment.amountPaise)}) ${REFUND_WHY[reason]}.`;
+  const todo = "Refund it in Razorpay → Transactions → Payments, then call the customer.";
+  const text = [subject, "", why, todo, "", `${o.name}, ${o.phone}`, "", link].join("\n");
+  const html = layout(
+    "en",
+    `<p style="margin:0 0 12px;font-size:18px"><b>${esc(subject)}</b></p><p style="margin:0">${esc(why)}</p><p style="margin:12px 0 0">${esc(todo)}</p>
+<p style="margin:12px 0 0">${esc(o.name)}, ${esc(o.phone)}</p>${button(link, "Open in admin")}`,
+  );
+  return { subject, html, text };
+}
+
 /** Sent once, the first time an account signs in. */
 export function welcomeEmail(name: string | null, lang: Locale, siteUrl: string): Email {
   const t = email[lang];

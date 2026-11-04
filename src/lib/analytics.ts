@@ -66,18 +66,39 @@ export function loadGa() {
   };
   window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
   window.gtag("js", new Date());
-  window.gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  // Page views are sent by trackPageView with a cleaned URL: an order link (/order/<id>) opens that customer's
+  // name, phone and address, so it must never reach Google. GA4 admin: turn off Enhanced measurement →
+  // "Page changes based on browser history events", or it sends raw URLs on navigation.
+  window.gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false, page_location: cleanUrl(location.href) });
   const s = document.createElement("script");
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
   document.head.append(s);
 }
 
+/** The URL as Google may see it: order ids and sign-in codes removed. */
+export function cleanUrl(href: string): string {
+  try {
+    const u = new URL(href);
+    u.pathname = u.pathname.replace(/^(\/te)?\/order\/[^/]+/, "$1/order/");
+    for (const k of ["code", "token", "next"]) u.searchParams.delete(k);
+    u.hash = "";
+    return u.toString();
+  } catch {
+    return "";
+  }
+}
+
 /** Send an event if analytics is on and allowed; otherwise do nothing. Never pass names, phones or addresses. */
 export function track(event: string, params: Record<string, unknown> = {}) {
   if (!GA_ID || readConsent() !== "granted") return;
   loadGa();
-  window.gtag?.("event", event, params);
+  window.gtag?.("event", event, { page_location: cleanUrl(location.href), ...params });
+}
+
+/** One page view per route, with the cleaned URL (see loadGa). */
+export function trackPageView() {
+  track("page_view", { page_title: document.title });
 }
 
 export type GaItem = { item_id: string; item_name: string; item_variant: string; price: number; quantity: number; item_brand: "INDYUG" };

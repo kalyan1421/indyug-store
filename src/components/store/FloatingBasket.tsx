@@ -6,7 +6,7 @@
 // open and during checkout.
 
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useCart } from "./CartProvider";
 import { useHref, useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
@@ -41,12 +41,17 @@ function Bottle({ image, tint, slot, line }: { image: string; tint: string; slot
   );
 }
 
+const noop = () => () => {};
+
 export function FloatingBasket() {
   const { lines, count, catalog, drawerOpen, openDrawer } = useCart();
   const pathname = usePathname();
   const t = common[useLang()];
   const h = useHref();
-  if (count === 0 || drawerOpen || pathname.startsWith(h("/checkout"))) return null;
+  // This sits in a Suspense boundary that hydrates after CartProvider, which by then already holds the stored cart:
+  // render nothing until this component itself has hydrated, so its first render matches the server's (empty) HTML.
+  const hydrated = useSyncExternalStore(noop, () => true, () => false);
+  if (!hydrated || count === 0 || drawerOpen || pathname.startsWith(h("/checkout"))) return null;
 
   // the three most recently added packs, newest in the middle
   const shown = lines

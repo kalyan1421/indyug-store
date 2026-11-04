@@ -197,6 +197,7 @@ export default async function Products() {
                               <input name="mrp" type="number" min="1" step="1" defaultValue={rupees(v.mrp_paise)} aria-label={`${p.name} ${v.size} MRP`} required />
                             </>
                           )}
+                          <input type="hidden" name="stock_was" value={v.stock ?? ""} />
                           <input name="stock" type="number" min="0" step="1" defaultValue={v.stock ?? ""} placeholder="not tracked" aria-label={`${p.name} ${v.size} stock`} />
                           {owner && (
                             <label>

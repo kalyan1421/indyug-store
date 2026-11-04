@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
-import { GA_ID, loadGa, readConsent, resetConsent, setConsent, subscribeConsent } from "@/lib/analytics";
+import { GA_ID, loadGa, readConsent, resetConsent, setConsent, subscribeConsent, trackPageView } from "@/lib/analytics";
 import { useHref, useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
 
@@ -11,9 +12,13 @@ export function Analytics() {
   const consent = useSyncExternalStore(subscribeConsent, readConsent, () => "denied" as const);
   const t = common[useLang()];
   const h = useHref();
+  const pathname = usePathname();
   useEffect(() => {
     if (consent === "granted") loadGa();
   }, [consent]);
+  useEffect(() => {
+    if (consent === "granted") trackPageView(); // after the route renders, so document.title is the new page's
+  }, [consent, pathname]);
   if (!GA_ID || consent !== null) return null;
   return (
     <div className="consent" role="dialog" aria-live="polite" aria-label={t.consentLabel}>

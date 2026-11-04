@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { PageBody, PageHead } from "@/components/PageHead";
 import { blog } from "@/i18n/guide";
 import { getPosts } from "@/lib/blog";
 import { fmtDate } from "@/lib/format";
-import { alternates, langOf, localize } from "@/lib/i18n";
+import { langOf, localize } from "@/lib/i18n";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog">): Promise<Metadata> {
   const lang = await langOf(params);
   const t = blog[lang];
-  return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/blog", lang) };
+  return { title: { absolute: t.metaTitle }, description: t.metaDesc, ...pageMeta("/blog", lang) };
 }
 
 export default async function Blog({ params }: PageProps<"/[lang]/blog">) {

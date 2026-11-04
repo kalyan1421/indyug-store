@@ -1,7 +1,7 @@
 import "server-only";
 import * as Sentry from "@sentry/nextjs";
 import { SITE } from "./brand";
-import { newOrderAlertEmail, orderConfirmationEmail, welcomeEmail, type Email } from "./emails";
+import { newOrderAlertEmail, orderConfirmationEmail, refundAlertEmail, welcomeEmail, type Email, type RefundReason } from "./emails";
 import { isLocale, type Locale } from "./i18n";
 import { getOrderView } from "./orders.server";
 import { serviceClient } from "./supabase/server";
@@ -59,6 +59,20 @@ export async function sendOrderEmails(orderId: string): Promise<void> {
   if (alert) jobs.push(sendEmail(alert, newOrderAlertEmail(order, site), `order-alert/${orderId}`));
   const sent = await Promise.all(jobs);
   if (claimed.email && !sent[0]) await db.from("orders").update({ confirmation_sent_at: null }).eq("id", orderId);
+}
+
+/**
+ * Money taken that must go back (payment on a cancelled order, a second payment, a wrong amount). The order event
+ * is already written by record_payment; this tells the team now. One email per payment (idempotency key), and a
+ * Sentry message so it is seen even before ORDER_ALERT_EMAIL is set.
+ */
+export async function sendRefundAlert(orderId: string, payment: { id: string; amountPaise: number }, reason: RefundReason): Promise<void> {
+  Sentry.captureMessage(`Refund needed (${reason})`, { level: "warning", tags: { area: "payments", reason }, extra: { orderId, paymentId: payment.id } });
+  const alert = process.env.ORDER_ALERT_EMAIL;
+  if (!alert) return;
+  const order = await getOrderView(orderId);
+  if (!order) return;
+  await sendEmail(alert, refundAlertEmail(order, payment, reason, SITE.url), `refund-alert/${payment.id}`);
 }
 
 /** Welcome on the first sign-in only: welcomed_at is claimed once (existing accounts were marked welcomed). */

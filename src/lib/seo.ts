@@ -1,11 +1,36 @@
-// JSON-LD builders. Rendered with <JsonLd>.
+// Page metadata and JSON-LD builders. JSON-LD is rendered with <JsonLd>.
+import type { Metadata } from "next";
 import { SITE } from "./brand";
-import { GOOGLE, SITE_EXTRA, type Faq } from "./content";
-import { LANG_TAG, localize, type Locale } from "./i18n";
+import { SITE_EXTRA, type Faq } from "./content";
+import { alternates, LANG_TAG, localize, type Locale } from "./i18n";
+import { deliveryIsFree } from "./pricing";
 import { PACK_SIZES } from "./sizes";
-import type { Product, Zone } from "./types";
+import type { Product, StoreSettings, Zone } from "./types";
 
 export const abs = (path: string) => new URL(path, SITE.url).toString();
+
+/** The default share image (WhatsApp, Facebook, X): the five 1 L bottles, 1200×630. */
+export const OG_IMAGE = { url: "/img/og-lineup.jpg", width: 1200, height: 630, alt: "INDYUG cold pressed oil bottles" };
+const OG_LOCALE: Record<Locale, string> = { en: "en_IN", te: "te_IN" };
+
+/**
+ * Canonical, hreflang and a complete Open Graph block for a store page. Next.js replaces (not merges) a page's
+ * openGraph with the layout's, so every page spreads this instead of setting openGraph on its own.
+ */
+export function pageMeta(path: string, lang: Locale, og: NonNullable<Metadata["openGraph"]> = {}): Pick<Metadata, "alternates" | "openGraph"> {
+  return {
+    alternates: alternates(path, lang),
+    openGraph: {
+      type: "website",
+      siteName: SITE.name,
+      url: localize(path, lang),
+      locale: OG_LOCALE[lang],
+      alternateLocale: [OG_LOCALE[lang === "en" ? "te" : "en"]],
+      images: [OG_IMAGE],
+      ...og,
+    } as Metadata["openGraph"],
+  };
+}
 
 export function localBusinessLd(zones: Zone[], lang: Locale = "en") {
   return {
@@ -21,8 +46,8 @@ export function localBusinessLd(zones: Zone[], lang: Locale = "en") {
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Bairamalguda", // CONFIRM street and PIN
-      addressLocality: "L.B. Nagar, Hyderabad",
+      streetAddress: "Bairamalguda, L.B. Nagar", // CONFIRM street, PIN and map pin with the Google Business Profile
+      addressLocality: "Hyderabad",
       addressRegion: "Telangana",
       postalCode: "500079",
       addressCountry: "IN",
@@ -36,7 +61,7 @@ export function localBusinessLd(zones: Zone[], lang: Locale = "en") {
       name: z.area,
       address: { "@type": "PostalAddress", postalCode: z.pincode, addressLocality: "Hyderabad", addressCountry: "IN" },
     })),
-    aggregateRating: { "@type": "AggregateRating", ratingValue: GOOGLE.rating, reviewCount: GOOGLE.count },
+ // No aggregateRating: Google's rules forbid marking up ratings copied from Google Maps or written about yourself.
     sameAs: [SITE.instagram, SITE.facebook],
     foundingDate: SITE_EXTRA.founded,
     paymentAccepted: "Cash, UPI",
@@ -44,13 +69,53 @@ export function localBusinessLd(zones: Zone[], lang: Locale = "en") {
   };
 }
 
+// Delivery days per zone → days in transit for Google's shipping markup.
+const transitDays = (days: string): [number, number] => (/daily/i.test(days) ? [0, 1] : /next day/i.test(days) ? [1, 1] : [1, 3]);
+
+/**
+ * What one pack costs to deliver, grouped by fee and delivery time, limited to the pincodes we serve. A pack that
+ * qualifies for free delivery on its own (price or volume) ships free everywhere, same rule as pricing.ts.
+ */
+function shippingFor(pricePaise: number, litres: number, zones: Zone[], settings: StoreSettings) {
+  const free = deliveryIsFree(pricePaise, Math.round(litres * 1000), settings);
+  const groups = new Map<string, { fee: number; transit: [number, number]; pins: string[] }>();
+  for (const z of zones) {
+    const fee = free ? 0 : z.feePaise;
+    const transit = transitDays(z.days);
+    const key = `${fee}|${transit.join("-")}`;
+    if (!groups.has(key)) groups.set(key, { fee, transit, pins: [] });
+    groups.get(key)!.pins.push(z.pincode);
+  }
+  return [...groups.values()].map((g) => ({
+    "@type": "OfferShippingDetails",
+    shippingRate: { "@type": "MonetaryAmount", value: (g.fee / 100).toFixed(2), currency: "INR" },
+    shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN", postalCode: g.pins },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+      transitTime: { "@type": "QuantitativeValue", minValue: g.transit[0], maxValue: g.transit[1], unitCode: "DAY" },
+    },
+  }));
+}
+
+/** Matches the policies page: damaged, leaking or wrong bottles replaced if reported within 48 hours. */
+const returnPolicy = () => ({
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "IN",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: 2,
+  itemCondition: "https://schema.org/DamagedCondition",
+  returnFees: "https://schema.org/FreeReturn",
+  refundType: "https://schema.org/ExchangeRefund",
+  merchantReturnLink: abs("/policies#returns"),
+});
+
 /** `p` and `url` already in the page language (getCatalog(lang), localize()). */
-export function productLd(p: Product, url: string, lang: Locale = "en") {
+export function productLd(p: Product, url: string, lang: Locale, delivery: { zones: Zone[]; settings: StoreSettings }) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    inLanguage: LANG_TAG[lang],
-    name: `INDYUG ${p.name}`,
+    name: lang === "te" ? `INDYUG ${p.nameTe} (${p.name})` : `INDYUG ${p.name}`,
     description: p.blurb,
     brand: { "@type": "Brand", name: "INDYUG" },
     image: p.variants.map((v) => abs(v.image ?? `/products/${p.slug}.webp`)).filter((x, i, a) => a.indexOf(x) === i),
@@ -65,10 +130,8 @@ export function productLd(p: Product, url: string, lang: Locale = "en") {
       itemCondition: "https://schema.org/NewCondition",
       url: abs(url),
       seller: { "@id": abs("/#store") },
-      shippingDetails: {
-        "@type": "OfferShippingDetails",
-        shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN", addressRegion: "Telangana" },
-      },
+      shippingDetails: shippingFor(v.pricePaise, PACK_SIZES[v.size].litres, delivery.zones, delivery.settings),
+      hasMerchantReturnPolicy: returnPolicy(),
     })),
   };
 }
@@ -100,8 +163,8 @@ export function articleLd(a: { title: string; summary: string; publishedAt: stri
     datePublished: a.publishedAt,
     dateModified: a.updatedAt,
     image: a.cover ? [a.cover] : [abs("/img/lineup_5_bottles_1L.jpg")],
-    author: { "@type": "Organization", name: "INDYUG" },
-    publisher: { "@id": abs("/#store") },
+    author: { "@type": "Organization", name: SITE.name, url: abs("/") },
+    publisher: { "@type": "Organization", name: SITE.name, url: abs("/"), logo: abs("/brand/indyug-logo.png") },
     mainEntityOfPage: abs(url),
   };
 }

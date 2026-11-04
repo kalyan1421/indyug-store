@@ -4,7 +4,7 @@ import { product as dict } from "@/i18n/product";
 import { isLocale } from "@/lib/i18n";
 import { LIMITS, withinLimit } from "@/lib/rate-limit";
 import { hasHealthClaim } from "@/lib/reviews";
-import { publicClient } from "@/lib/supabase/server";
+import { serviceClient } from "@/lib/supabase/server";
 
 export type ReviewState = { ok: boolean; message: string } | null;
 
@@ -22,12 +22,13 @@ export async function submitReview(slug: string, lang: string, _prev: ReviewStat
     return { ok: false, message: m.health };
 
   if (!(await withinLimit("review", LIMITS.review))) return { ok: false, message: m.failed };
-  const db = publicClient();
+  // Only this server inserts reviews (after the checks above); they always start pending for the team to approve.
+  const db = serviceClient();
   if (!db) return { ok: false, message: m.notLive };
 
-  const { data: product } = await db.from("products").select("id").eq("slug", slug).single();
+  const { data: product } = await db.from("products").select("id").eq("slug", slug).eq("active", true).maybeSingle();
   if (!product) return { ok: false, message: m.noOil };
-  const { error } = await db.from("reviews").insert({ product_id: product.id, name, area, rating, body });
+  const { error } = await db.from("reviews").insert({ product_id: product.id, name, area, rating, body, status: "pending" });
   if (error) return { ok: false, message: m.failed };
   return { ok: true, message: m.done };
 }

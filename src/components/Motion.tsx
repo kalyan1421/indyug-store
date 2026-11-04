@@ -53,7 +53,10 @@ export function Motion() {
 
     const drifting = new Set<HTMLElement>();
     const pio = new IntersectionObserver((entries) => {
-      for (const e of entries) (e.isIntersecting ? drifting.add(e.target as HTMLElement) : drifting.delete(e.target as HTMLElement));
+      for (const e of entries) {
+        if (e.isIntersecting) drifting.add(e.target as HTMLElement);
+        else drifting.delete(e.target as HTMLElement);
+      }
     });
     let frame = 0;
     const drift = () => {
@@ -79,7 +82,10 @@ export function Motion() {
         }
         const targets = el.dataset.reveal === "stagger" ? [...el.children] : [el];
         // a box-less element (display: contents) never intersects, so show it at once
-        for (const t of targets) (getComputedStyle(t).display === "contents" ? whenHydrated(t, () => t.classList.add("is-in")) : io.observe(t));
+        for (const t of targets) {
+          if (getComputedStyle(t).display === "contents") whenHydrated(t, () => t.classList.add("is-in"));
+          else io.observe(t);
+        }
       });
       scope.querySelectorAll<HTMLElement>(PARALLAX).forEach((el) => {
         if (seen.has(el)) return;

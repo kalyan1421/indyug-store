@@ -7,9 +7,9 @@ import type { Locale } from "@/lib/i18n";
 type Area = (typeof AREA_PAGES)[number];
 
 const en = {
-  metaHub: "Cold Pressed Oil in L.B. Nagar, Hyderabad | INDYUG",
+  metaHub: "Cold Pressed Oil Shop in L.B. Nagar, Visit or Order | INDYUG",
   metaTitle: (area: string) => `Cold Pressed Oil Delivery in ${area} | INDYUG`,
-  metaDesc: (area: string, pins: string, km: string) => `Fresh cold pressed oils delivered to ${area} (${pins}) from our L.B. Nagar unit, ${km} away. COD & UPI.`,
+  metaDesc: (area: string, pins: string, km: string) => `Cold pressed oils, each with its pressing date, delivered to ${area} (${pins}) from our L.B. Nagar unit, ${km} away. COD & UPI.`,
   home: "Home",
   areas: "Delivery areas",
   eyebrow: (pins: string, km: string) => `Delivery · ${pins} · ${km} from our unit`,
@@ -22,10 +22,10 @@ const en = {
 };
 
 const te: typeof en = {
-  metaHub: "ఎల్.బి. నగర్, హైదరాబాద్‌లో గానుగ నూనె | INDYUG",
+  metaHub: "ఎల్.బి. నగర్‌లో గానుగ నూనె షాప్: రండి లేదా ఆర్డర్ చేయండి | INDYUG",
   metaTitle: (area: string) => `${area} కి గానుగ నూనె డెలివరీ | INDYUG`,
   metaDesc: (area: string, pins: string, km: string) =>
-    `${km} దూరంలోని మా ఎల్.బి. నగర్ యూనిట్ నుంచి ${area} (${pins}) కి తాజా గానుగ నూనెలు. క్యాష్ ఆన్ డెలివరీ & UPI.`,
+    `${km} దూరంలోని మా ఎల్.బి. నగర్ యూనిట్ నుంచి ${area} (${pins}) కి గానుగ నూనెలు, ప్రతి సీసాపై గానుగ పట్టిన తేదీతో. క్యాష్ ఆన్ డెలివరీ & UPI.`,
   home: "హోమ్",
   areas: "డెలివరీ ప్రాంతాలు",
   eyebrow: (pins: string, km: string) => `డెలివరీ · ${pins} · మా యూనిట్ నుంచి ${km}`,

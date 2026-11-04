@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageBody, PageHead } from "@/components/PageHead";
 import { pages } from "@/i18n/pages";
 import { getCatalog } from "@/lib/catalog";
-import { alternates, langOf } from "@/lib/i18n";
+import { langOf } from "@/lib/i18n";
 import { freeDeliveryRule, inr } from "@/lib/sizes";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
@@ -10,7 +11,7 @@ export const instant = false; // reads its language from the URL (see app/[lang]
 export async function generateMetadata({ params }: PageProps<"/[lang]/policies">): Promise<Metadata> {
   const lang = await langOf(params);
   const t = pages[lang].policies;
-  return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/policies", lang) };
+  return { title: { absolute: t.metaTitle }, description: t.metaDesc, ...pageMeta("/policies", lang) };
 }
 
 export default async function Policies({ params }: PageProps<"/[lang]/policies">) {
