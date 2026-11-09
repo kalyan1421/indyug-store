@@ -219,7 +219,7 @@ export async function mountPack(canvas, opts = {}) {
   async function buildTub(slug, size) {
     // 5 L square tub with coloured lid and a full front label; 15 L is a tall printed tin
     const tin = size === "15l";
-    const grp = new THREE.Group(); const m = meta(slug);
+    const grp = new THREE.Group();
     const W = tin ? 1.9 : 2.0, H = tin ? 3.0 : 2.1, D = tin ? 1.9 : 2.0;
     const bodyMat = tin ? new THREE.MeshPhysicalMaterial({ color: 0xd9dcdc, metalness: 0.95, roughness: 0.28, clearcoat: 0.3 })
                         : new THREE.MeshPhysicalMaterial({ color: 0xf7f6f2, roughness: 0.55, clearcoat: 0.2, sheen: 0.2 });

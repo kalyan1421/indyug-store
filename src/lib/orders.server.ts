@@ -31,7 +31,18 @@ export function orderDeps(): OrderDeps {
   };
 }
 
-export type PaymentOutcome = "placed" | "already_placed" | "failed" | "noted" | "amount_mismatch" | "paid_needs_attention" | "unknown_order";
+export type PaymentOutcome =
+  | "placed"
+  | "already_placed"
+  | "failed"
+  | "noted"
+  | "amount_mismatch"
+  | "paid_needs_attention"
+  | "paid_after_cancel" // money taken for a cancelled order: refund
+  | "duplicate_payment" // a second payment on an order already paid: refund it
+  | "unknown_order";
+
+const REFUND_OUTCOMES = new Set<PaymentOutcome>(["paid_after_cancel", "duplicate_payment", "amount_mismatch"]);
 
 /** Idempotent: the webhook and the checkout callback may both report the same payment. */
 export async function recordPayment(p: { razorpayOrderId: string; paymentId: string; amount: number; status: string; method?: string; raw: unknown }) {
@@ -52,6 +63,12 @@ export async function recordPayment(p: { razorpayOrderId: string; paymentId: str
   if (row.order_id && (row.outcome === "placed" || row.outcome === "already_placed")) {
     const id = row.order_id;
     after(async () => (await import("./email.server")).sendOrderEmails(id));
+  }
+  // Money that has to go back: tell the team (record_payment already logged a "REFUND:" order event).
+  if (row.order_id && REFUND_OUTCOMES.has(row.outcome) && p.status === "captured") {
+    const id = row.order_id;
+    const reason = row.outcome as "paid_after_cancel" | "duplicate_payment" | "amount_mismatch";
+    after(async () => (await import("./email.server")).sendRefundAlert(id, { id: p.paymentId, amountPaise: p.amount }, reason));
   }
   return row;
 }

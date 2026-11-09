@@ -172,6 +172,7 @@ export function dbErrorMessage(err: unknown): string {
   if (m.includes("price_changed")) return "A price changed while you were checking out. Please check your basket and try again.";
   if (m.includes("out_of_stock")) return `${m.split("out_of_stock: ")[1] ?? "An item"} just sold out. Please update your basket.`;
   if (m.includes("coupon_used_up")) return "That coupon has just been fully used. Remove it to place the order.";
+  if (m.includes("coupon_first_order_only")) return "This coupon is for first orders only. Remove it to place the order.";
   return "We couldn't place the order. Please try again, or WhatsApp us your basket.";
 }
 

@@ -7,6 +7,7 @@ import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { dbMessage, fail, ok, requireTeam, type FormState } from "@/lib/admin";
 import { BLOG_TAG } from "@/lib/blog";
+import { isSitePath } from "@/lib/format";
 import { CATALOG_TAG } from "@/lib/catalog";
 import { REVIEWS_TAG } from "@/lib/reviews";
 
@@ -74,8 +75,11 @@ export async function saveVariant(_p: FormState, f: FormData): Promise<FormState
   const { db, role } = await requireTeam();
   const id = Number(str(f, "id", 20));
   const stock = intOrNull(str(f, "stock", 10));
+  const stockWas = intOrNull(str(f, "stock_was", 10)); // what the page showed; orders may have moved it since
   if (Number.isNaN(stock)) return fail("Stock must be a whole number, or empty for not tracked.");
-  const patch: Record<string, unknown> = { stock };
+  // Only write stock when it was edited, so saving a price never puts back units sold while the page was open.
+  const stockEdited = stock !== stockWas;
+  const patch: Record<string, unknown> = stockEdited ? { stock } : {};
   if (role === "owner") {
     const price = rupeesToPaise(str(f, "price", 12));
     const mrp = rupeesToPaise(str(f, "mrp", 12));
@@ -85,8 +89,12 @@ export async function saveVariant(_p: FormState, f: FormData): Promise<FormState
     patch.mrp_paise = mrp;
     patch.active = f.get("active") === "on";
   }
-  const { error } = await db.from("variants").update(patch).eq("id", id);
+  if (!Object.keys(patch).length) return ok("Nothing changed.");
+  let q = db.from("variants").update(patch).eq("id", id);
+  if (stockEdited) q = stockWas === null ? q.is("stock", null) : q.eq("stock", stockWas); // only if nobody else moved it
+  const { data: saved, error } = await q.select("id");
   if (error) return fail(dbMessage(error));
+  if (!saved?.length) return fail("Stock changed while you were editing (an order came in). Reload the page and try again.");
   catalogChanged("/admin/products");
   return ok("Saved. Shop updated.");
 }
@@ -293,6 +301,7 @@ export async function saveCoupon(_p: FormState, f: FormData): Promise<FormState>
     starts_at: str(f, "starts", 10) ? `${str(f, "starts", 10)}T00:00:00+05:30` : null,
     ends_at: str(f, "ends", 10) ? `${str(f, "ends", 10)}T23:59:59+05:30` : null,
     max_uses: str(f, "max_uses", 8) ? Number(str(f, "max_uses", 8)) : null,
+    first_order_only: f.get("first_order") === "on",
     active: f.get("active") === "on",
   };
   if (Number.isNaN(row.min_order_paise) || Number.isNaN(row.max_discount_paise as number)) return fail("Amounts must be in rupees.");
@@ -321,7 +330,7 @@ export async function saveBanner(_p: FormState, f: FormData): Promise<FormState>
   const message = str(f, "message", 140);
   const link = str(f, "link", 200);
   if (message.length < 4) return fail("Write the banner message.");
-  if (link && !link.startsWith("/") && !/^https:\/\//.test(link)) return fail("Link must start with / or https://");
+  if (link && !isSitePath(link) && !/^https:\/\/[^/\\]/.test(link)) return fail("Link must start with / or https://");
   const row = {
     message,
     link: link || null,

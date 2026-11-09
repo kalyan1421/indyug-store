@@ -41,11 +41,11 @@ async function AccountView({ lang }: { lang: Locale }) {
   const db = await authClient();
   if (!user || !db) redirect(`${localize("/login", lang)}?next=${encodeURIComponent(localize("/account", lang))}`);
 
-  // RLS limits every query to this customer's own rows.
+  // Filter to this person explicitly: RLS lets owner and staff read every order, and those are not "your orders".
   const [profile, orders, addresses] = await Promise.all([
     db.from("profiles").select("full_name, phone").eq("id", user.id).maybeSingle(),
-    db.from("orders").select("id, number, status, total_paise, placed_at, order_items(product_name, size, qty)").order("placed_at", { ascending: false }).limit(50),
-    db.from("addresses").select("id, label, name, phone, address, landmark, pincode, is_default").order("is_default", { ascending: false }).order("created_at"),
+    db.from("orders").select("id, number, status, total_paise, placed_at, order_items(product_name, size, qty)").eq("customer_id", user.id).order("placed_at", { ascending: false }).limit(50),
+    db.from("addresses").select("id, label, name, phone, address, landmark, pincode, is_default").eq("user_id", user.id).order("is_default", { ascending: false }).order("created_at"),
   ]);
   const name = profile.data?.full_name ?? user.name ?? "";
   const phone = profile.data?.phone ?? user.phone;

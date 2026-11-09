@@ -37,7 +37,12 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState<{ text: string; whatsapp?: boolean } | null>(null);
-  const [pending, setPending] = useState<Pending | null>(null); // online order created, payment not finished
+  // Online order created, payment not finished. It belongs to the basket it was made from: if the basket changes
+  // (header drawer, another tab), it no longer applies and the next submit places a new order for the new total.
+  const [pendingFor, setPendingFor] = useState<{ p: Pending; basket: string } | null>(null);
+  const basketKey = JSON.stringify(lines.map((l) => [l.slug, l.size, l.qty]));
+  const pending = pendingFor && pendingFor.basket === basketKey ? pendingFor.p : null;
+  const basketChanged = !!pendingFor && !pending;
   const rzp = useRef<RazorpayHandle | null>(null);
   const [account, setAccount] = useState<CheckoutProfile | null>(null);
   const [saveAddress, setSaveAddress] = useState(true);
@@ -190,7 +195,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
       return;
     }
     const p = { orderId: r.orderId, number: r.number, razorpay: r.razorpay };
-    setPending(p);
+    setPendingFor({ p, basket: basketKey });
     setBusy(false);
     pay(p);
   }
@@ -358,8 +363,13 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
           </div>
         )}
         <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
-          {busy ? t.placing : pending ? t.payFor(inr(total), pending.number) : payment === "online" ? t.pay(inr(total)) : t.placeOrder(inr(total))}
+          {busy ? t.placing : pending ? t.payFor(inr(pending.razorpay.amount), pending.number) : payment === "online" ? t.pay(inr(total)) : t.placeOrder(inr(total))}
         </button>
+        {basketChanged && (
+          <p role="status" className="muted" style={{ fontSize: 14, margin: 0 }}>
+            {t.basketChanged}
+          </p>
+        )}
         <p className="muted" style={{ fontSize: 14, margin: 0 }}>
           {t.agreeBefore}
           <Link href={href("/policies")}>{t.agreeLink}</Link>

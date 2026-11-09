@@ -1,5 +1,10 @@
 // Brand constants. Business facts marked CONFIRM are pending from Satish (see PLAN.md).
 
+// A production build without the site address would put http://localhost:3000 into every canonical and sitemap URL.
+if (process.env.VERCEL_ENV === "production" && !process.env.NEXT_PUBLIC_SITE_URL) {
+  throw new Error("NEXT_PUBLIC_SITE_URL must be set for production builds (Vercel → Settings → Environment Variables).");
+}
+
 export const SITE = {
   name: "INDYUG Cold Pressed Oils",
   legal: "Sri Vyshnavi Enterprises",

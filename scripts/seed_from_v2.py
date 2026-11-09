@@ -103,9 +103,10 @@ sql.append("")
 for code, (kind, value, minimum, desc) in data.COUPONS.items():
     paise_value = value if kind == "pct" else value * 100
     sizes = "array['5l','15l']::public.pack_size[]" if code == "TIN5" else "null"
+    first_only = "true" if code == "FIRST10" else "false"  # one use per mobile number (20261104_launch_fixes)
     sql.append(
-        "insert into public.coupons (code, kind, value, min_order_paise, sizes, description) values ("
-        f"{q(code)}, {q(kind)}::public.coupon_kind, {paise_value}, {minimum * 100}, {sizes}, {q(desc)});"
+        "insert into public.coupons (code, kind, value, min_order_paise, sizes, description, first_order_only) values ("
+        f"{q(code)}, {q(kind)}::public.coupon_kind, {paise_value}, {minimum * 100}, {sizes}, {q(desc)}, {first_only});"
     )
 sql.append("")
 

@@ -10,7 +10,7 @@ const rupees = (paise: number | null) => (paise === null ? "" : String(paise / 1
 
 type Coupon = {
   code: string; kind: "pct" | "flat"; value: number; min_order_paise: number; max_discount_paise: number | null; sizes: string[] | null;
-  description: string; starts_at: string | null; ends_at: string | null; max_uses: number | null; used: number; active: boolean;
+  description: string; starts_at: string | null; ends_at: string | null; max_uses: number | null; used: number; active: boolean; first_order_only: boolean;
 };
 
 function CouponFields({ c }: { c?: Coupon }) {
@@ -39,6 +39,9 @@ function CouponFields({ c }: { c?: Coupon }) {
       </label>
       <label>
         <input type="checkbox" name="tins" defaultChecked={!!c?.sizes} /> 5 L &amp; 15 L only
+      </label>
+      <label title="One use per mobile number; abandoned or cancelled orders don't count">
+        <input type="checkbox" name="first_order" defaultChecked={!!c?.first_order_only} /> first order only
       </label>
       <input name="description" defaultValue={c?.description} placeholder="Shown to shoppers" aria-label="Description" style={{ flex: "1 1 220px" }} />
       <label>
@@ -74,7 +77,7 @@ export default async function Offers() {
               <CouponFields c={c} />
             </ActionForm>
             <p className="adm-muted" style={{ margin: "4px 0 12px" }}>
-              Used {c.used} {c.max_uses ? `of ${c.max_uses}` : "times"}
+              Used {c.used} {c.max_uses ? `of ${c.max_uses}` : "times"}{c.first_order_only ? " · first order only" : ""}
             </p>
           </div>
         ))}

@@ -75,9 +75,9 @@ insert into public.bundles (min_qty, pct) values (3, 10);
 insert into public.bundles (min_qty, pct) values (2, 5);
 insert into public.settings (free_delivery_over_paise, cod_limit_paise) values (99900, 500000);
 
-insert into public.coupons (code, kind, value, min_order_paise, sizes, description) values ('FIRST10', 'pct'::public.coupon_kind, 10, 50000, null, '10% off your first order above ₹500');
-insert into public.coupons (code, kind, value, min_order_paise, sizes, description) values ('KARTHIKA', 'flat'::public.coupon_kind, 7500, 99900, null, '₹75 off Karthika orders above ₹999');
-insert into public.coupons (code, kind, value, min_order_paise, sizes, description) values ('TIN5', 'pct'::public.coupon_kind, 5, 150000, array['5l','15l']::public.pack_size[], '5% off 5 L and 15 L tins');
+insert into public.coupons (code, kind, value, min_order_paise, sizes, description, first_order_only) values ('FIRST10', 'pct'::public.coupon_kind, 10, 50000, null, '10% off your first order above ₹500', true);
+insert into public.coupons (code, kind, value, min_order_paise, sizes, description, first_order_only) values ('KARTHIKA', 'flat'::public.coupon_kind, 7500, 99900, null, '₹75 off Karthika orders above ₹999', false);
+insert into public.coupons (code, kind, value, min_order_paise, sizes, description, first_order_only) values ('TIN5', 'pct'::public.coupon_kind, 5, 150000, array['5l','15l']::public.pack_size[], '5% off 5 L and 15 L tins', false);
 
 insert into public.batches (code, product_id, pressed_on, litres) select 'GN-2610-A', id, '2026-10-26', 120 from public.products where slug = 'groundnut-oil';
 insert into public.batches (code, product_id, pressed_on, litres) select 'SE-2510-A', id, '2026-10-25', 80 from public.products where slug = 'sesame-oil';

@@ -3,26 +3,38 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getStaff } from "@/lib/admin";
+import { fontVariables } from "@/lib/fonts";
+import { rootMetadata, rootViewport } from "@/lib/root-meta";
 import { signOutAction } from "../[lang]/(store)/account/actions";
 import { AdminNav } from "./AdminNav";
+import "../globals.css";
 import "./admin.css";
 
 // Every admin page reads the signed-in session, so it renders on the server per request
 // (Next.js: authentication with Cache Components, "opting out" of instant navigation).
 export const instant = false;
 
+// The admin is its own root layout (English only); the store's is app/[lang]/layout.tsx.
 export const metadata: Metadata = {
+  ...rootMetadata,
   title: { default: "Admin", template: "%s · INDYUG admin" },
   robots: { index: false, follow: false },
+  openGraph: undefined,
+  twitter: undefined,
 };
+export const viewport = rootViewport;
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="adm">
-      <Suspense fallback={<AdminShell role={null} name="">{null}</AdminShell>}>
-        <AdminFrame>{children}</AdminFrame>
-      </Suspense>
-    </div>
+    <html lang="en-IN" className={fontVariables}>
+      <body>
+        <div className="adm">
+          <Suspense fallback={<AdminShell role={null} name="">{null}</AdminShell>}>
+            <AdminFrame>{children}</AdminFrame>
+          </Suspense>
+        </div>
+      </body>
+    </html>
   );
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
@@ -6,7 +7,7 @@ import { LoopVideo } from "@/components/LoopVideo";
 import { how } from "@/i18n/how";
 import { getCatalog } from "@/lib/catalog";
 import { fmtDate } from "@/lib/format";
-import { alternates, langOf, localize } from "@/lib/i18n";
+import { langOf, localize } from "@/lib/i18n";
 import { PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
 
@@ -15,7 +16,7 @@ export const instant = false; // reads its language from the URL (see app/[lang]
 export async function generateMetadata({ params }: PageProps<"/[lang]/how-its-made">): Promise<Metadata> {
   const lang = await langOf(params);
   const t = how[lang];
-  return { title: { absolute: t.metaTitle }, description: t.metaDesc, alternates: alternates("/how-its-made", lang) };
+  return { title: { absolute: t.metaTitle }, description: t.metaDesc, ...pageMeta("/how-its-made", lang) };
 }
 
 // The page walks the four steps as alternating chapters, each with something to look at that backs the

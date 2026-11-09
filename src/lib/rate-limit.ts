@@ -38,4 +38,5 @@ export const LIMITS = {
   lead: { max: 5, windowSeconds: 3600 },
   review: { max: 5, windowSeconds: 3600 },
   geocode: { max: 30, windowSeconds: 600 },
+  coupon: { max: 20, windowSeconds: 600 },
 } satisfies Record<string, Limit>;

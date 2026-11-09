@@ -34,7 +34,8 @@ export function switchPath(path: string, to: Locale): string {
 /** BCP 47 tag for <html lang>, dates and Intl. */
 export const LANG_TAG: Record<Locale, string> = { en: "en-IN", te: "te-IN" };
 
-/** Metadata `alternates` for a page: its canonical URL in this language plus both language versions. */
+/** Metadata `alternates` for a page: its canonical URL in this language, both language versions, and English as
+ *  the default for everyone else (x-default). */
 export function alternates(path: string, lang: Locale) {
-  return { canonical: localize(path, lang), languages: { "en-IN": path, "te-IN": localize(path, "te") } };
+  return { canonical: localize(path, lang), languages: { "en-IN": path, "te-IN": localize(path, "te"), "x-default": path } };
 }

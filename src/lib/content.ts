@@ -8,6 +8,12 @@ export type AreaPage = { slug: string; area: string; pins: string; km: string; i
 
 export const FAQS: Faq[] = data.faqs;
 export const AREA_PAGES: AreaPage[] = data.areaPages;
+/**
+ * Area pages search engines may index. The non-hub pages share ~94% of their text (review, 4 Nov 2026), which
+ * reads as doorway pages, so they stay out of search until each has its own copy (delivery days, landmarks, a
+ * customer from that area). Add a slug here when its copy is written; it then joins the sitemap too.
+ */
+export const INDEXED_AREAS = new Set<string>(AREA_PAGES.filter((a) => a.hub).map((a) => a.slug));
 export const GOOGLE = data.google; // public listing, 28 Oct 2026
 export const SITE_EXTRA = data.site;
 

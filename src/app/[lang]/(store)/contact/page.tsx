@@ -8,15 +8,15 @@ import { SITE } from "@/lib/brand";
 import { getCatalog } from "@/lib/catalog";
 import { MAPS_URL, SITE_EXTRA } from "@/lib/content";
 import { waLink } from "@/lib/format";
-import { alternates, langOf } from "@/lib/i18n";
-import { localBusinessLd } from "@/lib/seo";
+import { langOf } from "@/lib/i18n";
+import { localBusinessLd, pageMeta } from "@/lib/seo";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const lang = await langOf(params);
   const t = pages[lang].contact;
-  return { title: { absolute: t.metaTitle }, description: t.metaDesc(SITE.phone), alternates: alternates("/contact", lang) };
+  return { title: { absolute: t.metaTitle }, description: t.metaDesc(SITE.phone), ...pageMeta("/contact", lang) };
 }
 
 export default async function Contact({ params }: PageProps<"/[lang]/contact">) {
@@ -56,7 +56,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
           </div>
         </div>
       </PageBody>
-      <JsonLd data={localBusinessLd(zones)} />
+      <JsonLd data={localBusinessLd(zones, lang)} />
     </>
   );
 }

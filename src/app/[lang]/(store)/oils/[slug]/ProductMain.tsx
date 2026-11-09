@@ -17,13 +17,14 @@ import { PackViewer, type OilMeta } from "@/components/three/PackViewer";
 import { SITE } from "@/lib/brand";
 import { useLabelFor } from "@/i18n/common";
 import { product as dict } from "@/i18n/product";
-import { fmtDate, waLink } from "@/lib/format";
+import { waLink } from "@/lib/format";
 import { defaultSize, heroCutout, imageNote, packImage } from "@/lib/images";
 import { MAX_QTY } from "@/lib/pricing";
 import { inr, PACK_SIZES, perLitrePaise } from "@/lib/sizes";
 import type { Batch, PackSize, Product } from "@/lib/types";
 
-export function ProductMain({ product, batch, oils, crumbs }: { product: Product; batch: Batch | null; oils: OilMeta[]; crumbs: ReactNode }) {
+/** `pressedLabel`: the batch date formatted on the server, so Telugu dates can't differ between server and browser. */
+export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { product: Product; batch: Batch | null; pressedLabel: string | null; oils: OilMeta[]; crumbs: ReactNode }) {
   const { add, catalog } = useCart();
   const lang = useLang();
   const href = useHref();
@@ -45,7 +46,7 @@ export function ProductMain({ product, batch, oils, crumbs }: { product: Product
   const alt = t.alt(name, PACK_SIZES[size].label);
   const cutout = heroCutout(product, size);
   // "26 Oct 2026" → stamp lines "26 Oct" / "2026"
-  const pressed = batch ? fmtDate(batch.pressedOn, lang) : null;
+  const pressed = batch ? pressedLabel : null;
   const [stampDay, stampYear] = pressed ? [pressed.replace(/\s\d{4}$/, ""), pressed.slice(-4)] : ["", ""];
 
   const addToBasket = (e: React.MouseEvent<HTMLButtonElement>) => {
