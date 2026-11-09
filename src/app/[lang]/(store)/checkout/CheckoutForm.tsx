@@ -46,6 +46,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const rzp = useRef<RazorpayHandle | null>(null);
   const [account, setAccount] = useState<CheckoutProfile | null>(null);
   const [saveAddress, setSaveAddress] = useState(true);
+  const [offers, setOffers] = useState(false); // opt-in only: never pre-ticked
   const [located, setLocated] = useState<Located | null>(null); // delivery pin from "Use my current location"
 
   function applyLocation(l: Located) {
@@ -177,7 +178,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     setErrors({});
     setMessage(null);
     track("add_payment_info", { currency: "INR", value: rupees(total), payment_type: payment === "cod" ? "Cash on delivery" : "Razorpay" });
-    const r = await placeOrderAction(input, { saveAddress: !!account && !account.hasAddresses && saveAddress, lang });
+    const r = await placeOrderAction(input, { saveAddress: !!account && !account.hasAddresses && saveAddress, offers: !!account && offers, lang });
     if (!r.ok) {
       setBusy(false);
       setErrors(r.errors ?? {});
@@ -313,6 +314,11 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
             {account && !account.hasAddresses && (
               <label className="full" style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 15 }}>
                 <input type="checkbox" checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} /> {t.saveAddress}
+              </label>
+            )}
+            {account && !account.offers && (
+              <label className="full" style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 15 }}>
+                <input type="checkbox" checked={offers} onChange={(e) => setOffers(e.target.checked)} /> {t.offers}
               </label>
             )}
           </div>

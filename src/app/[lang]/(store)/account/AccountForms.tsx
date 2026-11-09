@@ -2,8 +2,8 @@
 
 import { startTransition, useActionState, useState, useTransition } from "react";
 import { useLang } from "@/components/LangProvider";
-import { account } from "@/i18n/account";
-import { deleteAddressAction, saveAddressAction, saveNameAction, setDefaultAddressAction, type ActionState } from "./actions";
+import { account, passwordAuth } from "@/i18n/account";
+import { deleteAddressAction, saveAddressAction, saveNameAction, setDefaultAddressAction, setMarketingAction, type ActionState } from "./actions";
 
 export type Address = {
   id: string;
@@ -40,6 +40,30 @@ export function NameForm({ name }: { name: string }) {
         </p>
       )}
     </form>
+  );
+}
+
+/** Offer and update emails on/off. Saved as soon as it is ticked. */
+export function OffersToggle({ on }: { on: boolean }) {
+  const t = passwordAuth[useLang()];
+  const [checked, setChecked] = useState(on);
+  const [pending, start] = useTransition();
+  return (
+    <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 15 }}>
+      <input
+        type="checkbox"
+        checked={checked}
+        disabled={pending}
+        onChange={(e) => {
+          const next = e.target.checked;
+          setChecked(next);
+          start(async () => {
+            if (!(await setMarketingAction(next))) setChecked(!next);
+          });
+        }}
+      />
+      <span>{t.offers}</span>
+    </label>
   );
 }
 

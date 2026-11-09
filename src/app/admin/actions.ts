@@ -4,11 +4,13 @@
 // row-level security and the database's checked functions have the final say.
 
 import { revalidatePath, updateTag } from "next/cache";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { dbMessage, fail, ok, requireTeam, type FormState } from "@/lib/admin";
 import { BLOG_TAG } from "@/lib/blog";
 import { isSitePath } from "@/lib/format";
 import { CATALOG_TAG } from "@/lib/catalog";
+import { sendStatusEmail } from "@/lib/email.server";
 import { REVIEWS_TAG } from "@/lib/reviews";
 
 const str = (f: FormData, k: string, max = 300) => String(f.get(k) ?? "").trim().slice(0, max);
@@ -46,6 +48,7 @@ export async function setOrderStatus(_p: FormState, f: FormData): Promise<FormSt
   const { error } = await db.rpc("admin_set_status", { p_order: id, p_status: status, p_note: str(f, "note", 500) || null });
   if (error) return fail(dbMessage(error));
   if (status === "cancelled" || status === "returned") updateTag(CATALOG_TAG); // stock went back
+  after(() => sendStatusEmail(id, status)); // out for delivery / delivered → customer email
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${id}`);
   return ok("Updated.");
@@ -63,8 +66,11 @@ export async function assignOrder(_p: FormState, f: FormData): Promise<FormState
 
 export async function deliveryStatus(_p: FormState, f: FormData): Promise<FormState> {
   const { db } = await requireTeam(["owner", "staff", "delivery"]);
-  const { error } = await db.rpc("delivery_set_status", { p_order: str(f, "id", 40), p_status: str(f, "status", 30) });
+  const id = str(f, "id", 40);
+  const status = str(f, "status", 30);
+  const { error } = await db.rpc("delivery_set_status", { p_order: id, p_status: status });
   if (error) return fail(dbMessage(error, "Couldn't update. Is the order packed?"));
+  after(() => sendStatusEmail(id, status));
   revalidatePath("/admin/deliveries");
   return ok("Done.");
 }

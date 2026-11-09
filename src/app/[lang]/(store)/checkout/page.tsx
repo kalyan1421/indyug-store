@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { PageHead } from "@/components/PageHead";
 import { checkout } from "@/i18n/checkout";
-import { langOf } from "@/lib/i18n";
+import { langOf, type Locale, localize } from "@/lib/i18n";
+import { authEnabled, currentUser } from "@/lib/supabase/auth";
 import { CheckoutForm } from "./CheckoutForm";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
@@ -19,7 +22,18 @@ export default async function CheckoutPage({ params }: PageProps<"/[lang]/checko
   return (
     <>
       <PageHead eyebrow={t.eyebrow} title={t.title} lang={lang} />
-      <CheckoutForm onlineAvailable={onlineAvailable} />
+      <Suspense fallback={<div className="wrap checkout" style={{ minHeight: 400 }} />}>
+        <SignedInCheckout lang={lang} onlineAvailable={onlineAvailable} />
+      </Suspense>
     </>
   );
+}
+
+/** Orders need an account (Google or email + password); the basket stays in this browser while they sign in. */
+async function SignedInCheckout({ lang, onlineAvailable }: { lang: Locale; onlineAvailable: boolean }) {
+  if (authEnabled && !(await currentUser())) {
+    const here = localize("/checkout", lang);
+    redirect(`${localize("/login", lang)}?next=${encodeURIComponent(here)}`);
+  }
+  return <CheckoutForm onlineAvailable={onlineAvailable} />;
 }

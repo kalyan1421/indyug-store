@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { sendWelcomeEmail } from "@/lib/email.server";
 import { account } from "@/i18n/account";
 import { isLocale, localize } from "@/lib/i18n";
 import { normalisePhone } from "@/lib/orders";
@@ -88,4 +90,22 @@ export async function setDefaultAddressAction(id: string) {
   const db = await authClient();
   await db?.rpc("set_default_address", { p_id: id });
   refreshAccount();
+}
+
+/** After an email/password sign-in or sign-up in the browser: first-time welcome email and offer consent. */
+export async function afterPasswordSignInAction(lang: string, offers?: boolean) {
+  const user = await currentUser();
+  const db = await authClient();
+  if (!user || !db) return;
+  if (offers) await db.rpc("set_marketing_opt_in", { p_on: true });
+  after(() => sendWelcomeEmail(user.id, user.email ?? undefined, isLocale(lang) ? lang : "en"));
+}
+
+/** Offer emails on/off (checkout box and account page). */
+export async function setMarketingAction(on: boolean): Promise<boolean> {
+  const db = await authClient();
+  if (!db || !(await currentUser())) return false;
+  const { error } = await db.rpc("set_marketing_opt_in", { p_on: on });
+  refreshAccount();
+  return !error;
 }

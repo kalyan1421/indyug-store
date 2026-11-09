@@ -148,3 +148,15 @@ p {
 .skip:focus {
   left: 8px;
 }
+
+/* Invoice page prints alone: no header, footer, floating basket or buttons. */
+@media print {
+  body:has(.invoice) .site-header,
+  body:has(.invoice) .site-footer,
+  body:has(.invoice) .skip,
+  body:has(.invoice) .fly-basket,
+  body:has(.invoice) .wa-float,
+  .no-print {
+    display: none !important;
+  }
+}

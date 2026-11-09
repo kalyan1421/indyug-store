@@ -33,6 +33,7 @@ const button = (href: string, label: string) =>
 export function orderConfirmationEmail(o: OrderView, lang: Locale, siteUrl: string): Email {
   const t = email[lang];
   const link = new URL(localize(`/order/${o.id}`, lang), siteUrl).toString();
+  const invoice = invoiceUrl(o.id, lang, siteUrl);
   const slot = o.slot ? (checkout[lang].slots[o.slot] ?? o.slot) : null;
   const pay = o.paymentMethod === "cod" ? t.payCod(inr(o.totalPaise)) : t.payOnline;
 
@@ -65,6 +66,7 @@ ${rows}${totalRows}
 ${slot ? `<p style="margin:8px 0 0"><b>${esc(t.slot)}</b>: ${esc(slot)}</p>` : ""}
 <p style="margin:16px 0 0;padding:12px;background:${C.bg};border-radius:8px">${esc(pay)}</p>
 ${button(link, t.track)}
+<p style="margin:12px 0 0"><a href="${esc(invoice)}" style="color:${C.ink}">${esc(t.invoice)}</a></p>
 <p style="margin:24px 0 0;font-size:13px;color:${C.muted}">${esc(t.help(SITE.phone))}</p>`,
   );
 
@@ -82,6 +84,7 @@ ${button(link, t.track)}
     pay,
     "",
     `${t.track}: ${link}`,
+    `${t.invoice}: ${invoice}`,
     t.help(SITE.phone),
   ].join("\n");
 
@@ -138,4 +141,70 @@ export function welcomeEmail(name: string | null, lang: Locale, siteUrl: string)
   );
   const text = [hello, t.welcomeBody, "", `${t.welcomeCta}: ${shop}`, "", t.welcomeFooter, t.help(SITE.phone)].join("\n");
   return { subject: t.welcomeSubject, html, text };
+}
+
+export const invoiceUrl = (orderId: string, lang: Locale, siteUrl: string) => new URL(localize(`/order/${orderId}/invoice`, lang), siteUrl).toString();
+
+export type StatusEmailKind = "out_for_delivery" | "delivered";
+export const STATUS_EMAILS: StatusEmailKind[] = ["out_for_delivery", "delivered"];
+
+/** Customer update when the order leaves with the delivery team, and when it is delivered. */
+export function orderStatusEmail(o: OrderView, kind: StatusEmailKind, lang: Locale, siteUrl: string): Email {
+  const t = email[lang];
+  const link = new URL(localize(`/order/${o.id}`, lang), siteUrl).toString();
+  const invoice = invoiceUrl(o.id, lang, siteUrl);
+  const hello = t.hello(o.name);
+  const out = kind === "out_for_delivery";
+  const subject = out ? t.outSubject(o.number) : t.deliveredSubject(o.number);
+  const lines = out
+    ? [t.outBody, ...(o.paymentMethod === "cod" ? [t.outCod(inr(o.totalPaise))] : [])]
+    : [t.deliveredBody, t.deliveredReview];
+  const items = o.items.map((i) => `${i.productName} · ${sizeLabel(i.size)} × ${i.qty}`);
+  const html = layout(
+    lang,
+    `<p style="margin:0 0 8px">${esc(hello)}</p>
+<p style="margin:0 0 12px;font-size:18px"><b>${esc(t.orderNo)} ${esc(o.number)}</b></p>
+${lines.map((l) => `<p style="margin:0 0 8px;color:${C.muted}">${esc(l)}</p>`).join("")}
+<p style="margin:12px 0 0;font-size:14px">${items.map(esc).join("<br>")}</p>
+${button(link, out ? t.trackLive : t.track)}
+<p style="margin:12px 0 0"><a href="${esc(invoice)}" style="color:${C.ink}">${esc(t.invoice)}</a></p>
+<p style="margin:24px 0 0;font-size:13px;color:${C.muted}">${esc(t.help(SITE.phone))}</p>`,
+  );
+  const text = [hello, "", `${t.orderNo} ${o.number}`, ...lines, "", ...items, "", `${out ? t.trackLive : t.track}: ${link}`, `${t.invoice}: ${invoice}`, t.help(SITE.phone)].join("\n");
+  return { subject, html, text };
+}
+
+/**
+ * Very small, safe formatting for offer emails written in the admin: blank line = new paragraph,
+ * **bold**, and bare https:// links. Everything else is escaped.
+ */
+export function simpleFormat(body: string): { html: string; text: string } {
+  const paras = body.replace(/\r\n/g, "\n").trim().split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  const inline = (p: string) =>
+    esc(p)
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/https:\/\/[^\s<]+[^\s<.,;:!?)]/g, (u) => `<a href="${u}" style="color:${C.ink}">${u}</a>`)
+      .replace(/\n/g, "<br>");
+  return {
+    html: paras.map((p) => `<p style="margin:0 0 12px;line-height:1.5">${inline(p)}</p>`).join(""),
+    text: paras.map((p) => p.replace(/\*\*(.+?)\*\*/g, "$1")).join("\n\n"),
+  };
+}
+
+export type Broadcast = { subject: string; body: string; ctaLabel?: string | null; ctaUrl?: string | null };
+
+/** Offer / update email to one opted-in customer, with the unsubscribe link in the footer. */
+export function broadcastEmail(b: Broadcast, name: string | null, unsubUrl: string, lang: Locale = "en"): Email {
+  const t = email[lang];
+  const hello = t.hello(name?.trim() || (lang === "te" ? "మిత్రమా" : "there"));
+  const f = simpleFormat(b.body);
+  const cta = b.ctaLabel && b.ctaUrl ? button(b.ctaUrl, b.ctaLabel) : "";
+  const html = layout(
+    lang,
+    `<p style="margin:0 0 12px">${esc(hello)}</p>${f.html}${cta}
+<p style="margin:24px 0 0;font-size:13px;color:${C.muted}">${esc(t.help(SITE.phone))}</p>
+<p style="margin:16px 0 0;font-size:12px;color:${C.muted}">${esc(t.whyThis)} <a href="${esc(unsubUrl)}" style="color:${C.muted}">${esc(t.unsubscribe)}</a></p>`,
+  );
+  const text = [hello, "", f.text, ...(cta ? ["", `${b.ctaLabel}: ${b.ctaUrl}`] : []), "", t.help(SITE.phone), "", `${t.whyThis} ${t.unsubscribe}: ${unsubUrl}`].join("\n");
+  return { subject: b.subject, html, text };
 }

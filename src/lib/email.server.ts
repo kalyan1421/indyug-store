@@ -1,7 +1,7 @@
 import "server-only";
 import * as Sentry from "@sentry/nextjs";
 import { SITE } from "./brand";
-import { newOrderAlertEmail, orderConfirmationEmail, refundAlertEmail, welcomeEmail, type Email, type RefundReason } from "./emails";
+import { broadcastEmail, newOrderAlertEmail, orderConfirmationEmail, orderStatusEmail, refundAlertEmail, STATUS_EMAILS, welcomeEmail, type Broadcast, type Email, type RefundReason, type StatusEmailKind } from "./emails";
 import { isLocale, type Locale } from "./i18n";
 import { getOrderView } from "./orders.server";
 import { serviceClient } from "./supabase/server";
@@ -88,4 +88,84 @@ export async function sendWelcomeEmail(userId: string, to: string | undefined, l
     .maybeSingle();
   if (!claimed) return;
   await sendEmail(to, welcomeEmail(claimed.full_name, lang, SITE.url), `welcome/${userId}`);
+}
+
+/**
+ * "Out for delivery" and "Delivered" to the customer, once per order and status (claimed in orders.status_emails,
+ * released again if Resend refuses it). Call after the status change has been saved.
+ */
+export async function sendStatusEmail(orderId: string, status: string): Promise<void> {
+  if (!STATUS_EMAILS.includes(status as StatusEmailKind)) return;
+  const kind = status as StatusEmailKind;
+  const db = serviceClient();
+  if (!db) return;
+  const { data: row } = await db.from("orders").select("email, lang, status_emails").eq("id", orderId).maybeSingle();
+  if (!row?.email || row.status_emails.includes(kind)) return;
+  const before = `{${row.status_emails.join(",")}}`;
+  const { data: claimed } = await db
+    .from("orders")
+    .update({ status_emails: [...row.status_emails, kind] })
+    .eq("id", orderId)
+    .eq("status_emails", before)
+    .select("id")
+    .maybeSingle();
+  if (!claimed) return; // someone else claimed it in between
+  const order = await getOrderView(orderId);
+  if (!order) return;
+  const ok = await sendEmail(row.email, orderStatusEmail(order, kind, isLocale(row.lang) ? row.lang : "en", SITE.url), `status/${orderId}/${kind}`);
+  if (!ok) await db.from("orders").update({ status_emails: row.status_emails }).eq("id", orderId);
+}
+
+export const unsubscribeUrl = (token: string) => new URL(`/api/unsubscribe?t=${encodeURIComponent(token)}`, SITE.url).toString();
+
+type Recipient = { email: string; full_name: string | null; unsub_token: string };
+
+/** Opted-in customers with an email address (service role). */
+export async function marketingRecipients(): Promise<Recipient[]> {
+  const db = serviceClient();
+  if (!db) return [];
+  const { data, error } = await db.rpc("marketing_recipients");
+  if (error) throw error;
+  return (data ?? []) as Recipient[];
+}
+
+/**
+ * Sends an offer/update email to every recipient through Resend's batch API (100 per request), each with its own
+ * unsubscribe link and one-click List-Unsubscribe headers (Gmail and Yahoo require them for bulk mail).
+ */
+export async function sendBroadcast(b: Broadcast, recipients: Recipient[], batchKey: string): Promise<{ sent: number; failed: number }> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return { sent: 0, failed: recipients.length };
+  let sent = 0;
+  let failed = 0;
+  for (let i = 0; i < recipients.length; i += 100) {
+    const chunk = recipients.slice(i, i + 100);
+    const payload = chunk.map((r) => {
+      const unsub = unsubscribeUrl(r.unsub_token);
+      const mail = broadcastEmail(b, r.full_name, unsub);
+      return {
+        from: FROM,
+        to: [r.email],
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
+        reply_to: process.env.EMAIL_REPLY_TO || undefined,
+        headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+      };
+    });
+    try {
+      const res = await fetch("https://api.resend.com/emails/batch", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": `${batchKey}/${i}` },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`Resend batch ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      sent += chunk.length;
+    } catch (e) {
+      console.error("[email] broadcast batch failed", e);
+      Sentry.captureException(e, { tags: { area: "email" } });
+      failed += chunk.length;
+    }
+  }
+  return { sent, failed };
 }

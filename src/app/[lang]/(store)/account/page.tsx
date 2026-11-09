@@ -10,7 +10,7 @@ import { langOf, type Locale, localize } from "@/lib/i18n";
 import { inr } from "@/lib/sizes";
 import { authClient, currentUser } from "@/lib/supabase/auth";
 import { signOutAction } from "./actions";
-import { AddressBook, NameForm, type Address } from "./AccountForms";
+import { AddressBook, NameForm, OffersToggle, type Address } from "./AccountForms";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
@@ -43,7 +43,7 @@ async function AccountView({ lang }: { lang: Locale }) {
 
   // Filter to this person explicitly: RLS lets owner and staff read every order, and those are not "your orders".
   const [profile, orders, addresses] = await Promise.all([
-    db.from("profiles").select("full_name, phone").eq("id", user.id).maybeSingle(),
+    db.from("profiles").select("full_name, phone, marketing_opt_in").eq("id", user.id).maybeSingle(),
     db.from("orders").select("id, number, status, total_paise, placed_at, order_items(product_name, size, qty)").eq("customer_id", user.id).order("placed_at", { ascending: false }).limit(50),
     db.from("addresses").select("id, label, name, phone, address, landmark, pincode, is_default").eq("user_id", user.id).order("is_default", { ascending: false }).order("created_at"),
   ]);
@@ -88,6 +88,7 @@ async function AccountView({ lang }: { lang: Locale }) {
             {t.you}
           </h2>
           <NameForm name={name} />
+          <OffersToggle on={Boolean(profile.data?.marketing_opt_in)} />
           <div>
             <b>{t.mobile}</b>
             {phone ? (

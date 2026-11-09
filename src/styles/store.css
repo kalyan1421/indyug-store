@@ -242,6 +242,7 @@
 /* ---------- forms ---------- */
 label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
 input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:var(--r-s);background:var(--card);color:var(--ink);font:16px var(--body)}
+input[type="checkbox"]{width:20px;height:20px;min-height:0;padding:0;flex:none;margin-top:2px;accent-color:var(--teal-deep)}
 textarea{min-height:110px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-soft)}
 .on-wood input{background:var(--wood-2);border-color:rgba(243,233,218,.25);color:var(--on-wood)}
