@@ -73,7 +73,8 @@ export const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url ?? "/", "http://x").pathname;
     if (req.method === "OPTIONS") return void (res.writeHead(204, cors), res.end());
-    const handler = routes[`${req.method} ${path}`];
+    // HEAD is answered like GET (Node drops the body): platform health probes sometimes use it
+    const handler = routes[`${req.method === "HEAD" ? "GET" : req.method} ${path}`];
     if (!handler) return await send(res, Response.json({ error: "not found" }, { status: 404 }), cors);
     const body = req.method === "POST" ? await readBody(req) : undefined;
     const request = toRequest(req, body);
@@ -88,7 +89,8 @@ export const server = createServer(async (req, res) => {
 
 if (process.env.INDYOILS_API_NO_LISTEN !== "1") {
   const port = Number(process.env.PORT ?? 4000);
-  server.listen(port, "0.0.0.0", () => console.log(`indyoils-api listening on :${port}`));
+  // No host: listen on every interface over IPv4 and IPv6 (what `next start` does), so any probe can connect.
+  server.listen(port, () => console.log(`indyoils-api listening on :${port}`));
   const stop = () => server.close(() => process.exit(0));
   process.on("SIGTERM", stop);
   process.on("SIGINT", stop);
