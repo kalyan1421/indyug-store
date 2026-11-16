@@ -46,7 +46,7 @@ Owner of each step: **S** = Satish (business documents, payments), **A** = Akveg
 
 4b. Resend: verify the domain (SPF/DKIM records in DNS), create an API key, then in Vercel set `RESEND_API_KEY`, `EMAIL_FROM=INDYUG <orders@<domain>>`, `EMAIL_REPLY_TO` and `ORDER_ALERT_EMAIL`. In Supabase → Authentication → SMTP use the same Resend key (host `smtp.resend.com`, port 465, user `resend`) so sign-in links come from the domain too.
 5. Domain: add it in Vercel, point DNS (A/CNAME as Vercel shows), wait for HTTPS.
-6. Razorpay → Settings → Webhooks: `https://<domain>/api/razorpay/webhook`, events `payment.authorized`, `payment.captured`, `payment.failed`, `order.paid`; copy the secret into `RAZORPAY_WEBHOOK_SECRET`. Payment capture: automatic.
+6. Razorpay → Settings → Webhooks: `https://<api-host>/razorpay/webhook` (the API service on Render, see backend/README.md), events `payment.authorized`, `payment.captured`, `payment.failed`, `order.paid`; copy the secret into `RAZORPAY_WEBHOOK_SECRET`. Payment capture: automatic.
 7. First owner: Satish signs in once on the site, then in Supabase SQL editor:
    `update profiles set role = 'owner' where id = (select id from auth.users where email = 'satish@…');` Then add staff and delivery people from **Admin → Team & settings**.
 

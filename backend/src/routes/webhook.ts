@@ -1,7 +1,7 @@
 import { recordPayment } from "@/lib/orders.server";
 import { verifyWebhookSignature } from "@/lib/razorpay";
 
-// Razorpay → Settings → Webhooks: https://<domain>/api/razorpay/webhook
+// Razorpay → Settings → Webhooks: https://<api-host>/razorpay/webhook
 // Events: payment.authorized, payment.captured, payment.failed, order.paid. Secret: RAZORPAY_WEBHOOK_SECRET.
 // Razorpay retries non-2xx responses, and record_payment is idempotent, so retries are safe.
 
@@ -9,7 +9,7 @@ type PaymentEntity = { id: string; order_id: string; amount: number; status: str
 
 const HANDLED = new Set(["payment.authorized", "payment.captured", "payment.failed", "order.paid"]);
 
-export async function POST(req: Request) {
+export async function handleRazorpayWebhook(req: Request): Promise<Response> {
   const raw = await req.text(); // the signature covers the exact bytes
   if (!verifyWebhookSignature(raw, req.headers.get("x-razorpay-signature"))) {
     return Response.json({ error: "bad signature" }, { status: 400 });

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const recordPayment = vi.fn();
 vi.mock("@/lib/orders.server", () => ({ recordPayment: (...a: unknown[]) => recordPayment(...a) }));
 
-const { POST } = await import("./route");
+const { handleRazorpayWebhook: POST } = await import("./webhook");
 
 const SECRET = "wh_test_secret";
 const sign = (body: string) => createHmac("sha256", SECRET).update(body).digest("hex");

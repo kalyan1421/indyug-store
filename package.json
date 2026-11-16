@@ -12,7 +12,10 @@
     "lint": "eslint",
     "test": "vitest run",
     "seed": "python3 scripts/seed_from_v2.py",
-    "db:test": "for f in supabase/tests/*.sql; do psql -v ON_ERROR_STOP=1 \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" -f $f || exit 1; done"
+    "db:test": "for f in supabase/tests/*.sql; do psql -v ON_ERROR_STOP=1 \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" -f $f || exit 1; done",
+    "build:api": "node backend/build.mjs",
+    "start:api": "node backend/dist/server.cjs",
+    "dev:api": "node backend/build.mjs && PORT=4000 node backend/dist/server.cjs"
   },
   "dependencies": {
     "@sentry/nextjs": "^10.78.0",
@@ -30,6 +33,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.160.0",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
     "typescript": "^5",

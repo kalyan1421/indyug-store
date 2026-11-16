@@ -25,7 +25,8 @@ export function LocateButton({ onLocated }: { onLocated: (l: Located) => void })
     navigator.geolocation.getCurrentPosition(
       async ({ coords }) => {
         try {
-          const res = await fetch(`/api/geocode?lat=${coords.latitude}&lng=${coords.longitude}`);
+          // the API service (Render) answers this; NEXT_PUBLIC_API_URL is its address
+          const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/geocode?lat=${coords.latitude}&lng=${coords.longitude}`);
           const data = await res.json();
           if (!res.ok) throw new Error(data.error);
           onLocated({ pin: data.pin, address: data.address, pincode: data.pincode, nearHyderabad: data.nearHyderabad, accuracy: Math.round(coords.accuracy) });

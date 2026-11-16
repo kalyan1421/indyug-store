@@ -5,6 +5,8 @@ const dev = process.env.NODE_ENV !== "production";
 // HTTPS-only headers apply when the site really is served over HTTPS (not a local `next start`).
 const https = (process.env.NEXT_PUBLIC_SITE_URL ?? "").startsWith("https://");
 const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin : "";
+// The API service (Render) answers the checkout's "use my location" lookup straight from the browser.
+const apiOrigin = process.env.NEXT_PUBLIC_API_URL ? new URL(process.env.NEXT_PUBLIC_API_URL).origin : "";
 
 // Content Security Policy: only this site plus what checkout, sign-in and analytics need.
 // Next.js injects small inline scripts, so script-src keeps 'unsafe-inline' (a nonce would force every page
@@ -16,7 +18,7 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "media-src 'self'",
-  `connect-src 'self' ${supabaseOrigin} https://api.razorpay.com https://*.razorpay.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com${dev ? " ws: wss:" : ""}`,
+  `connect-src 'self' ${supabaseOrigin} ${apiOrigin} https://api.razorpay.com https://*.razorpay.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com${dev ? " ws: wss:" : ""}`,
   "frame-src https://api.razorpay.com https://checkout.razorpay.com https://*.razorpay.com",
   "worker-src 'self' blob:",
   "object-src 'none'",

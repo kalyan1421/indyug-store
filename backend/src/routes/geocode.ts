@@ -1,4 +1,3 @@
-import type { NextRequest } from "next/server";
 import { addressFromOsm, nearHyderabad, validPin } from "@/lib/geo";
 import { LIMITS, withinLimit } from "@/lib/rate-limit";
 
@@ -7,11 +6,12 @@ import { LIMITS, withinLimit } from "@/lib/rate-limit";
 // https://operations.osmfoundation.org/policies/nominatim/
 const ENDPOINT = process.env.GEOCODER_URL ?? "https://nominatim.openstreetmap.org/reverse";
 
-export async function GET(request: NextRequest) {
+export async function handleGeocode(request: Request): Promise<Response> {
   if (!(await withinLimit("geocode", LIMITS.geocode)))
     return Response.json({ error: "Too many lookups. Try again in a few minutes." }, { status: 429, headers: { "Retry-After": "600" } });
 
-  const pin = validPin(request.nextUrl.searchParams.get("lat"), request.nextUrl.searchParams.get("lng"));
+  const params = new URL(request.url).searchParams;
+  const pin = validPin(params.get("lat"), params.get("lng"));
   if (!pin) return Response.json({ error: "Location must be in India." }, { status: 400 });
 
   const url = `${ENDPOINT}?format=jsonv2&addressdetails=1&zoom=18&accept-language=en&lat=${pin.lat}&lon=${pin.lng}`;

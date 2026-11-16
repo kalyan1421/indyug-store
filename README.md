@@ -42,7 +42,7 @@ Open http://localhost:3000 and http://localhost:3000/design-system (token and co
 
 ### Razorpay setup (after KYC)
 1. Dashboard → API keys: put `NEXT_PUBLIC_RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in Vercel (start with `rzp_test_`).
-2. Dashboard → Webhooks: URL `https://<domain>/api/razorpay/webhook`, events `payment.authorized`, `payment.captured`,
+2. Dashboard → Webhooks: URL `https://<api-host>/razorpay/webhook` (the API service on Render), events `payment.authorized`, `payment.captured`,
    `payment.failed`, `order.paid`; copy the secret to `RAZORPAY_WEBHOOK_SECRET`.
 3. Keep automatic capture on (Settings → Payment capture).
 
@@ -97,7 +97,7 @@ npm run db:test         # 98 SQL checks (RLS, orders, accounts, admin)
 - **Health**: `/api/health` for uptime monitors.
 - **Security headers**: CSP limited to this site, Supabase, Razorpay, Google Analytics; HSTS and
   upgrade-insecure-requests only when `NEXT_PUBLIC_SITE_URL` is https.
-- **Use my current location** at checkout: `/api/geocode` (OpenStreetMap Nominatim), pin saved on the order,
+- **Use my current location** at checkout: `/geocode` on the API service (OpenStreetMap Nominatim), pin saved on the order,
   directions link for delivery.
 - Step-by-step go-live: [LAUNCH.md](LAUNCH.md).
 
