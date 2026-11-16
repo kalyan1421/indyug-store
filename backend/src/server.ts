@@ -5,7 +5,8 @@ import { handleHealth } from "./routes/health";
 import { handleRazorpayWebhook } from "./routes/webhook";
 
 // INDYUG API: the parts of the store that are not pages. Runs on Render; the storefront runs on Vercel.
-//   GET  /health            uptime check
+//   GET  /healthz           liveness (Render health check)
+//   GET  /health            uptime check including the database
 //   GET  /geocode           "use my current location" at checkout (called from the shopper's browser, CORS below)
 //   POST /razorpay/webhook  payment events from Razorpay (called by Razorpay)
 
@@ -13,6 +14,9 @@ type Handler = (req: Request) => Promise<Response>;
 
 const routes: Record<string, Handler> = {
   "GET /": async () => Response.json({ service: "indyoils-api", ok: true }),
+  // Liveness for Render's health check: only "is the process up". It must not depend on the database, or a database
+  // hiccup (or an empty new database) would make Render restart the API and fail deploys.
+  "GET /healthz": async () => Response.json({ ok: true }),
   "GET /health": () => handleHealth(),
   "GET /geocode": handleGeocode,
   "POST /razorpay/webhook": handleRazorpayWebhook,

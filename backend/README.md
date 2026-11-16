@@ -32,7 +32,7 @@ Run the storefront with `NEXT_PUBLIC_API_URL=http://localhost:4000`.
 | Runtime / Node | Node, `NODE_VERSION=24` |
 | Build command | `npm ci --include=dev && npm run build:api` |
 | Start command | `npm run start:api` |
-| Health check path | `/health` |
+| Health check path | `/healthz` (process only). Use `/health` for uptime monitors: it also checks the database. |
 | Region | the one closest to the Supabase database |
 
 Environment (API service):
