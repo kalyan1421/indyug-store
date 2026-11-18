@@ -10,12 +10,13 @@ import { orderDeps, recordPayment, setOrderLang } from "@/lib/orders.server";
 import { quote, type CartLineInput } from "@/lib/pricing";
 import { LIMITS, withinLimit } from "@/lib/rate-limit";
 import { fetchPayment, razorpayConfig, verifyPaymentSignature } from "@/lib/razorpay";
-import { authClient, currentUser } from "@/lib/supabase/auth";
+import { authClient, authEnabled, currentUser } from "@/lib/supabase/auth";
+import { serviceClient } from "@/lib/supabase/server";
 
 const langOf = (v: unknown): Locale => (isLocale(v) ? v : "en");
 
-/** Guest checkout by default; a signed-in customer's order is linked to their account. Messages come back in `lang`. */
-export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { saveAddress?: boolean; lang?: Locale } = {}): Promise<PlaceOrderResult> {
+/** Signed-in customers only (Google or email + password); the order is linked to the account. Messages come back in `lang`. */
+export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { saveAddress?: boolean; offers?: boolean; lang?: Locale } = {}): Promise<PlaceOrderResult> {
   const lang = langOf(opts.lang);
   // Form mistakes are answered before the limiter, so fixing a typo doesn't use up the visitor's order attempts.
   const { errors } = validateCheckout(input);
@@ -25,8 +26,10 @@ export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { sa
     return { ok: false, message: inLang("Too many orders from this device. Please wait a while, or WhatsApp us your basket.", lang) };
   try {
     const user = await currentUser();
+    if (!user && authEnabled) return { ok: false, message: inLang("Please sign in to place your order.", lang) };
     const r = await placeOrder(input, orderDeps(), user?.id ?? null);
     if (r.ok && user && opts.saveAddress) await saveCheckoutAddress(user.id, input).catch(() => {});
+    if (r.ok && user) await rememberOnProfile(user.id, input, opts.offers).catch(() => {});
     if (r.ok) {
       await setOrderLang(r.orderId, lang).catch(() => {});
       if (r.payment === "cod") after(() => sendOrderEmails(r.orderId)); // online orders confirm once paid (recordPayment)
@@ -101,6 +104,7 @@ export type CheckoutProfile = {
   email: string | null;
   address: { name: string; phone: string; address: string; landmark: string | null; pincode: string } | null;
   hasAddresses: boolean;
+  offers: boolean;
 };
 
 /** Prefill for a signed-in shopper: their default address, name and verified mobile. Null for guests. */
@@ -109,7 +113,7 @@ export async function checkoutProfileAction(): Promise<CheckoutProfile | null> {
   const db = await authClient();
   if (!user || !db) return null;
   const [profile, addr] = await Promise.all([
-    db.from("profiles").select("full_name, phone").eq("id", user.id).maybeSingle(),
+    db.from("profiles").select("full_name, phone, marketing_opt_in").eq("id", user.id).maybeSingle(),
     db.from("addresses").select("name, phone, address, landmark, pincode, is_default").order("is_default", { ascending: false }).limit(1),
   ]);
   const a = addr.data?.[0] ?? null;
@@ -119,6 +123,7 @@ export async function checkoutProfileAction(): Promise<CheckoutProfile | null> {
     email: user.email,
     address: a ? { name: a.name, phone: a.phone, address: a.address, landmark: a.landmark, pincode: a.pincode } : null,
     hasAddresses: Boolean(a),
+    offers: Boolean(profile.data?.marketing_opt_in),
   };
 }
 
@@ -138,4 +143,12 @@ async function saveCheckoutAddress(userId: string, input: Partial<CheckoutInput>
     pincode: String(input.pincode ?? ""),
     is_default: !count,
   });
+}
+
+/** The mobile number on the account (if it had none) and the offer-email choice, from a placed order. */
+async function rememberOnProfile(userId: string, input: Partial<CheckoutInput>, offers?: boolean) {
+  const phone = normalisePhone(String(input.phone ?? ""));
+  const svc = serviceClient();
+  if (svc && phone) await svc.from("profiles").update({ phone }).eq("id", userId).is("phone", null);
+  if (offers) await (await authClient())?.rpc("set_marketing_opt_in", { p_on: true });
 }

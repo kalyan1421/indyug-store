@@ -128,34 +128,30 @@ const loginEn = {
   metaTitle: "Sign in",
   eyebrow: "Your account",
   title: "Sign in to INDYUG",
-  lede: "See your orders, reorder in a tap and keep your addresses. No password to remember.",
+  lede: "Sign in to place your order, see your orders and keep your addresses.",
   googleFailed: "Sign-in didn't finish, or the link has expired. Please try again.",
   googleStartFailed: "Couldn't start Google sign-in. Please try again.",
-  notLive: "Accounts open when the store goes live. You can still order as a guest; no account is needed.",
+  notLive: "Accounts open when the store goes live. Until then, WhatsApp us your order.",
   shopOils: "Shop oils",
   openingGoogle: "Opening Google…",
   google: "Continue with Google",
   orEmail: "or with your email",
-  optionalBefore: "An account is optional. It keeps your addresses and order history; you can always ",
-  optionalLink: "check out as a guest",
-  optionalAfter: ".",
+  checkoutNote: "You need to sign in to place an order. It keeps your addresses and lets you track every order.",
 };
 
 const loginTe: typeof loginEn = {
   metaTitle: "సైన్ ఇన్",
   eyebrow: "మీ అకౌంట్",
   title: "INDYUGలో సైన్ ఇన్ చేయండి",
-  lede: "మీ ఆర్డర్లు చూడండి, ఒక్క ట్యాప్‌తో మళ్లీ ఆర్డర్ చేయండి, చిరునామాలు దాచుకోండి. పాస్‌వర్డ్ గుర్తుంచుకోవాల్సిన పని లేదు.",
+  lede: "ఆర్డర్ చేయడానికి, మీ ఆర్డర్లు చూడడానికి, చిరునామాలు దాచుకోవడానికి సైన్ ఇన్ చేయండి.",
   googleFailed: "సైన్ ఇన్ పూర్తి కాలేదు, లేదా లింక్ గడువు ముగిసింది. మళ్లీ ప్రయత్నించండి.",
   googleStartFailed: "Google సైన్ ఇన్ మొదలవలేదు. మళ్లీ ప్రయత్నించండి.",
-  notLive: "స్టోర్ ప్రారంభమయ్యాక అకౌంట్లు అందుబాటులోకి వస్తాయి. అకౌంట్ లేకుండానే అతిథిగా ఆర్డర్ చేయవచ్చు.",
+  notLive: "స్టోర్ ప్రారంభమయ్యాక అకౌంట్లు అందుబాటులోకి వస్తాయి. అప్పటి వరకు WhatsAppలో ఆర్డర్ చేయండి.",
   shopOils: "నూనెలు చూడండి",
   openingGoogle: "Google తెరుస్తున్నాం…",
   google: "Googleతో కొనసాగించండి",
   orEmail: "లేదా మీ ఈమెయిల్‌తో",
-  optionalBefore: "అకౌంట్ తప్పనిసరి కాదు. అది మీ చిరునామాలు, ఆర్డర్ చరిత్ర దాచుకుంటుంది; ఎప్పుడైనా ",
-  optionalLink: "అతిథిగా చెక్అవుట్ చేయవచ్చు",
-  optionalAfter: ".",
+  checkoutNote: "ఆర్డర్ చేయడానికి సైన్ ఇన్ తప్పనిసరి. మీ చిరునామాలు దాచుకుంటుంది, ప్రతి ఆర్డర్ ట్రాక్ చేయవచ్చు.",
 };
 
 export const login = { en: loginEn, te: loginTe };
@@ -193,3 +189,65 @@ const emailLinkTe: typeof emailLinkEn = {
 };
 
 export const emailLink = { en: emailLinkEn, te: emailLinkTe };
+
+// ---------- email + password ----------
+
+const passwordEn = {
+  signIn: "Sign in",
+  create: "Create account",
+  name: "Your name",
+  email: "Email",
+  password: "Password",
+  newPassword: "New password",
+  passwordHint: "At least 8 characters.",
+  forgot: "Forgot password?",
+  busy: "Please wait…",
+  badEmail: "Enter your email address.",
+  shortPassword: "Use at least 8 characters for the password.",
+  needName: "Enter your name.",
+  wrong: "Email or password is wrong.",
+  notConfirmed: "Please confirm your email first: open the link we sent you.",
+  exists: "There's already an account with this email. Sign in instead, or reset the password.",
+  tooMany: "Too many tries. Please wait a minute.",
+  failed: "That didn't work. Please try again.",
+  checkInbox: (e: string) => `We sent a link to ${e}. Open it to confirm your email, then you're signed in. Not there? Check spam.`,
+  resetSent: (e: string) => `If ${e} has an account, we've sent a link to set a new password. Not there? Check spam.`,
+  sendReset: "Email me a reset link",
+  back: "Back to sign in",
+  offers: "Send me offers and updates by email (you can stop any time)",
+  setPasswordTitle: "Set a new password",
+  savePassword: "Save password",
+  passwordSaved: "Password saved. Taking you on…",
+  signInFirst: "The reset link has expired. Ask for a new one from the sign-in page.",
+};
+
+const passwordTe: typeof passwordEn = {
+  signIn: "సైన్ ఇన్",
+  create: "అకౌంట్ తెరవండి",
+  name: "మీ పేరు",
+  email: "ఈమెయిల్",
+  password: "పాస్‌వర్డ్",
+  newPassword: "కొత్త పాస్‌వర్డ్",
+  passwordHint: "కనీసం 8 అక్షరాలు.",
+  forgot: "పాస్‌వర్డ్ మర్చిపోయారా?",
+  busy: "ఒక్క క్షణం…",
+  badEmail: "మీ ఈమెయిల్ చిరునామా ఇవ్వండి.",
+  shortPassword: "పాస్‌వర్డ్‌కు కనీసం 8 అక్షరాలు వాడండి.",
+  needName: "మీ పేరు ఇవ్వండి.",
+  wrong: "ఈమెయిల్ లేదా పాస్‌వర్డ్ తప్పు.",
+  notConfirmed: "ముందు మీ ఈమెయిల్ నిర్ధారించండి: మేము పంపిన లింక్ తెరవండి.",
+  exists: "ఈ ఈమెయిల్‌తో ఇప్పటికే అకౌంట్ ఉంది. సైన్ ఇన్ చేయండి, లేదా పాస్‌వర్డ్ మార్చండి.",
+  tooMany: "చాలా సార్లు ప్రయత్నించారు. ఒక నిమిషం ఆగండి.",
+  failed: "కాలేదు. మళ్లీ ప్రయత్నించండి.",
+  checkInbox: (e) => `${e}కు లింక్ పంపాం. ఈమెయిల్ నిర్ధారించడానికి దాన్ని తెరవండి, అప్పుడు సైన్ ఇన్ అవుతారు. కనిపించలేదా? స్పామ్ చూడండి.`,
+  resetSent: (e) => `${e}తో అకౌంట్ ఉంటే, కొత్త పాస్‌వర్డ్ పెట్టుకునే లింక్ పంపాం. కనిపించలేదా? స్పామ్ చూడండి.`,
+  sendReset: "రీసెట్ లింక్ ఈమెయిల్ చేయండి",
+  back: "సైన్ ఇన్‌కు వెనక్కి",
+  offers: "ఆఫర్లు, అప్‌డేట్లు ఈమెయిల్‌లో పంపండి (ఎప్పుడైనా ఆపవచ్చు)",
+  setPasswordTitle: "కొత్త పాస్‌వర్డ్ పెట్టుకోండి",
+  savePassword: "పాస్‌వర్డ్ సేవ్ చేయండి",
+  passwordSaved: "పాస్‌వర్డ్ సేవ్ అయింది. ముందుకు తీసుకెళ్తున్నాం…",
+  signInFirst: "రీసెట్ లింక్ గడువు ముగిసింది. సైన్ ఇన్ పేజీ నుంచి కొత్తది అడగండి.",
+};
+
+export const passwordAuth = { en: passwordEn, te: passwordTe };

@@ -1,4 +1,4 @@
-// Transactional emails (Resend): order confirmation, new-order alert for the team, welcome. English and Telugu.
+// Emails (Resend): order confirmation, out for delivery, delivered, welcome, offers footer; team alert. English and Telugu.
 
 const en = {
   orderSubject: (n: string) => `Your INDYUG order ${n} is confirmed`,
@@ -24,6 +24,16 @@ const en = {
   welcomeBody: "Your account is ready. It keeps your addresses and your orders in one place, so reordering your oil takes a tap.",
   welcomeCta: "Shop oils",
   welcomeFooter: "Every bottle carries its pressing date. Pressed below 50 °C in Bairamalguda, L.B. Nagar.",
+  invoice: "View invoice",
+  outSubject: (n: string) => `Your INDYUG order ${n} is on its way`,
+  outBody: "Our delivery team has your order and is on the way. Keep your phone handy; they'll call when they reach.",
+  outCod: (amt: string) => `Please keep ${amt} ready (cash or UPI).`,
+  trackLive: "Track your order",
+  deliveredSubject: (n: string) => `Delivered: INDYUG order ${n}`,
+  deliveredBody: "Your order has been delivered. Thank you for choosing oil pressed the slow way.",
+  deliveredReview: "How was it? A short review helps other families find us.",
+  unsubscribe: "Unsubscribe from offers",
+  whyThis: "You're getting this because you asked for INDYUG offers and updates.",
 };
 
 const te: typeof en = {
@@ -50,6 +60,16 @@ const te: typeof en = {
   welcomeBody: "మీ అకౌంట్ సిద్ధం. మీ చిరునామాలు, ఆర్డర్లు ఒకే చోట ఉంటాయి, మళ్లీ ఆర్డర్ చేయడం ఒక్క ట్యాప్.",
   welcomeCta: "నూనెలు చూడండి",
   welcomeFooter: "ప్రతి సీసాపై ఆడించిన తేదీ ఉంటుంది. బైరామల్‌గూడ, ఎల్.బి. నగర్‌లో 50 °C లోపు ఆడించినది.",
+  invoice: "ఇన్వాయిస్ చూడండి",
+  outSubject: (n) => `మీ INDYUG ఆర్డర్ ${n} దారిలో ఉంది`,
+  outBody: "మా డెలివరీ సిబ్బంది మీ ఆర్డర్‌తో బయలుదేరారు. ఫోన్ దగ్గర ఉంచుకోండి; చేరగానే కాల్ చేస్తారు.",
+  outCod: (amt) => `దయచేసి ${amt} సిద్ధంగా ఉంచండి (నగదు లేదా UPI).`,
+  trackLive: "ఆర్డర్ ట్రాక్ చేయండి",
+  deliveredSubject: (n) => `డెలివరీ అయింది: INDYUG ఆర్డర్ ${n}`,
+  deliveredBody: "మీ ఆర్డర్ డెలివరీ అయింది. నెమ్మదిగా ఆడించిన నూనెను ఎంచుకున్నందుకు ధన్యవాదాలు.",
+  deliveredReview: "ఎలా ఉంది? మీ చిన్న రివ్యూ ఇతర కుటుంబాలకు మమ్మల్ని చేరుస్తుంది.",
+  unsubscribe: "ఆఫర్ ఈమెయిల్స్ ఆపండి",
+  whyThis: "INDYUG ఆఫర్లు, అప్‌డేట్లు కావాలని మీరు కోరినందున ఇది వచ్చింది.",
 };
 
 export const email = { en, te };

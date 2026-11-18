@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { newOrderAlertEmail, orderConfirmationEmail, refundAlertEmail, welcomeEmail } from "./emails";
+import { broadcastEmail, newOrderAlertEmail, orderConfirmationEmail, orderStatusEmail, refundAlertEmail, simpleFormat, welcomeEmail } from "./emails";
 import type { OrderView } from "./orders.server";
 
 const order: OrderView = {
@@ -75,5 +75,47 @@ describe("refund alert", () => {
     expect(m.text).toContain("Razorpay");
     expect(m.text).toContain(`${SITE}/admin/orders/${order.id}`);
     expect(m.html).not.toContain("<b>Devi</b>"); // customer text is escaped
+  });
+});
+
+describe("invoice link and status emails", () => {
+  it("confirmation links to the invoice page", () => {
+    expect(orderConfirmationEmail(order, "en", SITE).text).toContain(`View invoice: ${SITE}/order/${order.id}/invoice`);
+    expect(orderConfirmationEmail(order, "te", SITE).text).toContain(`${SITE}/te/order/${order.id}/invoice`);
+  });
+
+  it("out for delivery: tracking link and COD amount", () => {
+    const m = orderStatusEmail(order, "out_for_delivery", "en", SITE);
+    expect(m.subject).toBe("Your INDYUG order IY-1201 is on its way");
+    expect(m.text).toContain(`Track your order: ${SITE}/order/${order.id}`);
+    expect(m.text).toContain("Please keep ₹889 ready");
+    expect(m.html).not.toContain("<b>Devi</b>");
+  });
+
+  it("delivered: no cash line, asks for a review, links the invoice", () => {
+    const m = orderStatusEmail({ ...order, paymentMethod: "razorpay" }, "delivered", "en", SITE);
+    expect(m.subject).toBe("Delivered: INDYUG order IY-1201");
+    expect(m.text).not.toContain("Please keep");
+    expect(m.text).toContain("A short review");
+    expect(m.text).toContain("/invoice");
+  });
+});
+
+describe("offer emails", () => {
+  it("formats paragraphs, bold and https links, and escapes everything else", () => {
+    const f = simpleFormat("Hello **all**\n\n<script>x</script> see https://indyug.example/shop.");
+    expect(f.html).toContain("<b>all</b>");
+    expect(f.html).toContain('<a href="https://indyug.example/shop"');
+    expect(f.html).not.toContain("<script>");
+    expect(f.text).toBe("Hello all\n\n<script>x</script> see https://indyug.example/shop.");
+  });
+
+  it("carries the unsubscribe link and the button", () => {
+    const m = broadcastEmail({ subject: "Karthika offer", body: "Free sesame oil.", ctaLabel: "Shop now", ctaUrl: "https://indyug.example/shop" }, "Ravi", "https://indyug.example/api/unsubscribe?t=abc");
+    expect(m.subject).toBe("Karthika offer");
+    expect(m.text).toContain("Namaste Ravi,");
+    expect(m.text).toContain("Shop now: https://indyug.example/shop");
+    expect(m.text).toContain("Unsubscribe from offers: https://indyug.example/api/unsubscribe?t=abc");
+    expect(m.html).toContain('href="https://indyug.example/api/unsubscribe?t=abc"');
   });
 });

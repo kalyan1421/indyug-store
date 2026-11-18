@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { EmailLink } from "@/components/auth/EmailLink";
+import { EmailPassword } from "@/components/auth/EmailPassword";
 import { useHref, useLang } from "@/components/LangProvider";
 import { login } from "@/i18n/account";
 import { safeNext } from "@/lib/format";
@@ -55,16 +55,14 @@ export function LoginPanel() {
       <div className="or" aria-hidden="true">
         {t.orEmail}
       </div>
-      <EmailLink next={next} />
+      <EmailPassword next={next} />
       {error && (
         <p className="notice err" role="alert" style={{ margin: 0 }}>
           {error}
         </p>
       )}
       <p className="muted" style={{ fontSize: 14, margin: 0 }}>
-        {t.optionalBefore}
-        <Link href={href("/checkout")}>{t.optionalLink}</Link>
-        {t.optionalAfter}
+        {t.checkoutNote}
       </p>
     </div>
   );

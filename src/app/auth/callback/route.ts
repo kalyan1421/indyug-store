@@ -3,7 +3,7 @@ import { sendWelcomeEmail } from "@/lib/email.server";
 import { safeNext } from "@/lib/format";
 import { authClient } from "@/lib/supabase/auth";
 
-// Google sign-in and the email sign-in link return here with ?code=… (PKCE). Exchange it for a session cookie, then go on.
+// Google sign-in, email confirmation and password-reset links return here with ?code=… (PKCE). Exchange it for a session cookie, then go on.
 export async function GET(request: NextRequest) {
   const code = request.nextUrl.searchParams.get("code");
   const next = safeNext(request.nextUrl.searchParams.get("next"));
@@ -15,6 +15,11 @@ export async function GET(request: NextRequest) {
       const user = data.user;
       const lang = next === "/te" || next.startsWith("/te/") || request.cookies.get("lang")?.value === "te" ? "te" : "en";
       if (user) after(() => sendWelcomeEmail(user.id, user.email, lang)); // first sign-in only
+      // Ticked "send me offers" when creating an email account: apply it once the email is confirmed, then forget it.
+      if (user?.user_metadata?.offers === true) {
+        await db.rpc("set_marketing_opt_in", { p_on: true });
+        await db.auth.updateUser({ data: { offers: null } });
+      }
       return NextResponse.redirect(new URL(next, request.url));
     }
   }
