@@ -94,7 +94,7 @@ export const ARTICLES: Article[] = [
     published: "2026-11-01",
     paragraphs: [
       "Karthika masam is when many Telugu families light a deepam every evening. Sesame oil (nuvvula nune) is the traditional choice. It burns steadily and gives a clear flame.",
-      "Use a cotton wick and fill the lamp about two-thirds. A 200 ml bottle lights a small diya every evening for about a week; for the full month, a 1 L bottle is enough for most homes.",
+      "Use a cotton wick and fill the lamp about two-thirds. A 500 ml bottle lights a small diya every evening for about two weeks; for the full month, a 1 L bottle is enough for most homes.",
       "For Karthika Pournami, many families light 365 wicks. Plan for 300 to 500 ml for that night alone.",
       "Keep cooking oil and lamp oil separate, and store both away from heat.",
     ],

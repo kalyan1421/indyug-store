@@ -258,7 +258,7 @@ describe("cash on delivery limit", () => {
 describe("line problems", () => {
   it.each([
     [{ slug: "olive-oil", size: "1l", qty: 1 }, "unknown_product"],
-    [{ slug: "kalonji-oil", size: "1l", qty: 1 }, "unknown_size"],
+    [{ slug: "groundnut-oil", size: "200ml", qty: 1 }, "unknown_size"],
     [{ slug: "groundnut-oil", size: "1l", qty: 0 }, "bad_qty"],
     [{ slug: "groundnut-oil", size: "1l", qty: 1.5 }, "bad_qty"],
     [{ slug: "groundnut-oil", size: "1l", qty: 100 }, "bad_qty"],

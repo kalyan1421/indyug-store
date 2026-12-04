@@ -29,7 +29,7 @@ const slugify = (v: string) =>
     .replace(/[\s-]+/g, "-")
     .slice(0, 50)
     .replace(/-$/, "");
-const SIZES = ["50ml", "200ml", "500ml", "1l", "5l", "15l"];
+const SIZES = ["50ml", "500ml", "1l", "5l", "15l"]; // no 200 ml pack (4 Dec 2026); old rows may still hold it
 const USES = ["cooking", "both", "specialty", "care"];
 const HEX = /^#[0-9a-f]{6}$/i;
 

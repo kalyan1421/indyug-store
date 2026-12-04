@@ -25,14 +25,13 @@ SITE = {
 # Size code -> (label, litres)
 SIZES = {
     "50ml": ("50 ml", 0.05),
-    "200ml": ("200 ml", 0.2),
     "500ml": ("500 ml", 0.5),
     "1l": ("1 L", 1),
     "5l": ("5 L", 5),
     "15l": ("15 L", 15),
 }
 # Smaller packs cost more per litre (bottle + filling); bulk costs less.
-SIZE_FACTOR = {"50ml": 1.6, "200ml": 1.25, "500ml": 1.08, "1l": 1.0, "5l": 0.95, "15l": 0.92}
+SIZE_FACTOR = {"50ml": 1.6, "500ml": 1.08, "1l": 1.0, "5l": 0.95, "15l": 0.92}
 
 
 def price(per_litre, size):
@@ -40,64 +39,67 @@ def price(per_litre, size):
     return int(round(raw / 5.0) * 5)
 
 
+# Kalyan, 4 Dec 2026: every oil comes in these five packs; there is no 200 ml pack.
+ALL_SIZES = ["50ml", "500ml", "1l", "5l", "15l"]
+
 # slug, name, telugu, telugu_roman, method, use, per_litre (SAMPLE), sizes, colour, photo, seed, blurb, uses, notes
 OILS = [
     dict(slug="groundnut-oil", key="groundnut", name="Groundnut Oil", te="వేరుశెనగ నూనె", roman="Palli nune",
-         method="Cold pressed", use="cooking", per_litre=380, sizes=["200ml", "500ml", "1l", "5l", "15l"],
+         method="Cold pressed", use="cooking", per_litre=380, sizes=ALL_SIZES,
          colour="#6f8a3a", photo="groundnut.webp", tub="groundnut-5l.webp",
          blurb="The everyday oil of a Telugu kitchen. Nutty, golden, and pressed slowly so it still smells of groundnuts.",
          uses=["Tadka for dal and sambar", "Curries and fry", "Pesarattu and dosa", "Deep frying for snacks"],
          note="High smoke point among cold pressed oils, so it suits everyday frying."),
     dict(slug="sesame-oil", key="sesame", name="Sesame Oil", te="నువ్వుల నూనె", roman="Nuvvula nune",
-         method="Cold pressed", use="cooking", per_litre=520, sizes=["200ml", "500ml", "1l", "5l", "15l"],
+         method="Cold pressed", use="cooking", per_litre=520, sizes=ALL_SIZES,
          colour="#b07a3c", photo="sesame.webp", tub="sesame-5l.webp",
          blurb="Deep aroma for pickles, podis and festival cooking. The oil families light the Karthika deepam with.",
          uses=["Avakaya and other pickles", "Podis and chutneys", "Pulihora", "Deepam lamps"],
          note="Its strong aroma means a little goes a long way."),
     dict(slug="safflower-oil", key="safflower", name="Safflower Oil", te="కుసుమ నూనె", roman="Kusuma nune",
-         method="Cold pressed", use="cooking", per_litre=420, sizes=["500ml", "1l", "5l", "15l"],
+         method="Cold pressed", use="cooking", per_litre=420, sizes=ALL_SIZES,
          colour="#d2702f", photo="safflower.webp", tub="safflower-5l.webp",
          blurb="Light in colour and taste. A mild oil for daily cooking that lets the spices lead.",
          uses=["Daily curries", "Stir fries", "Rotis and parathas", "Baking"],
          note="Mild flavour, good for people moving away from refined oil."),
     dict(slug="mustard-oil", key="mustard", name="Mustard Oil", te="ఆవ నూనె", roman="Aava nune",
-         method="Cold pressed (kachi ghani)", use="cooking", per_litre=360, sizes=["500ml", "1l", "5l", "15l"],
+         method="Cold pressed (kachi ghani)", use="cooking", per_litre=360, sizes=ALL_SIZES,
          colour="#8f4636", photo="mustard.webp", tub="mustard-5l.webp",
          blurb="Sharp and pungent, the way kachi ghani mustard oil should be. Winter's oil for pickles and fish.",
          uses=["Pickles", "Fish curry", "North Indian dishes", "Winter massage (traditional)"],
          note="Heat it until it just smokes, then cool slightly before tempering."),
     dict(slug="coconut-oil", key="coconut", name="Coconut Oil", te="కొబ్బరి నూనె", roman="Kobbari nune",
-         method="Cold pressed", use="both", per_litre=560, sizes=["200ml", "500ml", "1l", "5l"],
+         method="Cold pressed", use="both", per_litre=560, sizes=ALL_SIZES,
          colour="#2f8b84", photo="coconut.webp", tub="coconut-5l.webp",
          blurb="Pressed from matured copra. For Kerala-style cooking, and the hair oiling ritual every grandmother swears by.",
          uses=["Coastal curries", "Sweets and laddus", "Hair oiling", "Skin care"],
          note="Turns solid below about 24 °C. Warm the bottle in water to melt it."),
     dict(slug="niger-oil", key="niger", name="Niger Seed Oil", te="వెర్రి నువ్వుల నూనె", roman="Verri nuvvula nune",
-         method="Cold pressed", use="cooking", per_litre=480, sizes=["500ml", "1l", "5l"],
+         method="Cold pressed", use="cooking", per_litre=480, sizes=ALL_SIZES,
          colour="#7d6a38", photo=None, tub=None,
          blurb="A traditional Deccan oil, pressed in small batches from niger seed. Mild and nutty.",
          uses=["Curries", "Chutneys", "Village-style cooking", "Rotating with groundnut oil"],
          note="One of the oils Satish recommends rotating through the month."),
     dict(slug="flaxseed-oil", key="flaxseed", name="Flaxseed Oil", te="అవిసె నూనె", roman="Avise nune",
-         method="Cold pressed", use="specialty", per_litre=1400, sizes=["50ml", "200ml", "500ml"],
+         method="Cold pressed", use="specialty", per_litre=1400, sizes=ALL_SIZES,
          colour="#9a6c3f", photo=None, tub=None,
          blurb="A delicate oil for cold use. Drizzle it, don't fry with it.",
          uses=["Drizzle on salads", "Mix into curd rice", "Add to chutneys after cooking"],
          note="Not for high heat. Store away from light and use within a few weeks of opening."),
     dict(slug="kalonji-oil", key="kalonji", name="Kalonji Oil", te="కలోంజి నూనె", roman="Black seed oil",
-         method="Cold pressed", use="specialty", per_litre=3000, sizes=["50ml", "200ml"],
+         method="Cold pressed", use="specialty", per_litre=3000, sizes=ALL_SIZES,
          colour="#3f4436", photo=None, tub=None,
          blurb="Black seed (nigella) oil, pressed in small batches. Strong, peppery and used by the spoonful.",
          uses=["Traditional use by the spoon", "Hair oiling blends", "Pickle tempering"],
          note="Very strong flavour. Start with a few drops."),
     dict(slug="badam-oil", key="badam", name="Badam Oil", te="బాదం నూనె", roman="Almond oil",
-         method="Cold pressed", use="care", per_litre=4000, sizes=["50ml", "200ml"],
+         method="Cold pressed", use="care", per_litre=4000, sizes=ALL_SIZES,
          colour="#a07b55", photo=None, tub=None,
          blurb="Pressed from badam kernels for the traditional baby massage and winter hair care.",
          uses=["Baby massage (traditional)", "Hair care", "Dry skin in winter"],
          note="Patch test on skin first."),
     dict(slug="castor-oil", key="castor", name="Castor Oil", te="ఆముదం", roman="Amudam",
-         method="Cold pressed", use="care", per_litre=400, sizes=["200ml", "500ml", "1l"],
+         method="Cold pressed", use="care", per_litre=400, sizes=ALL_SIZES,
          colour="#5e544b", photo="castor.webp", tub=None,
          blurb="Thick, slow-pouring castor oil for traditional hair and external use.",
          uses=["Hair oiling", "Eyebrows and lashes (traditional)", "Wooden furniture care"],

@@ -74,7 +74,7 @@ function PackFields({ sizes }: { sizes: PackSize[] }) {
   );
 }
 
-const ORDER: PackSize[] = ["50ml", "200ml", "500ml", "1l", "5l", "15l"];
+const ORDER: PackSize[] = ["50ml", "500ml", "1l", "5l", "15l"];
 const rupees = (paise: number) => String(paise / 100);
 
 export default async function Products() {

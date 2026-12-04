@@ -34,7 +34,7 @@ export default async function Emails() {
         <ActionForm action={sendOfferEmail} submit="Send" confirm="Send this email now? Customers can't un-receive it.">
           <label>
             Subject
-            <input name="subject" required maxLength={150} placeholder="Karthika offer: free 200 ml sesame oil for deepam" />
+            <input name="subject" required maxLength={150} placeholder="Karthika offer: free 50 ml sesame oil for deepam" />
           </label>
           <label>
             Message

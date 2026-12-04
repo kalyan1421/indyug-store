@@ -38,9 +38,9 @@
       ],
       "variants": [
         {
-          "size": "200ml",
-          "pricePaise": 9500,
-          "mrpPaise": 10500,
+          "size": "50ml",
+          "pricePaise": 3000,
+          "mrpPaise": 3500,
           "image": "/products/groundnut-oil.webp",
           "imageIsConcept": false,
           "stock": null
@@ -100,9 +100,9 @@
       ],
       "variants": [
         {
-          "size": "200ml",
-          "pricePaise": 13000,
-          "mrpPaise": 14500,
+          "size": "50ml",
+          "pricePaise": 4000,
+          "mrpPaise": 4500,
           "image": "/products/sesame-oil.webp",
           "imageIsConcept": false,
           "stock": null
@@ -162,6 +162,14 @@
       ],
       "variants": [
         {
+          "size": "50ml",
+          "pricePaise": 3500,
+          "mrpPaise": 4000,
+          "image": "/products/safflower-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
           "size": "500ml",
           "pricePaise": 22500,
           "mrpPaise": 25000,
@@ -215,6 +223,14 @@
         "cooking"
       ],
       "variants": [
+        {
+          "size": "50ml",
+          "pricePaise": 3000,
+          "mrpPaise": 3500,
+          "image": "/products/mustard-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
         {
           "size": "500ml",
           "pricePaise": 19500,
@@ -271,9 +287,9 @@
       ],
       "variants": [
         {
-          "size": "200ml",
-          "pricePaise": 14000,
-          "mrpPaise": 15500,
+          "size": "50ml",
+          "pricePaise": 4500,
+          "mrpPaise": 5000,
           "image": "/products/coconut-oil.webp",
           "imageIsConcept": false,
           "stock": null
@@ -301,6 +317,14 @@
           "image": "/products/coconut-oil-5l.webp",
           "imageIsConcept": false,
           "stock": null
+        },
+        {
+          "size": "15l",
+          "pricePaise": 773000,
+          "mrpPaise": 866000,
+          "image": "/products/coconut-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
         }
       ]
     },
@@ -325,6 +349,14 @@
       ],
       "variants": [
         {
+          "size": "50ml",
+          "pricePaise": 4000,
+          "mrpPaise": 4500,
+          "image": "/products/niger-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
           "size": "500ml",
           "pricePaise": 26000,
           "mrpPaise": 29000,
@@ -344,6 +376,14 @@
           "size": "5l",
           "pricePaise": 228000,
           "mrpPaise": 255500,
+          "image": "/products/niger-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "15l",
+          "pricePaise": 662500,
+          "mrpPaise": 742000,
           "image": "/products/niger-oil.webp",
           "imageIsConcept": true,
           "stock": null
@@ -378,17 +418,33 @@
           "stock": null
         },
         {
-          "size": "200ml",
-          "pricePaise": 35000,
-          "mrpPaise": 39000,
+          "size": "500ml",
+          "pricePaise": 75500,
+          "mrpPaise": 84500,
           "image": "/products/flaxseed-oil.webp",
           "imageIsConcept": true,
           "stock": null
         },
         {
-          "size": "500ml",
-          "pricePaise": 75500,
-          "mrpPaise": 84500,
+          "size": "1l",
+          "pricePaise": 140000,
+          "mrpPaise": 157000,
+          "image": "/products/flaxseed-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 665000,
+          "mrpPaise": 745000,
+          "image": "/products/flaxseed-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "15l",
+          "pricePaise": 1932000,
+          "mrpPaise": 2164000,
           "image": "/products/flaxseed-oil.webp",
           "imageIsConcept": true,
           "stock": null
@@ -423,9 +479,33 @@
           "stock": null
         },
         {
-          "size": "200ml",
-          "pricePaise": 75000,
-          "mrpPaise": 84000,
+          "size": "500ml",
+          "pricePaise": 162000,
+          "mrpPaise": 181500,
+          "image": "/products/kalonji-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 300000,
+          "mrpPaise": 336000,
+          "image": "/products/kalonji-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 1425000,
+          "mrpPaise": 1596000,
+          "image": "/products/kalonji-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "15l",
+          "pricePaise": 4140000,
+          "mrpPaise": 4637000,
           "image": "/products/kalonji-oil.webp",
           "imageIsConcept": true,
           "stock": null
@@ -460,9 +540,33 @@
           "stock": null
         },
         {
-          "size": "200ml",
-          "pricePaise": 100000,
-          "mrpPaise": 112000,
+          "size": "500ml",
+          "pricePaise": 216000,
+          "mrpPaise": 242000,
+          "image": "/products/badam-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 400000,
+          "mrpPaise": 448000,
+          "image": "/products/badam-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 1900000,
+          "mrpPaise": 2128000,
+          "image": "/products/badam-oil.webp",
+          "imageIsConcept": true,
+          "stock": null
+        },
+        {
+          "size": "15l",
+          "pricePaise": 5520000,
+          "mrpPaise": 6182500,
           "image": "/products/badam-oil.webp",
           "imageIsConcept": true,
           "stock": null
@@ -489,9 +593,9 @@
       ],
       "variants": [
         {
-          "size": "200ml",
-          "pricePaise": 10000,
-          "mrpPaise": 11000,
+          "size": "50ml",
+          "pricePaise": 3000,
+          "mrpPaise": 3500,
           "image": "/products/castor-oil.webp",
           "imageIsConcept": false,
           "stock": null
@@ -510,6 +614,22 @@
           "mrpPaise": 45000,
           "image": "/products/castor-oil.webp",
           "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 190000,
+          "mrpPaise": 213000,
+          "image": "/products/castor-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "15l",
+          "pricePaise": 552000,
+          "mrpPaise": 618000,
+          "image": "/products/castor-oil.webp",
+          "imageIsConcept": true,
           "stock": null
         }
       ]
