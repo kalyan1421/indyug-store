@@ -8,34 +8,61 @@ import { useCart } from "./CartProvider";
 import { useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
 
-// Approximate centre of each pincode near the press. The map shows only these; the rest of Hyderabad
-// (rings 3–4) is served too and works in the checker and at checkout, counted in the legend instead.
+// Approximate centre of the pincodes shown as pins, spread across Hyderabad. Every other served pincode
+// works in the checker and at checkout too, counted in the legend instead.
 const PIN_COORDS: Record<string, [number, number]> = {
-  "500074": [17.3457, 78.5522],
-  "500079": [17.3425, 78.5285],
-  "500035": [17.3615, 78.5435],
-  "500060": [17.3688, 78.5247],
-  "500070": [17.3285, 78.5605],
-  "500068": [17.3625, 78.5665],
-  "501505": [17.327, 78.605],
-  "500097": [17.3175, 78.5175],
-  "500058": [17.2985, 78.5285],
-  "500059": [17.3555, 78.5065],
-  "500036": [17.372, 78.4995],
-  "500039": [17.4005, 78.559],
-  "500092": [17.4125, 78.5785],
-  "500013": [17.3905, 78.5315],
+  "500074": [17.3457, 78.5522], // L.B. Nagar
+  "500060": [17.3688, 78.5247], // Dilsukhnagar
+  "500068": [17.3625, 78.5665], // Nagole
+  "500070": [17.3285, 78.5605], // Vanasthalipuram
+  "501505": [17.327, 78.605], // Hayathnagar
+  "500058": [17.2985, 78.5285], // Badangpet
+  "500039": [17.4005, 78.559], // Uppal
+  "500002": [17.3616, 78.4747], // Charminar
+  "500001": [17.3893, 78.4752], // Abids
+  "500003": [17.4399, 78.4983], // Secunderabad
+  "500034": [17.4156, 78.4347], // Banjara Hills
+  "500033": [17.4325, 78.4073], // Jubilee Hills
+  "500081": [17.4486, 78.3908], // Madhapur
+  "500032": [17.4401, 78.3489], // Gachibowli
+  "500072": [17.4849, 78.4138], // Kukatpally
+  "500049": [17.4968, 78.3526], // Miyapur
+  "500028": [17.3926, 78.4398], // Mehdipatnam
+  "500030": [17.3205, 78.4002], // Rajendranagar
+  "501218": [17.2603, 78.3969], // Shamshabad
+  "500062": [17.4777, 78.5653], // ECIL
+  "500010": [17.5025, 78.5047], // Alwal
+  "500014": [17.5367, 78.4867], // Kompally
+  "500088": [17.4502, 78.6864], // Ghatkesar
 };
 const PRESS: [number, number] = [17.3395, 78.5415]; // Bairamalguda
 
-// Static slippy-map canvas: world pixels at zoom Z, W×H, with the served area's centre at AX across
-// (extra map to the west sits behind the copy card). CSS scales it to cover the section; keep AX in sync
-// with the canvas translate in store.css.
-const Z = 13;
-const W = 2050;
-const H = 820;
+// Free delivery on 5 L+ anywhere in Hyderabad: drawn as the Outer Ring Road, roughly, clockwise from the north.
+const CITY: [number, number][] = [
+  [17.588, 78.49], // Kandlakoya
+  [17.57, 78.575], // Shamirpet
+  [17.52, 78.64], // Keesara
+  [17.445, 78.7], // Ghatkesar
+  [17.37, 78.655], // Taramatipet
+  [17.3, 78.625], // Pedda Amberpet
+  [17.235, 78.535], // Bongulur
+  [17.205, 78.46], // Tukkuguda
+  [17.225, 78.38], // Shamshabad
+  [17.33, 78.345], // Himayat Sagar
+  [17.4, 78.32], // Kokapet
+  [17.48, 78.29], // Kollur
+  [17.53, 78.27], // Patancheru
+  [17.575, 78.375], // Dundigal
+];
+
+// Static slippy-map canvas: world pixels at zoom Z, W×H, with the city's centre at AX across
+// (extra map to the west sits behind the copy card). CSS scales it to cover the section; keep W/H at the
+// 2050/820 aspect and AX in sync with the canvas translate in store.css.
+const Z = 11;
+const W = 1700;
+const H = 680;
 const AX = 0.62;
-const CENTER: [number, number] = [17.3555, 78.552];
+const CENTER: [number, number] = [17.4, 78.485];
 const TILE = 256;
 // OpenStreetMap tiles (free with attribution, fine for a small shop). Swap for a keyed provider if traffic grows.
 const TILES = "https://tile.openstreetmap.org";
@@ -57,21 +84,6 @@ const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 const tiles: { key: string; x: number; y: number }[] = [];
 for (let ty = Math.floor(Y0 / TILE); ty * TILE < Y0 + H; ty++)
   for (let tx = Math.floor(X0 / TILE); tx * TILE < X0 + W; tx++) tiles.push({ key: `${tx}/${ty}`, x: tx * TILE - X0, y: ty * TILE - Y0 });
-
-/** Convex hull (monotone chain), drawn as the shaded delivery area behind the pins. */
-function hull(pts: [number, number][]): [number, number][] {
-  const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  const cross = (o: number[], a: number[], b: number[]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-  const half = (list: [number, number][]) => {
-    const out: [number, number][] = [];
-    for (const q of list) {
-      while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop();
-      out.push(q);
-    }
-    return out.slice(0, -1);
-  };
-  return p.length < 3 ? p : [...half(p), ...half([...p].reverse())];
-}
 
 /** Delivery band: the copy, a pincode checker, and a real map with a pin for every area we serve. */
 export function DeliveryMap({ children }: { children: ReactNode }) {
@@ -97,7 +109,7 @@ export function DeliveryMap({ children }: { children: ReactNode }) {
 
   const pins = catalog.zones.filter((z) => PIN_COORDS[z.pincode]).map((z) => ({ zone: z, at: view(PIN_COORDS[z.pincode]) }));
   const press = view(PRESS);
-  const area = hull([...pins.map((p) => p.at), press]);
+  const area = CITY.map(view);
   const active = pins.find((p) => p.zone.pincode === sel);
   const zone = catalog.zones.find((z) => z.pincode === sel);
 
@@ -252,6 +264,10 @@ export function DeliveryMap({ children }: { children: ReactNode }) {
             <li>
               <i className="lg-press" aria-hidden="true" />
               {t.ourPress}
+            </li>
+            <li>
+              <i className="lg-zone" aria-hidden="true" />
+              {t.freeZone(free)}
             </li>
             <li>
               <i className="lg-pin" aria-hidden="true" />

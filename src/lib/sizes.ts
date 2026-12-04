@@ -41,9 +41,11 @@ export function litres(ml: number): string {
   return ml >= 1000 ? `${Math.round(ml / 100) / 10} L` : `${ml} ml`;
 }
 
-/** The free-delivery rule for copy: "5 L or ₹999" (Telugu "5 L లేదా ₹999"), whichever comes first. */
+/** The free-delivery rule for copy: "5 L", or "5 L or ₹999" (Telugu "5 L లేదా ₹999") when the order-value rule is on. */
 export function freeDeliveryRule(settings: StoreSettings, lang: Locale): string {
-  return `${litres(settings.freeDeliveryMinMl)} ${lang === "te" ? "లేదా" : "or"} ${inr(settings.freeDeliveryOverPaise)}`;
+  const ml = litres(settings.freeDeliveryMinMl);
+  if (settings.freeDeliveryOverPaise <= 0) return ml;
+  return `${ml} ${lang === "te" ? "లేదా" : "or"} ${inr(settings.freeDeliveryOverPaise)}`;
 }
 
 const inrFormat = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });

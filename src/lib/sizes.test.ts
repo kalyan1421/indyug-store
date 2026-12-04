@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import seed from "@/data/catalog.seed.json";
 import { defaultSize } from "./images";
 import { quote } from "./pricing";
-import { PACK_SIZES, perUnit, SIZE_ORDER } from "./sizes";
+import { freeDeliveryRule, PACK_SIZES, perUnit, SIZE_ORDER } from "./sizes";
 import type { Catalog, Coupon, Product } from "./types";
 
 const live = seed as Catalog;
@@ -44,6 +44,23 @@ describe("live prices (Satish's MRP, 10% off)", () => {
   it("does not sell packs without an MRP", () => {
     expect(live.products.find((p) => p.slug === "kalonji-oil")!.variants).toHaveLength(0);
     expect(live.products.find((p) => p.slug === "groundnut-oil")!.variants.map((v) => v.size)).toEqual(["500ml", "1l", "5l"]);
+  });
+
+  it("delivers free anywhere in Hyderabad on 5 L or more, and only then", () => {
+    expect(live.settings).toMatchObject({ freeDeliveryOverPaise: 0, freeDeliveryMinMl: 5000 });
+    expect(freeDeliveryRule(live.settings, "en")).toBe("5 L");
+    const far = { lines: [{ slug: "sesame-oil", size: "1l" as const, qty: 4 }], pincode: "500032", couponCode: null };
+    const r4 = quote(far, { catalog: live, coupon: null, now: new Date("2026-12-05T10:00:00+05:30") });
+    expect(r4.merchandisePaise).toBeGreaterThan(99900); // over the old ₹999 line, still paid delivery
+    expect(r4.deliveryFeePaise).toBe(6000);
+    expect(r4.freeDeliveryShortfallPaise).toBe(0);
+    expect(r4.freeDeliveryShortfallMl).toBe(1000);
+    const r5 = quote({ ...far, lines: [{ slug: "groundnut-oil", size: "5l", qty: 1 }] }, { catalog: live, coupon: null, now: new Date("2026-12-05T10:00:00+05:30") });
+    expect(r5.deliveryFeePaise).toBe(0);
+  });
+
+  it("serves pincodes across Hyderabad, not only near the press", () => {
+    for (const pin of ["500032", "500072", "500003", "501218", "500014"]) expect(live.zones.some((z) => z.pincode === pin)).toBe(true);
   });
 
   it("INDYUG5 takes 5% off on top of the 10% price", () => {

@@ -49,8 +49,8 @@ export function CartDrawer() {
   const merch = totals.merchandisePaise;
   const left = totals.freeDeliveryShortfallPaise;
   const leftMl = totals.freeDeliveryShortfallMl;
-  // Free delivery comes from whichever threshold is nearer: the order value or 5 L of oil.
-  const progress = Math.min(100, Math.max(merch / free, totals.volumeMl / freeMl) * 100);
+  // Free delivery comes from 5 L of oil, or from the order value when that rule is on (free > 0).
+  const progress = Math.min(100, Math.max(free > 0 ? merch / free : 0, totals.volumeMl / freeMl) * 100);
   const text =
     `${t.basketWa}\n` +
     totals.lines.map((l) => `• ${l.name} ${PACK_SIZES[l.size].label} × ${l.qty}`).join("\n") +
@@ -118,6 +118,10 @@ export function CartDrawer() {
                   {left ? (
                     <>
                       {t.addMore} <b>{inr(left)}</b> {t.orAmount} <b>{litres(leftMl)}</b> {t.moreForFree}
+                    </>
+                  ) : leftMl ? (
+                    <>
+                      {t.addMore} <b>{litres(leftMl)}</b> {t.moreForFree}
                     </>
                   ) : (
                     <>

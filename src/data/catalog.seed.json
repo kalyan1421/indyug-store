@@ -479,6 +479,430 @@
       "feePaise": 6000,
       "days": "Tue, Thu, Sat",
       "codOk": true
+    },
+    {
+      "pincode": "500001",
+      "area": "Abids · Nampally",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500002",
+      "area": "Charminar",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500003",
+      "area": "Secunderabad",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500004",
+      "area": "Khairatabad · Lakdikapul",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500005",
+      "area": "Chandrayangutta",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500007",
+      "area": "Tarnaka · Habsiguda",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500008",
+      "area": "Tolichowki · Golconda",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500010",
+      "area": "Alwal",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500011",
+      "area": "Bowenpally",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500012",
+      "area": "Begum Bazar",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500014",
+      "area": "Kompally",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500015",
+      "area": "Trimulgherry",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500016",
+      "area": "Begumpet · Ameerpet",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500017",
+      "area": "Lalaguda · Mettuguda",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500018",
+      "area": "Sanathnagar · Erragadda",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500019",
+      "area": "Lingampally",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500020",
+      "area": "Musheerabad",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500026",
+      "area": "Marredpally",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500027",
+      "area": "Kachiguda · Barkatpura",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500028",
+      "area": "Mehdipatnam",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500029",
+      "area": "Himayatnagar · Narayanguda",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500030",
+      "area": "Rajendranagar",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500032",
+      "area": "Gachibowli",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500033",
+      "area": "Jubilee Hills",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500034",
+      "area": "Banjara Hills",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500037",
+      "area": "Balanagar",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500038",
+      "area": "S.R. Nagar",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500040",
+      "area": "Moula Ali",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500044",
+      "area": "Amberpet · Vidyanagar",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500047",
+      "area": "Malkajgiri",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500048",
+      "area": "Attapur",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500049",
+      "area": "Miyapur",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500050",
+      "area": "Chanda Nagar",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500053",
+      "area": "Falaknuma",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500055",
+      "area": "Jeedimetla",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500056",
+      "area": "Neredmet",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500062",
+      "area": "ECIL · A.S. Rao Nagar",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500064",
+      "area": "Bahadurpura",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500072",
+      "area": "Kukatpally",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500076",
+      "area": "Nacharam",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500077",
+      "area": "Katedan",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500081",
+      "area": "Madhapur · HITEC City",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500082",
+      "area": "Panjagutta",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500084",
+      "area": "Kondapur",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500085",
+      "area": "KPHB Colony",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500088",
+      "area": "Ghatkesar",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500089",
+      "area": "Manikonda",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500090",
+      "area": "Nizampet · Bachupally",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500094",
+      "area": "Sainikpuri",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500095",
+      "area": "Koti",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "500098",
+      "area": "Medipally",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "501218",
+      "area": "Shamshabad",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
+    },
+    {
+      "pincode": "501401",
+      "area": "Medchal",
+      "ring": 3,
+      "feePaise": 6000,
+      "days": "Next day",
+      "codOk": true
     }
   ],
   "bundles": [
@@ -555,7 +979,7 @@
     }
   ],
   "settings": {
-    "freeDeliveryOverPaise": 99900,
+    "freeDeliveryOverPaise": 0,
     "freeDeliveryMinMl": 5000,
     "codLimitPaise": 500000
   }

@@ -96,8 +96,9 @@ const en = {
   askUsWa: "Ask us on WhatsApp",
   tapPin: "Or tap a pin on the map.",
   ourPress: "Our press, Bairamalguda",
-  areasCount: (n: number) => `${n} areas near our press`,
-  moreAreas: (n: number) => `+ ${n} more across Hyderabad, next day`,
+  areasCount: (n: number) => `${n} areas we deliver to`,
+  moreAreas: (n: number) => `+ ${n} more pincodes`,
+  freeZone: (free: string) => `Hyderabad: free delivery on ${free}+`,
 
   // footer
   lastPressed: "Last pressed",
@@ -247,8 +248,9 @@ const te: typeof en = {
   askUsWa: "WhatsAppలో అడగండి",
   tapPin: "లేదా మ్యాప్‌లో ఒక పిన్ నొక్కండి.",
   ourPress: "మా గానుగ, బైరామల్‌గూడ",
-  areasCount: (n) => `మా గానుగ దగ్గర ${n} ప్రాంతాలు`,
-  moreAreas: (n) => `+ హైదరాబాద్ అంతటా మరో ${n} ప్రాంతాలు, మరుసటి రోజు`,
+  areasCount: (n) => `మేము డెలివరీ చేసే ${n} ప్రాంతాలు`,
+  moreAreas: (n) => `+ మరో ${n} పిన్‌కోడ్‌లు`,
+  freeZone: (free) => `హైదరాబాద్: ${free} పైన ఉచిత డెలివరీ`,
 
   lastPressed: "చివరిగా ఆడించింది",
   batch: "బ్యాచ్",

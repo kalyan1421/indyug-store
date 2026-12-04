@@ -94,9 +94,9 @@ for n, pct in data.BUNDLES:
     catalog["bundles"].append({"minQty": n, "pct": pct})
 
 sql.append(
-    f"insert into public.settings (free_delivery_over_paise, cod_limit_paise) values ({data.FREE_DELIVERY_OVER * 100}, {data.COD_LIMIT * 100});"
+    f"insert into public.settings (free_delivery_over_paise, free_delivery_min_ml, cod_limit_paise) values ({data.FREE_DELIVERY_OVER * 100}, {data.FREE_DELIVERY_ML}, {data.COD_LIMIT * 100});"
 )
-catalog["settings"] = {"freeDeliveryOverPaise": data.FREE_DELIVERY_OVER * 100, "freeDeliveryMinMl": 5000, "codLimitPaise": data.COD_LIMIT * 100}
+catalog["settings"] = {"freeDeliveryOverPaise": data.FREE_DELIVERY_OVER * 100, "freeDeliveryMinMl": data.FREE_DELIVERY_ML, "codLimitPaise": data.COD_LIMIT * 100}
 sql.append("")
 
 # Coupons are server-only; they go to SQL but not to the public JSON.

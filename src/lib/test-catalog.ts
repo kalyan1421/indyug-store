@@ -23,6 +23,8 @@ const base = seed as Catalog;
 
 export const testCatalog: Catalog = {
   ...base,
+  // The old rule (free from ₹999 or 5 L) keeps both thresholds under test; the live seed uses 5 L only.
+  settings: { ...base.settings, freeDeliveryOverPaise: 99900, freeDeliveryMinMl: 5000 },
   products: base.products.map((p) => {
     const pinned = PINNED[p.slug];
     if (!pinned) return p;
