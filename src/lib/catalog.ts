@@ -4,7 +4,8 @@ import { localizeProducts } from "@/i18n/products";
 import type { Locale } from "./i18n";
 import seed from "@/data/catalog.seed.json";
 import { publicClient, serviceClient } from "./supabase/server";
-import type { Catalog, Coupon, PackSize, Product } from "./types";
+import { SIZE_ORDER } from "./sizes";
+import type { Catalog, Coupon, Product } from "./types";
 
 export const CATALOG_TAG = "catalog";
 
@@ -53,7 +54,6 @@ async function readCatalog(db: NonNullable<ReturnType<typeof publicClient>>): Pr
   ]);
   for (const r of [products, zones, bundles, batches, settings, banners, categories]) if (r.error) throw r.error;
 
-  const sizeOrder: PackSize[] = ["50ml", "200ml", "500ml", "1l", "5l", "15l"];
   const cats = categories.data!.map((c) => ({ slug: c.slug, name: c.name, nameTe: c.name_te ?? "" }));
   const catOrder = cats.map((c) => c.slug); // hidden categories are not in the list, so they drop off products too
   return {
@@ -85,7 +85,7 @@ async function readCatalog(db: NonNullable<ReturnType<typeof publicClient>>): Pr
             imageIsConcept: v.image_is_concept,
             stock: v.stock,
           }))
-          .sort((a, b) => sizeOrder.indexOf(a.size) - sizeOrder.indexOf(b.size)),
+          .sort((a, b) => SIZE_ORDER.indexOf(a.size) - SIZE_ORDER.indexOf(b.size)),
       }),
     ),
     zones: zones.data!.map((z) => ({

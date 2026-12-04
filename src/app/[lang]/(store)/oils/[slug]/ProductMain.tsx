@@ -20,7 +20,7 @@ import { product as dict } from "@/i18n/product";
 import { waLink } from "@/lib/format";
 import { defaultSize, heroCutout, imageNote, packImage } from "@/lib/images";
 import { MAX_QTY } from "@/lib/pricing";
-import { inr, PACK_SIZES, perLitrePaise } from "@/lib/sizes";
+import { inr, PACK_SIZES, perLitrePaise, perUnit } from "@/lib/sizes";
 import type { Batch, PackSize, Product } from "@/lib/types";
 
 /** `pressedLabel`: the batch date formatted on the server, so Telugu dates can't differ between server and browser. */
@@ -94,7 +94,7 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
               </h1>
             )}
             <p className="ph-sub">
-              {product.nameRoman} · {product.method} · {useLabelFor(product.use, lang)}
+              {[product.nameRoman, product.method, useLabelFor(product.use, lang)].filter(Boolean).join(" · ")}
             </p>
           </div>
           <p className="ph-blurb">{product.blurb}</p>
@@ -121,7 +121,7 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
               <span className="price">{inr(v.pricePaise)}</span>
               {save > 0 && <s>{inr(v.mrpPaise)}</s>}
               {save > 0 && <span className="save">{t.save(inr(save))}</span>}
-              <span className="price-sub">{inr(perLitrePaise(v.pricePaise, size))}/L</span>
+              <span className="price-sub">{perUnit(v.pricePaise, size)}</span>
             </div>
             <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
               <legend className="sr-only">{t.packSize}</legend>
@@ -133,7 +133,7 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
                       {best === x.size && <span className="best">{t.best}</span>}
                       <b>{PACK_SIZES[x.size].label}</b>
                       <span className="pp">{inr(x.pricePaise)}</span>
-                      <small>{x.stock === 0 ? t.soldOut : `${inr(perLitrePaise(x.pricePaise, x.size))}/L`}</small>
+                      <small>{x.stock === 0 ? t.soldOut : perUnit(x.pricePaise, x.size)}</small>
                     </label>
                   </span>
                 ))}

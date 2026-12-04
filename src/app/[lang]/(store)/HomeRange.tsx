@@ -14,9 +14,48 @@ import { AddToCart } from "@/components/store/AddToCart";
 import { defaultSize, packImage } from "@/lib/images";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import { categoryName, inCategory } from "@/lib/categories";
+import { SITE } from "@/lib/brand";
+import { waLink } from "@/lib/format";
 import type { Category, PackSize, Product } from "@/lib/types";
 
 export function RangeCard({ product }: { product: Product }) {
+  return product.variants.length ? <PricedCard product={product} /> : <SoonCard product={product} />;
+}
+
+/** An oil with no priced pack yet: no product page, just a WhatsApp question. */
+function SoonCard({ product }: { product: Product }) {
+  const t = home[useLang()].range;
+  const ask = waLink(SITE.whatsapp, t.askText(product.name));
+  return (
+    <article className="rc rc-soon" style={{ "--c": product.tint } as React.CSSProperties}>
+      <div className="rc-stage">
+        <a className="rc-photo" href={ask} tabIndex={-1} aria-hidden="true" rel="noopener">
+          <Image src={packImage(product, "1l", true)} alt="" width={520} height={780} sizes="(min-width: 1100px) 20vw, (min-width: 640px) 32vw, 80vw" />
+        </a>
+        {product.method && <span className="rc-method">{product.method}</span>}
+        <span className="rc-save">{t.soon}</span>
+      </div>
+      <div className="rc-body">
+        <div className="rc-head">
+          <div>
+            <h3>{product.name}</h3>
+            <p className="rc-sub" lang="te">
+              {product.nameTe}
+            </p>
+          </div>
+        </div>
+        <a className="rc-cta" href={ask} rel="noopener">
+          <span>
+            {t.ask}
+            <span className="sr-only">: {product.name}</span>
+          </span>
+        </a>
+      </div>
+    </article>
+  );
+}
+
+function PricedCard({ product }: { product: Product }) {
   const t = home[useLang()].range;
   const [size, setSize] = useState<PackSize>(defaultSize(product));
   const v = product.variants.find((x) => x.size === size)!;
@@ -28,7 +67,7 @@ export function RangeCard({ product }: { product: Product }) {
         <Link className="rc-photo" href={href} tabIndex={-1} aria-hidden="true">
           <Image src={packImage(product, size, true)} alt="" width={520} height={780} sizes="(min-width: 1100px) 20vw, (min-width: 640px) 32vw, 80vw" />
         </Link>
-        <span className="rc-method">{product.method}</span>
+        {product.method && <span className="rc-method">{product.method}</span>}
         {off > 0 && <span className="rc-save">{t.save(off)}</span>}
         {product.variants.length > 1 && (
           <div className="rc-sizes" role="group" aria-label={t.packSize(product.name)}>

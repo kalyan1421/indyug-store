@@ -39,6 +39,23 @@ def price(per_litre, size):
     return int(round(raw / 5.0) * 5)
 
 
+# MRP in rupees from Satish's price sheet (Kalyan, 4 Dec 2026). A pack with no MRP here is not sold
+# on the site until it is priced in the admin. The selling price is MRP less DISCOUNT_PCT, rounded down.
+DISCOUNT_PCT = 10
+MRP = {
+    "groundnut-oil": {"500ml": 249, "1l": 489, "5l": 2449},
+    "sesame-oil": {"500ml": 399, "1l": 799, "5l": 3999},
+    "safflower-oil": {"500ml": 299, "1l": 589, "5l": 2949},
+    "mustard-oil": {"500ml": 329, "1l": 649, "5l": 3249},
+    "coconut-oil": {"500ml": 499, "1l": 999, "5l": 4999},
+    "castor-oil": {"500ml": 529, "1l": 999},
+}
+
+
+def offer(mrp):
+    return mrp * (100 - DISCOUNT_PCT) // 100
+
+
 # Kalyan, 4 Dec 2026: every oil comes in these five packs; there is no 200 ml pack.
 ALL_SIZES = ["50ml", "500ml", "1l", "5l", "15l"]
 
@@ -109,8 +126,9 @@ OILS = [
 USE_LABEL = {"cooking": "Cooking", "both": "Cooking & care", "specialty": "Specialty", "care": "Personal care"}
 
 for o in OILS:
-    o["prices"] = {s: price(o["per_litre"], s) for s in o["sizes"]}
-    o["mrp"] = {s: int(round(p * 1.12 / 5.0) * 5) for s, p in o["prices"].items()}
+    o["mrp"] = {sz: m for sz, m in MRP.get(o["slug"], {}).items() if sz in o["sizes"]}
+    o["prices"] = {sz: offer(m) for sz, m in o["mrp"].items()}
+    o["sizes"] = [sz for sz in o["sizes"] if sz in o["mrp"]]  # unpriced packs stay off the site
 
 # pin, area, ring, delivery charge (₹), days  -- CONFIRM all with the delivery team
 AREAS = [
@@ -132,10 +150,8 @@ AREAS = [
 FREE_DELIVERY_OVER = 999
 COD_LIMIT = 5000
 
-COUPONS = {  # code: (type, value, min order, description) -- SAMPLE
-    "FIRST10": ("pct", 10, 500, "10% off your first order above ₹500"),
-    "KARTHIKA": ("flat", 75, 999, "₹75 off Karthika orders above ₹999"),
-    "TIN5": ("pct", 5, 1500, "5% off 5 L and 15 L tins"),
+COUPONS = {  # code: (type, value, min order, description) -- Kalyan, 4 Dec 2026
+    "INDYUG5": ("pct", 5, 0, "5% off any oil, any pack"),
 }
 
 AREA_PAGES = [

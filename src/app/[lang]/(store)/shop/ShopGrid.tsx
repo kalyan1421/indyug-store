@@ -57,7 +57,7 @@ export function ShopGrid({ products, categories, cards }: { products: Product[];
     if (panel === "sort") sortList.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus();
   }, [panel]);
 
-  const price = (p: Product) => p.variants.find((v) => v.size === defaultSize(p))!.pricePaise;
+  const price = (p: Product) => p.variants.find((v) => v.size === defaultSize(p))?.pricePaise ?? Number.MAX_SAFE_INTEGER; // "Coming soon" last
   let shown = products.filter((p) => {
     const q = query.trim().toLocaleLowerCase();
     const matchesSearch = !q || `${p.name} ${p.nameTe}`.toLocaleLowerCase().includes(q);

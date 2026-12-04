@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import seed from "@/data/catalog.seed.json";
+import { testCatalog } from "./test-catalog";
 import { dbErrorMessage, normalisePhone, placeOrder, validateCheckout, type CheckoutInput, type OrderDeps } from "./orders";
-import type { Catalog, Coupon } from "./types";
+import type { Coupon } from "./types";
 
-const catalog = seed as Catalog;
+const catalog = testCatalog;
 const now = new Date("2026-11-01T10:00:00+05:30");
 
 const form = (over: Partial<CheckoutInput> = {}): Partial<CheckoutInput> => ({

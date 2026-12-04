@@ -158,7 +158,7 @@ const en = {
 
   crumbsLabel: "Breadcrumb",
   crumbHome: "Home",
-  use: { cooking: "Cooking", both: "Cooking & care", specialty: "Specialty", care: "Personal care" } as Record<OilUse, string>,
+  use: { cooking: "Cooking", both: "Cooking & care", specialty: "Specialty", care: "Personal care", other: "" } as Record<OilUse, string>,
 };
 
 const te: typeof en = {
@@ -305,7 +305,7 @@ const te: typeof en = {
 
   crumbsLabel: "మార్గం",
   crumbHome: "హోమ్",
-  use: { cooking: "వంటకు", both: "వంట & సంరక్షణ", specialty: "ప్రత్యేకం", care: "వ్యక్తిగత సంరక్షణ" },
+  use: { cooking: "వంటకు", both: "వంట & సంరక్షణ", specialty: "ప్రత్యేకం", care: "వ్యక్తిగత సంరక్షణ", other: "" },
 };
 
 export const common = { en, te };

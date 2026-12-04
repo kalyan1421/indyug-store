@@ -22,6 +22,7 @@ export const USE_LABEL: Record<OilUse, string> = {
   both: "Cooking & care",
   specialty: "Specialty",
   care: "Personal care",
+  other: "",
 };
 
 export const MAIN_NAV = [

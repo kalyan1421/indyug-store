@@ -81,7 +81,7 @@ export default async function AreaPage({ params }: PageProps<"/[lang]/[area]">) 
         <div>
           <h2 style={{ marginBottom: 24 }}>{t.popular(a.area)}</h2>
           <div className="oil-grid">
-            {products.slice(0, 4).map((p) => (
+            {products.filter((p) => p.variants.length).slice(0, 4).map((p) => (
               <OilCard key={p.slug} product={p} lang={lang} />
             ))}
           </div>

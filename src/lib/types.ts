@@ -1,7 +1,12 @@
 // Shared catalog and pricing types. All money is integer paise.
 
-export type PackSize = "50ml" | "200ml" | "500ml" | "1l" | "5l" | "15l";
-export type OilUse = "cooking" | "both" | "specialty" | "care";
+// Oils come in ml/L; other products (Admin → Products, "Other product") in g/kg or pieces.
+// "200ml" stays only so old order rows still read; nothing new is made in it.
+export type PackSize =
+  | "50ml" | "200ml" | "500ml" | "1l" | "5l" | "15l"
+  | "100g" | "250g" | "500g" | "1kg" | "2kg" | "5kg"
+  | "1pc" | "3pc" | "6pc";
+export type OilUse = "cooking" | "both" | "specialty" | "care" | "other"; // "other" = not an oil
 
 export type Variant = {
   size: PackSize;

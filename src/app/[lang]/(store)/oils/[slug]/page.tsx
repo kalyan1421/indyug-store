@@ -100,6 +100,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[s
         </section>
       )}
 
+      {/* how an oil cooks and how it was pressed: oils only, not other products */}
+      {product.use !== "other" && (
+        <>
       <section className="section pdp-kitchen" aria-label={t.kitchen.label(oilName)}>
         <div className="wrap pk-grid">
           <div>
@@ -183,6 +186,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[s
           )}
         </div>
       </section>
+        </>
+      )}
 
       <section className="section" aria-label={t.reviews.label}>
         <div className="wrap rq-grid">

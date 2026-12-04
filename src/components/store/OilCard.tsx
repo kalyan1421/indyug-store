@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { defaultSize, packImage } from "@/lib/images";
-import { inr, PACK_SIZES, perLitrePaise } from "@/lib/sizes";
+import { inr, PACK_SIZES, perUnit } from "@/lib/sizes";
 import { common } from "@/i18n/common";
 import { localize, type Locale } from "@/lib/i18n";
 import type { Product } from "@/lib/types";
@@ -60,7 +60,7 @@ export function OilCard({ product, lang = "en" }: { product: Product; lang?: Loc
           <div>
             <span className="price">{inr(v.pricePaise)}</span> <span className="price-sub">/ {PACK_SIZES[s].label}</span>
           </div>
-          <span className="price-sub">{inr(perLitrePaise(v.pricePaise, s))}/L</span>
+          <span className="price-sub">{perUnit(v.pricePaise, s)}</span>
         </div>
         {v.stock === 0 ? (
           <span className="soldout">{t.soldOut}</span>

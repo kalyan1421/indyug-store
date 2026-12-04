@@ -24,6 +24,7 @@ export function heroCutout(product: Product, size: PackSize): string | null {
 }
 
 export function defaultSize(product: Product): PackSize {
+  if (!product.variants.length) return "1l"; // not on sale yet ("Coming soon" card)
   return product.variants.some((v) => v.size === "1l") ? "1l" : product.variants[product.variants.length - 1].size;
 }
 
