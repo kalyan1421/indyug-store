@@ -1,5 +1,8 @@
 // Sales figures for the admin. Pure functions over order rows, so they are easy to test.
 
+import { PACK_SIZES } from "./sizes";
+import type { PackSize } from "./types";
+
 export type ReportOrder = {
   number: string;
   status: string;
@@ -19,7 +22,6 @@ export function salesReport(orders: ReportOrder[]) {
   const sold = orders.filter((o) => COUNTED.has(o.status));
   const byDay = new Map<string, { orders: number; paise: number }>();
   const byOil = new Map<string, { qty: number; litres: number; paise: number }>();
-  const LITRES: Record<string, number> = { "50ml": 0.05, "200ml": 0.2, "500ml": 0.5, "1l": 1, "5l": 5, "15l": 15 };
   for (const o of sold) {
     const d = istDay.format(new Date(o.placed_at));
     const day = byDay.get(d) ?? { orders: 0, paise: 0 };
@@ -29,7 +31,7 @@ export function salesReport(orders: ReportOrder[]) {
     for (const i of o.order_items) {
       const oil = byOil.get(i.product_name) ?? { qty: 0, litres: 0, paise: 0 };
       oil.qty += i.qty;
-      oil.litres += i.qty * (LITRES[i.size] ?? 0);
+      oil.litres += i.qty * (PACK_SIZES[i.size as PackSize]?.litres ?? 0);
       oil.paise += i.qty * i.unit_paise;
       byOil.set(i.product_name, oil);
     }

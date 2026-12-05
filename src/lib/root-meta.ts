@@ -9,7 +9,7 @@ export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: "Cold Pressed Oils in L.B. Nagar, Hyderabad | INDYUG", template: "%s | INDYUG" },
   description:
-    "10 cold pressed oils from our L.B. Nagar unit, each with its pressing date: groundnut, sesame, safflower & more. 50 ml–15 L. Own delivery, COD & UPI.",
+    "10 cold pressed oils from our L.B. Nagar unit, each with its pressing date: groundnut, sesame, safflower & more. 500 ml–15 L. Own delivery, COD & UPI.",
   icons: { icon: "/brand/favicon.svg" },
   robots: INDEXABLE ? undefined : { index: false, follow: false },
   // Search Console / Bing Webmaster ownership (HTML tag method). Set the codes in Vercel at launch.

@@ -1237,6 +1237,7 @@ body:has(.studio) .site-header:not(.scrolled):not(.has-panel){background:transpa
 .dmap-legend i{width:12px;height:12px;border-radius:50%}
 .lg-press{background:var(--wood);box-shadow:0 0 0 3px var(--gold)}
 .lg-pin{background:var(--gold)}
+.lg-zone{border-radius:3px!important;background:rgba(15,76,71,.25);border:2px dashed #cfe6e2}
 .dmap-tile{position:absolute;max-width:none;user-select:none;pointer-events:none;filter:saturate(.55) sepia(.15) contrast(.95)}
 .dmap-area{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dmap-area polygon{fill:rgba(15,76,71,.16);stroke:var(--teal-deep);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round;vector-effect:non-scaling-stroke}

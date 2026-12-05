@@ -51,7 +51,7 @@ export default async function Guide({ params }: PageProps<"/[lang]/guide">) {
                 </tr>
               </thead>
               <tbody>
-                {products.map((p) => (
+                {products.filter((p) => p.use !== "other").map((p) => (
                   <tr key={p.slug}>
                     <td>
                       <Link href={localize(`/oils/${p.slug}`, lang)}>{p.name}</Link>

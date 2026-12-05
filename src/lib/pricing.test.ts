@@ -3,9 +3,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import seed from "@/data/catalog.seed.json";
 import { bundlePctFor, isOrderable, mergeLines, quote, type QuoteInput } from "./pricing";
+import { testCatalog } from "./test-catalog";
 import type { Catalog, Coupon } from "./types";
 
-const catalog = seed as Catalog;
+const catalog = testCatalog; // fixed prices for the arithmetic below
+const live = seed as Catalog; // the real seed, for the catalogue checks
 const NEAR = "500074"; // ring 1, free delivery
 const FAR = "501505"; // ring 2, ₹40
 const now = new Date("2026-11-01T10:00:00+05:30");
@@ -32,11 +34,12 @@ const coupon = (over: Partial<Coupon> = {}): Coupon => ({
 const q = (input: QuoteInput, c?: Coupon | null, cat: Catalog = catalog) => quote(input, { catalog: cat, coupon: c, now });
 
 describe("seed catalogue", () => {
-  it("has 10 oils, each with packs, MRP at or above price, and an image on disk", () => {
-    expect(catalog.products).toHaveLength(10);
-    for (const p of catalog.products) {
-      expect(p.variants.length).toBeGreaterThan(0);
+  it("has 10 oils; priced packs have MRP at or above price and an image on disk", () => {
+    expect(live.products).toHaveLength(10);
+    expect(live.products.filter((p) => p.variants.length).length).toBeGreaterThanOrEqual(6); // the rest show "Coming soon"
+    for (const p of live.products) {
       for (const v of p.variants) {
+        expect(v.size).not.toBe("200ml"); // no 200 ml pack
         expect(v.mrpPaise).toBeGreaterThanOrEqual(v.pricePaise);
         expect(v.pricePaise % 100).toBe(0);
         expect(v.image && existsSync(join(process.cwd(), "public", v.image))).toBe(true);
@@ -44,7 +47,7 @@ describe("seed catalogue", () => {
     }
   });
   it("marks 15 L tins and the four concept oils as AI concept images", () => {
-    for (const p of catalog.products)
+    for (const p of live.products)
       for (const v of p.variants)
         expect(v.imageIsConcept).toBe(v.size === "15l" || ["niger-oil", "flaxseed-oil", "kalonji-oil", "badam-oil"].includes(p.slug));
   });
@@ -258,7 +261,7 @@ describe("cash on delivery limit", () => {
 describe("line problems", () => {
   it.each([
     [{ slug: "olive-oil", size: "1l", qty: 1 }, "unknown_product"],
-    [{ slug: "kalonji-oil", size: "1l", qty: 1 }, "unknown_size"],
+    [{ slug: "groundnut-oil", size: "200ml", qty: 1 }, "unknown_size"],
     [{ slug: "groundnut-oil", size: "1l", qty: 0 }, "bad_qty"],
     [{ slug: "groundnut-oil", size: "1l", qty: 1.5 }, "bad_qty"],
     [{ slug: "groundnut-oil", size: "1l", qty: 100 }, "bad_qty"],

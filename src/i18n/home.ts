@@ -5,7 +5,7 @@ const en = {
   meta: {
     title: "Cold Pressed Oils in L.B. Nagar, Hyderabad | INDYUG",
     description:
-      "10 cold pressed oils from our L.B. Nagar unit, each with its pressing date: groundnut, sesame, safflower & more. 50 ml–15 L. Own delivery, COD & UPI.",
+      "10 cold pressed oils from our L.B. Nagar unit, each with its pressing date: groundnut, sesame, safflower & more. 500 ml–15 L. Own delivery, COD & UPI.",
   },
   hero: {
     eyebrow: "Wood-pressed in L.B. Nagar",
@@ -39,6 +39,9 @@ const en = {
     packSize: (name: string) => `${name} pack size`,
     mrp: "MRP ",
     soldOut: "Sold out",
+    soon: "Coming soon",
+    ask: "Ask on WhatsApp",
+    askText: (name: string) => `Hi INDYUG, when will ${name} be available?`,
     add: "Add",
     toCart: " to Cart",
   },
@@ -125,7 +128,7 @@ const en = {
     eyebrow: "Delivery",
     title: "From our press to your kitchen, same day.",
     lede: (free: string) =>
-      `Our own team delivers across Hyderabad: same day around L.B. Nagar, next day everywhere else. Pay cash when it arrives, or UPI. Free delivery from ${free}.`,
+      `Our own team delivers across all of Hyderabad: same day around L.B. Nagar, next day everywhere else. Free delivery anywhere in Hyderabad on ${free} or more. Pay cash when it arrives, or UPI.`,
   },
   more: {
     title: "More from INDYUG",
@@ -194,6 +197,9 @@ const te: typeof en = {
     packSize: (name: string) => `${name} ప్యాక్ సైజు`,
     mrp: "MRP ",
     soldOut: "స్టాక్ లేదు",
+    soon: "త్వరలో",
+    ask: "వాట్సాప్‌లో అడగండి",
+    askText: (name: string) => `నమస్తే INDYUG, ${name} ఎప్పుడు దొరుకుతుంది?`,
     add: "జోడించు",
     toCart: " బాస్కెట్‌కి",
   },
@@ -280,7 +286,7 @@ const te: typeof en = {
     eyebrow: "డెలివరీ",
     title: "మా గానుగ నుండి మీ వంటింటికి, అదే రోజు.",
     lede: (free: string) =>
-      `హైదరాబాద్ అంతటా మా సిబ్బందే తెస్తారు: ఎల్.బి. నగర్ చుట్టుపక్కల అదే రోజు, మిగతా చోట్ల మరుసటి రోజు. వచ్చినప్పుడు నగదు ఇవ్వండి, లేదా UPI. ${free} పైన ఉచిత డెలివరీ.`,
+      `హైదరాబాద్ అంతటా మా సిబ్బందే తెస్తారు: ఎల్.బి. నగర్ చుట్టుపక్కల అదే రోజు, మిగతా చోట్ల మరుసటి రోజు. హైదరాబాద్‌లో ఎక్కడైనా ${free} లేదా అంతకంటే ఎక్కువ ఆర్డర్‌కి డెలివరీ ఉచితం. వచ్చినప్పుడు నగదు ఇవ్వండి, లేదా UPI.`,
   },
   more: {
     title: "INDYUG నుండి మరిన్ని",

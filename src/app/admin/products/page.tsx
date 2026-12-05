@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { requireTeam } from "@/lib/admin";
-import { PACK_SIZES } from "@/lib/sizes";
+import { PACK_SIZES, SIZE_ORDER } from "@/lib/sizes";
 import type { OilUse, PackSize } from "@/lib/types";
 import { addProduct, addVariant, saveProduct, saveVariant, uploadVariantPhoto } from "../actions";
 
@@ -26,12 +26,18 @@ type P = {
 type Cat = { id: number; name: string; active: boolean };
 
 // How an oil is used: drives facts such as "Can I fry with it?". Categories (below) are the shop filters.
-const USE_LABEL: Record<OilUse, string> = { cooking: "Cooking", both: "Cooking and hair/skin", specialty: "Specialty", care: "Hair and skin only (not for cooking)" };
+const USE_LABEL: Record<OilUse, string> = {
+  cooking: "Oil: cooking",
+  both: "Oil: cooking and hair/skin",
+  specialty: "Oil: specialty",
+  care: "Oil: hair and skin only (not for cooking)",
+  other: "Other product (not an oil): ghee, podi, jaggery, soap…",
+};
 
 function UseSelect({ value }: { value?: OilUse }) {
   return (
     <label>
-      How it&apos;s used
+      Kind of product
       <select name="use" defaultValue={value ?? "cooking"}>
         {(Object.keys(USE_LABEL) as OilUse[]).map((u) => (
           <option key={u} value={u}>
@@ -58,15 +64,24 @@ function CategoryChecks({ cats, checked }: { cats: Cat[]; checked: number[] }) {
   );
 }
 
+const UNIT_GROUPS = [["L", "Oils (ml / L)"], ["kg", "By weight (g / kg)"], ["pc", "By piece"]] as const;
+
 function PackFields({ sizes }: { sizes: PackSize[] }) {
   return (
     <>
       <select name="size" required aria-label="Pack size" defaultValue={sizes.includes("1l") ? "1l" : sizes[0]}>
-        {sizes.map((s) => (
-          <option key={s} value={s}>
-            {PACK_SIZES[s].label}
-          </option>
-        ))}
+        {UNIT_GROUPS.map(([unit, label]) => {
+          const list = sizes.filter((s) => PACK_SIZES[s].unit === unit);
+          return list.length ? (
+            <optgroup key={unit} label={label}>
+              {list.map((s) => (
+                <option key={s} value={s}>
+                  {PACK_SIZES[s].label}
+                </option>
+              ))}
+            </optgroup>
+          ) : null;
+        })}
       </select>
       <input name="price" type="number" min="1" step="1" placeholder="price ₹" aria-label="Price in rupees" required />
       <input name="mrp" type="number" min="1" step="1" placeholder="MRP ₹ (optional)" aria-label="MRP in rupees" />
@@ -74,7 +89,7 @@ function PackFields({ sizes }: { sizes: PackSize[] }) {
   );
 }
 
-const ORDER: PackSize[] = ["50ml", "200ml", "500ml", "1l", "5l", "15l"];
+const ORDER: PackSize[] = SIZE_ORDER.filter((s) => s !== "200ml"); // no 200 ml pack (4 Dec 2026)
 const rupees = (paise: number) => String(paise / 100);
 
 export default async function Products() {
@@ -117,8 +132,8 @@ export default async function Products() {
                 <input name="name_te" maxLength={60} lang="te" />
               </label>
               <label>
-                Method
-                <input name="method" required maxLength={60} defaultValue="Cold pressed" />
+                Method (oils only)
+                <input name="method" maxLength={60} defaultValue="Cold pressed" placeholder="Empty for non-oil products" />
               </label>
               <UseSelect />
               <label>
@@ -139,7 +154,8 @@ export default async function Products() {
               <input type="checkbox" name="active" defaultChecked /> Show on shop now
             </label>
             <p className="adm-muted" style={{ margin: 0 }}>
-              The web address comes from the name (/oils/cold-pressed-ghee). Add a photo and more pack sizes after saving; until then the shop shows a plain bottle.
+              For a new kind of product, add its category first (Admin → Categories), then tick it here. The web address comes from the name
+              (/oils/cold-pressed-ghee). Add a photo and more pack sizes after saving; until then the shop shows a plain placeholder.
             </p>
           </ActionForm>
         </details>
@@ -235,8 +251,8 @@ export default async function Products() {
                     <input name="name_te" defaultValue={p.name_te ?? ""} lang="te" />
                   </label>
                   <label>
-                    Method
-                    <input name="method" defaultValue={p.method} required />
+                    Method (oils only)
+                    <input name="method" defaultValue={p.method} />
                   </label>
                   <UseSelect value={p.use} />
                   <label>

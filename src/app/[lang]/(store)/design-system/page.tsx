@@ -59,12 +59,12 @@ export default async function DesignSystem() {
           <div className={styles.oils}>
             {products.map((o) => (
               <figure key={o.slug}>
-                <ArchFrame tint={o.tint} tag={o.variants[0].imageIsConcept ? "Design concept" : undefined}>
+                <ArchFrame tint={o.tint} tag={o.variants[0]?.imageIsConcept ? "Design concept" : undefined}>
                   <Image src={`/products/${o.slug}-sm.webp`} alt="" width={240} height={300} />
                 </ArchFrame>
                 <figcaption>
                   {o.name} <span lang="te">{o.nameTe}</span>
-                  <span>from {inr(o.variants[0].pricePaise)}</span>
+                  <span>{o.variants[0] ? `from ${inr(o.variants[0].pricePaise)}` : "Coming soon"}</span>
                 </figcaption>
               </figure>
             ))}

@@ -12,6 +12,7 @@ import { isSitePath } from "@/lib/format";
 import { CATALOG_TAG } from "@/lib/catalog";
 import { sendStatusEmail } from "@/lib/email.server";
 import { REVIEWS_TAG } from "@/lib/reviews";
+import { SIZE_ORDER } from "@/lib/sizes";
 
 const str = (f: FormData, k: string, max = 300) => String(f.get(k) ?? "").trim().slice(0, max);
 const rupeesToPaise = (v: string) => {
@@ -29,8 +30,9 @@ const slugify = (v: string) =>
     .replace(/[\s-]+/g, "-")
     .slice(0, 50)
     .replace(/-$/, "");
-const SIZES = ["50ml", "200ml", "500ml", "1l", "5l", "15l"];
-const USES = ["cooking", "both", "specialty", "care"];
+// Packs the admin can add: oils in ml/L, other products in g/kg or pieces. No 200 ml (4 Dec 2026); old rows may still hold it.
+const SIZES = SIZE_ORDER.filter((s) => s !== "200ml") as string[];
+const USES = ["cooking", "both", "specialty", "care", "other"];
 const HEX = /^#[0-9a-f]{6}$/i;
 
 /** Catalogue data changed: store pages refresh on the next visit. */
@@ -146,8 +148,8 @@ export async function saveProduct(_p: FormState, f: FormData): Promise<FormState
     tint: str(f, "tint", 7),
     active: f.get("active") === "on",
   };
-  if (!patch.name || !patch.method) return fail("Name and method are needed.");
-  if (!USES.includes(patch.use)) return fail("Choose how the oil is used.");
+  if (!USES.includes(patch.use)) return fail("Choose what kind of product it is.");
+  if (!patch.name || (!patch.method && patch.use !== "other")) return fail("Name and method are needed (method can be empty for non-oil products).");
   if (!HEX.test(patch.tint)) return fail("Pick a label colour.");
   const { data: product, error } = await db.from("products").update(patch).eq("slug", str(f, "slug", 60)).select("id").single();
   if (error) return fail(dbMessage(error));
@@ -169,7 +171,7 @@ async function setProductCategories(db: Db, productId: number, f: FormData): Pro
   return ins.error ? dbMessage(ins.error) : null;
 }
 
-/** A new oil with its first pack. It shows on the shop straight away unless "show on shop" is unticked. */
+/** A new product (an oil, or anything else in its own category) with its first pack. It shows on the shop straight away unless "show on shop" is unticked. */
 export async function addProduct(_p: FormState, f: FormData): Promise<FormState> {
   const { db } = await requireTeam(["owner"]);
   const name = str(f, "name", 60);
@@ -180,8 +182,8 @@ export async function addProduct(_p: FormState, f: FormData): Promise<FormState>
   const price = rupeesToPaise(str(f, "price", 12));
   const mrp = rupeesToPaise(str(f, "mrp", 12) || str(f, "price", 12));
   if (!name || !slug) return fail("Give the product an English name.");
-  if (!str(f, "method", 60)) return fail("Say how it is pressed, e.g. Cold pressed.");
-  if (!USES.includes(use)) return fail("Choose how the oil is used.");
+  if (!USES.includes(use)) return fail("Choose what kind of product it is.");
+  if (!str(f, "method", 60) && use !== "other") return fail("Say how it is pressed, e.g. Cold pressed.");
   if (!HEX.test(tint)) return fail("Pick a label colour.");
   if (!SIZES.includes(size)) return fail("Choose the first pack size.");
   if (!price || Number.isNaN(price) || Number.isNaN(mrp)) return fail("Enter the price (and MRP) in rupees.");
@@ -389,7 +391,8 @@ export async function saveSettings(_p: FormState, f: FormData): Promise<FormStat
   const free = rupeesToPaise(str(f, "free_over", 8));
   const cod = rupeesToPaise(str(f, "cod_limit", 8));
   const litres = Number(str(f, "free_litres", 6));
-  if (!free || !cod || Number.isNaN(free) || Number.isNaN(cod)) return fail("Enter both amounts in rupees.");
+  // free = 0 turns the order-value rule off: free delivery then comes only from the litres below.
+  if (!cod || Number.isNaN(free) || Number.isNaN(cod)) return fail("Enter both amounts in rupees (0 is fine for free delivery).");
   if (!(litres > 0) || litres > 100) return fail("Enter the free-delivery volume in litres, e.g. 5.");
   const { error } = await db
     .from("settings")

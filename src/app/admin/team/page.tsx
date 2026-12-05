@@ -71,7 +71,7 @@ export default async function Team() {
           {owner ? (
             <ActionForm action={saveSettings} className="adm-form">
               <label>
-                Free delivery above (₹)
+                Free delivery above (₹, 0 = only by litres)
                 <input name="free_over" type="number" min="0" defaultValue={settings ? settings.free_delivery_over_paise / 100 : ""} required />
               </label>
               <label>
@@ -85,7 +85,7 @@ export default async function Team() {
             </ActionForm>
           ) : (
             <p>
-              Free delivery above ₹{settings ? settings.free_delivery_over_paise / 100 : "—"} or from {settings ? settings.free_delivery_min_ml / 1000 : "—"} L · COD up to ₹{settings ? settings.cod_limit_paise / 100 : "—"}
+              Free delivery {settings?.free_delivery_over_paise ? `above ₹${settings.free_delivery_over_paise / 100} or ` : ""}from {settings ? settings.free_delivery_min_ml / 1000 : "—"} L · COD up to ₹{settings ? settings.cod_limit_paise / 100 : "—"}
             </p>
           )}
         </section>

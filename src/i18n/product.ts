@@ -5,12 +5,18 @@ import type { Product } from "@/lib/types";
 const en = {
   crumbs: { home: "Home", shop: "Shop" },
   meta: {
-    title: (p: Product) => `Cold Pressed ${p.name} (${p.nameRoman}) | INDYUG`,
+    title: (p: Product) => (p.use === "other" ? `${p.name} | INDYUG` : `Cold Pressed ${p.name}${p.nameRoman ? ` (${p.nameRoman})` : ""} | INDYUG`),
     description: (p: Product, first: string, last: string) =>
-      `${p.name} ${p.method.toLowerCase()} in Hyderabad. ${p.uses[0]}, ${p.uses[1].toLowerCase()}. Packs ${first}–${last}. Delivered across Hyderabad; COD & UPI.`,
+      [
+        p.method ? `${p.name} ${p.method.toLowerCase()} in Hyderabad.` : `${p.name} from INDYUG, Hyderabad.`,
+        p.uses.length >= 2 ? `${p.uses[0]}, ${p.uses[1].toLowerCase()}.` : p.blurb,
+        `Packs ${first}–${last}. Delivered across Hyderabad; COD & UPI.`,
+      ].join(" "),
   },
   faqs: (p: Product) => {
     const heatSafe = p.use === "cooking" || p.use === "both";
+    if (p.use === "other")
+      return [{ q: "Do you deliver to my area?", a: "Our own team delivers across Hyderabad: same day around L.B. Nagar, next day elsewhere. Check your pincode on this page or at checkout." }];
     return [
       {
         q: `Is INDYUG ${p.name.toLowerCase()} ${p.method.toLowerCase().split(" (")[0]}?`,
@@ -118,12 +124,18 @@ const en = {
 const te: typeof en = {
   crumbs: { home: "హోమ్", shop: "షాప్" },
   meta: {
-    title: (p: Product) => `కోల్డ్ ప్రెస్డ్ ${p.nameTe} (${p.name}) | INDYUG`,
+    title: (p: Product) => (p.use === "other" ? `${p.nameTe || p.name} | INDYUG` : `కోల్డ్ ప్రెస్డ్ ${p.nameTe} (${p.name}) | INDYUG`),
     description: (p: Product, first: string, last: string) =>
-      `హైదరాబాద్‌లో ఆడించిన ${p.nameTe}. ${p.uses[0]}, ${p.uses[1]}. ${first} నుంచి ${last} ప్యాక్‌లు. హైదరాబాద్ అంతటా డెలివరీ; క్యాష్ ఆన్ డెలివరీ & UPI.`,
+      [
+        p.use === "other" ? `INDYUG ${p.nameTe || p.name}, హైదరాబాద్.` : `హైదరాబాద్‌లో ఆడించిన ${p.nameTe}.`,
+        p.uses.length >= 2 ? `${p.uses[0]}, ${p.uses[1]}.` : p.blurb,
+        `${first} నుంచి ${last} ప్యాక్‌లు. హైదరాబాద్ అంతటా డెలివరీ; క్యాష్ ఆన్ డెలివరీ & UPI.`,
+      ].join(" "),
   },
   faqs: (p: Product) => {
     const heatSafe = p.use === "cooking" || p.use === "both";
+    if (p.use === "other")
+      return [{ q: "మా ఏరియాకి డెలివరీ ఉందా?", a: "హైదరాబాద్ అంతటా మా సొంత సిబ్బందే డెలివరీ చేస్తారు: ఎల్.బి. నగర్ చుట్టుపక్కల అదే రోజు, మిగతా చోట్ల మరుసటి రోజు. ఈ పేజీలో లేదా చెక్‌అవుట్‌లో మీ పిన్‌కోడ్ చెక్ చేసుకోండి." }];
     return [
       {
         q: `INDYUG ${p.nameTe} కోల్డ్ ప్రెస్డ్ నూనేనా?`,

@@ -7,7 +7,7 @@ import { useLang } from "@/components/LangProvider";
 import { home } from "@/i18n/home";
 import { useCart } from "@/components/store/CartProvider";
 import { ArchFrame } from "@/components/ui/ArchFrame";
-import { inr, PACK_SIZES, perLitrePaise } from "@/lib/sizes";
+import { inr, PACK_SIZES, perLitrePaise, perUnit } from "@/lib/sizes";
 import type { PackSize, Product } from "@/lib/types";
 
 /** Groundnut pack banner on the home page: 1 L, 5 L, 15 L with price per litre; the photo follows the picked pack. */
@@ -34,7 +34,7 @@ export function QuickPack({ product, children }: { product: Product; children: R
                   {v.size === best && <span className="best">{t.best}</span>}
                   <b>{PACK_SIZES[v.size].label}</b>
                   <span className="pp">{inr(v.pricePaise)}</span>
-                  <small>{inr(perLitrePaise(v.pricePaise, v.size))}/L</small>
+                  <small>{perUnit(v.pricePaise, v.size)}</small>
                 </label>
               </span>
             ))}

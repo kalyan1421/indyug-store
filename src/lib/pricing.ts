@@ -7,8 +7,8 @@
 //   3. merchandise   = Σ gross − Σ bundle
 //   4. coupon        = checked against merchandise; applies to merchandise, or to the
 //                      net of eligible pack sizes when the coupon is size-scoped
-//   5. delivery fee  = zone fee unless (merchandise − coupon) ≥ free-delivery amount, or the order holds
-//                      at least the free-delivery volume (5 L), whichever comes first
+//   5. delivery fee  = zone fee unless the order holds at least the free-delivery volume (5 L), or
+//                      (merchandise − coupon) ≥ the free-delivery amount when that amount is set (0 = off)
 //   6. total         = merchandise − coupon + delivery
 //   7. COD allowed   = zone allows COD and total ≤ COD limit
 
@@ -57,7 +57,7 @@ export type Quote = {
   zoneProblem: "missing_pincode" | "not_served" | null;
   deliveryFeePaise: number;
   volumeMl: number; // oil in the order, for the free-delivery volume
-  freeDeliveryShortfallPaise: number; // how much more to spend for free delivery; 0 if already free
+  freeDeliveryShortfallPaise: number; // how much more to spend for free delivery; 0 if already free or the value rule is off
   freeDeliveryShortfallMl: number; // or how much more oil; 0 if already free
   totalPaise: number;
   codAllowed: boolean;
@@ -81,9 +81,10 @@ export const MAX_QTY = 99;
 /** Pack volume in whole millilitres. */
 export const packMl = (size: PackSize) => Math.round(PACK_SIZES[size].litres * 1000);
 
-/** Free delivery from either threshold: the order value after discounts, or its volume. */
+/** Free delivery from the order's volume (5 L), or from its value after discounts when that rule is on (> 0). */
 export function deliveryIsFree(afterDiscountsPaise: number, volumeMl: number, settings: StoreSettings): boolean {
-  return afterDiscountsPaise >= settings.freeDeliveryOverPaise || volumeMl >= settings.freeDeliveryMinMl;
+  const byValue = settings.freeDeliveryOverPaise > 0 && afterDiscountsPaise >= settings.freeDeliveryOverPaise;
+  return byValue || volumeMl >= settings.freeDeliveryMinMl;
 }
 
 // Percentage discounts round to whole rupees so every total is payable in cash.
@@ -195,7 +196,7 @@ export function quote(input: QuoteInput, ctx: QuoteContext): Quote {
   const qualifiesFree = deliveryIsFree(afterDiscounts, volumeMl, settings);
   const deliveryFeePaise = zone && lines.length && !qualifiesFree ? zone.feePaise : 0;
   const short = qualifiesFree || !lines.length;
-  const freeDeliveryShortfallPaise = short ? 0 : settings.freeDeliveryOverPaise - afterDiscounts;
+  const freeDeliveryShortfallPaise = short || settings.freeDeliveryOverPaise <= 0 ? 0 : settings.freeDeliveryOverPaise - afterDiscounts;
   const freeDeliveryShortfallMl = short ? 0 : settings.freeDeliveryMinMl - volumeMl;
 
   const totalPaise = afterDiscounts + deliveryFeePaise;

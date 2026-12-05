@@ -28,9 +28,10 @@ export default async function HowItsMade({ params }: PageProps<"/[lang]/how-its-
   const { products, batches } = await getCatalog(lang);
   const latest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0];
   const latestOil = latest && products.find((p) => p.slug === latest.slug);
-  const sizes = (Object.keys(PACK_SIZES) as PackSize[]).filter((s) => products.some((p) => p.variants.some((v) => v.size === s)));
+  const oils = products.filter((p) => p.use !== "other"); // this page is about pressing oil
+  const sizes = (Object.keys(PACK_SIZES) as PackSize[]).filter((s) => oils.some((p) => p.variants.some((v) => v.size === s)));
   // seed names: English name (and its Telugu name under it on the Telugu page)
-  const seeds = products.map((p) => ({ slug: p.slug, name: p.name.replace(/ Oil$/, ""), te: p.nameTe.replace(/\s*నూనె$/, ""), tint: p.tint }));
+  const seeds = oils.map((p) => ({ slug: p.slug, name: p.name.replace(/ Oil$/, ""), te: p.nameTe.replace(/\s*నూనె$/, ""), tint: p.tint }));
   const pressed = latest ? fmtDate(latest.pressedOn, lang) : "";
 
   return (
