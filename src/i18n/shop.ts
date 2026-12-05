@@ -3,12 +3,12 @@
 const en = {
   meta: {
     title: "Buy Cold Pressed Oil Online, Hyderabad | INDYUG",
-    description: "Shop 10 cold pressed oils by pack size, 50 ml to 15 L. Price per litre shown. Delivered by INDYUG in Hyderabad. Pay COD or UPI.",
+    description: "Shop 10 cold pressed oils by pack size, 500 ml to 15 L. Price per litre shown. Delivered by INDYUG in Hyderabad. Pay COD or UPI.",
   },
   bannerKicker: "From our press",
   bannerTitle: "Choose the oil your kitchen reaches for.",
   bannerText: "Ten seeds, one honest range. Pick by flavour, use, or pack size and see the price per litre before you buy.",
-  bannerFacts: ["10 oils", "50 ml to 15 L", "Pressed in Hyderabad"],
+  bannerFacts: ["10 oils", "500 ml to 15 L", "Pressed in Hyderabad"],
   filters: "Filters",
   search: "Search oils",
   use: "Use",
@@ -29,12 +29,12 @@ const en = {
 const te: typeof en = {
   meta: {
     title: "కోల్డ్ ప్రెస్డ్ నూనె ఆన్‌లైన్‌లో కొనండి, హైదరాబాద్ | INDYUG",
-    description: "50 ml నుంచి 15 L వరకు ప్యాక్ సైజుల్లో 10 కోల్డ్ ప్రెస్డ్ నూనెలు. లీటరుకు ధర చూపిస్తాం. హైదరాబాద్‌లో INDYUG డెలివరీ. క్యాష్ ఆన్ డెలివరీ లేదా UPI.",
+    description: "500 ml నుంచి 15 L వరకు ప్యాక్ సైజుల్లో 10 కోల్డ్ ప్రెస్డ్ నూనెలు. లీటరుకు ధర చూపిస్తాం. హైదరాబాద్‌లో INDYUG డెలివరీ. క్యాష్ ఆన్ డెలివరీ లేదా UPI.",
   },
   bannerKicker: "మా ప్రెస్ నుంచి",
   bannerTitle: "మీ వంటగది ఎంచుకునే నూనెను ఎంచుకోండి.",
   bannerText: "పది విత్తనాలు, ఒక నిజాయితీ శ్రేణి. రుచి, వాడకం లేదా ప్యాక్ సైజు ఆధారంగా ఎంచుకోండి.",
-  bannerFacts: ["10 నూనెలు", "50 ml నుంచి 15 L", "హైదరాబాద్‌లో ప్రెస్ చేస్తాం"],
+  bannerFacts: ["10 నూనెలు", "500 ml నుంచి 15 L", "హైదరాబాద్‌లో ప్రెస్ చేస్తాం"],
   filters: "ఫిల్టర్లు",
   search: "నూనెలను వెతకండి",
   use: "వాడకం",

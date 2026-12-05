@@ -5,7 +5,7 @@ const en = {
   meta: {
     title: "Cold Pressed Oils in L.B. Nagar, Hyderabad | INDYUG",
     description:
-      "10 cold pressed oils from our L.B. Nagar unit, each with its pressing date: groundnut, sesame, safflower & more. 50 ml–15 L. Own delivery, COD & UPI.",
+      "10 cold pressed oils from our L.B. Nagar unit, each with its pressing date: groundnut, sesame, safflower & more. 500 ml–15 L. Own delivery, COD & UPI.",
   },
   hero: {
     eyebrow: "Wood-pressed in L.B. Nagar",
