@@ -14,7 +14,7 @@ import { fmtDate, waLink } from "@/lib/format";
 import { langOf, localize } from "@/lib/i18n";
 import { faqsFor } from "@/i18n/faq";
 import { home } from "@/i18n/home";
-import { faqLd, localBusinessLd, pageMeta } from "@/lib/seo";
+import { faqLd, localBusinessLd, organizationLd, pageMeta, websiteLd } from "@/lib/seo";
 import { freeDeliveryRule, inr, perLitrePaise } from "@/lib/sizes";
 import { GanugaScene } from "./GanugaScene";
 import { HomeRange } from "./HomeRange";
@@ -321,7 +321,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <JsonLd data={[localBusinessLd(zones, lang), faqLd(faqs, lang)]} />
+      <JsonLd data={[organizationLd(lang), websiteLd(lang), localBusinessLd(zones, lang), faqLd(faqs, lang)]} />
     </>
   );
 }

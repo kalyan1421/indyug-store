@@ -30,7 +30,7 @@ function SoonCard({ product }: { product: Product }) {
     <article className="rc rc-soon" style={{ "--c": product.tint } as React.CSSProperties}>
       <div className="rc-stage">
         <a className="rc-photo" href={ask} tabIndex={-1} aria-hidden="true" rel="noopener">
-          <Image src={packImage(product, "1l", true)} alt="" width={520} height={780} sizes="(min-width: 1100px) 20vw, (min-width: 640px) 32vw, 80vw" />
+          <Image src={packImage(product, "1l", true)} alt={`INDYUG ${product.name}, cold pressed`} width={520} height={780} sizes="(min-width: 1100px) 20vw, (min-width: 640px) 32vw, 80vw" />
         </a>
         {product.method && <span className="rc-method">{product.method}</span>}
         <span className="rc-save">{t.soon}</span>
@@ -65,7 +65,7 @@ function PricedCard({ product }: { product: Product }) {
     <article className="rc" style={{ "--c": product.tint } as React.CSSProperties}>
       <div className="rc-stage">
         <Link className="rc-photo" href={href} tabIndex={-1} aria-hidden="true">
-          <Image src={packImage(product, size, true)} alt="" width={520} height={780} sizes="(min-width: 1100px) 20vw, (min-width: 640px) 32vw, 80vw" />
+          <Image src={packImage(product, size, true)} alt={`INDYUG ${product.name}, cold pressed`} width={520} height={780} sizes="(min-width: 1100px) 20vw, (min-width: 640px) 32vw, 80vw" />
         </Link>
         {product.method && <span className="rc-method">{product.method}</span>}
         {off > 0 && <span className="rc-save">{t.save(off)}</span>}

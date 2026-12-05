@@ -40,7 +40,7 @@ export const BENEFITS: Record<string, OilBenefits> = {
     inside: ["Omega-3 (ALA)", "Monounsaturated fat", "Natural pungency"],
     points: [
       { title: "Plant omega-3", text: "Mustard oil contains alpha-linolenic acid (ALA), a plant omega-3 that most cooking oils have very little of." },
-      { title: "The kick is natural", text: "Its sharpness comes from compounds released when the seed is crushed cold. Kachi ghani pressing keeps them." },
+      { title: "The kick is natural", text: "Its sharpness comes from compounds released when the seed is crushed cold. Slow cold pressing keeps them." },
       { title: "Made for pickles and fish", text: "Its pungency suits mango and lime pickles and fish curry, the way it is used across north and east India." },
       { title: "Winter massage (traditional)", text: "Warmed and rubbed in during winter, a long-standing practice in many Indian homes." },
     ],
@@ -134,7 +134,7 @@ export const BENEFITS_TE: Record<string, OilBenefits> = {
     inside: ["ఒమేగా-3 (ALA)", "మోనో అసంతృప్త కొవ్వు", "సహజ ఘాటు"],
     points: [
       { title: "మొక్కల నుంచి ఒమేగా-3", text: "ఆవ నూనెలో ఆల్ఫా-లినోలెనిక్ యాసిడ్ (ALA) ఉంటుంది; చాలా వంట నూనెల్లో ఈ మొక్కల ఒమేగా-3 చాలా తక్కువ." },
-      { title: "ఘాటు సహజమైనది", text: "గింజను చల్లగా నలిపినప్పుడు విడుదలయ్యే పదార్థాల వల్లే ఆ ఘాటు వస్తుంది. కచ్చి ఘానీ పద్ధతి వాటిని అలాగే ఉంచుతుంది." },
+      { title: "ఘాటు సహజమైనది", text: "గింజను చల్లగా నలిపినప్పుడు విడుదలయ్యే పదార్థాల వల్లే ఆ ఘాటు వస్తుంది. నెమ్మదిగా కోల్డ్ ప్రెస్ చేయడం వాటిని అలాగే ఉంచుతుంది." },
       { title: "ఊరగాయలకు, చేపలకు", text: "మామిడి, నిమ్మ ఊరగాయలకు, చేపల కూరకు దీని ఘాటు బాగా నప్పుతుంది; ఉత్తర, తూర్పు భారతదేశంలో ఇలాగే వాడతారు." },
       { title: "చలికాలం మసాజ్ (సంప్రదాయం)", text: "చలికాలంలో గోరువెచ్చగా చేసి ఒంటికి రాయడం చాలా ఇళ్లలో ఎప్పటినుంచో ఉన్న అలవాటు." },
     ],

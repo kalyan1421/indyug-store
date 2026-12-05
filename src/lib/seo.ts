@@ -172,8 +172,66 @@ export function articleLd(a: { title: string; summary: string; publishedAt: stri
     datePublished: a.publishedAt,
     dateModified: a.updatedAt,
     image: a.cover ? [a.cover] : [abs("/img/lineup_5_bottles_1L.jpg")],
-    author: { "@type": "Organization", name: SITE.name, url: abs("/") },
-    publisher: { "@type": "Organization", name: SITE.name, url: abs("/"), logo: abs("/brand/indyug-logo.png") },
+    author: { "@type": "Organization", "@id": abs("/#org"), name: SITE.name, url: abs("/") },
+    publisher: { "@type": "Organization", "@id": abs("/#org"), name: SITE.name, url: abs("/"), logo: abs("/brand/indyug-logo.png") },
     mainEntityOfPage: abs(url),
+    isPartOf: { "@id": abs("/blog") + "#blog" },
+    about: { "@type": "Thing", name: "Cold pressed oil" },
+  };
+}
+
+/** The brand as an entity (who makes the oil, where, since when), so search and answer engines tie INDYUG pages together. */
+export function organizationLd(lang: Locale = "en") {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": abs("/#org"),
+    name: "INDYUG",
+    alternateName: [SITE.name, "Indyug Oils"],
+    legalName: SITE.legal,
+    url: abs("/"),
+    logo: abs("/brand/indyug-logo.png"),
+    slogan: SITE.tagline,
+    description:
+      "INDYUG makes slow cold pressed cooking oils (groundnut, coconut, mustard, safflower, sesame and more) at its unit in L.B. Nagar, Hyderabad. Incubated at the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research, Hyderabad.",
+    foundingDate: SITE_EXTRA.founded,
+    founder: { "@type": "Person", name: "Yelgoe Satish Kumar" },
+    address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
+    knowsAbout: ["Cold pressed oil", "Ganuga nune", "Groundnut oil", "Sesame oil", "Coconut oil", "Mustard oil", "Safflower oil"],
+    inLanguage: LANG_TAG[lang],
+    sameAs: [SITE.instagram, SITE.facebook, YOUTUBE_URL],
+  };
+}
+
+export function websiteLd(lang: Locale = "en") {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": abs("/#website"),
+    name: "INDYUG",
+    url: abs(localize("/", lang)),
+    inLanguage: LANG_TAG[lang],
+    publisher: { "@id": abs("/#org") },
+  };
+}
+
+/** The blog index: a Blog with its posts, newest first (already in the page language). */
+export function blogLd(posts: { slug: string; title: string; summary: string; publishedAt: string; updatedAt: string }[], lang: Locale) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": abs(localize("/blog", lang)) + "#blog",
+    name: lang === "te" ? "INDYUG బ్లాగ్" : "INDYUG blog: cold pressed oil, cooking and pressing",
+    url: abs(localize("/blog", lang)),
+    inLanguage: LANG_TAG[lang],
+    publisher: { "@id": abs("/#org") },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      description: p.summary,
+      url: abs(localize(`/blog/${p.slug}`, lang)),
+      datePublished: p.publishedAt,
+      dateModified: p.updatedAt,
+    })),
   };
 }

@@ -80,14 +80,14 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
               <h1 id="pdp-title">
                 <span className="ph-en ph-lead-te" lang="te">
                   {product.nameTe}
-                </span>
+                </span>{" "}
                 <span className="ph-te ph-sub-en" lang="en">
                   {product.name}
                 </span>
               </h1>
             ) : (
               <h1 id="pdp-title">
-                <span className="ph-en">{product.name}</span>
+                <span className="ph-en">{product.name}</span>{" "}
                 <span className="ph-te" lang="te">
                   {product.nameTe}
                 </span>
