@@ -42,7 +42,7 @@ export function LoginPanel() {
   }
 
   return (
-    <div className="card" style={{ padding: 24, display: "grid", gap: 20, maxWidth: 520 }}>
+    <div className="card auth-card">
       <button className="btn btn-ghost btn-block" type="button" onClick={google} disabled={googleBusy}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.3-4.7 3.3-8Z" />
@@ -61,7 +61,7 @@ export function LoginPanel() {
           {error}
         </p>
       )}
-      <p className="muted" style={{ fontSize: 14, margin: 0 }}>
+      <p className="auth-note">
         {t.checkoutNote}
       </p>
     </div>

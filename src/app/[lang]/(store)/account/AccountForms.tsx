@@ -21,7 +21,7 @@ export function NameForm({ name }: { name: string }) {
   const t = account[lang];
   const [state, action, pending] = useActionState<ActionState, FormData>(saveNameAction, null);
   return (
-    <form className="checker" style={{ margin: 0, flexWrap: "wrap" }} onSubmit={(e) => {
+    <form className="checker acct-name" style={{ margin: 0, flexWrap: "wrap" }} onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
         startTransition(() => action(data));
@@ -74,11 +74,11 @@ export function AddressBook({ addresses, defaultName, defaultPhone }: { addresse
   return (
     <div style={{ display: "grid", gap: 12 }}>
       {addresses.map((a) => (
-        <div className="addr" key={a.id}>
-          <b>
-            {a.label}
-            {a.is_default && <span className="muted">{t.isDefault}</span>}
-          </b>
+        <div className={`addr${a.is_default ? " is-default" : ""}`} key={a.id}>
+          <div className="addr-top">
+            <b>{a.label}</b>
+            {a.is_default && <span className="addr-tag">{t.defaultTag}</span>}
+          </div>
           <span>
             {a.name}, {a.address}
             {a.landmark && t.near(a.landmark)}, {a.pincode}
@@ -114,8 +114,8 @@ export function AddressBook({ addresses, defaultName, defaultPhone }: { addresse
         />
       ) : (
         addresses.length < 5 && (
-          <button className="btn btn-ghost" type="button" onClick={() => setEditing("new")}>
-            {t.addAddress}
+          <button className="addr-add" type="button" onClick={() => setEditing("new")}>
+            + {t.addAddress}
           </button>
         )
       )}
@@ -133,7 +133,7 @@ function AddressForm({ address, defaultName, defaultPhone, onDone }: { address: 
   const lang = useLang();
   const t = account[lang];
   return (
-    <form className="form-grid two" onSubmit={(e) => {
+    <form className="form-grid two addr-form" onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
         startTransition(() => action(data));

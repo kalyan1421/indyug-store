@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isOil } from "@/lib/categories";
 import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
@@ -254,7 +255,7 @@ export default async function HowItsMade({ params }: PageProps<"/[lang]/how-its-
           <h2>{t.cta.title}</h2>
           <div className="hero-ctas cta-pair" style={{ margin: 0 }}>
             <Link className="btn btn-gold" href={localize("/shop", lang)}>
-              {t.cta.shop(products.length)}
+              {t.cta.shop(products.filter(isOil).length)}
             </Link>
             <Link className="btn btn-ghost hm-ghost" href={localize("/trace", lang)}>
               {t.cta.trace}

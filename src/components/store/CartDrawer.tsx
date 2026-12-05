@@ -2,19 +2,24 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { CouponCheck } from "@/app/[lang]/(store)/checkout/actions";
 import { Icon } from "@/components/Icon";
 import { SITE } from "@/lib/brand";
 import { waLink } from "@/lib/format";
-import { packImage } from "@/lib/images";
+import { defaultSize, heroCutout, packImage } from "@/lib/images";
 import { inr, litres, PACK_SIZES } from "@/lib/sizes";
+import type { PackSize } from "@/lib/types";
+import { BasketCoupon } from "./BasketCoupon";
 import { useCart } from "./CartProvider";
 import { useHref, useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
 
 export function CartDrawer() {
-  const { catalog, totals, drawerOpen, closeDrawer, setQty, toastMessage, openDrawer } = useCart();
-  const t = common[useLang()];
+  const { catalog, totals, lines, drawerOpen, closeDrawer, setQty, add, toastMessage, openDrawer } = useCart();
+  const [coupon, setCoupon] = useState<CouponCheck | null>(null);
+  const lang = useLang();
+  const t = common[lang];
   const h = useHref();
   const panel = useRef<HTMLDivElement>(null);
   const lastFocus = useRef<Element | null>(null);
@@ -47,6 +52,7 @@ export function CartDrawer() {
 
   const { freeDeliveryOverPaise: free, freeDeliveryMinMl: freeMl } = catalog.settings;
   const merch = totals.merchandisePaise;
+  const due = merch - (coupon?.ok ? coupon.discountPaise : 0);
   const left = totals.freeDeliveryShortfallPaise;
   const leftMl = totals.freeDeliveryShortfallMl;
   // Free delivery comes from 5 L of oil, or from the order value when that rule is on (free > 0).
@@ -55,6 +61,12 @@ export function CartDrawer() {
     `${t.basketWa}\n` +
     totals.lines.map((l) => `• ${l.name} ${PACK_SIZES[l.size].label} × ${l.qty}`).join("\n") +
     `\n${t.subtotal} ${inr(merch)}`;
+  const variantOf = (slug: string, size: PackSize) => catalog.products.find((p) => p.slug === slug)?.variants.find((v) => v.size === size);
+  const mrpSaved = totals.lines.reduce((sum, l) => sum + Math.max(0, ((variantOf(l.slug, l.size)?.mrpPaise ?? 0) - l.unitPaise) * l.qty), 0);
+  // Quick adds: the first few products on sale that are not in the basket yet, in the shop's order.
+  const inBasket = new Set(totals.lines.map((l) => l.slug));
+  const suggestions = catalog.products.filter((p) => p.variants.length && !inBasket.has(p.slug)).slice(0, 4);
+  const count = totals.lines.reduce((n, l) => n + l.qty, 0);
 
   return (
     <>
@@ -62,7 +74,10 @@ export function CartDrawer() {
         <div className="drawer-shade" onClick={closeDrawer} />
         <div className="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" ref={panel}>
           <div className="drawer-head">
-            <h2 id="cart-title">{t.yourBasket}</h2>
+            <h2 id="cart-title">
+              {t.yourBasket}
+              {count > 0 && <small>{t.itemCount(count)}</small>}
+            </h2>
             <button className="icon-btn" type="button" onClick={closeDrawer} aria-label={t.closeBasket}>
               <Icon name="close" />
             </button>
@@ -77,62 +92,105 @@ export function CartDrawer() {
                 </Link>
               </div>
             ) : (
-              totals.lines.map((l) => {
-                const product = catalog.products.find((p) => p.slug === l.slug)!;
-                return (
-                  <div className="line-item" key={`${l.slug}-${l.size}`}>
-                    <div className="thumb" style={{ "--c": product.tint } as React.CSSProperties}>
-                      <Image src={packImage(product, l.size, true)} alt="" width={64} height={64} />
+              <>
+                <div className="bk-free" aria-live="polite">
+                  <Icon name="truck" />
+                  <div>
+                    <span>
+                      {left ? (
+                        <>
+                          {t.addMore} <b>{inr(left)}</b> {t.orAmount} <b>{litres(leftMl)}</b> {t.moreForFree}
+                        </>
+                      ) : leftMl ? (
+                        <>
+                          {t.addMore} <b>{litres(leftMl)}</b> {t.moreForFree}
+                        </>
+                      ) : (
+                        <>
+                          <b>{t.freeDelivery}</b> {t.unlocked}
+                        </>
+                      )}
+                    </span>
+                    <div className="progress" style={{ "--p": `${progress}%` } as React.CSSProperties}>
+                      <i />
                     </div>
-                    <div>
-                      <b>{l.name}</b>
-                      <span className="muted">
-                        {" "}
-                        {PACK_SIZES[l.size].label} · {inr(l.unitPaise)}
-                      </span>
-                      <div style={{ marginTop: 6 }}>
-                        <div className="qty">
-                          <button type="button" onClick={() => setQty(l.slug, l.size, l.qty - 1)} aria-label={t.oneLessOf(l.name)}>
-                            −
-                          </button>
-                          <span>{l.qty}</span>
-                          <button type="button" onClick={() => setQty(l.slug, l.size, l.qty + 1)} aria-label={t.oneMoreOf(l.name)}>
-                            +
-                          </button>
-                        </div>
-                        <button className="remove" type="button" onClick={() => setQty(l.slug, l.size, 0)}>
-                          {t.remove}
-                        </button>
-                      </div>
-                    </div>
-                    <b style={{ fontVariantNumeric: "tabular-nums" }}>{inr(l.grossPaise)}</b>
                   </div>
-                );
-              })
+                </div>
+                <ul className="bk-lines">
+                  {totals.lines.map((l) => {
+                    const product = catalog.products.find((p) => p.slug === l.slug)!;
+                    const mrp = variantOf(l.slug, l.size)?.mrpPaise ?? 0;
+                    const cut = heroCutout(product, l.size);
+                    const name = lang === "te" && product.nameTe ? product.nameTe : l.name;
+                    return (
+                      <li className="bk-line" key={`${l.slug}-${l.size}`}>
+                        <div className="sum-thumb" style={{ "--c": product.tint } as React.CSSProperties}>
+                          <Image src={cut ?? packImage(product, l.size, true)} alt="" width={76} height={104} sizes="64px" className={cut ? "cut" : undefined} />
+                        </div>
+                        <div className="bk-info">
+                          <div className="bk-top">
+                            <b>{name}</b>
+                            <span className="bk-price">
+                              {inr(l.grossPaise)}
+                              {mrp > l.unitPaise && <s>{inr(mrp * l.qty)}</s>}
+                            </span>
+                          </div>
+                          <span className="muted bk-size">
+                            {PACK_SIZES[l.size].label} · {inr(l.unitPaise)}
+                          </span>
+                          <div className="bk-row">
+                            <div className="qty">
+                              <button type="button" onClick={() => setQty(l.slug, l.size, l.qty - 1)} aria-label={t.oneLessOf(l.name)}>
+                                <Icon name="minus" />
+                              </button>
+                              <span>{l.qty}</span>
+                              <button type="button" onClick={() => setQty(l.slug, l.size, l.qty + 1)} aria-label={t.oneMoreOf(l.name)}>
+                                <Icon name="plus" />
+                              </button>
+                            </div>
+                            <button className="remove" type="button" onClick={() => setQty(l.slug, l.size, 0)}>
+                              {t.remove}
+                              <span className="sr-only">: {l.name}</span>
+                            </button>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {suggestions.length > 0 && (
+                  <section className="bk-more" aria-labelledby="bk-more-title">
+                    <h3 id="bk-more-title">{t.alsoLike}</h3>
+                    <ul>
+                      {suggestions.map((p) => {
+                        const size = defaultSize(p);
+                        const v = p.variants.find((x) => x.size === size)!;
+                        const cut = heroCutout(p, size);
+                        return (
+                          <li key={p.slug} style={{ "--c": p.tint } as React.CSSProperties}>
+                            <div className="bk-more-img">
+                              <Image src={cut ?? packImage(p, size, true)} alt="" width={76} height={104} sizes="56px" className={cut ? "cut" : undefined} />
+                            </div>
+                            <b>{lang === "te" && p.nameTe ? p.nameTe : p.name}</b>
+                            <span className="muted">
+                              {PACK_SIZES[size].label} · {inr(v.pricePaise)}
+                            </span>
+                            <button type="button" className="bk-add" disabled={v.stock === 0} onClick={(e) => add(p.slug, size, 1, e.currentTarget)}>
+                              <Icon name="plus" /> {t.addMore}
+                              <span className="sr-only">: {p.name} {PACK_SIZES[size].label}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                )}
+              </>
             )}
           </div>
           {totals.lines.length > 0 && (
             <div className="drawer-foot">
-              <div style={{ display: "grid", gap: 6 }}>
-                <span style={{ fontSize: 14 }}>
-                  {left ? (
-                    <>
-                      {t.addMore} <b>{inr(left)}</b> {t.orAmount} <b>{litres(leftMl)}</b> {t.moreForFree}
-                    </>
-                  ) : leftMl ? (
-                    <>
-                      {t.addMore} <b>{litres(leftMl)}</b> {t.moreForFree}
-                    </>
-                  ) : (
-                    <>
-                      <b>{t.freeDelivery}</b> {t.unlocked}
-                    </>
-                  )}
-                </span>
-                <div className="progress" style={{ "--p": `${progress}%` } as React.CSSProperties}>
-                  <i />
-                </div>
-              </div>
+              <BasketCoupon lines={lines} onChange={setCoupon} />
               <div className="totals">
                 {totals.bundleDiscountPaise > 0 && (
                   <div style={{ color: "var(--ok)" }}>
@@ -140,16 +198,29 @@ export function CartDrawer() {
                     <span>− {inr(totals.bundleDiscountPaise)}</span>
                   </div>
                 )}
+                {coupon?.ok && (
+                  <div style={{ color: "var(--ok)" }}>
+                    <span>{coupon.code}</span>
+                    <span>− {inr(coupon.discountPaise)}</span>
+                  </div>
+                )}
                 <div className="grand">
                   <span>{t.subtotal}</span>
-                  <span>{inr(merch)}</span>
+                  <span>{inr(due)}</span>
                 </div>
               </div>
-              <Link className="btn btn-primary btn-block" href={h("/checkout")} onClick={closeDrawer}>
-                {t.checkout}
+              {mrpSaved + totals.bundleDiscountPaise > 0 && <p className="sum-saved">{t.mrpSaved(inr(mrpSaved + totals.bundleDiscountPaise))}</p>}
+              <p className="muted bk-note">{t.deliveryAtCheckout}</p>
+              <ul className="bk-trust">
+                {t.trust.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <Link className="btn btn-primary btn-block bk-go" href={h("/checkout")} onClick={closeDrawer}>
+                {t.checkoutTotal(inr(due))} <Icon name="arrow" />
               </Link>
-              <a className="btn btn-wa btn-block" href={waLink(SITE.whatsapp, text)} rel="noopener">
-                {t.sendBasket}
+              <a className="bk-wa" href={waLink(SITE.whatsapp, text)} rel="noopener">
+                <Icon name="wa" /> {t.orderWaInstead}
               </a>
             </div>
           )}

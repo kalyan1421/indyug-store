@@ -155,7 +155,9 @@ export function OilHero({ oils, intro, actions }: { oils: HeroOil[]; intro: Reac
           alt=""
           width={1600}
           height={900}
-          sizes={front ? "150vw" : "100vw"}
+          // the front copy is blurred, so a small file looks the same
+          sizes={front ? "50vw" : "100vw"}
+          quality={front ? 50 : undefined}
           preload={i === 0 && !front}
         />
       ) : null,

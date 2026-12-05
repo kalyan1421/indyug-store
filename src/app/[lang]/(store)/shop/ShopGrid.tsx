@@ -5,8 +5,8 @@ import { Icon } from "@/components/Icon";
 import { useLang } from "@/components/LangProvider";
 import { shop as dict } from "@/i18n/shop";
 import { defaultSize } from "@/lib/images";
-import { PACK_SIZES } from "@/lib/sizes";
-import { categoryName, inCategory } from "@/lib/categories";
+import { PACK_SIZES, SIZE_ORDER } from "@/lib/sizes";
+import { categoryName, inCategory, isOil, OILS, OTHER } from "@/lib/categories";
 import type { Category, PackSize, Product } from "@/lib/types";
 
 type Sort = "default" | "low" | "high" | "az";
@@ -41,8 +41,12 @@ export function ShopGrid({ products, categories, cards }: { products: Product[];
   const [panel, setPanel] = useState<"filters" | "sort" | null>(null);
   const lang = useLang();
   const t = dict[lang];
-  const uses = ["all", ...categories.filter((c) => products.some((p) => inCategory(p, c.slug))).map((c) => c.slug)];
-  const catLabel = (slug: string) => (slug === "all" ? t.uses.all : categoryName(categories.find((c) => c.slug === slug)!, lang));
+  // "Oils" and "Other products" tabs appear once the admin adds something that is not an oil
+  const mixed = products.some(isOil) && products.some((p) => !isOil(p));
+  const uses = ["all", ...(mixed ? [OILS, OTHER] : []), ...categories.filter((c) => products.some((p) => inCategory(p, c.slug))).map((c) => c.slug)];
+  const catLabel = (slug: string) =>
+    slug === "all" ? t.uses.all : slug === OILS ? t.uses.oils : slug === OTHER ? t.uses.other : categoryName(categories.find((c) => c.slug === slug)!, lang);
+  const countIn = (slug: string) => products.filter((p) => inCategory(p, slug)).length;
   const ids = useId();
 
   const filtersRef = useRef<HTMLDivElement>(null);
@@ -67,7 +71,7 @@ export function ShopGrid({ products, categories, cards }: { products: Product[];
   if (sort === "high") shown = [...shown].sort((a, b) => price(b) - price(a));
   if (sort === "az") shown = [...shown].sort((a, b) => a.name.localeCompare(b.name)); // English A–Z either way, as the option says
 
-  const active = (use !== "all" ? 1 : 0) + (size ? 1 : 0);
+  const active = size ? 1 : 0; // the category is picked from the visible tabs, not the Filters panel
   const clear = () => {
     setUse("all");
     setSize(null);
@@ -117,19 +121,9 @@ export function ShopGrid({ products, categories, cards }: { products: Product[];
           {panel === "filters" && (
             <div className="dd-panel dd-filters" id={`${ids}-filters`} role="dialog" aria-label={t.filters}>
               <fieldset>
-                <legend>{t.use}</legend>
-                <div className="dd-chips">
-                  {uses.map((k) => (
-                    <button key={k} type="button" aria-pressed={use === k} onClick={() => setUse(k)}>
-                      {catLabel(k)}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset>
                 <legend>{t.packSize}</legend>
                 <div className="dd-chips">
-                  {(Object.keys(PACK_SIZES) as PackSize[]).map((k) => (
+                  {SIZE_ORDER.filter((k) => products.some((p) => p.variants.some((v) => v.size === k))).map((k) => (
                     <button key={k} type="button" aria-pressed={size === k} onClick={() => setSize(size === k ? null : k)}>
                       {PACK_SIZES[k].label}
                     </button>
@@ -183,19 +177,22 @@ export function ShopGrid({ products, categories, cards }: { products: Product[];
       </div>
 
       <div>
+        <div className="shop-tabs" role="group" aria-label={t.use}>
+          {uses.map((k) => (
+            <button key={k} type="button" aria-pressed={use === k} onClick={() => setUse(k)}>
+              {catLabel(k)}
+              <span className="shop-tab-n">{countIn(k)}</span>
+            </button>
+          ))}
+        </div>
         <div className="result-bar">
           <p aria-live="polite">{t.showing(shown.length)}</p>
-          {use !== "all" && (
-            <button className="result-chip" type="button" onClick={() => setUse("all")}>
-              {catLabel(use)} <Icon name="close" />
-            </button>
-          )}
           {size && (
             <button className="result-chip" type="button" onClick={() => setSize(null)}>
               {PACK_SIZES[size].label} <Icon name="close" />
             </button>
           )}
-          {(active > 1 || (active > 0 && query)) && (
+          {(use !== "all" || active > 0) && query && (
             <button className="result-clear" type="button" onClick={clear}>
               {t.clear}
             </button>

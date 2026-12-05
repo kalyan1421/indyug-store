@@ -9,6 +9,7 @@ import { common } from "@/i18n/common";
 import { LangSwitch } from "./LangSwitch";
 import { localize, type Locale } from "@/lib/i18n";
 import type { Batch, Product } from "@/lib/types";
+import { isOil } from "@/lib/categories";
 
 // The footer reads top to bottom like the back of a bottle: the oils' colours as a band, an order strip
 // with the latest pressing date, the brand and link columns, all ten bottles standing on a shelf
@@ -74,7 +75,7 @@ export function Footer({ products, latest, lang = "en" }: { products: Product[];
             <h2>{t.shopLearn}</h2>
             <ul>
               <li>
-                <Link href={h("/shop")}>{t.shopAllOils(products.length)}</Link>
+                <Link href={h("/shop")}>{t.shopAllOils(products.filter(isOil).length)}</Link>
               </li>
               <li>
                 <Link href={h("/guide")}>{t.oilGuide}</Link>
