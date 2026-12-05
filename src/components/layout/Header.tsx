@@ -97,7 +97,7 @@ export function Header() {
   }, [searchOpen]);
 
   // With a mouse, the shop menu opens on hover after a short pause and closes when the pointer leaves
-  // the header; touch and keyboard use the button.
+  // the header; touch and keyboard use the chevron button (tapping "Shop" itself opens the store page).
   const hover = (open: boolean) => (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     clearTimeout(hoverTimer.current);
@@ -139,16 +139,22 @@ export function Header() {
       >
         <div className="wrap head-bar">
           <nav className="nav" aria-label={t.mainNav}>
-            <button
-              type="button"
-              className="nav-shop"
-              aria-expanded={shopOpen}
-              aria-controls="shop-menu"
-              onClick={() => setShopOpen(!shopOpen)}
-              onPointerEnter={hover(true)}
-            >
-              {t.shop} <Icon name="chevron" />
-            </button>
+            {/* "Shop" goes to the store page; with a mouse, hovering it shows every oil. The chevron opens the same menu for keyboard and touch. */}
+            <span className="nav-shop-wrap" onPointerEnter={hover(true)}>
+              <Link className="nav-shop" href={h("/shop")} onClick={closeMenus}>
+                {t.shop}
+              </Link>
+              <button
+                type="button"
+                className="nav-shop-toggle"
+                aria-label={t.shopMenu}
+                aria-expanded={shopOpen}
+                aria-controls="shop-menu"
+                onClick={() => setShopOpen(!shopOpen)}
+              >
+                <Icon name="chevron" />
+              </button>
+            </span>
             <Suspense fallback={<MainNav highlight={false} />}>
               <MainNav highlight />
             </Suspense>
@@ -183,7 +189,7 @@ export function Header() {
           <div className="wrap shop-menu-in">
             <div>
               <p className="eyebrow">{t.tenOils}</p>
-              <div className="shop-oils">{catalog.products.map((p) => oilLink(p, "shop-oil"))}</div>
+              <div className="shop-oils">{catalog.products.filter(isOil).map((p) => oilLink(p, "shop-oil"))}</div>
             </div>
             <div className="shop-side">
               <Link className="shop-card" href={h("/blog/rotate-the-seed")} onClick={closeMenus}>
@@ -255,7 +261,7 @@ export function Header() {
             </button>
           </div>
           <p className="eyebrow">{t.ourOils}</p>
-          <div className="sheet-oils">{catalog.products.map((p) => oilLink(p, "shop-oil", sheetOpen))}</div>
+          <div className="sheet-oils">{catalog.products.filter(isOil).map((p) => oilLink(p, "shop-oil", sheetOpen))}</div>
           <div className="sheet-links">
             {SHEET_NAV.filter((n) => n.href !== "/shop").map((n) => (
               <Link key={n.href} href={h(n.href)} onClick={closeMenus} tabIndex={sheetOpen ? undefined : -1}>

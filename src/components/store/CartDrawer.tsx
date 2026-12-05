@@ -2,19 +2,22 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { CouponCheck } from "@/app/[lang]/(store)/checkout/actions";
 import { Icon } from "@/components/Icon";
 import { SITE } from "@/lib/brand";
 import { waLink } from "@/lib/format";
 import { defaultSize, heroCutout, packImage } from "@/lib/images";
 import { inr, litres, PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
+import { BasketCoupon } from "./BasketCoupon";
 import { useCart } from "./CartProvider";
 import { useHref, useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
 
 export function CartDrawer() {
-  const { catalog, totals, drawerOpen, closeDrawer, setQty, add, toastMessage, openDrawer } = useCart();
+  const { catalog, totals, lines, drawerOpen, closeDrawer, setQty, add, toastMessage, openDrawer } = useCart();
+  const [coupon, setCoupon] = useState<CouponCheck | null>(null);
   const lang = useLang();
   const t = common[lang];
   const h = useHref();
@@ -49,6 +52,7 @@ export function CartDrawer() {
 
   const { freeDeliveryOverPaise: free, freeDeliveryMinMl: freeMl } = catalog.settings;
   const merch = totals.merchandisePaise;
+  const due = merch - (coupon?.ok ? coupon.discountPaise : 0);
   const left = totals.freeDeliveryShortfallPaise;
   const leftMl = totals.freeDeliveryShortfallMl;
   // Free delivery comes from 5 L of oil, or from the order value when that rule is on (free > 0).
@@ -186,6 +190,7 @@ export function CartDrawer() {
           </div>
           {totals.lines.length > 0 && (
             <div className="drawer-foot">
+              <BasketCoupon lines={lines} onChange={setCoupon} />
               <div className="totals">
                 {totals.bundleDiscountPaise > 0 && (
                   <div style={{ color: "var(--ok)" }}>
@@ -193,15 +198,26 @@ export function CartDrawer() {
                     <span>− {inr(totals.bundleDiscountPaise)}</span>
                   </div>
                 )}
+                {coupon?.ok && (
+                  <div style={{ color: "var(--ok)" }}>
+                    <span>{coupon.code}</span>
+                    <span>− {inr(coupon.discountPaise)}</span>
+                  </div>
+                )}
                 <div className="grand">
                   <span>{t.subtotal}</span>
-                  <span>{inr(merch)}</span>
+                  <span>{inr(due)}</span>
                 </div>
               </div>
               {mrpSaved + totals.bundleDiscountPaise > 0 && <p className="sum-saved">{t.mrpSaved(inr(mrpSaved + totals.bundleDiscountPaise))}</p>}
               <p className="muted bk-note">{t.deliveryAtCheckout}</p>
+              <ul className="bk-trust">
+                {t.trust.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
               <Link className="btn btn-primary btn-block bk-go" href={h("/checkout")} onClick={closeDrawer}>
-                {t.checkoutTotal(inr(merch))} <Icon name="arrow" />
+                {t.checkoutTotal(inr(due))} <Icon name="arrow" />
               </Link>
               <a className="bk-wa" href={waLink(SITE.whatsapp, text)} rel="noopener">
                 <Icon name="wa" /> {t.orderWaInstead}

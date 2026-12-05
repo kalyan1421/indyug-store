@@ -15,6 +15,7 @@ import { heroCutout, packImage } from "@/lib/images";
 import { SLOTS, type FieldErrors, type PaymentChoice } from "@/lib/orders";
 import { deliveryIsFree, quote } from "@/lib/pricing";
 import { inr, litres, PACK_SIZES } from "@/lib/sizes";
+import { savedCoupon, saveCoupon } from "@/lib/saved-coupon";
 import { checkCouponAction, checkoutProfileAction, confirmPaymentAction, placeOrderAction, type CheckoutProfile, type CouponCheck } from "./actions";
 import { LocateButton, type Located } from "./LocateButton";
 import { openRazorpay, type RazorpayHandle } from "./razorpay-client";
@@ -49,6 +50,20 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const [saveAddress, setSaveAddress] = useState(true);
   const [offers, setOffers] = useState(false); // opt-in only: never pre-ticked
   const [located, setLocated] = useState<Located | null>(null); // delivery pin from "Use my current location"
+
+  // a coupon applied in the basket drawer carries over: fill it in and check it against this basket
+  useEffect(() => {
+    const code = savedCoupon();
+    if (!code || !lines.length) return;
+    checkCouponAction(code, lines, "", lang)
+      .then((r) => {
+        setCouponInput(code);
+        setCoupon(r);
+        if (!r.ok) saveCoupon(null);
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the basket has loaded
+  }, [lines.length > 0]);
 
   function applyLocation(l: Located) {
     const f = formRef.current;
@@ -145,6 +160,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
           const r = await confirmPaymentAction(resp, lang);
           if (r.ok) {
             clear();
+            saveCoupon(null);
             router.push(href(`/order/${p.orderId}`));
           } else {
             setBusy(false);
@@ -206,6 +222,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     }
     if (r.payment === "cod") {
       clear();
+      saveCoupon(null);
       router.push(href(`/order/${r.orderId}`));
       return;
     }
@@ -457,6 +474,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
             const r = await checkCouponAction(couponInput, lines, pincode, lang).catch(() => ({ ok: false as const, message: t.networkError }));
             setCouponBusy(false);
             setCoupon(r);
+            saveCoupon(r.ok ? r.code : null);
             // An online order already waiting for payment has the old total: the next click places a new one.
             if (r.ok && pendingFor) {
               setPendingFor(null);
@@ -476,6 +494,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
                 onClick={() => {
                   setCoupon(null);
                   setCouponInput("");
+                  saveCoupon(null);
                 }}
               >
                 {t.removeCoupon}
