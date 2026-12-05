@@ -24,7 +24,7 @@ export const getStaff = cache(async () => {
  */
 export async function requireTeam(roles: TeamRole[] = ["owner", "staff"]) {
   const s = await getStaff();
-  if (!s) redirect("/login?next=/admin");
+  if (!s) redirect("/admin/login");
   if (!s.role) redirect("/admin/no-access");
   if (!roles.includes(s.role)) redirect(s.role === "delivery" ? "/admin/deliveries" : "/admin");
   return s as typeof s & { role: TeamRole };

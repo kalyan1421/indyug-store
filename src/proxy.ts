@@ -53,9 +53,10 @@ export async function proxy(request: NextRequest) {
 
   // Account and admin pages need a signed-in user; everything else stays open (guest checkout).
   // Roles are checked again on each admin page and in the database.
-  if (/^\/(account|admin)(\/|$)/.test(page) && !data?.claims) {
+  if (/^\/(account|admin)(\/|$)/.test(page) && !page.startsWith("/admin/login") && !data?.claims) {
     const login = request.nextUrl.clone();
-    login.pathname = telugu ? "/te/login" : "/login";
+    // The team signs in on its own page (email + password); shoppers use the store sign-in.
+    login.pathname = page.startsWith("/admin") ? "/admin/login" : telugu ? "/te/login" : "/login";
     login.search = `?next=${encodeURIComponent(path)}`;
     return NextResponse.redirect(login);
   }
