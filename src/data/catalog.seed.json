@@ -39,7 +39,7 @@
       "variants": [
         {
           "size": "500ml",
-          "pricePaise": 22400,
+          "pricePaise": 21900,
           "mrpPaise": 24900,
           "image": "/products/groundnut-oil.webp",
           "imageIsConcept": false,
@@ -47,7 +47,7 @@
         },
         {
           "size": "1l",
-          "pricePaise": 44000,
+          "pricePaise": 43000,
           "mrpPaise": 48900,
           "image": "/products/groundnut-oil.webp",
           "imageIsConcept": false,
@@ -55,7 +55,7 @@
         },
         {
           "size": "5l",
-          "pricePaise": 220400,
+          "pricePaise": 215500,
           "mrpPaise": 244900,
           "image": "/products/groundnut-oil-5l.webp",
           "imageIsConcept": false,
@@ -85,7 +85,7 @@
       "variants": [
         {
           "size": "500ml",
-          "pricePaise": 35900,
+          "pricePaise": 35100,
           "mrpPaise": 39900,
           "image": "/products/sesame-oil.webp",
           "imageIsConcept": false,
@@ -93,7 +93,7 @@
         },
         {
           "size": "1l",
-          "pricePaise": 71900,
+          "pricePaise": 70300,
           "mrpPaise": 79900,
           "image": "/products/sesame-oil.webp",
           "imageIsConcept": false,
@@ -101,7 +101,7 @@
         },
         {
           "size": "5l",
-          "pricePaise": 359900,
+          "pricePaise": 351900,
           "mrpPaise": 399900,
           "image": "/products/sesame-oil-5l.webp",
           "imageIsConcept": false,
@@ -131,7 +131,7 @@
       "variants": [
         {
           "size": "500ml",
-          "pricePaise": 26900,
+          "pricePaise": 26300,
           "mrpPaise": 29900,
           "image": "/products/safflower-oil.webp",
           "imageIsConcept": false,
@@ -139,7 +139,7 @@
         },
         {
           "size": "1l",
-          "pricePaise": 53000,
+          "pricePaise": 51800,
           "mrpPaise": 58900,
           "image": "/products/safflower-oil.webp",
           "imageIsConcept": false,
@@ -147,7 +147,7 @@
         },
         {
           "size": "5l",
-          "pricePaise": 265400,
+          "pricePaise": 259500,
           "mrpPaise": 294900,
           "image": "/products/safflower-oil-5l.webp",
           "imageIsConcept": false,
@@ -177,7 +177,7 @@
       "variants": [
         {
           "size": "500ml",
-          "pricePaise": 29600,
+          "pricePaise": 28900,
           "mrpPaise": 32900,
           "image": "/products/mustard-oil.webp",
           "imageIsConcept": false,
@@ -185,7 +185,7 @@
         },
         {
           "size": "1l",
-          "pricePaise": 58400,
+          "pricePaise": 57100,
           "mrpPaise": 64900,
           "image": "/products/mustard-oil.webp",
           "imageIsConcept": false,
@@ -193,7 +193,7 @@
         },
         {
           "size": "5l",
-          "pricePaise": 292400,
+          "pricePaise": 285900,
           "mrpPaise": 324900,
           "image": "/products/mustard-oil-5l.webp",
           "imageIsConcept": false,
@@ -224,7 +224,7 @@
       "variants": [
         {
           "size": "500ml",
-          "pricePaise": 44900,
+          "pricePaise": 43900,
           "mrpPaise": 49900,
           "image": "/products/coconut-oil.webp",
           "imageIsConcept": false,
@@ -232,7 +232,7 @@
         },
         {
           "size": "1l",
-          "pricePaise": 89900,
+          "pricePaise": 87900,
           "mrpPaise": 99900,
           "image": "/products/coconut-oil.webp",
           "imageIsConcept": false,
@@ -240,7 +240,7 @@
         },
         {
           "size": "5l",
-          "pricePaise": 449900,
+          "pricePaise": 439900,
           "mrpPaise": 499900,
           "image": "/products/coconut-oil-5l.webp",
           "imageIsConcept": false,
@@ -350,7 +350,7 @@
       "variants": [
         {
           "size": "500ml",
-          "pricePaise": 47600,
+          "pricePaise": 46500,
           "mrpPaise": 52900,
           "image": "/products/castor-oil.webp",
           "imageIsConcept": false,
@@ -358,7 +358,7 @@
         },
         {
           "size": "1l",
-          "pricePaise": 89900,
+          "pricePaise": 87900,
           "mrpPaise": 99900,
           "image": "/products/castor-oil.webp",
           "imageIsConcept": false,

@@ -41,7 +41,7 @@ def price(per_litre, size):
 
 # MRP in rupees from Satish's price sheet (Kalyan, 4 Dec 2026). A pack with no MRP here is not sold
 # on the site until it is priced in the admin. The selling price is MRP less DISCOUNT_PCT, rounded down.
-DISCOUNT_PCT = 10
+DISCOUNT_PCT = 12
 MRP = {
     "groundnut-oil": {"500ml": 249, "1l": 489, "5l": 2449},
     "sesame-oil": {"500ml": 399, "1l": 799, "5l": 3999},

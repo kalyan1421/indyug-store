@@ -31,14 +31,14 @@ describe("pack units", () => {
   });
 });
 
-describe("live prices (Satish's MRP, 10% off)", () => {
+describe("live prices (Satish's MRP, 12% off)", () => {
   const pack = (slug: string, size: string) => live.products.find((p) => p.slug === slug)!.variants.find((v) => v.size === size)!;
 
-  it("sells every priced pack at MRP less 10%, rounded down to the rupee", () => {
+  it("sells every priced pack at MRP less 12%, rounded down to the rupee", () => {
     for (const p of live.products)
-      for (const v of p.variants) expect(v.pricePaise / 100).toBe(Math.floor((v.mrpPaise / 100) * 0.9));
-    expect(pack("groundnut-oil", "1l")).toMatchObject({ mrpPaise: 48900, pricePaise: 44000 });
-    expect(pack("castor-oil", "500ml")).toMatchObject({ mrpPaise: 52900, pricePaise: 47600 });
+      for (const v of p.variants) expect(v.pricePaise / 100).toBe(Math.floor((v.mrpPaise / 100) * 88 / 100));
+    expect(pack("groundnut-oil", "1l")).toMatchObject({ mrpPaise: 48900, pricePaise: 43000 });
+    expect(pack("castor-oil", "500ml")).toMatchObject({ mrpPaise: 52900, pricePaise: 46500 });
   });
 
   it("does not sell packs without an MRP", () => {
@@ -63,13 +63,13 @@ describe("live prices (Satish's MRP, 10% off)", () => {
     for (const pin of ["500032", "500072", "500003", "501218", "500014"]) expect(live.zones.some((z) => z.pincode === pin)).toBe(true);
   });
 
-  it("INDYUG5 takes 5% off on top of the 10% price", () => {
+  it("INDYUG5 takes 5% off on top of the 12% price", () => {
     const INDYUG5: Coupon = {
       code: "INDYUG5", kind: "pct", value: 5, minOrderPaise: 0, maxDiscountPaise: null, sizes: null,
       description: "5% off any oil, any pack", startsAt: null, endsAt: null, maxUses: null, used: 0, active: true,
     };
     const r = quote({ lines: [{ slug: "groundnut-oil", size: "1l", qty: 1 }], pincode: "500074", couponCode: "INDYUG5" }, { catalog: live, coupon: INDYUG5, now: new Date("2026-12-05T10:00:00+05:30") });
     expect(r.couponDiscountPaise).toBe(2200);
-    expect(r.totalPaise).toBe(41800);
+    expect(r.totalPaise).toBe(40800); // ₹430 − ₹22 (5% of ₹430 = ₹21.50, rounded)
   });
 });

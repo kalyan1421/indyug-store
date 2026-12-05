@@ -178,7 +178,15 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     setErrors({});
     setMessage(null);
     track("add_payment_info", { currency: "INR", value: rupees(total), payment_type: payment === "cod" ? "Cash on delivery" : "Razorpay" });
-    const r = await placeOrderAction(input, { saveAddress: !!account && !account.hasAddresses && saveAddress, offers: !!account && offers, lang });
+    let r: Awaited<ReturnType<typeof placeOrderAction>>;
+    try {
+      r = await placeOrderAction(input, { saveAddress: !!account && !account.hasAddresses && saveAddress, offers: !!account && offers, lang });
+    } catch {
+      // Network drop or a new deploy mid-checkout: free the button instead of leaving it on "Placing order…".
+      setBusy(false);
+      setMessage({ text: t.networkError, whatsapp: true });
+      return;
+    }
     if (!r.ok) {
       setBusy(false);
       setErrors(r.errors ?? {});
