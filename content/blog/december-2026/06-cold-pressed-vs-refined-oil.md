@@ -2,7 +2,7 @@
 slug: cold-pressed-vs-refined-oil
 title: "Cold Pressed vs Refined Oil: 7 Steps Compared Side by Side"
 summary: Cold pressed oil vs refined oil, step by step. What solvent extraction, bleaching and deodorising change in colour, smell, shelf life, smoke point and price.
-cover: /img/lineup_5_bottles_1L.jpg
+cover: /blog/covers/cold-pressed-vs-refined-oil.jpg
 ---
 The difference between cold pressed oil and refined oil is how far the process goes after the seed is pressed. Cold pressed oil is pressed slowly, settled and filtered, and then it is ready. Refined oil goes on through solvent extraction, neutralising, bleaching and deodorising, which makes it pale, almost odourless and long-lasting.
 

@@ -2,7 +2,7 @@
 slug: best-oil-for-avakaya
 title: "Which Oil for Avakaya: Sesame, Groundnut or Mustard?"
 summary: Which oil for avakaya, sesame or groundnut? How each oil changes the pickle, a guide for gongura, lemon, tomato and amla, and the oil-layer rule for the jar.
-cover: /products/sesame-oil.webp
+cover: /blog/covers/best-oil-for-avakaya.jpg
 ---
 For avakaya, most Andhra and Telangana families use sesame oil (nuvvula nune) or groundnut oil (palli nune), added raw. Sesame gives a deeper aroma and keeps well; groundnut gives a milder, nuttier pickle. Mustard oil is the oil of North Indian pickles and suits you only if you like that sharp style.
 

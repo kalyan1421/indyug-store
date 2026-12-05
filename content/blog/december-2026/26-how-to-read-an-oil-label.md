@@ -2,7 +2,7 @@
 slug: how-to-read-an-oil-label
 title: "How to Identify Cold Pressed Oil: Label Checks and Home Tests"
 summary: How to identify cold pressed oil from the label, from FSSAI licence and batch code to packing date, plus home checks that help and why the fridge test fails.
-cover: /img/pack_sizes_groundnut.jpg
+cover: /blog/covers/how-to-read-an-oil-label.jpg
 ---
 If you want to know whether an oil is really cold pressed, start with the label, not a kitchen experiment. The label tells you the seed, how the oil was made, who made it, when it was packed and how long it keeps. Your nose and tongue can add a little about freshness. Most viral home tests, like the fridge test, cannot tell you much on their own.
 

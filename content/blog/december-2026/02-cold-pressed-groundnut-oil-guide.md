@@ -2,7 +2,7 @@
 slug: cold-pressed-groundnut-oil-guide
 title: "Cold Pressed Groundnut Oil (Palli Nune): Hyderabad Buyer's Guide"
 summary: Buying cold pressed groundnut oil in Hyderabad? How palli nune should smell, which dishes suit it, which pack size to pick and how to check the batch date.
-cover: /products/groundnut-oil.webp
+cover: /blog/covers/cold-pressed-groundnut-oil-guide.jpg
 ---
 Cold pressed groundnut oil is oil pressed slowly from shelled groundnuts, with no added heat, no solvent, no bleaching and no deodorising. It keeps a golden colour and a nutty smell, and it is the everyday cooking oil in many Telugu homes. In Telugu it is palli nune (పల్లి నూనె), and in some districts verusenaga nune.
 

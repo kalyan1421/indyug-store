@@ -2,7 +2,7 @@
 slug: winter-cooking-telangana-oils
 title: Which Oil for Indian Cooking? 7 Telangana Winter Dishes
 summary: Which oil for Indian cooking in a Telangana winter? Seven dishes, from sarva pindi and jonna rotte to pulusu and mirchi bajji, each matched to the right oil.
-cover: /img/tubs.jpg
+cover: /blog/covers/winter-cooking-telangana-oils.jpg
 ---
 If you are wondering which oil for Indian cooking is right, the Telugu answer is: match the oil to the dish. Groundnut oil for popu and frying, sesame oil for podi and pickles, coconut oil for chutney tadka, and a mild oil like safflower for vegetables. Winter in Telangana, with its rottes, podis and evening snacks, is when that habit matters most.
 

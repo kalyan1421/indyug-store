@@ -2,7 +2,7 @@
 slug: christmas-baking-cold-pressed-oil
 title: "Cold Pressed Oil for Baking: Christmas Cakes and Cookies"
 summary: Yes, you can use cold pressed oil for baking. Safflower for a soft Christmas cake, coconut for cookies, how to swap butter for oil, and an easy eggless cake.
-cover: /products/safflower-oil.webp
+cover: /blog/covers/christmas-baking-cold-pressed-oil.jpg
 ---
 If you are baking for Christmas with cold pressed oil, go ahead: it works very well in cakes. A mild oil such as safflower lets the vanilla, spices and dry fruit lead, while coconut oil gives cookies a crisp bite and a light coconut aroma. Strong oils such as mustard and sesame are better kept for the stove.
 

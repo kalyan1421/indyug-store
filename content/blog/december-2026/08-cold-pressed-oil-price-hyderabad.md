@@ -2,7 +2,7 @@
 slug: cold-pressed-oil-price-hyderabad
 title: "Cold Pressed Oil Price in Hyderabad: 1 L Rates for December 2026"
 summary: Cold pressed oil price in Hyderabad for December 2026, with INDYUG 1 L Special Prices for five oils, what goes into a litre, and how to compare prices fairly.
-cover: /img/lineup_5_bottles_1L.jpg
+cover: /blog/covers/cold-pressed-oil-price-hyderabad.jpg
 ---
 The cold pressed oil price in Hyderabad depends on the seed, the pack size and how the oil is made. For INDYUG, the December 2026 Special Price for 1 L is ₹380 for groundnut, ₹800 for coconut, ₹450 for mustard, ₹460 for safflower and ₹580 for sesame. Cold pressed oil costs more than refined oil mainly because a slow press gets less oil out of every kilo of seed.
 

@@ -2,7 +2,7 @@
 slug: cold-pressed-vs-wood-pressed
 title: "Cold Pressed vs Wood Pressed Oil: What Is the Difference?"
 summary: Cold pressed vs wood pressed oil, explained. Wood pressed is one kind of cold pressed oil. How each press works, what ganuga means, and what to check on labels.
-cover: /img/lineup_5_bottles_1L.jpg
+cover: /blog/covers/cold-pressed-vs-wood-pressed.jpg
 ---
 Wood pressed oil is one kind of cold pressed oil: both are pressed from seed without outside heat and without solvents. The difference is the machine. A wood press grinds the seed in a wooden mortar with a slowly turning wooden pestle, while other cold presses squeeze it with steel parts run at a slow speed. So a true wood pressed oil is cold pressed, but not every cold pressed oil is wood pressed.
 

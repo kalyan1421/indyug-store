@@ -2,7 +2,7 @@
 slug: flaxseed-kalonji-castor-badam-oils
 title: "Cold Pressed Castor Oil, Flaxseed, Kalonji and Badam Oils"
 summary: Cold pressed castor oil (amudam) is available now from INDYUG in Hyderabad for external use. Flaxseed, kalonji, badam and niger are coming soon. Uses, storage.
-cover: /products/castor-oil.webp
+cover: /blog/covers/flaxseed-kalonji-castor-badam-oils.jpg
 ---
 INDYUG's cold pressed castor oil, amudam, is available now and is for external use only. Flaxseed, kalonji, badam and niger oils are **coming soon** on our website. If you are looking for one of these oils in Hyderabad, this page tells you which you can buy today, how families use each one, and how to store it.
 

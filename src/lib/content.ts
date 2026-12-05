@@ -80,7 +80,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "what-is-cold-pressed",
     title: "What does cold pressed really mean?",
-    summary: "Cold pressed oil is pressed from the seed without added heat or chemicals, staying below about 50 °C.",
+    summary: "Cold pressed oil is pressed from the seed without added heat or solvent, staying below about 50 °C.",
     published: "2026-11-01",
     paragraphs: [
       "Cold pressed means the oil is squeezed out of the seed mechanically, with no added heat and no solvent. The press creates some friction, so the seed warms a little, but a slow press keeps it below about 50 °C.",

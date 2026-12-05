@@ -2,7 +2,7 @@
 slug: coconut-oil-turning-white-in-winter
 title: Coconut Oil Turning White in Winter? Why and What to Do
 summary: Cold pressed coconut oil turns white below about 24 °C, so it often sets on a Hyderabad winter morning. How to melt it, spot real spoilage and cook with it.
-cover: /products/coconut-oil.webp
+cover: /blog/covers/coconut-oil-turning-white-in-winter.jpg
 ---
 If your cold pressed coconut oil in Hyderabad looks white, cloudy or solid on a December morning, it has not gone bad. Coconut oil sets solid below about 24 °C because it is mostly saturated fat, which hardens as it cools, much like ghee. Warm the bottle gently in a bowl of warm water and it turns clear again.
 

@@ -13,7 +13,7 @@ import { ROTATION } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
 import { langOf, localize } from "@/lib/i18n";
 import { faqsFrom, plainText, renderMarkdown } from "@/lib/markdown";
-import { articleLd, faqLd, pageMeta } from "@/lib/seo";
+import { abs, articleLd, faqLd, pageMeta } from "@/lib/seo";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
   const a = await getPost(slug, lang);
   if (!a) return {};
   const path = `/blog/${a.slug}`;
-  const og = { type: "article" as const, publishedTime: a.publishedAt, modifiedTime: a.updatedAt, ...(a.cover ? { images: [{ url: a.cover }] } : {}) };
+  const og = { type: "article" as const, publishedTime: a.publishedAt, modifiedTime: a.updatedAt, ...(a.cover ? { images: [{ url: abs(a.cover), width: 1200, height: 630, alt: a.title }] } : {}) };
   // A post without a Telugu version shows English text at /te/blog/…: point both URLs at the English one so
   // the same text isn't indexed twice, and don't announce a Telugu alternate that doesn't exist.
   const hasTelugu = lang === "te" ? a.translated : Boolean((await getPost(slug, "te"))?.translated);
@@ -90,7 +90,7 @@ export default async function Article({ params }: PageProps<"/[lang]/blog/[slug]
         <article className="art-prose" lang={a.translated ? lang : "en"}>
           {a.cover && (
             <figure className="art-cover">
-              <Image src={a.cover} alt="" width={1200} height={675} sizes="(min-width: 900px) 760px, 100vw" priority />
+              <Image src={a.cover} alt={a.title} width={1200} height={630} sizes="(min-width: 900px) 760px, 100vw" priority />
             </figure>
           )}
           {!a.translated && <p className="notice">{b.inEnglish}</p>}

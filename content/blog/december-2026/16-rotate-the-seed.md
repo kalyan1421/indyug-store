@@ -2,7 +2,7 @@
 slug: rotate-the-seed
 title: "Rotate Cooking Oils: A Monthly Oil Plan for Telugu Kitchens"
 summary: How to rotate cooking oils by seed, not by brand. One main oil a month, a 4-week starter plan and which oil suits which dish, from INDYUG in Hyderabad.
-cover: /img/lineup_5_bottles_1L.jpg
+cover: /blog/covers/rotate-the-seed.jpg
 ---
 If your family has cooked with one oil for years, rotating cooking oils is the simplest change you can make: use one seed's oil as your main oil for a month, then move to a different seed. Groundnut, safflower, sesame and mustard make an easy four-month cycle for a Telugu kitchen, with coconut kept on the side for the dishes that need it.
 

@@ -2,7 +2,7 @@
 slug: how-to-store-cold-pressed-oil
 title: "How to Store Cold Pressed Oil in Winter: 4 Simple Rules"
 summary: How to store cold pressed oil in a Hyderabad winter. Four simple rules, why oil turns cloudy or solid, which containers to use, and how to keep a 5 L tin fresh.
-cover: /img/pack_sizes_groundnut.jpg
+cover: /blog/covers/how-to-store-cold-pressed-oil.jpg
 ---
 To store cold pressed oil, keep it tightly closed, in a cool and dark place, away from the stove, and always use a dry spoon. Finish it within its best-before date: INDYUG oil is best before 6 months from packing. If your oil turns cloudy or solid on a cold December morning, that is natural and it clears as it warms.
 

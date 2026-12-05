@@ -2,7 +2,7 @@
 slug: white-label-cold-pressed-oil
 title: "White Label Cold Pressed Oil in Hyderabad: How It Works"
 summary: White label cold pressed oil lets you sell under your own brand without a press. How private-label supply with INDYUG in Hyderabad works and what labels need.
-cover: /img/tubs.jpg
+cover: /blog/covers/white-label-cold-pressed-oil.jpg
 ---
 If you want to sell cold pressed oil under your own name but don't want to buy a press, white label is the route. One company presses and packs the oil; you sell it under your brand. You build the brand and the customers, and the manufacturer runs the press and fills the packs.
 

@@ -2,7 +2,7 @@
 slug: dhanurmasam-2026-deepam-kitchen
 title: "Dhanurmasam 2026: Dates, Deepam Oil and the Festival Kitchen"
 summary: Dhanurmasam 2026 runs from Wednesday 16 December to Sankranti on 15 January. Key dates, the dawn deepam, which lamp oil to use and what Hyderabad homes cook.
-cover: /products/sesame-oil.webp
+cover: /blog/covers/dhanurmasam-2026-deepam-kitchen.jpg
 ---
 Dhanurmasam 2026 begins on Wednesday 16 December and ends at Makara Sankranti on Friday 15 January 2027. If you are planning the month in a Hyderabad home, you need three things ready before the first dawn: the dates, oil for the deepam, and a plan for the festival kitchen.
 

@@ -2,7 +2,7 @@
 slug: mukkoti-ekadasi-pooja-lamp-oil
 title: "Nuvvula Nune for Pooja: Lamp Oil for Mukkoti Ekadasi 2026"
 summary: Mukkoti Ekadasi falls on Sunday 20 December 2026. Why nuvvula nune is the usual pooja lamp oil, when to use coconut or groundnut, and tips for wicks and soot.
-cover: /products/sesame-oil.webp
+cover: /blog/covers/mukkoti-ekadasi-pooja-lamp-oil.jpg
 ---
 For Mukkoti Ekadasi, most Telugu families light the pooja lamp with sesame oil, nuvvula nune (నువ్వుల నూనె). Nuvvula nune for pooja is the long-standing tradition, and it burns with a steady flame. Some homes use coconut oil or groundnut oil instead, and that is a family custom rather than a rule.
 

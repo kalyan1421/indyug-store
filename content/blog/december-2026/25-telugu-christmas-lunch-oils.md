@@ -2,7 +2,7 @@
 slug: telugu-christmas-lunch-oils
 title: "Cold Pressed Oil for a Telugu Christmas Lunch: Biryani to Cake"
 summary: Cold pressed oil for a Hyderabad Christmas lunch: which oil for biryani, chicken fry, fish fry, salan and cake, plus a simple oil list for a table of ten.
-cover: /img/lineup_5_bottles_1L.jpg
+cover: /blog/covers/telugu-christmas-lunch-oils.jpg
 ---
 Cooking a Telugu Christmas lunch for family and neighbours, and wondering which oil goes where? Cold pressed groundnut oil covers most of the cooking: the biryani onions and masala, the chicken fry and the mirchi ka salan. Use mustard oil for a sharp fish fry, and mild safflower oil for the cake or any bake where the oil should not show.
 

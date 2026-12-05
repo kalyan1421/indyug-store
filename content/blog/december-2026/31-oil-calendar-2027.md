@@ -2,7 +2,7 @@
 slug: oil-calendar-2027
 title: "Telugu Festival Cooking Oil Calendar 2027: Which Oil When"
 summary: A 2027 Telugu festival cooking oil calendar, month by month from Sankranti and Ugadi to Bonalu and Karthika, with the dishes and cold pressed oil for each.
-cover: /products/sesame-oil.webp
+cover: /blog/covers/oil-calendar-2027.jpg
 ---
 A Telugu kitchen moves between oils through the year, and the festival calendar decides which one runs out first. In short: groundnut oil for Sankranti frying and rainy-day bajjis, sesame oil for the deepam and pulihora, mustard oil when the mangoes arrive, and coconut oil for saddulu and sweets.
 

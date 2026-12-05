@@ -2,7 +2,7 @@
 slug: oil-delivery-uppal-boduppal-nagole
 title: "Cold Pressed Oil Delivery in Uppal, Boduppal and Nagole"
 summary: Cold pressed oil delivery in Uppal, Boduppal and Nagole from INDYUG, L.B. Nagar. How to order on WhatsApp, which oils to start with and free delivery on 5 L.
-cover: /img/pack_sizes_groundnut.jpg
+cover: /blog/covers/oil-delivery-uppal-boduppal-nagole.jpg
 status: draft
 ---
 Looking for cold pressed oil near Boduppal, Uppal or Nagole? INDYUG delivers slow cold pressed oil to all three from our shop in L.B. Nagar, Hyderabad. Deliveries to this area run on [TO CONFIRM: delivery days for Uppal, Boduppal and Nagole], and delivery is free on orders of 5 L and above. Order on WhatsApp at 91213 75668 or on the website, and we confirm your delivery day.

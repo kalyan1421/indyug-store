@@ -2,7 +2,7 @@
 slug: deep-frying-in-cold-pressed-oil
 title: "Cold Pressed Oil for Deep Frying: Temperature and Reuse Tips"
 summary: Yes, you can deep-fry in cold pressed oil on a steady medium flame. Smoke points, a no-thermometer heat test, which oil suits which fry, and how to reuse it.
-cover: /products/groundnut-oil.webp
+cover: /blog/covers/deep-frying-in-cold-pressed-oil.jpg
 ---
 Yes, you can deep-fry in cold pressed oil. Telugu kitchens have fried mirchi bajji, punugulu and murukulu in pressed groundnut oil for generations. The one thing to respect is heat: unrefined oils have lower smoke points than refined ones, so fry on a steady medium flame, in small batches, and never let the oil smoke.
 
