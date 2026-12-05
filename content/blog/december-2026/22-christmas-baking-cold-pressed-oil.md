@@ -1,13 +1,16 @@
 ---
 slug: christmas-baking-cold-pressed-oil
-title: "Christmas Baking With Cold Pressed Oil: Cakes, Cookies and Which Oil to Pick"
-summary: Yes, you can use cold pressed oil for baking. Safflower oil for a soft Christmas cake, coconut oil for cookies, how to swap butter for oil, and a simple eggless cake to bake this week.
+title: "Cold Pressed Oil for Baking: Christmas Cakes and Cookies"
+summary: Yes, you can use cold pressed oil for baking. Safflower for a soft Christmas cake, coconut for cookies, how to swap butter for oil, and an easy eggless cake.
+cover: /products/safflower-oil.webp
 ---
-You can use cold pressed oil for baking, and it works very well in cakes. A mild oil such as safflower lets the vanilla, spices and dry fruit lead, while coconut oil gives cookies a crisp bite and a light coconut aroma. Strong oils such as mustard and sesame are better kept for the kitchen stove.
+If you are baking for Christmas with cold pressed oil, go ahead: it works very well in cakes. A mild oil such as safflower lets the vanilla, spices and dry fruit lead, while coconut oil gives cookies a crisp bite and a light coconut aroma. Strong oils such as mustard and sesame are better kept for the stove.
 
-In Hyderabad, Christmas week means plum cakes, rose cookies (gulabi puvvulu) and trays of biscuits going from house to house. Here is how to choose the oil, how to swap it for butter, and a simple cake to start with.
+In Hyderabad, Christmas week means plum cakes, rose cookies (gulabi puvvulu) and trays of biscuits going from house to house. Here is how to choose the oil, how to swap it for butter, and a simple eggless cake to start with.
 
 ## Which cold pressed oil for baking
+
+For baking, safflower is the cold pressed oil for cakes, coconut is the one for cookies, and groundnut suits everyday and savoury bakes.
 
 ### Safflower oil for cakes and muffins
 
@@ -29,11 +32,13 @@ Mustard oil and sesame oil have strong, distinctive flavours that suit pickles, 
 
 ## Is the oven too hot for cold pressed oil?
 
-This is the most common worry. An oven set to 170 to 180 °C heats the air, but the inside of a cake batter stays below the boiling point of water while it is still moist. That is why oil smoke points (around 160 °C for safflower and 175 °C for coconut, indicative) are not a problem for cakes and cookies. The crust gets hotter, but only for a short time.
+No. Cold pressed oil inside a cake batter does not reach its smoke point at normal baking temperatures. An oven set to 170 to 180 °C heats the air, but the inside of a cake batter stays below the boiling point of water while it is still moist. That is why oil smoke points (around 160 °C for safflower and 175 °C for coconut, indicative) are not a problem for cakes and cookies. The crust gets hotter, but only for a short time.
 
 For deep-fried Christmas snacks such as rose cookies and kalkals, the oil itself is heated directly, so read our guide to [deep frying in cold pressed oil](/blog/deep-frying-in-cold-pressed-oil).
 
 ## How to swap butter for oil
+
+To swap butter for cold pressed oil, use about three-quarters of the amount and whisk instead of creaming.
 
 - **Use less oil than butter.** Butter is roughly four-fifths fat and the rest water and milk solids, while oil is all fat. A common rule is to use about three-quarters of the butter amount in oil. For 100 g butter, use about 75 g oil.
 - **Change the mixing method.** You can't cream liquid oil with sugar. Whisk the oil with the sugar and wet ingredients instead, then fold in the dry ingredients.
@@ -69,22 +74,26 @@ This one-bowl cake bakes in an 8-inch round tin.
 
 ## Storing your oil and your bakes
 
-Keep baking oil cool, dark and tightly capped, away from the oven. Each INDYUG pack is best before 6 months from packing. If you only bake at Christmas and for birthdays, a 500 ml bottle of safflower oil is easier to finish in time than a large pack.
+Baking oil keeps its taste when it is stored cool, dark and tightly capped, away from the oven. Each INDYUG pack is best before 6 months from packing. If you only bake at Christmas and for birthdays, a 500 ml bottle of safflower oil is easier to finish in time than a large pack. You can pick one up at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar), where every INDYUG oil is slow cold pressed from a single seed, with no solvent, no bleaching and no deodorising.
 
 Oil cakes keep well for three to four days in an airtight box at room temperature in December.
 
 ## Frequently asked questions
 
+### Which cold pressed oil is good for baking cakes?
+
+Safflower oil is a good cold pressed oil for cakes because its taste is light and neutral, so vanilla, spices and dry fruit lead. Coconut oil suits cookies and shortbread, and groundnut oil suits banana bread and savoury bakes.
+
 ### Can I use cold pressed oil in place of butter in any cake?
 
 In most cakes and muffins, yes. Use about three-quarters of the butter amount and whisk instead of creaming. Recipes that depend on creamed butter for structure, such as some pound cakes, are harder to convert.
 
-### My coconut oil is solid. Do I need to melt it?
+### My coconut oil is solid. Do I need to melt it for baking?
 
-For cookies, use it solid and cream it with sugar. For cakes, warm the bottle in a bowl of warm water until it is liquid, and keep the other ingredients at room temperature so it doesn't set again.
+For cookies, use solid coconut oil and cream it with sugar. For cakes, warm the bottle in a bowl of warm water until it is liquid, and keep the other ingredients at room temperature so it doesn't set again.
 
 ### Which oil for rose cookies (gulabi puvvulu)?
 
-They are deep fried, so use a fresh oil suited to frying such as groundnut, and follow the tips in our deep frying guide.
+Rose cookies are deep fried, not baked, so use a fresh oil suited to frying such as groundnut. Follow the temperature and reuse tips in our deep frying guide.
 
-Order [cold pressed safflower oil](/oils/safflower-oil), [coconut oil](/oils/coconut-oil) or [groundnut oil](/oils/groundnut-oil) on [the shop](/shop), or WhatsApp 91213 75668.
+Order [cold pressed safflower oil](/oils/safflower-oil), [coconut oil](/oils/coconut-oil) or [groundnut oil](/oils/groundnut-oil) for this week's baking on [the shop](/shop), or WhatsApp 91213 75668.

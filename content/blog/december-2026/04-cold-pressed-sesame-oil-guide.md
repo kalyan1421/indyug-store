@@ -58,7 +58,7 @@ Some practical habits that Telugu families follow when pickling:
 - Warm the oil and let it cool fully before pouring it in, if your family recipe calls for that.
 - Store the jar away from sunlight and the stove.
 
-Each family's avakaya is different, and some prefer [cold pressed mustard oil](/oils/mustard-oil) for its sharp pungency, or [cold pressed groundnut oil](/oils/groundnut-oil) for a milder pickle. Our coming post on [the oil for avakaya and Andhra pickles](/blog/best-oil-for-avakaya) compares all three.
+Each family's avakaya is different, and some prefer [mustard oil](/oils/mustard-oil) for its sharp pungency, or [cold pressed groundnut oil](/oils/groundnut-oil) for a milder pickle. Our coming post on [the oil for avakaya and Andhra pickles](/blog/best-oil-for-avakaya) compares all three.
 
 ## Nuvvula nune for the deepam
 

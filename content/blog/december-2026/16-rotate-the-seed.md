@@ -1,15 +1,16 @@
 ---
 slug: rotate-the-seed
-title: "Rotate the Seed: A Simple Monthly Oil Plan for a Telugu Kitchen"
-summary: Rotate cooking oils by seed, not by brand. A simple plan for Telugu kitchens with one main oil a month, a 4-week starter plan, and which oil suits which dish.
+title: "Rotate Cooking Oils: A Monthly Oil Plan for Telugu Kitchens"
+summary: How to rotate cooking oils by seed, not by brand. One main oil a month, a 4-week starter plan and which oil suits which dish, from INDYUG in Hyderabad.
+cover: /img/lineup_5_bottles_1L.jpg
 ---
-To rotate cooking oils means you don't cook with one oil forever. You use one seed's oil as your main oil for a month, then move to a different seed. Every seed gives a different mix of fats and a different taste, so rotating brings both into your kitchen without any extra effort.
+If your family has cooked with one oil for years, rotating cooking oils is the simplest change you can make: use one seed's oil as your main oil for a month, then move to a different seed. Groundnut, safflower, sesame and mustard make an easy four-month cycle for a Telugu kitchen, with coconut kept on the side for the dishes that need it.
 
 Satish, who started INDYUG in Hyderabad in 2021, puts it in five words: **"Rotate the seed, not the brand."** Changing the brand of the same oil changes very little. Changing the seed changes what is in the bottle.
 
 ## Why rotate cooking oils at all
 
-Each oil has its own mix of fats. Approximate figures per 100 g:
+Rotating cooking oils brings different fats and different tastes into your food, because every seed's oil has its own fat profile and aroma. Approximate figures per 100 g:
 
 - **Groundnut oil:** rich in monounsaturated fat (MUFA about 46.9 g), with PUFA about 34.5 g and saturated fat about 18.1 g.
 - **Coconut oil:** mostly saturated fat (about 82 g), with lauric acid making up nearly half of the fat.
@@ -21,9 +22,11 @@ No single oil has every kind of fat in good measure. India's National Institute 
 
 The second reason is taste. Pickles taste different in sesame oil. Fish curry wants mustard. Everyday popu (tadka) is happiest in groundnut. When you rotate, your food stops tasting the same every week.
 
+So which seed comes first, and how long does each one stay?
+
 ## The monthly cycle: one main oil a month
 
-This is the plan Satish suggests, and the one shown on our home page. Use one main oil for the whole month, then switch.
+The INDYUG rotation plan uses one main oil for a whole month, then switches to the next seed. This is the plan Satish suggests.
 
 1. **Month 1: Groundnut (palli nune, పల్లి నూనె).** The everyday Telugu oil. Popu, pulusu, curries, pachadi, and frying vadas and mirchi bajji.
 2. **Month 2: Safflower (kusuma nune, కుసుమ నూనె).** A light, neutral taste that lets the spices lead. Good for daily curries, vepudu and light frying.
@@ -32,9 +35,11 @@ This is the plan Satish suggests, and the one shown on our home page. Use one ma
 
 Then start again with groundnut. Coconut oil (kobbari nune) sits outside the cycle: keep a small bottle for chutney tadka, sweets and the dishes that need its aroma.
 
+Switching the whole kitchen at once can feel like a lot. That is what the starter month is for.
+
 ## A 4-week starter plan for your first month
 
-If your family has used one oil for years, switching the whole kitchen at once can feel like a lot. Try this instead: buy 500 ml each of the four rotation oils and taste one a week. By the end of the month you will know which ones your family likes, and you can then follow the monthly cycle with bigger packs.
+The starter plan lets your family taste all four rotation oils in one month before you commit to bigger packs. Buy 500 ml each of the four oils and use one a week. By the end of the month you will know which ones your family likes.
 
 ### Week 1: Groundnut
 
@@ -66,35 +71,38 @@ If your family has used one oil for years, switching the whole kitchen at once c
 
 Through all four weeks, keep using coconut oil for its usual dishes if your family likes them.
 
-## How to make rotation easy
+## How to make oil rotation easy at home
+
+Oil rotation works when the packs match how fast you use each oil. A few habits help:
 
 - **Buy by size.** Use 500 ml packs while you are trying a new seed, and 1 L or 5 L once your family settles on its favourites. Free delivery in Hyderabad starts at 5 L.
 - **Keep two bottles near the stove.** The oil of the month, and coconut or sesame for the dishes that need it.
 - **Use the oil before its date.** Each pack is best before 6 months from packing. A 5 L tin of an oil you only use for pickles may outlast its date, so buy smaller packs of the oils you use less.
 - **Write it down.** A note on the fridge door with the four months is enough.
+- **Pick up locally.** Families in L.B. Nagar, Dilsukhnagar and Vanasthalipuram can buy all four oils at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar).
 
 Every INDYUG oil is pressed from a single seed, slow cold pressed with no solvent, no bleaching and no deodorising. That is why each one keeps its own colour and aroma, and why rotating actually changes the taste of your food.
 
 ## Frequently asked questions
 
+### How often should I change my cooking oil?
+
+A simple rule is to change the main cooking oil once a month, moving to a different seed each time. Groundnut, safflower, sesame and mustard make a four-month cycle. There is no fixed rule, so adjust it to your family's taste.
+
 ### Can I mix two oils in one bottle instead of rotating?
 
 We suggest keeping them separate. Each oil behaves differently on heat and has its own taste, and mixing them makes it hard to tell which one suits a dish. Using two oils side by side for different dishes works well.
 
-### Do I have to follow the exact order?
+### Where does coconut oil fit in oil rotation?
 
-No. Groundnut, safflower, sesame and mustard is a simple order that moves from the most familiar taste to the strongest. Change it to suit your family and the season. The point is to keep moving between seeds.
-
-### Where does coconut oil fit in?
-
-Keep it for the dishes that need it, such as chutney tadka and some sweets. It is mostly saturated fat, so most families use it alongside the oil of the month rather than as the main oil.
+Keep coconut oil for the dishes that need it, such as chutney tadka and some sweets. It is mostly saturated fat, so most families use it alongside the oil of the month rather than as the main oil.
 
 ### What if my family dislikes mustard oil?
 
-Skip it and run a three-month cycle with groundnut, safflower and sesame. You can try mustard again later for fish curry or pickles only.
+Skip mustard and run a three-month cycle with groundnut, safflower and sesame. You can try mustard again later for fish curry or pickles only.
 
-### Is rotation about the brand?
+### Is oil rotation about changing brands?
 
 No. As Satish says, rotate the seed, not the brand. Switching brands of the same oil changes very little.
 
-Start with [cold pressed groundnut oil](/oils/groundnut-oil), [safflower oil](/oils/safflower-oil), [sesame oil](/oils/sesame-oil) and [mustard oil](/oils/mustard-oil) in 500 ml packs on [the shop](/shop), or WhatsApp 91213 75668.
+Start your first month with [cold pressed groundnut oil](/oils/groundnut-oil), [safflower oil](/oils/safflower-oil), [sesame oil](/oils/sesame-oil) and [mustard oil](/oils/mustard-oil) in 500 ml packs on [the shop](/shop), or WhatsApp 91213 75668.

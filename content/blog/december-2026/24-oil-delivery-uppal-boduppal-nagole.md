@@ -1,14 +1,15 @@
 ---
 slug: oil-delivery-uppal-boduppal-nagole
-title: Fresh Oil Delivery in Uppal, Boduppal and Nagole
-summary: Cold pressed oil delivered to Uppal, Boduppal and Nagole from INDYUG's L.B. Nagar shop. Delivery days, how to order on WhatsApp, what to expect from your first bottle, and free delivery on 5 L and above.
+title: "Cold Pressed Oil Delivery in Uppal, Boduppal and Nagole"
+summary: Cold pressed oil delivery in Uppal, Boduppal and Nagole from INDYUG, L.B. Nagar. How to order on WhatsApp, which oils to start with and free delivery on 5 L.
+cover: /img/pack_sizes_groundnut.jpg
 status: draft
 ---
-INDYUG delivers cold pressed oil to Uppal, Boduppal and Nagole from our shop in L.B. Nagar. Deliveries to this area run on [TO CONFIRM: delivery days for Uppal, Boduppal and Nagole], and delivery is free on orders of 5 L and above. Order on WhatsApp at 91213 75668 or on the website, and we confirm your delivery day.
+Looking for cold pressed oil near Boduppal, Uppal or Nagole? INDYUG delivers slow cold pressed oil to all three from our shop in L.B. Nagar, Hyderabad. Deliveries to this area run on [TO CONFIRM: delivery days for Uppal, Boduppal and Nagole], and delivery is free on orders of 5 L and above. Order on WhatsApp at 91213 75668 or on the website, and we confirm your delivery day.
 
 ## Cold pressed oil near Boduppal, Uppal and Nagole
 
-Nagole sits at the end of the metro's Blue Line, just across the Musi from Uppal. Uppal runs along the Warangal highway, and Boduppal lies a little further out on the same side of the city. Our shop is at [TO CONFIRM: new shop address and landmark], about [TO CONFIRM: approximate distance in km] from Nagole.
+Nagole sits at the end of the metro Blue Line, just across the Musi from Uppal. Uppal runs along the Warangal highway around the Uppal ring road and the cricket stadium, and Boduppal and Peerzadiguda lie a little further out on the same side of the city. Our shop is at [TO CONFIRM: new shop address and landmark], about [TO CONFIRM: approximate distance in km] from Nagole.
 
 **Delivery details for this area:**
 
@@ -17,7 +18,9 @@ Nagole sits at the end of the metro's Blue Line, just across the Musi from Uppal
 - **Boduppal and Peerzadiguda:** [TO CONFIRM: delivery days, cut-off time, and whether Peerzadiguda is covered]
 - **Free delivery:** on orders of 5 L and above, anywhere in Hyderabad
 
-## How to order
+## How to order oil delivery in Uppal and Boduppal
+
+Ordering takes one WhatsApp message with your oils, pack sizes and a clear landmark.
 
 1. WhatsApp 91213 75668 or 70885 95959 with the oils and pack sizes you want.
 2. Add your full address with a landmark: the colony or apartment name and the nearest metro station or main road.
@@ -26,7 +29,7 @@ Nagole sits at the end of the metro's Blue Line, just across the Musi from Uppal
 
 ## Your first bottle of cold pressed oil: what to expect
 
-If you are switching to cold pressed oil for the first time, a few things will look and smell different from what you are used to. All of them are normal.
+A first bottle of cold pressed oil looks and smells different from refined oil, and every one of those differences is normal. Here is what you will notice.
 
 - **Colour:** each oil keeps the colour of its seed. Groundnut oil is golden, and sesame and mustard oils each have their own shade.
 - **Aroma:** open a bottle of [cold pressed groundnut oil](/oils/groundnut-oil) (palli nune, పల్లి నూనె) and you will smell groundnuts. Sesame oil smells of sesame. That aroma carries into your popu and pulusu.
@@ -34,15 +37,15 @@ If you are switching to cold pressed oil for the first time, a few things will l
 - **Cloudiness in winter:** on cold mornings, unrefined oil can look hazy, and coconut oil sets white below about 24 °C. It clears as the kitchen warms up.
 - **The smoke point:** unrefined oil smokes earlier than refined oil. Groundnut oil smokes at roughly 160 °C (an indicative figure), so cook at a steady medium flame and lower the heat if you see smoke.
 
-All of this comes from the process. Every INDYUG oil is slow cold pressed from a single seed, with no solvent, no bleaching and no deodorising, so the natural colour and aroma stay in. You can read the full process on [how it's made](/how-its-made).
+All of this comes from the process. Every INDYUG oil is slow cold pressed in Hyderabad from a single seed, with no solvent, no bleaching and no deodorising, so the natural colour and aroma stay in. You can read the full process on [how it's made](/how-its-made).
 
 ## Which oils to start with
 
-A good first order for a Telugu kitchen in Uppal or Nagole:
+A good first order for a Telugu kitchen in Uppal, Boduppal or Nagole is groundnut oil for daily cooking plus one or two flavour oils.
 
 - **Groundnut oil** for everyday cooking and frying. A 5 L pack gets free delivery.
 - **Sesame oil** (nuvvula nune) for podi rice, pulihora, pickles and the deepam. See [cold pressed sesame oil](/oils/sesame-oil).
-- **Mustard oil** (ava nune) if you make avakaya, gongura or fish fry. See [cold pressed mustard oil](/oils/mustard-oil).
+- **Mustard oil** (ava nune) if you make avakaya, gongura or fish fry. See [mustard oil](/oils/mustard-oil).
 
 Coconut oil and safflower oil complete the five everyday INDYUG oils. Our founder Satish's advice is to keep more than one oil going: "Rotate the seed, not the brand."
 
@@ -63,28 +66,28 @@ Each pack carries the packing date, and best before is 6 months from packing.
 
 More in our guide on [how to store cold pressed oil](/blog/how-to-store-cold-pressed-oil).
 
-For more on these areas, see [cold pressed oil in Uppal](/cold-pressed-oil-uppal) and [cold pressed oil in Nagole](/cold-pressed-oil-nagole). If you are nearer L.B. Nagar, you can also [visit the shop](/blog/cold-pressed-oil-lb-nagar-visit).
+For pin codes and more on these areas, see [cold pressed oil in Uppal](/cold-pressed-oil-uppal) and [cold pressed oil in Nagole](/cold-pressed-oil-nagole). If you are nearer L.B. Nagar, you can also [visit the INDYUG shop in L.B. Nagar](/blog/cold-pressed-oil-lb-nagar-visit).
 
 ## Frequently asked questions
 
-### Do you deliver cold pressed oil to Boduppal?
+### Where can I buy cold pressed oil near Boduppal?
 
-Yes. We deliver to Boduppal, Uppal and Nagole on [TO CONFIRM: delivery days]. Delivery is free on orders of 5 L and above.
+INDYUG delivers slow cold pressed oil to Boduppal, Uppal and Nagole on [TO CONFIRM: delivery days]. Delivery is free on orders of 5 L and above, and you can order on indyug.in or WhatsApp 91213 75668.
 
 ### Why does my cold pressed oil look cloudy?
 
-On cold mornings, unrefined oil can turn slightly hazy and coconut oil sets white. It is normal and clears as the oil warms.
+Cold pressed oil looks cloudy on cold mornings because unrefined oil turns slightly hazy as it cools, and coconut oil sets white. It is normal and clears as the oil warms.
 
 ### Is the sediment at the bottom of the bottle normal?
 
-Yes. The oil is settled and filtered, but a thin layer from the seed can still collect over time.
+Yes. Cold pressed oil is settled and filtered, but a thin layer from the seed can still collect at the bottom over time.
 
-### Can I try a small pack first?
+### Can I try a small pack of cold pressed oil first?
 
-Online and on WhatsApp the smallest pack is 500 ml. A 50 ml trial pack is available only at our L.B. Nagar shop.
+Online and on WhatsApp the smallest INDYUG pack is 500 ml. A 50 ml trial pack is available only at the INDYUG shop in L.B. Nagar.
 
-### How do I order for a tiffin centre or caterer?
+### How do I order cold pressed oil for a tiffin centre in Uppal?
 
-Ask on WhatsApp or see the bulk orders page. 5 L and 15 L packs are available for food businesses.
+Ask on WhatsApp or see the bulk orders page. INDYUG supplies 5 L packs and 15 L tins for tiffin centres, caterers and other food businesses.
 
-Order on [the shop](/shop) or WhatsApp 91213 75668.
+Order on [the shop](/shop) or WhatsApp 91213 75668 with your Uppal, Boduppal or Nagole address to book a delivery day.
