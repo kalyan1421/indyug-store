@@ -18,10 +18,18 @@ export default async function LoginPage({ params }: PageProps<"/[lang]/login">) 
   return (
     <>
       <PageHead eyebrow={t.eyebrow} title={t.title} lede={t.lede} lang={lang} />
-      <div className="wrap" style={{ paddingBottom: 72 }}>
-        <Suspense fallback={<div className="card" style={{ padding: 24, maxWidth: 520, minHeight: 220 }} />}>
+      <div className="wrap auth-layout">
+        <Suspense fallback={<div className="card auth-card" style={{ minHeight: 420 }} />}>
           <LoginPanel />
         </Suspense>
+        <aside className="auth-perks" aria-labelledby="auth-perks-h">
+          <h2 id="auth-perks-h">{t.perksTitle}</h2>
+          <ul>
+            {t.perks.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </>
   );

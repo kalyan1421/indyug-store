@@ -18,6 +18,13 @@ const en = {
     returned: ["Returned", "neutral"],
   } as Record<string, [string, Tone]>,
   yourOrders: "Your orders",
+  hello: (name: string) => (name ? `Namaste, ${name.split(" ")[0]}` : "Namaste"),
+  orderStats: (n: number) => (n === 1 ? "1 order" : `${n} orders`),
+  orderAgain: "Order again",
+  addedAgain: "Added to your basket",
+  viewOrder: "View",
+  moreItems: (n: number) => `+${n} more`,
+  profile: "Profile",
   noOrders: "No orders yet.",
   noOrdersWithPhone: "Orders you place while signed in, or as a guest with this email, show up here.",
   noOrdersNoPhone: "Orders you place while signed in show up here.",
@@ -29,6 +36,7 @@ const en = {
   email: "Email",
   signOut: "Sign out",
   addresses: "Addresses",
+  defaultTag: "Default",
   // forms
   name: "Name",
   save: "Save",
@@ -78,6 +86,13 @@ const te: typeof en = {
     returned: ["తిరిగి వచ్చింది", "neutral"],
   },
   yourOrders: "మీ ఆర్డర్లు",
+  hello: (name: string) => (name ? `నమస్తే, ${name.split(" ")[0]}` : "నమస్తే"),
+  orderStats: (n: number) => `${n} ఆర్డర్లు`,
+  orderAgain: "మళ్లీ ఆర్డర్ చేయండి",
+  addedAgain: "బాస్కెట్‌లో చేర్చాం",
+  viewOrder: "చూడండి",
+  moreItems: (n: number) => `+${n} మరిన్ని`,
+  profile: "ప్రొఫైల్",
   noOrders: "ఇంకా ఆర్డర్లు లేవు.",
   noOrdersWithPhone: "సైన్ ఇన్ అయి చేసిన ఆర్డర్లు, లేదా ఈ ఈమెయిల్‌తో అతిథిగా చేసిన ఆర్డర్లు ఇక్కడ కనిపిస్తాయి.",
   noOrdersNoPhone: "సైన్ ఇన్ అయి చేసిన ఆర్డర్లు ఇక్కడ కనిపిస్తాయి.",
@@ -89,6 +104,7 @@ const te: typeof en = {
   email: "ఈమెయిల్",
   signOut: "సైన్ అవుట్",
   addresses: "చిరునామాలు",
+  defaultTag: "డిఫాల్ట్",
   name: "పేరు",
   save: "సేవ్ చేయండి",
   isDefault: " · డిఫాల్ట్",
@@ -137,6 +153,8 @@ const loginEn = {
   google: "Continue with Google",
   orEmail: "or with your email",
   checkoutNote: "No account? You can still order as a guest. An account fills in your details next time and keeps every order in one place.",
+  perksTitle: "Why sign in",
+  perks: ["Track every order and its delivery", "Save home and office addresses", "Check out in a few taps next time", "Reorder your usual oils in one click"],
 };
 
 const loginTe: typeof loginEn = {
@@ -152,6 +170,8 @@ const loginTe: typeof loginEn = {
   google: "Googleతో కొనసాగించండి",
   orEmail: "లేదా మీ ఈమెయిల్‌తో",
   checkoutNote: "అకౌంట్ లేకపోయినా ఆర్డర్ చేయవచ్చు. అకౌంట్ ఉంటే తదుపరి సారి మీ వివరాలు ఆటోమేటిక్‌గా వస్తాయి, అన్ని ఆర్డర్లు ఒకేచోట ఉంటాయి.",
+  perksTitle: "సైన్ ఇన్ ఎందుకు",
+  perks: ["ప్రతి ఆర్డర్, డెలివరీ ట్రాక్ చేయండి", "ఇల్లు, ఆఫీస్ చిరునామాలు దాచుకోండి", "తదుపరి సారి త్వరగా ఆర్డర్ చేయండి", "మీ రెగ్యులర్ నూనెలు ఒక్క క్లిక్‌లో మళ్లీ ఆర్డర్ చేయండి"],
 };
 
 export const login = { en: loginEn, te: loginTe };

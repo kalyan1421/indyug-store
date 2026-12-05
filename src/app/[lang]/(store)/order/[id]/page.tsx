@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -8,6 +9,8 @@ import { checkout, order } from "@/i18n/checkout";
 import { SITE } from "@/lib/brand";
 import { waLink } from "@/lib/format";
 import { LANG_TAG, langOf, type Locale, localize } from "@/lib/i18n";
+import { getCatalog } from "@/lib/catalog";
+import { packImage } from "@/lib/images";
 import { getOrderView } from "@/lib/orders.server";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
@@ -21,6 +24,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/order/[id]
   const lang = await langOf(params);
   return { title: order[lang].metaTitle, robots: { index: false, follow: false } };
 }
+
+// the delivery journey shown as a progress line; cancelled/returned/pending orders show only the badge
+const STEPS = ["placed", "confirmed", "packed", "out_for_delivery", "delivered"] as const;
 
 const placedFmt = (lang: Locale) =>
   new Intl.DateTimeFormat(lang === "en" ? "en-GB" : LANG_TAG[lang], { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
@@ -42,6 +48,9 @@ async function OrderDetails({ params }: { params: PageProps<"/[lang]/order/[id]"
   const [label, tone] = t.status[o.status] ?? [o.status, "neutral" as const];
   const s = { label, tone };
   const pending = o.status === "pending_payment";
+  const catalog = await getCatalog(lang);
+  const byName = new Map(catalog.products.map((p) => [p.name, p]));
+  const step = STEPS.indexOf(o.status as (typeof STEPS)[number]);
   const cod = o.paymentMethod === "cod";
 
   return (
@@ -53,6 +62,16 @@ async function OrderDetails({ params }: { params: PageProps<"/[lang]/order/[id]"
         <p style={{ marginTop: 12 }}>
           <Badge tone={s.tone}>{s.label}</Badge>
         </p>
+        {step >= 0 && (
+          <ol className="ord-steps" aria-label={s.label}>
+            {STEPS.map((k, n) => (
+              <li key={k} className={n < step ? "done" : n === step ? "now" : undefined} aria-current={n === step ? "step" : undefined}>
+                <span className="ord-dot" aria-hidden="true" />
+                <span>{(t.status[k] ?? [k])[0]}</span>
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
       {pending && <PendingRefresh />}
       {!pending && o.status !== "cancelled" && (
@@ -68,10 +87,17 @@ async function OrderDetails({ params }: { params: PageProps<"/[lang]/order/[id]"
       <div className="wrap checkout" style={{ paddingTop: 0 }}>
         <div className="summary">
           <h2 style={{ fontSize: 24 }}>{t.items}</h2>
-          {o.items.map((i, n) => (
-            <div className="line-item" key={n} style={{ gridTemplateColumns: "1fr auto" }}>
+          {o.items.map((i, n) => {
+            const p = byName.get(i.productName);
+            return (
+            <div className="line-item ord-line" key={n}>
+              {p ? (
+                <Image className="ord-thumb" src={packImage(p, i.size as PackSize, true)} alt="" width={56} height={72} sizes="56px" />
+              ) : (
+                <span className="ord-thumb" aria-hidden="true" />
+              )}
               <div>
-                <b>{i.productName}</b>
+                <b>{lang === "te" && p ? p.nameTe : i.productName}</b>
                 <span className="muted">
                   {PACK_SIZES[i.size as PackSize]?.label ?? i.size} × {i.qty}
                   {i.batchCode && t.batch(i.batchCode)}
@@ -79,7 +105,8 @@ async function OrderDetails({ params }: { params: PageProps<"/[lang]/order/[id]"
               </div>
               <b style={{ fontVariantNumeric: "tabular-nums" }}>{inr(i.unitPaise * i.qty)}</b>
             </div>
-          ))}
+            );
+          })}
           <div className="totals">
             <div>
               <span>{t.subtotal}</span>

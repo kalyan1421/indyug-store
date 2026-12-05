@@ -13,6 +13,8 @@ import { waLink } from "@/lib/format";
 import { LangSwitch } from "./LangSwitch";
 import { useHref, useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
+import { isOil } from "@/lib/categories";
+import { defaultSize, packImage } from "@/lib/images";
 import { freeDeliveryRule } from "@/lib/sizes";
 
 /** Highlights the current section. Reads the URL, so it sits in Suspense for pages with unknown paths. */
@@ -116,7 +118,7 @@ export function Header() {
       style={{ "--c": p.tint } as React.CSSProperties}
     >
       <span className="oil-thumb">
-        <Image src={`/products/${p.slug}-sm.webp`} alt="" width={52} height={78} sizes="52px" />
+        <Image src={packImage(p, defaultSize(p), true)} alt="" width={52} height={78} sizes="52px" />
       </span>
       <span>
         <b>{p.name.replace(/ Oil$/, "")}</b>
@@ -193,7 +195,7 @@ export function Header() {
                 <b>{t.bulkCard}</b>
               </Link>
               <Link className="link-arrow" href={h("/shop")} onClick={closeMenus}>
-                {t.shopAll(catalog.products.length)}
+                {t.shopAll(catalog.products.filter(isOil).length)}
               </Link>
             </div>
           </div>

@@ -49,6 +49,12 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Fewer widths = fewer one-off resizes (each new width costs ~1 s on its first request) and no 3840 px downloads.
+    // Our largest source images are 1600 px wide, so nothing above 1920 is ever sharper.
+    deviceSizes: [640, 828, 1080, 1280, 1920],
+    imageSizes: [32, 48, 64, 96, 128, 256, 384],
+    qualities: [50, 75], // 50 only for the blurred hero layer
+    minimumCacheTTL: 60 * 60 * 24 * 7, // a week; product photos get a new path when replaced in the admin
     remotePatterns: supabaseHost
       ? [{ protocol: supabaseHost.protocol.replace(":", "") as "http" | "https", hostname: supabaseHost.hostname, port: supabaseHost.port, pathname: "/storage/v1/object/public/**" }]
       : [],

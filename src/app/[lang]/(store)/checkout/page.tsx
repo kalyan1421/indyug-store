@@ -23,6 +23,16 @@ export default async function CheckoutPage({ params }: PageProps<"/[lang]/checko
   return (
     <>
       <PageHead eyebrow={t.eyebrow} title={t.title} lang={lang} />
+      <div className="wrap">
+        <ol className="ord-steps co-steps">
+          {t.steps.map((label, n) => (
+            <li key={label} className={n === 0 ? "done" : n === 1 ? "now" : undefined} aria-current={n === 1 ? "step" : undefined}>
+              <span className="ord-dot" aria-hidden="true" />
+              <span>{label}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
       <Suspense fallback={<div className="wrap checkout" style={{ minHeight: 400 }} />}>
         <SignedInCheckout lang={lang} onlineAvailable={onlineAvailable} />
       </Suspense>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SITE } from "./brand";
 import { SITE_EXTRA, type Faq } from "./content";
 import { alternates, LANG_TAG, localize, type Locale } from "./i18n";
+import { packImage } from "./images";
 import { deliveryIsFree } from "./pricing";
 import { PACK_SIZES } from "./sizes";
 import type { Product, StoreSettings, Zone } from "./types";
@@ -118,7 +119,7 @@ export function productLd(p: Product, url: string, lang: Locale, delivery: { zon
     name: lang === "te" ? `INDYUG ${p.nameTe} (${p.name})` : `INDYUG ${p.name}`,
     description: p.blurb,
     brand: { "@type": "Brand", name: "INDYUG" },
-    image: p.variants.map((v) => abs(v.image ?? `/products/${p.slug}.webp`)).filter((x, i, a) => a.indexOf(x) === i),
+    image: p.variants.map((v) => abs(packImage(p, v.size))).filter((x, i, a) => a.indexOf(x) === i),
     url: abs(url),
     offers: p.variants.map((v) => ({
       "@type": "Offer",

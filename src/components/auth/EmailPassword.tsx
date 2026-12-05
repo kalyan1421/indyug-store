@@ -97,7 +97,7 @@ export function EmailPassword({ next }: { next: string }) {
   const tab = (m: Mode, label: string) => (
     <button
       type="button"
-      className={`btn ${mode === m ? "btn-primary" : "btn-ghost"}`}
+      className={mode === m ? "on" : undefined}
       aria-pressed={mode === m}
       onClick={() => (setMode(m), setMsg(null))}
     >
@@ -112,7 +112,7 @@ export function EmailPassword({ next }: { next: string }) {
       noValidate
     >
       {mode !== "forgot" && (
-        <div style={{ display: "flex", gap: 8 }} role="group">
+        <div className="seg" role="group">
           {tab("signin", t.signIn)}
           {tab("signup", t.create)}
         </div>

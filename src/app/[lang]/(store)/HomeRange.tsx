@@ -13,7 +13,7 @@ import { home } from "@/i18n/home";
 import { AddToCart } from "@/components/store/AddToCart";
 import { defaultSize, packImage } from "@/lib/images";
 import { inr, PACK_SIZES } from "@/lib/sizes";
-import { categoryName, inCategory } from "@/lib/categories";
+import { categoryName, inCategory, isOil } from "@/lib/categories";
 import { SITE } from "@/lib/brand";
 import { waLink } from "@/lib/format";
 import type { Category, PackSize, Product } from "@/lib/types";
@@ -116,7 +116,8 @@ function PricedCard({ product }: { product: Product }) {
   );
 }
 
-export function HomeRange({ products, categories }: { products: Product[]; categories: Category[] }) {
+export function HomeRange({ products: all, categories }: { products: Product[]; categories: Category[] }) {
+  const products = all.filter(isOil); // the home "range" is the oils; other products live in the shop
   const lang = useLang();
   const t = home[lang].range;
   const href = useHref();
