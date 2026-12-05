@@ -171,7 +171,7 @@ export function articleLd(a: { title: string; summary: string; publishedAt: stri
     description: a.summary,
     datePublished: a.publishedAt,
     dateModified: a.updatedAt,
-    image: a.cover ? [a.cover] : [abs("/img/lineup_5_bottles_1L.jpg")],
+    image: a.cover ? [abs(a.cover)] : [abs("/img/lineup_5_bottles_1L.jpg")],
     author: { "@type": "Organization", "@id": abs("/#org"), name: SITE.name, url: abs("/") },
     publisher: { "@type": "Organization", "@id": abs("/#org"), name: SITE.name, url: abs("/"), logo: abs("/brand/indyug-logo.png") },
     mainEntityOfPage: abs(url),

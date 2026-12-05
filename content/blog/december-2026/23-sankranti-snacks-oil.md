@@ -2,7 +2,7 @@
 slug: sankranti-snacks-oil
 title: "Oil for Sankranti Snacks: Ariselu, Sakinalu, Chakkalu, Murukulu"
 summary: Which oil for Sankranti snacks? Groundnut oil fries most, sesame adds aroma, safflower keeps them light. Snack-by-snack guide, frying order and storage tips.
-cover: /products/groundnut-oil.webp
+cover: /blog/covers/sankranti-snacks-oil.jpg
 ---
 Making pindi vantalu for Sankranti and not sure which oil to fry them in? For most Sankranti snacks, cold pressed groundnut oil (palli nune, పల్లి నూనె) is the frying oil Telugu homes reach for: its mild nutty taste suits rice flour and jaggery, and it holds a steady medium flame. Sesame oil is the flavour oil, used by the spoon, and safflower oil suits families who want the snack to taste only of rice flour, jaggery and spice.
 

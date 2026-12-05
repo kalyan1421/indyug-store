@@ -2,7 +2,7 @@
 slug: what-is-ganuga-oil
 title: "Ganuga Oil in English: What Ganuga, Ghani and Chekku Mean"
 summary: Ganuga oil in English is cold pressed oil. Learn what ganuga, ghani, chekku and kachi ghani mean, and what to check on the label before you buy in Hyderabad.
-cover: /img/founder_frame.jpg
+cover: /blog/covers/what-is-ganuga-oil.jpg
 ---
 Ganuga oil in English is cold pressed oil: oil pressed slowly in a ganuga, the traditional Telugu oil press, with no added heat and no solvent. In Hindi the same press is a ghani, and in Tamil it is a chekku.
 

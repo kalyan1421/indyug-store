@@ -2,7 +2,7 @@
 slug: cold-pressed-oil-lb-nagar-visit
 title: "Cold Pressed Oil Near L.B. Nagar: Shop, Pick-Up and Delivery"
 summary: Cold pressed oil in L.B. Nagar: visit the INDYUG shop, pick up a WhatsApp order or get delivery to Kothapet, Saroornagar and Karmanghat. Free on 5 L and above.
-cover: /img/founder_frame.jpg
+cover: /blog/covers/cold-pressed-oil-lb-nagar-visit.jpg
 status: draft
 ---
 Looking for cold pressed oil near L.B. Nagar? INDYUG's shop is at [TO CONFIRM: new shop address, L.B. Nagar, Hyderabad, with PIN code], [TO CONFIRM: nearest landmark]. You can walk in and buy, order on WhatsApp and pick up on your way home, or get oil delivered anywhere in Hyderabad, free on 5 L and above.

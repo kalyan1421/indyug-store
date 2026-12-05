@@ -2,7 +2,7 @@
 slug: sankranti-bulk-oil-orders
 title: "Bulk Cold Pressed Oil for Sankranti 2027: A Hyderabad Order Plan"
 summary: Bulk cold pressed oil for Sankranti 2027 in Hyderabad: a 5-step plan for sweet shops and snack makers, from quantity and 15 L tins to delivery before Bhogi.
-cover: /products/groundnut-oil-15l.webp
+cover: /blog/covers/sankranti-bulk-oil-orders.jpg
 ---
 If you take Sankranti orders for snacks or sweets in Hyderabad, plan your bulk cold pressed oil now and place the order early in the first week of January. Most order frying happens in the ten days before Bhogi, and running short in that week means a rushed purchase and a change in the taste your customers know.
 

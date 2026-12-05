@@ -2,7 +2,7 @@
 slug: oil-delivery-dilsukhnagar-kothapet
 title: "Cold Pressed Oil Delivery in Dilsukhnagar, Chaitanyapuri, Kothapet"
 summary: Cold pressed oil delivery in Dilsukhnagar, Chaitanyapuri and Kothapet from INDYUG, L.B. Nagar. How to order on WhatsApp, pack sizes and free delivery on 5 L.
-cover: /img/lineup_5_bottles_1L.jpg
+cover: /blog/covers/oil-delivery-dilsukhnagar-kothapet.jpg
 status: draft
 ---
 Looking for cold pressed oil in Dilsukhnagar? INDYUG delivers slow cold pressed oil to homes and kitchens in Dilsukhnagar, Chaitanyapuri and Kothapet from our shop in L.B. Nagar, a few metro stops away. Deliveries to this area run on [TO CONFIRM: delivery days for Dilsukhnagar, Chaitanyapuri and Kothapet], and delivery is free on orders of 5 L and above. Order on WhatsApp at 91213 75668 or on the website, and pay [TO CONFIRM: payment options on delivery].

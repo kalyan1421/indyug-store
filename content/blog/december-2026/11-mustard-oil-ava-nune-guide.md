@@ -2,7 +2,7 @@
 slug: mustard-oil-ava-nune-guide
 title: "Mustard Oil (Ava Nune) Guide: Pickles, Fish and Tadka"
 summary: Mustard oil (ava nune) for Hyderabad kitchens. What kachi ghani and cold pressed mean on the label, how to temper it, and how to use it in pickles and fish.
-cover: /products/mustard-oil.webp
+cover: /blog/covers/mustard-oil-ava-nune-guide.jpg
 ---
 Mustard oil (ava nune, ఆవ నూనె) is a sharp, pungent oil that most Telugu families use in small amounts: for pickles, for fish, and for a North Indian style tadka where that bite is the point. Cold pressed mustard oil is pressed from mustard seed without solvents and without refining, so it keeps the nose-tingling pungency of the seed. Before you cook with it, heat it until it just smokes, then let it cool a little.
 

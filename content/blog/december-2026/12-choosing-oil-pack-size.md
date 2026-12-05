@@ -2,7 +2,7 @@
 slug: choosing-oil-pack-size
 title: Groundnut Oil 5 Litre, 1 L or 15 L? Choosing the Right Pack
 summary: Groundnut oil in a 5 litre pack, 1 L bottles or a 15 L tin? A simple monthly-use test, the 6 month freshness rule, and free Hyderabad delivery on 5 L and above.
-cover: /img/pack_sizes_groundnut.jpg
+cover: /blog/covers/choosing-oil-pack-size.jpg
 ---
 Choosing an oil pack size comes down to one question: which pack will your family finish while the oil is still fresh? For most Hyderabad homes, that means a groundnut oil 5 litre pack for everyday cooking, and 500 ml or 1 L bottles for the oils you use less often. A 15 L tin suits joint families, functions and festival snack-making.
 

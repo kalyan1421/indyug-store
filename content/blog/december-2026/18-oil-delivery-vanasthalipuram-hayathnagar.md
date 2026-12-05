@@ -2,7 +2,7 @@
 slug: oil-delivery-vanasthalipuram-hayathnagar
 title: "Cold Pressed Oil Delivery in Vanasthalipuram and Hayathnagar"
 summary: Cold pressed oil delivery in Vanasthalipuram, Hastinapuram and Hayathnagar from INDYUG, L.B. Nagar. How to order, a monthly 5 L plan and free delivery on 5 L.
-cover: /img/tubs.jpg
+cover: /blog/covers/oil-delivery-vanasthalipuram-hayathnagar.jpg
 status: draft
 ---
 Looking for cold pressed oil in Vanasthalipuram? INDYUG delivers slow cold pressed oil to Vanasthalipuram, Hastinapuram and Hayathnagar from our shop in L.B. Nagar, just up the Vijayawada highway. Deliveries to this side of the city run on [TO CONFIRM: delivery days for Vanasthalipuram, Hastinapuram and Hayathnagar], and delivery is free on orders of 5 L and above. Send your order on WhatsApp to 91213 75668 or order on the website, and we confirm the delivery day.
