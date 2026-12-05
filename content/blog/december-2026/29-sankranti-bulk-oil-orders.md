@@ -1,27 +1,32 @@
 ---
 slug: sankranti-bulk-oil-orders
-title: "Sankranti 2027 Bulk Orders: Oil Planning for Sweet Shops and Home Snack Makers"
-summary: Planning bulk cold pressed oil for Sankranti 2027? How sweet shops, caterers and home snack makers in Hyderabad can size their order, store 15 L tins and book delivery before Bhogi on 14 January.
+title: "Bulk Cold Pressed Oil for Sankranti 2027: A Hyderabad Order Plan"
+summary: Bulk cold pressed oil for Sankranti 2027 in Hyderabad: a 5-step plan for sweet shops and snack makers, from quantity and 15 L tins to delivery before Bhogi.
+cover: /products/groundnut-oil-15l.webp
 ---
-If you sell Sankranti snacks or sweets, plan your bulk cold pressed oil now and place the order early in the first week of January. Sankranti 2027 falls on Friday 15 January, with Bhogi on Thursday 14 January and Kanuma on Saturday 16 January, and most frying for orders happens in the ten days before Bhogi. This guide is for sweet shops, caterers, tiffin centres and the many home snack makers in Hyderabad who take Sankranti orders.
+If you take Sankranti orders for snacks or sweets in Hyderabad, plan your bulk cold pressed oil now and place the order early in the first week of January. Most order frying happens in the ten days before Bhogi, and running short in that week means a rushed purchase and a change in the taste your customers know.
 
-## Why Sankranti needs a separate oil plan
+Sankranti 2027 falls on Friday 15 January, with Bhogi on Thursday 14 January and Kanuma on Saturday 16 January. This five-step plan is for sweet shops, caterers, tiffin centres and home snack makers: which oils to order, how to size the order, which packs to choose, how to store them, and how to book delivery.
 
-For a sweet shop or a snack maker, Sankranti is not one more week. Orders for ariselu, sakinalu, chakkalu, murukulu and boxes for relatives all land at once, and the frying runs for days. Running out of oil in the middle of that week means a rushed purchase of whatever is nearby, and a change of oil changes the taste your customers know.
+## Why Sankranti needs its own bulk oil plan
+
+Sankranti needs its own oil plan because orders for ariselu, sakinalu, chakkalu, murukulu and gift boxes for relatives all land in the same fortnight, and the frying runs for days. A sweet shop that plans its oil in December fries through the season on one oil and one taste.
 
 ## Step 1: Decide which oils you need
 
-Most Sankranti frying is done in [cold pressed groundnut oil](/oils/groundnut-oil) (palli nune, పల్లి నూనె). It has a mild nutty taste that sits well behind rice flour and jaggery. A few other oils earn a place on the order:
+Most Sankranti frying is done in [cold pressed groundnut oil](/oils/groundnut-oil) (palli nune, పల్లి నూనె), which has a mild nutty taste that sits well behind rice flour and jaggery. A few other oils earn a place on a bulk order:
 
 - **Groundnut oil** for frying ariselu, sakinalu, chakkalu and murukulu.
-- **[Cold pressed sesame oil](/oils/sesame-oil)** if you make pulihora, podi rice or pickles for festival orders, or if you add a spoon to murukulu dough for aroma.
+- **[Cold pressed sesame oil](/oils/sesame-oil)** if you make pulihora, podi rice or pickles for festival orders, or add a spoon to murukulu dough for aroma.
 - **[Cold pressed safflower oil](/oils/safflower-oil)** if a customer asks for snacks with a very light, neutral taste.
 
-All INDYUG oils are slow cold pressed from a single seed, with no solvent, no bleaching and no deodorising. Each pack carries its packing date and the FSSAI licence number. For the oil choice snack by snack, see our [Sankranti snacks oil guide](/blog/sankranti-snacks-oil).
+All INDYUG oils are slow cold pressed in Hyderabad from a single seed, with no solvent, no bleaching and no deodorising. Each pack carries its packing date and the FSSAI licence number. For the oil choice snack by snack, see our [Sankranti snacks oil guide](/blog/sankranti-snacks-oil).
 
-## Step 2: Estimate how much
+Knowing the oils is the easy part. The quantity is where most kitchens guess.
 
-Every kitchen is different, so we won't give you a formula. Your own records are the most reliable guide.
+## Step 2: Estimate how much bulk oil you need
+
+The most reliable guide to how much oil you need for Sankranti is your own record from last season, adjusted for this year's orders. We won't give you a formula, because every kitchen fries differently.
 
 1. Look at last Sankranti. How many tins or litres did you use in the two weeks before the festival?
 2. Compare this year's advance orders with last year's at the same point.
@@ -30,11 +35,11 @@ Every kitchen is different, so we won't give you a formula. Your own records are
 
 If this is your first Sankranti season, run one full test batch of each snack now, note how much oil it took, and multiply by your expected orders.
 
-## Step 3: Choose pack sizes
+## Step 3: Choose pack sizes for bulk orders
 
-INDYUG packs come in 500 ml, 1 L, 5 L and 15 L. For businesses the 5 L and 15 L packs make the most sense.
+For Sankranti bulk orders, 15 L tins suit kitchens that fry every day and 5 L packs suit home snack makers. INDYUG packs come in 500 ml, 1 L, 5 L and 15 L.
 
-- **15 L tins** suit sweet shops and caterers that fry every day through the season.
+- **15 L tins** suit sweet shops and caterers that fry daily through the season.
 - **5 L packs** suit home snack makers and small tiffin centres. They are easier to lift, pour and store in a home kitchen.
 - A mix works too: a 15 L tin for groundnut frying and 5 L of sesame or safflower for the dishes that need them.
 
@@ -42,50 +47,52 @@ Delivery is free in Hyderabad on 5 L and above.
 
 ## Step 4: Store bulk oil properly
 
-Cold pressed oil keeps well if you treat it right. Best before is 6 months from the packing date.
+Bulk cold pressed oil keeps well in a cool, dark place with the tin closed and every scoop dry. Best before is 6 months from the packing date.
 
-- Keep tins in a cool, dark place, off the floor and away from the stove and direct sunlight.
+- Keep tins off the floor, away from the stove and direct sunlight.
 - Open one tin at a time. Decant into a smaller steel can with a spout for daily use and keep the main tin closed.
 - Always use a dry measure or jug. Water in the tin is the quickest way to spoil oil.
 - A little cloudiness on a cold January morning is normal in unrefined oil and clears as the kitchen warms up.
 
 Our guide on [how to store cold pressed oil](/blog/how-to-store-cold-pressed-oil) has more detail.
 
-## Step 5: Book your delivery date
+## Step 5: Book your delivery date before Bhogi
 
-Don't wait until the second week of January. Order early in the first week of January, and ask on WhatsApp for the cut-off date for delivery before Bhogi. When you message us, include:
+Book Sankranti bulk delivery early in the first week of January, and ask on WhatsApp for the cut-off date before Bhogi. When you message us, include:
 
 - the oils you need and the pack sizes
 - how many packs of each
 - the delivery address in Hyderabad and the date you want them
 - whether you'd prefer two smaller deliveries, one at the start of January and one closer to Bhogi
 
-Two smaller deliveries keep storage space free and let you top up once you know how the season is going. Ask on WhatsApp what dates are possible for your area.
+Two smaller deliveries keep storage space free and let you top up once you know how the season is going.
+
+Kitchens in Dilsukhnagar, Kothapet, Saroornagar and Vanasthalipuram are close to the INDYUG unit at Bairamalguda, L.B. Nagar, so you can also collect a tin yourself or taste a 50 ml trial pack before you commit. See [cold pressed oil in L.B. Nagar](/cold-pressed-oil-lb-nagar).
 
 ## For businesses selling under their own name
 
-Some snack makers and stores want oil under their own brand. INDYUG offers white label supply, which lets you start your own oil brand without a machine. You need your own FSSAI licence; the label says "Marketed by" with your name and "Manufactured & packed by" INDYUG. Terms are shared on enquiry, and Sankranti is a busy season, so ask well before you need stock. See [bulk orders and white label](/bulk-orders).
+Snack makers and stores that want oil under their own brand can use INDYUG's white label supply, which lets you start your own oil brand without a machine. You need your own FSSAI licence; the label says "Marketed by" with your name and "Manufactured & packed by" INDYUG. Terms are shared on enquiry, and Sankranti is a busy season, so ask well before you need stock. See [bulk orders and white label](/bulk-orders).
 
 ## Frequently asked questions
 
-### When should I place my Sankranti bulk oil order?
+### When should I place a Sankranti bulk oil order?
 
-Early in the first week of January 2027. Ask on WhatsApp for the delivery cut-off before Bhogi on Thursday 14 January.
+Place a Sankranti 2027 bulk oil order early in the first week of January. Ask INDYUG on WhatsApp for the delivery cut-off before Bhogi on Thursday 14 January.
 
 ### Which pack size is right for a home snack business?
 
-5 L packs are easier to lift, pour and store in a home kitchen than 15 L tins. Sweet shops and caterers frying daily usually prefer 15 L tins.
+A 5 L pack is easier to lift, pour and store in a home kitchen than a 15 L tin. Sweet shops and caterers that fry every day usually prefer 15 L tins.
 
-### Do you deliver bulk orders across Hyderabad?
+### Where can I buy bulk cold pressed oil in Hyderabad?
 
-Yes. Delivery is free in Hyderabad on 5 L and above. Share your address on WhatsApp to confirm the delivery date.
+INDYUG supplies slow cold pressed groundnut, sesame and safflower oil in 5 L and 15 L packs from its unit in L.B. Nagar, Hyderabad. Delivery is free in Hyderabad on 5 L and above; order through the bulk orders page or WhatsApp.
 
 ### Can I try the oil before placing a big order?
 
-Yes. A 50 ml trial pack is available at the store, so you can fry a small test batch first.
+Yes. A 50 ml trial pack is available at the INDYUG store in L.B. Nagar, so you can fry a small test batch before you order tins.
 
-### Can I sell oil under my own brand?
+### Can I sell cold pressed oil under my own brand?
 
-Yes, through white label supply. You need your own FSSAI licence, and the terms are shared on enquiry through the bulk orders page or WhatsApp.
+Yes, through INDYUG's white label supply. You need your own FSSAI licence, and the terms are shared on enquiry through the bulk orders page or WhatsApp.
 
-Plan your Sankranti order on the [bulk orders page](/bulk-orders) or WhatsApp 91213 75668 / 70885 95959.
+Plan your Sankranti tins now on the [bulk orders page](/bulk-orders) or WhatsApp 91213 75668 / 70885 95959.
