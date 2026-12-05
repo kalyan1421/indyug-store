@@ -36,8 +36,59 @@
       "pins": "500074 · 500079",
       "km": "0–2 km",
       "intro": "Our ganuga runs in Bairamalguda, a few minutes from the L.B. Nagar ring road. If you live in L.B. Nagar you can collect a bottle on the way home, or we bring it to your door the same day.",
-      "note": "You are welcome to visit the unit and watch the wooden press at work. Call ahead so someone is free to show you around.",
-      "hub": true
+      "note": "You are welcome to visit the unit and watch the oil being slow cold pressed. Call ahead so someone is free to show you around.",
+      "hub": true,
+      "sections": [
+        {
+          "h": "Finding the unit in Bairamalguda",
+          "p": [
+            "INDYUG presses its oils at a small unit in Bairamalguda, on the Sagar Ring Road side of L.B. Nagar. Coming from L.B. Nagar metro station or the L.B. Nagar junction, head towards Bairamalguda and Karmanghat; the unit is a few minutes' drive from the Bairamalguda flyover. Champapet, Karmanghat and Saroornagar are all close by.",
+            "We are moving to a new address in L.B. Nagar soon, so please open Google Maps (search for INDYUG Cold Pressed Oils) or call 91213 75668 before you set out. The map pin and this page will always show where we are."
+          ]
+        },
+        {
+          "h": "What you will find at the unit",
+          "p": [
+            "This is where the oil is made, not just sold. On most days you can watch groundnut, sesame, safflower, coconut or mustard seed go into the slow cold press and the oil come out, and pick up bottles from that week's batch. Every bottle carries its pressing date, and you can look up any batch on our Trace page.",
+            "All our pack sizes are here: 50 ml samples, 500 ml and 1 L bottles, 5 L tins for the family kitchen and 15 L tins for hotels, sweet shops and tiffin centres. Call ahead if you want someone to walk you through the press, or if you need several 15 L tins kept aside."
+          ]
+        },
+        {
+          "h": "Pincodes we cover around L.B. Nagar",
+          "p": [
+            "Our own delivery team covers L.B. Nagar (500074) and Bairamalguda, Karmanghat and Champapet (500079) every day. Saroornagar and Kothapet (500035), Dilsukhnagar and Chaitanyapuri (500060), Vanasthalipuram and Hastinapuram (500070), and Nagole and Mansoorabad (500068) are on the same daily run. Meerpet, Jillelaguda and Badangpet get deliveries on Monday, Wednesday and Friday, and the rest of Hyderabad gets next-day delivery.",
+            "Not sure if we reach you? Type your pincode into the checker on this page to see your delivery day and charge."
+          ]
+        },
+        {
+          "h": "Order on WhatsApp",
+          "p": [
+            "Many of our L.B. Nagar customers simply order on WhatsApp. Send the oil, the pack size and your pincode to 91213 75668, and we reply with the total and a delivery slot. You can also order on this website and pay cash on delivery or by UPI. Either way, we confirm on WhatsApp before your order leaves the unit."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Where is the INDYUG unit in L.B. Nagar?",
+          "a": "Our pressing unit is in Bairamalguda, L.B. Nagar, Hyderabad 500079, a few minutes from the Bairamalguda flyover. Search for INDYUG Cold Pressed Oils on Google Maps for directions. We are moving to a new L.B. Nagar address soon, so please call 91213 75668 before you visit."
+        },
+        {
+          "q": "What are the unit's timings?",
+          "a": "Monday to Saturday, 9:30 am to 8:30 pm, and Sunday 9:30 am to 1:30 pm."
+        },
+        {
+          "q": "Can I buy oil directly at the unit?",
+          "a": "Yes. Every pack size is available at the unit, from 50 ml samples to 15 L tins, and each bottle shows its pressing date. Call ahead if you would like to see the press running."
+        },
+        {
+          "q": "Do you deliver the same day in L.B. Nagar?",
+          "a": "We deliver every day in L.B. Nagar (500074), Bairamalguda, Karmanghat and Champapet (500079), Saroornagar and Kothapet (500035) and Dilsukhnagar (500060). Orders placed before 1 pm usually arrive the same evening."
+        },
+        {
+          "q": "How do I order on WhatsApp?",
+          "a": "Send the oil, pack size and your pincode to 91213 75668 on WhatsApp. We reply with the total and a delivery slot, and you pay cash on delivery or by UPI."
+        }
+      ]
     },
     {
       "slug": "cold-pressed-oil-dilsukhnagar",
@@ -45,7 +96,24 @@
       "pins": "500060",
       "km": "about 3 km",
       "intro": "Dilsukhnagar is one of our busiest delivery routes. Families here order the 1 L bottles, and sweet shops and tiffin centres take the 15 L groundnut tins.",
-      "note": "Orders placed before 1 pm usually reach Dilsukhnagar and Chaitanyapuri the same evening."
+      "note": "Orders placed before 1 pm usually reach Dilsukhnagar and Chaitanyapuri the same evening.",
+      "sections": [
+        {
+          "p": [
+            "Our delivery team comes in from Bairamalguda through Kothapet, so Dilsukhnagar, Chaitanyapuri and Kothapet are among the first stops after L.B. Nagar. Restaurants, tiffin centres and sweet shops along the main road can fix a weekly 15 L order so the tins arrive on the same day every week."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you deliver every day in Dilsukhnagar?",
+          "a": "Yes. Dilsukhnagar and Chaitanyapuri (500060) are on our daily route, about 3 km from the unit. Orders placed before 1 pm usually arrive the same evening."
+        },
+        {
+          "q": "Can a sweet shop or tiffin centre in Dilsukhnagar order 15 L tins?",
+          "a": "Yes. Groundnut, sesame, safflower and mustard come in 15 L tins. Send your weekly quantity on WhatsApp to 91213 75668 or use the bulk enquiry form, and we fix a regular delivery day."
+        }
+      ]
     },
     {
       "slug": "cold-pressed-oil-vanasthalipuram",
@@ -53,7 +121,24 @@
       "pins": "500070",
       "km": "about 4 km",
       "intro": "Vanasthalipuram and Hastinapuram sit right on our daily route out of Bairamalguda.",
-      "note": "Apartment associations in Vanasthalipuram can book a sampling stall: we bring the oils and you taste before you buy."
+      "note": "Apartment associations in Vanasthalipuram can book a sampling stall: we bring the oils and you taste before you buy.",
+      "sections": [
+        {
+          "p": [
+            "Hastinapuram, Sahebnagar and the colonies around NGO's Colony are on the same daily run. At about 4 km from the unit, Vanasthalipuram is also close enough to drive over to Bairamalguda and pick up a bottle yourself."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you deliver daily to Vanasthalipuram?",
+          "a": "Yes. Vanasthalipuram and Hastinapuram (500070) get deliveries every day from our L.B. Nagar unit, about 4 km away."
+        },
+        {
+          "q": "Can our apartment association book a sampling stall?",
+          "a": "Yes. Message us on WhatsApp at 91213 75668 with your apartment name and a date. We bring the oils so residents can taste before they buy."
+        }
+      ]
     },
     {
       "slug": "cold-pressed-oil-nagole",
@@ -61,7 +146,24 @@
       "pins": "500068",
       "km": "about 4 km",
       "intro": "We deliver to Nagole and Mansoorabad every day, from the metro station side up to the Bandlaguda road.",
-      "note": "Gated communities in Nagole can place one combined order and get free delivery to the gate."
+      "note": "Gated communities in Nagole can place one combined order and get free delivery to the gate.",
+      "sections": [
+        {
+          "p": [
+            "Nagole, Mansoorabad and the colonies off the Inner Ring Road are about 4 km from Bairamalguda. Many orders here come from gated communities, where one resident collects everyone's list and sends a single WhatsApp order."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How does a combined order for a gated community work?",
+          "a": "One person sends everyone's oils, pack sizes and flat numbers on WhatsApp to 91213 75668. We bring the whole order to your gate in one trip, and delivery to the gate is free."
+        },
+        {
+          "q": "Which days do you deliver in Nagole?",
+          "a": "Every day. Nagole and Mansoorabad (500068) are on our daily route from the L.B. Nagar unit."
+        }
+      ]
     },
     {
       "slug": "cold-pressed-oil-hayathnagar",
@@ -69,7 +171,24 @@
       "pins": "501505",
       "km": "about 8 km",
       "intro": "Hayathnagar and Pedda Amberpet are on our Monday, Wednesday and Friday route.",
-      "note": "Order by the evening before a delivery day and we bring it on the next run."
+      "note": "Order by the evening before a delivery day and we bring it on the next run.",
+      "sections": [
+        {
+          "p": [
+            "Hayathnagar and Pedda Amberpet sit on the Vijayawada highway side, about 8 km from the unit, so we group orders here into three runs a week. Hotels and dhabas along the highway get their 15 L tins on the same Monday, Wednesday and Friday trips."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which days do you deliver to Hayathnagar?",
+          "a": "Monday, Wednesday and Friday. Order by the evening before a delivery day and we bring it on the next run."
+        },
+        {
+          "q": "Is delivery free in Hayathnagar?",
+          "a": "Delivery is free anywhere in Hyderabad when your order has 5 L of oil or more. For smaller orders, enter 501505 in the pincode checker to see the charge."
+        }
+      ]
     },
     {
       "slug": "cold-pressed-oil-uppal",
@@ -77,7 +196,24 @@
       "pins": "500039 · 500092",
       "km": "about 9 km",
       "intro": "Uppal and Boduppal get deliveries on Tuesdays, Thursdays and Saturdays.",
-      "note": "5 L tins are the most popular order here; one tin lasts a family of four about a month."
+      "note": "5 L tins are the most popular order here; one tin lasts a family of four about a month.",
+      "sections": [
+        {
+          "p": [
+            "Uppal, Boduppal and Peerzadiguda are about 9 km from the unit, past Nagole, so they get three deliveries a week. A 5 L tin is the usual order here, and it also brings free delivery anywhere in Hyderabad."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which days do you deliver to Uppal and Boduppal?",
+          "a": "Tuesday, Thursday and Saturday. Order by the evening before a delivery day and we bring it on the next run."
+        },
+        {
+          "q": "Do you deliver to Peerzadiguda?",
+          "a": "Yes. Boduppal and Peerzadiguda (500092) are on the same Tuesday, Thursday and Saturday route as Uppal (500039)."
+        }
+      ]
     }
   ],
   "google": {

@@ -1,7 +1,7 @@
 // Page metadata and JSON-LD builders. JSON-LD is rendered with <JsonLd>.
 import type { Metadata } from "next";
 import { SITE } from "./brand";
-import { SITE_EXTRA, type Faq } from "./content";
+import { MAPS_URL, SITE_EXTRA, YOUTUBE_URL, type Faq } from "./content";
 import { alternates, LANG_TAG, localize, type Locale } from "./i18n";
 import { packImage } from "./images";
 import { deliveryIsFree } from "./pricing";
@@ -42,6 +42,10 @@ export function localBusinessLd(zones: Zone[], lang: Locale = "en") {
     legalName: SITE.legal,
     url: abs(localize("/", lang)),
     telephone: SITE.phoneE164,
+    contactPoint: [
+      { "@type": "ContactPoint", telephone: SITE.phoneE164, contactType: "customer service", areaServed: "IN", availableLanguage: ["en", "te"] },
+      { "@type": "ContactPoint", telephone: `+91${SITE_EXTRA.phone2.replace(/\s/g, "")}`, contactType: "customer service", areaServed: "IN" },
+    ],
     image: abs("/img/lineup_5_bottles_1L.jpg"),
     logo: abs("/brand/indyug-logo.png"),
     priceRange: "₹₹",
@@ -53,6 +57,10 @@ export function localBusinessLd(zones: Zone[], lang: Locale = "en") {
       postalCode: "500079",
       addressCountry: "IN",
     },
+    // Approximate pin for Bairamalguda (same point as the delivery map). CONFIRM against the Google Business Profile
+    // pin, and update with the address when the unit moves.
+    geo: { "@type": "GeoCoordinates", latitude: 17.3395, longitude: 78.5415 },
+    hasMap: MAPS_URL,
     openingHoursSpecification: [
       { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:30", closes: "20:30" },
       { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "09:30", closes: "13:30" },
@@ -63,7 +71,7 @@ export function localBusinessLd(zones: Zone[], lang: Locale = "en") {
       address: { "@type": "PostalAddress", postalCode: z.pincode, addressLocality: "Hyderabad", addressCountry: "IN" },
     })),
  // No aggregateRating: Google's rules forbid marking up ratings copied from Google Maps or written about yourself.
-    sameAs: [SITE.instagram, SITE.facebook],
+    sameAs: [SITE.instagram, SITE.facebook, YOUTUBE_URL],
     foundingDate: SITE_EXTRA.founded,
     paymentAccepted: "Cash, UPI",
     currenciesAccepted: "INR",

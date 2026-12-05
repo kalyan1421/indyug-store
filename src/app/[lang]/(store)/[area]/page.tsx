@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FaqList } from "@/components/FaqList";
 import { Crumbs } from "@/components/seo/Crumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { OilCard } from "@/components/store/OilCard";
@@ -11,7 +12,7 @@ import { SITE } from "@/lib/brand";
 import { getCatalog } from "@/lib/catalog";
 import { AREA_PAGES, INDEXED_AREAS, MAPS_URL } from "@/lib/content";
 import { langOf, localize } from "@/lib/i18n";
-import { localBusinessLd, pageMeta } from "@/lib/seo";
+import { faqLd, localBusinessLd, pageMeta } from "@/lib/seo";
 import { freeDeliveryRule } from "@/lib/sizes";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
@@ -78,6 +79,18 @@ export default async function AreaPage({ params }: PageProps<"/[lang]/[area]">) 
             <PinChecker />
           </div>
         </div>
+        {a.sections?.length ? (
+          <div className="prose">
+            {a.sections.map((s, i) => (
+              <section key={s.h ?? i}>
+                {s.h && <h2>{s.h}</h2>}
+                {s.p.map((para) => (
+                  <p key={para.slice(0, 40)}>{para}</p>
+                ))}
+              </section>
+            ))}
+          </div>
+        ) : null}
         <div>
           <h2 style={{ marginBottom: 24 }}>{t.popular(a.area)}</h2>
           <div className="oil-grid">
@@ -86,6 +99,12 @@ export default async function AreaPage({ params }: PageProps<"/[lang]/[area]">) 
             ))}
           </div>
         </div>
+        {a.faqs?.length ? (
+          <div>
+            <h2 style={{ marginBottom: 16 }}>{t.faq(a.area)}</h2>
+            <FaqList faqs={a.faqs} lang={lang} openFirst />
+          </div>
+        ) : null}
         <div className="prose">
           <h2>{t.also}</h2>
           <ul>
@@ -99,7 +118,7 @@ export default async function AreaPage({ params }: PageProps<"/[lang]/[area]">) 
           </ul>
         </div>
       </div>
-      <JsonLd data={localBusinessLd(zones, lang)} />
+      <JsonLd data={a.faqs?.length ? [localBusinessLd(zones, lang), faqLd(a.faqs, lang)] : localBusinessLd(zones, lang)} />
     </>
   );
 }

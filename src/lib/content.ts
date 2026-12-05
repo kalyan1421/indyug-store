@@ -4,16 +4,28 @@ import data from "@/data/content.json";
 import type { OilUse } from "./types";
 
 export type Faq = { q: string; a: string };
-export type AreaPage = { slug: string; area: string; pins: string; km: string; intro: string; note: string; hub?: boolean };
+export type AreaSection = { h?: string; p: string[] };
+/** `sections` and `faqs` are the page's own copy (English only for now); Telugu pages fall back to intro + note. */
+export type AreaPage = {
+  slug: string;
+  area: string;
+  pins: string;
+  km: string;
+  intro: string;
+  note: string;
+  hub?: boolean;
+  sections?: AreaSection[];
+  faqs?: Faq[];
+};
 
 export const FAQS: Faq[] = data.faqs;
 export const AREA_PAGES: AreaPage[] = data.areaPages;
 /**
- * Area pages search engines may index. The non-hub pages share ~94% of their text (review, 4 Nov 2026), which
- * reads as doorway pages, so they stay out of search until each has its own copy (delivery days, landmarks, a
- * customer from that area). Add a slug here when its copy is written; it then joins the sitemap too.
+ * Area pages search engines may index. The non-hub pages shared ~94% of their text (review, 4 Nov 2026), which
+ * reads as doorway pages, so a page stays out of search until it has its own copy: its own sections and FAQs
+ * (delivery days, landmarks, who orders there). Pages with that copy (6 Dec 2026) join the sitemap too.
  */
-export const INDEXED_AREAS = new Set<string>(AREA_PAGES.filter((a) => a.hub).map((a) => a.slug));
+export const INDEXED_AREAS = new Set<string>(AREA_PAGES.filter((a) => a.hub || (a.sections?.length && a.faqs?.length)).map((a) => a.slug));
 export const GOOGLE = data.google; // public listing, 28 Oct 2026
 export const SITE_EXTRA = data.site;
 
@@ -102,5 +114,8 @@ export const ARTICLES: Article[] = [
     ],
   },
 ];
+
+/** YouTube channel (from the brand YouTube notes). */
+export const YOUTUBE_URL = "https://www.youtube.com/@Indyugoils";
 
 export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=INDYUG+Cold+Pressed+Oils+Bairamalguda";
