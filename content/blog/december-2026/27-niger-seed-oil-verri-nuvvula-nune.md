@@ -1,0 +1,80 @@
+---
+slug: niger-seed-oil-verri-nuvvula-nune
+title: "Niger Seed Oil (Verri Nuvvula Nune): The Deccan Oil Many Families Forgot"
+summary: Niger oil in Telugu is verri nuvvula nune, pressed from small black niger seeds. What the seed is, how it tastes, how families cooked with it, and when INDYUG's niger oil is coming.
+---
+Niger oil in Telugu is verri nuvvula nune (వెర్రి నువ్వుల నూనె), the oil pressed from small black niger seeds. It has a mild, nutty taste and was once a common cooking oil in rural and hill homes across the Deccan and central India. Today many city families have never cooked with it.
+
+INDYUG's niger oil is **coming soon**. It is listed on our [niger oil page](/oils/niger-oil) but not yet on sale. This post explains what the oil is, so you know what to expect when it arrives.
+
+## What is niger seed?
+
+Niger is a small oilseed crop. Its seeds are slim, black and shiny, a little longer than sesame seeds. In Telugu they are called verri nuvvulu, which loosely means "wild sesame". The name comes from the look of the seed, but niger is not a kind of sesame at all. It belongs to the same plant family as the sunflower and has bright yellow flowers.
+
+Other Indian names show how widely it was known:
+
+- **Hindi:** ramtil, sometimes kala til
+- **Kannada:** huchchellu
+- **Marathi:** karale
+- **English:** niger seed, sometimes spelt nyjer
+
+Outside India, the seed is best known as bird feed. Here it has a much longer story as food.
+
+## Where it grows
+
+Niger is a rainfed crop. It grows on hill slopes and poorer, lighter soils where other oilseeds struggle, often in tribal and hill areas of central and eastern India, including the Eastern Ghats. It is usually sown in the rainy season and harvested as the weather cools.
+
+That is one reason it slipped out of city kitchens. It was grown in small quantities, mostly for local use, and rarely reached big markets. As groundnut and packaged oils spread, many families stopped buying it.
+
+## Niger oil in Telugu kitchens and beyond
+
+Where niger grows, both the seed and the oil were used.
+
+- **The seed in podis.** Roasted niger seeds are ground with red chillies, garlic and salt into a chutney powder, much like nuvvula podi. In Maharashtra this is karale chutney; in Karnataka, huchchellu chutney pudi.
+- **The oil for daily cooking.** In homes that pressed their own seed, the oil went into curries, dals and popu, the way groundnut oil does in Hyderabad today.
+- **The oil with podi rice.** A spoon of oil over hot rice and podi is a habit across Telugu homes. Niger oil fits that use well because of its mild, nutty flavour.
+
+We sell niger oil for what it is: a traditional oil with its own taste, and a good reason to bring another seed into your kitchen.
+
+## What niger oil tastes like
+
+Niger oil is usually pale yellow to light gold. The aroma is gently nutty, milder than sesame oil and less pronounced than groundnut. In a popu it lets mustard seeds, curry leaves and garlic come through. Raw, over rice and podi, it tastes soft and rounded.
+
+Think of it as a quiet everyday oil, closer in use to groundnut and safflower than to strong oils like mustard.
+
+## How to cook with niger oil
+
+- **Medium-heat cooking.** Use it for popu, curries, dals and vepudu. Heat it gently, and add the mustard seeds as soon as the oil shimmers.
+- **Raw use.** A spoon over hot rice with nuvvula podi, kandi podi or a niger seed podi.
+- **Not for repeated deep-frying.** Like every slow cold pressed oil, it is best used fresh. Don't reuse it again and again.
+- **Store it well.** Keep it cool, dark and tightly capped, and use it before its best before date (6 months from packing for INDYUG oils).
+
+## Where niger oil fits in your rotation
+
+At INDYUG we suggest you rotate the seed, not the brand: use one oil as your main oil for a month, then move to a different seed. Our usual cycle runs groundnut, safflower, sesame and mustard.
+
+When niger oil arrives, it can become a fifth seed in that cycle, or a second bottle beside your main oil for podi rice and popu. Start with a small pack to see whether your family likes it before you buy more. Read [rotate the seed](/blog/rotate-the-seed) for the full plan.
+
+## How INDYUG will press it
+
+Our niger oil will be made the same way as our other oils: slow cold pressed from a single seed, with no solvent, no bleaching and no deodorising. It will be settled and filtered, so the natural colour and aroma stay in. We will add it to [the shop](/shop) once it is ready.
+
+## Frequently asked questions
+
+### What is niger oil called in Telugu?
+
+Verri nuvvula nune (వెర్రి నువ్వుల నూనె). The seeds are verri nuvvulu.
+
+### Is niger oil the same as sesame oil?
+
+No. Niger seed looks a little like a dark sesame seed, which is where the Telugu name comes from, but it is a different plant from the sunflower family. The oil is milder than [sesame oil](/oils/sesame-oil).
+
+### Can I buy INDYUG niger oil now?
+
+Not yet. It is coming soon. Check the [niger oil page](/oils/niger-oil) or WhatsApp us to be told when it is ready. Until then, [cold pressed groundnut oil](/oils/groundnut-oil) is the closest everyday swap.
+
+### What is the niger seed oil price?
+
+We will publish the price on the shop when the oil launches.
+
+Browse our current oils on [the shop](/shop), or WhatsApp 91213 75668 to ask about niger oil.
