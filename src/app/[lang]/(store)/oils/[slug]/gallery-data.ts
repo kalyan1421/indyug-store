@@ -6,8 +6,8 @@ import type { Locale } from "@/lib/i18n";
 type Entry = { file: string; alt: Record<Locale, string> };
 
 const GROUNDNUT: Entry[] = [
-  { file: "01-main", alt: { en: "INDYUG cold pressed groundnut oil, 1 litre bottle", te: "INDYUG కోల్డ్ ప్రెస్డ్ వేరుశెనగ నూనె, 1 లీటర్ సీసా" } },
   { file: "02-main-styled", alt: { en: "INDYUG groundnut oil bottle in front of groundnuts, slow cold pressed", te: "వేరుశెనగల ముందు INDYUG వేరుశెనగ నూనె సీసా, నెమ్మదిగా కోల్డ్ ప్రెస్" } },
+  { file: "01-main", alt: { en: "INDYUG cold pressed groundnut oil, 1 litre bottle", te: "INDYUG కోల్డ్ ప్రెస్డ్ వేరుశెనగ నూనె, 1 లీటర్ సీసా" } },
   { file: "03-hero", alt: { en: "Groundnut oil: single seed, nothing added, not refined, pressed in Hyderabad", te: "వేరుశెనగ నూనె: ఒకే విత్తనం, ఏమీ కలపలేదు, రిఫైన్ చేయలేదు, హైదరాబాద్‌లో ప్రెస్" } },
   { file: "04-benefits", alt: { en: "Why groundnut oil belongs in your kitchen: MUFA, vitamin E, nutty aroma, everyday cooking", te: "వేరుశెనగ నూనె మీ వంటగదికి ఎందుకు: MUFA, విటమిన్ E, నట్టి సువాసన, రోజువారీ వంట" } },
   { file: "05-nutrition", alt: { en: "Nutrition information per 100 g of INDYUG groundnut oil", te: "INDYUG వేరుశెనగ నూనె 100 గ్రాములకు పోషక వివరాలు" } },
