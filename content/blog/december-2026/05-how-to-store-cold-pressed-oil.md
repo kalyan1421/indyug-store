@@ -1,11 +1,12 @@
 ---
 slug: how-to-store-cold-pressed-oil
-title: "How to Store Cold Pressed Oil in Winter: Cloudy Oil, Light and Containers"
-summary: Store cold pressed oil closed, cool, dark and dry, and finish it within its best-before date. Why oil turns cloudy or solid in a Hyderabad winter, which containers to use, and how to handle a 5 L or 15 L tin.
+title: "How to Store Cold Pressed Oil in Winter: 4 Simple Rules"
+summary: How to store cold pressed oil in a Hyderabad winter. Four simple rules, why oil turns cloudy or solid, which containers to use, and how to keep a 5 L tin fresh.
+cover: /img/pack_sizes_groundnut.jpg
 ---
-Here is how to store cold pressed oil: keep it tightly closed, in a cool and dark place, away from the stove, and always use a dry spoon. Finish it within its best-before date: INDYUG oil is best before 6 months from packing. If your oil turns cloudy or solid on a cold December morning, that is natural and it clears as it warms.
+To store cold pressed oil, keep it tightly closed, in a cool and dark place, away from the stove, and always use a dry spoon. Finish it within its best-before date: INDYUG oil is best before 6 months from packing. If your oil turns cloudy or solid on a cold December morning, that is natural and it clears as it warms.
 
-Cold pressed oil is not deodorised or treated to last longer on a shelf, so how you keep it at home matters. This guide covers winter cloudiness, light, containers, large tins, and the signs that an oil has gone off.
+Cold pressed oil is not deodorised or treated to last longer on a shelf, so how you keep it in a Hyderabad kitchen decides how fresh it tastes. This guide covers winter cloudiness, light, containers, large tins, and the signs that an oil has gone off.
 
 ## How to store cold pressed oil: four simple rules
 
@@ -33,7 +34,7 @@ What to do:
 
 ## Keep it away from light and heat
 
-Many Hyderabad kitchens are small, and the easiest place for the oil bottle is right next to the stove. That is also the warmest spot in the house.
+Cold pressed oil keeps its taste longest in a closed cupboard away from the stove, the window and the chimney. Many Hyderabad kitchens are small, and the easiest place for the oil bottle is right next to the stove, which is also the warmest spot in the house.
 
 Better options:
 
@@ -56,7 +57,7 @@ Whatever you use, wash it, let it dry completely in the sun or air, and only the
 
 ## Storing a 5 L or 15 L tin
 
-Larger packs make sense for families who cook a lot, and delivery is free in Hyderabad on 5 L and above. The trick is to open the big pack as little as possible.
+A 5 L or 15 L tin stays fresh when you open it as little as possible and pour a week's oil into a small dabba. Larger packs make sense for families who cook a lot, and delivery is free in Hyderabad on 5 L and above.
 
 1. Keep the 5 L or 15 L pack in the coolest, darkest corner of the house, off the floor if the floor gets damp.
 2. Pour a week's oil into a small steel dabba for daily cooking.
@@ -64,17 +65,19 @@ Larger packs make sense for families who cook a lot, and delivery is free in Hyd
 4. Close the big pack tightly every time.
 5. Write the batch's packing date on the dabba with a marker or a strip of tape, so you know how old the oil is.
 
-If you are not sure how big a pack your family needs, start with 1 L and move up once you know your monthly use. Restaurants and sweet shops buying 15 L tins can see [bulk orders](/bulk-orders).
+If you are not sure how big a pack your family needs, start with 1 L and move up once you know your monthly use. The 50 ml trial bottle at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar) is a simple way to taste a new seed first. Restaurants and sweet shops buying 15 L tins can see [bulk orders](/bulk-orders).
 
 ## The batch date rule
 
-Fresh oil tastes best. Every INDYUG pack has a batch code and a packing date, and the oil is best before 6 months from packing. You can look up when a batch was pressed on the [batch trace page](/trace).
+Cold pressed oil tastes freshest early in its life. Every INDYUG pack has a batch code and a packing date, and the oil is best before 6 months from packing. You can look up when a batch was pressed on the [batch trace page](/trace).
 
 - Buy a size you will finish well within that time.
 - Use the older bottle first.
 - Once a bottle is open, try to finish it within a few weeks.
 
 ## Oil-by-oil notes
+
+Every cold pressed oil needs the same basic care, with a few differences by seed.
 
 - **Groundnut:** keep cool and dark. Slight haze on cold mornings is normal. See [cold pressed groundnut oil](/oils/groundnut-oil).
 - **Coconut:** sets solid below about 24 °C. Use a dry spoon, and warm it gently in a water bath. See [cold pressed coconut oil](/oils/coconut-oil).
@@ -85,7 +88,7 @@ Fresh oil tastes best. Every INDYUG pack has a batch code and a packing date, an
 
 ## How to tell if oil has gone off
 
-Trust your nose. Fresh cold pressed oil smells of its seed. Oil that has gone off smells stale, sharp or like old paint, and it leaves a bitter taste at the back of the throat. If you notice that, do not cook with it.
+Smell is the surest test of cold pressed oil that has gone off. Fresh cold pressed oil smells of its seed. Oil that has gone off smells stale, sharp or like old paint, and it leaves a bitter taste at the back of the throat. If you notice that, do not cook with it.
 
 Signs that are **not** a problem: cloudiness in the cold, a solid coconut oil, a thin layer of sediment, and slight colour changes from one batch to the next.
 
@@ -93,22 +96,22 @@ Signs that are **not** a problem: cloudiness in the cold, a solid coconut oil, a
 
 ### Should I keep cold pressed oil in the fridge?
 
-It is not needed for everyday cooking oils if you keep them closed, cool and dark. Flaxseed oil is the exception: keep it cool, and the fridge is fine. Fridge-cold oils may turn cloudy, which is harmless.
+Everyday cold pressed cooking oils do not need the fridge if you keep them closed, cool and dark. Flaxseed oil is the exception: keep it cool, and the fridge is fine. Fridge-cold oils may turn cloudy, which is harmless.
 
-### My oil is cloudy this morning. Has it gone bad?
+### Is cloudy cold pressed oil in winter bad?
 
-No. Cold makes unrefined oil hazy, and coconut oil turns solid. Let it come to room temperature. Use smell, not looks, to judge freshness.
+No. Cloudy cold pressed oil in winter has not gone bad: cold makes unrefined oil hazy, and coconut oil turns solid. Let it come to room temperature. Use smell, not looks, to judge freshness.
 
 ### Is it fine to keep oil in a plastic bottle?
 
-Food-grade plastic is fine for the pack you buy, as long as it stays closed and out of light and heat. For decanting at home, steel is a good choice.
+Food-grade plastic is fine for storing the cold pressed oil pack you buy, as long as it stays closed and out of light and heat. For decanting at home, steel is a good choice.
 
 ### How long does cold pressed oil last?
 
 INDYUG oil is best before 6 months from packing. Once open, keep it closed and try to finish it within a few weeks.
 
-### Can I mix old and new oil in the same container?
+### Where can I buy freshly packed cold pressed oil in L.B. Nagar?
 
-It is better not to. Finish the old oil, wash and dry the container, then fill it with the new batch.
+INDYUG packs its slow cold pressed oils at its unit in Bairamalguda, L.B. Nagar, Hyderabad, and every pack carries a batch code and packing date. Buy at the unit or on indyug.in. Delivery is free in Hyderabad on 5 L and above.
 
-Order fresh oil on [the shop](/shop) or WhatsApp 91213 75668.
+Buy only what you will finish in time: order a 500 ml or 1 L pack on [the shop](/shop), or WhatsApp 91213 75668 to ask which size suits your kitchen.
