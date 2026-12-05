@@ -19,6 +19,7 @@ const en = {
   directions: "Directions",
   popular: (area: string) => `Most ordered in ${area}`,
   also: "We also deliver to",
+  faq: (area: string) => `Questions from ${area}`,
 };
 
 const te: typeof en = {
@@ -35,6 +36,7 @@ const te: typeof en = {
   directions: "దారి చూపించు",
   popular: (area: string) => `${area} లో ఎక్కువగా ఆర్డర్ చేసేవి`,
   also: "ఈ ప్రాంతాలకు కూడా డెలివరీ చేస్తాం",
+  faq: (area: string) => `${area} నుంచి వచ్చే ప్రశ్నలు`,
 };
 
 export const areas = { en, te };
@@ -47,7 +49,7 @@ const AREAS_TE: Record<string, AreaText> = {
     km: "0–2 కి.మీ.",
     intro:
       "మా గానుగ ఎల్.బి. నగర్ రింగ్ రోడ్డుకు కొన్ని నిమిషాల దూరంలోని బైరామల్‌గూడలో నడుస్తుంది. మీరు ఎల్.బి. నగర్‌లో ఉంటే ఇంటికి వెళ్తూ బాటిల్ తీసుకెళ్లవచ్చు, లేదా అదే రోజు మేమే మీ ఇంటికి తెస్తాం.",
-    note: "యూనిట్‌కి వచ్చి చెక్క గానుగ పనిచేయడం చూడవచ్చు. ఎవరైనా చూపించడానికి ఖాళీగా ఉండేలా ముందుగా ఫోన్ చేయండి.",
+    note: "యూనిట్‌కి వచ్చి నూనె నెమ్మదిగా కోల్డ్ ప్రెస్ అవ్వడం చూడవచ్చు. ఎవరైనా చూపించడానికి ఖాళీగా ఉండేలా ముందుగా ఫోన్ చేయండి.",
   },
   "cold-pressed-oil-dilsukhnagar": {
     area: "దిల్‌సుఖ్‌నగర్",
@@ -81,7 +83,10 @@ const AREAS_TE: Record<string, AreaText> = {
   },
 };
 
-/** The delivery-area pages in this language (slugs, pincodes and flags unchanged). */
+/**
+ * The delivery-area pages in this language (slugs, pincodes and flags unchanged). The English-only sections and
+ * FAQs are dropped from Telugu pages until they have a Telugu version.
+ */
 export function areasFor(lang: Locale): Area[] {
-  return lang === "en" ? AREA_PAGES : AREA_PAGES.map((a) => ({ ...a, ...(AREAS_TE[a.slug] ?? {}) }));
+  return lang === "en" ? AREA_PAGES : AREA_PAGES.map((a) => ({ ...a, sections: undefined, faqs: undefined, ...(AREAS_TE[a.slug] ?? {}) }));
 }

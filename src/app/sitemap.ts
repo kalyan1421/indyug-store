@@ -5,12 +5,12 @@ import { AREA_PAGES, INDEXED_AREAS } from "@/lib/content";
 import { localize } from "@/lib/i18n";
 import { abs } from "@/lib/seo";
 
-const CONTENT_UPDATED = "2026-11-04"; // bump when page copy changes
+const CONTENT_UPDATED = "2026-12-06"; // bump when page copy changes
 
 const newest = (...dates: (string | undefined)[]) => dates.filter((d): d is string => Boolean(d)).sort().at(-1) ?? CONTENT_UPDATED;
 
 // Every page in English and Telugu, each listing both versions (and English as x-default) as alternates.
-// Left out: pages that are noindex (checkout, order, account, login, the five area pages in INDEXED_AREAS' note),
+// Left out: pages that are noindex (checkout, order, account, login, area pages without their own copy (INDEXED_AREAS)),
 // Telugu URLs of blog posts that have no Telugu text yet, and oils with every pack switched off.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [{ products, batches }, posts, postsTe] = await Promise.all([getCatalog(), getPosts("en"), getPosts("te")]);
