@@ -28,7 +28,9 @@ Owner of each step: **S** = Satish (business documents, payments), **A** = Akveg
 
 ## 3. Set up production (A)
 1. Supabase: `supabase link --project-ref <ref>` then `supabase db push` (all migrations). Load real catalogue (admin, or an updated `seed.sql`).
-2. Supabase → Authentication: site URL `https://<domain>`; redirect `https://<domain>/auth/callback**` (the `**` lets `?next=` through); enable Google (client from step 8) and Email (magic link). Phone sign-in stays off: sign-in is Google or email link only.
+2. Supabase → Authentication: site URL `https://www.indyug.in`; redirect URLs `https://www.indyug.in/auth/callback**` and `https://indyug.in/auth/callback**` (the `**` lets `?next=` through); enable Google (client from step 8) and Email (email + password). Phone sign-in stays off.
+   - Google "Access blocked: OAuth client was not found / 401 invalid_client" means Supabase → Providers → Google has no valid client: create it in Google Cloud (Google Auth Platform → Clients → Web application; JavaScript origins `https://www.indyug.in`, `https://indyug.in`; redirect URI = the Callback URL shown in Supabase → Providers → Google), publish the consent screen (Audience → Production), then paste Client ID + secret into Supabase.
+   - Guest checkout is on by default; Admin → Team & settings can require sign-in instead.
 3. Supabase → Storage: bucket `product-images` exists (created by migration); upload real photos from the admin.
 4. Vercel environment variables (Production):
 
@@ -56,7 +58,7 @@ Owner of each step: **S** = Satish (business documents, payments), **A** = Akveg
 - [ ] Place an online order (₹1 test product or real small order); confirm Razorpay shows it captured and the order is "New" in the admin; check the webhook delivery log in Razorpay shows 200
 - [ ] Refund that online order from the Razorpay dashboard; cancel it in the admin (stock returns)
 - [ ] "Use my current location" on a phone at the unit; Deliveries → Directions opens Maps to the pin
-- [ ] Sign in with Google; (if SMS ready) sign in with mobile code; guest orders appear after verifying the mobile
+- [ ] Sign in with Google; create an email + password account; reset a password by email; place a guest order and a signed-in order (it shows in Your account)
 - [ ] Bulk enquiry form lands in Admin → Leads
 - [ ] `https://<domain>/api/health` returns `{"ok":true,"db":"ok"}`
 - [ ] Trigger a test error and see it in Sentry with no phone numbers or addresses in it

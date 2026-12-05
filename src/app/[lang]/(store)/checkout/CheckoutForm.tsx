@@ -127,7 +127,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   // The coupon is checked on the server, so the fee is worked out again here with it applied (same rule as pricing.ts).
   const deliveryFee = q.zone && q.lines.length && !deliveryIsFree(afterCoupon, q.volumeMl, catalog.settings) ? q.zone.feePaise : 0;
   const total = afterCoupon + deliveryFee;
-  // What the shopper saves against the printed MRP (website price is MRP less 12%).
+  // What the shopper saves against the printed MRP.
   const mrpSaving = q.lines.reduce((sum, l) => {
     const v = catalog.products.find((p) => p.slug === l.slug)?.variants.find((x) => x.size === l.size);
     return sum + Math.max(0, ((v?.mrpPaise ?? 0) - l.unitPaise) * l.qty);
@@ -538,6 +538,9 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
           <li>{t.trustCod}</li>
           <li>{t.trustFresh}</li>
         </ul>
+        <a className="sum-wa" href={waLink(SITE.whatsapp, basketText)} rel="noopener">
+          <Icon name="wa" /> {t.sendBasket}
+        </a>
         <p className="muted sum-note">{t.recheck}</p>
       </aside>
     </div>

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { PageHead } from "@/components/PageHead";
 import { checkout } from "@/i18n/checkout";
 import { langOf, type Locale, localize } from "@/lib/i18n";
+import { getCatalog } from "@/lib/catalog";
 import { authEnabled, currentUser } from "@/lib/supabase/auth";
 import { CheckoutForm } from "./CheckoutForm";
 
@@ -29,9 +30,12 @@ export default async function CheckoutPage({ params }: PageProps<"/[lang]/checko
   );
 }
 
-/** Orders need an account (Google or email + password); the basket stays in this browser while they sign in. */
+/**
+ * Guests can order with just name, mobile and address (unless the owner turned guest checkout off in the admin,
+ * then they sign in first; the basket stays in this browser meanwhile). Signed-in shoppers get their details prefilled.
+ */
 async function SignedInCheckout({ lang, onlineAvailable }: { lang: Locale; onlineAvailable: boolean }) {
-  if (authEnabled && !(await currentUser())) {
+  if (authEnabled && (await getCatalog()).settings.guestCheckout === false && !(await currentUser())) {
     const here = localize("/checkout", lang);
     redirect(`${localize("/login", lang)}?next=${encodeURIComponent(here)}`);
   }

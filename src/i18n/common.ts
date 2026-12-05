@@ -44,6 +44,7 @@ const en = {
   // basket button, drawer and stepper
   basket: "Basket",
   openBasket: (n: number) => `Open basket, ${n} item${n === 1 ? "" : "s"}`,
+  itemCount: (n: number) => `${n} item${n === 1 ? "" : "s"}`,
   yourBasket: "Your basket",
   closeBasket: "Close basket",
   emptyBasket: "Your basket is empty.",
@@ -199,6 +200,7 @@ const te: typeof en = {
 
   basket: "బుట్ట",
   openBasket: (n) => `బుట్ట తెరవండి, ${n} వస్తువులు`,
+  itemCount: (n) => `${n} వస్తువులు`,
   yourBasket: "మీ బుట్ట",
   closeBasket: "బుట్ట మూసివేయండి",
   emptyBasket: "మీ బుట్ట ఖాళీగా ఉంది.",

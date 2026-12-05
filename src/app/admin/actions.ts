@@ -396,7 +396,7 @@ export async function saveSettings(_p: FormState, f: FormData): Promise<FormStat
   if (!(litres > 0) || litres > 100) return fail("Enter the free-delivery volume in litres, e.g. 5.");
   const { error } = await db
     .from("settings")
-    .update({ free_delivery_over_paise: free, free_delivery_min_ml: Math.round(litres * 1000), cod_limit_paise: cod })
+    .update({ free_delivery_over_paise: free, free_delivery_min_ml: Math.round(litres * 1000), cod_limit_paise: cod, guest_checkout: f.get("guest_checkout") === "on" })
     .eq("id", true);
   if (error) return fail(dbMessage(error));
   catalogChanged("/admin/team");

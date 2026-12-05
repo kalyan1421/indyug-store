@@ -78,3 +78,5 @@
 .adm-login-form > .link-btn{justify-self:start}
 .adm-pass{display:flex;align-items:center;gap:10px}
 .adm-pass input{flex:1;min-width:0}
+.adm-form .adm-check { flex-direction: row; align-items: flex-start; gap: 10px; grid-column: 1 / -1; }
+.adm-form .adm-check input { width: auto; margin-top: 3px; }
