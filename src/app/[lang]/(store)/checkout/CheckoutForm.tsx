@@ -36,6 +36,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const [coupon, setCoupon] = useState<CouponCheck | null>(null);
   const [couponInput, setCouponInput] = useState("");
   const [couponBusy, setCouponBusy] = useState(false);
+  const [sumOpen, setSumOpen] = useState(false); // phones: the order summary folds into a one-line total bar
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState<{ text: string; whatsapp?: boolean } | null>(null);
@@ -435,7 +436,13 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
         </p>
       </form>
 
-      <aside className="summary" aria-labelledby="sum-title">
+      <aside className={`summary${sumOpen ? " open" : ""}`} aria-labelledby="sum-title">
+        <button type="button" className="sum-toggle" aria-expanded={sumOpen} aria-controls="sum-body" onClick={() => setSumOpen(!sumOpen)}>
+          <span>{t.orderTotal}</span>
+          <b>{inr(total)}</b>
+          <Icon name="chevron" />
+        </button>
+        <div className="sum-body" id="sum-body">
         <header className="sum-head">
           <h2 id="sum-title">{t.summary}</h2>
           <span className="muted">{t.items(q.lines.reduce((n, l) => n + l.qty, 0))}</span>
@@ -561,6 +568,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
           <Icon name="wa" /> {t.sendBasket}
         </a>
         <p className="muted sum-note">{t.recheck}</p>
+        </div>
       </aside>
     </div>
   );
