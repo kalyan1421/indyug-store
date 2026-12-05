@@ -244,7 +244,7 @@ AREA_PAGES = [
 
 FAQS = [
     ("What is the difference between wood pressed and cold pressed?",
-     "Both press the seed without added heat or chemicals. Wood pressed oil comes from a traditional wooden press, the ganuga or ghani. Cold pressed is the wider term: any slow mechanical press that keeps the seed below about 50 °C, so wood pressed is one kind of cold pressing. INDYUG oils are slow cold pressed: pressed slowly from a single seed, with no solvent, no bleaching and no deodorising, then settled and filtered."),
+     "Both press the seed without added heat or solvent. Wood pressed oil comes from a traditional wooden press, the ganuga or ghani. Cold pressed is the wider term: any slow mechanical press that keeps the seed below about 50 °C, so wood pressed is one kind of cold pressing. INDYUG oils are slow cold pressed: pressed slowly from a single seed, with no solvent, no bleaching and no deodorising, then settled and filtered."),
     ("Why does cold pressed oil cost more than refined oil?",
      "A slow press gets less oil from each kilo of seed, it runs slowly, and nothing is added to stretch the oil. You also tend to use less, because the flavour is stronger."),
     ("How long does the oil keep?",

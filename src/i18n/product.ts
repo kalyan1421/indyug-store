@@ -20,7 +20,7 @@ const en = {
     return [
       {
         q: `Is INDYUG ${p.name.toLowerCase()} ${p.method.toLowerCase().split(" (")[0]}?`,
-        a: `Yes. It is ${p.method.toLowerCase()} at our unit in L.B. Nagar, Hyderabad, with no heat, chemicals or refining.`,
+        a: `Yes. It is ${p.method.toLowerCase()} at our unit in L.B. Nagar, Hyderabad, with no added heat, no solvent and no refining.`,
       },
       { q: "How should I store it?", a: "Keep the bottle closed, away from sunlight and away from the stove. Use within 6 to 9 months of the pressing date." },
       { q: p.use !== "care" ? "Can I fry with it?" : "Can I cook with it?", a: heatSafe ? (p.note ?? "") : `No. ${p.note ?? ""}` },
@@ -139,7 +139,7 @@ const te: typeof en = {
     return [
       {
         q: `INDYUG ${p.nameTe} కోల్డ్ ప్రెస్డ్ నూనేనా?`,
-        a: "అవును. హైదరాబాద్, ఎల్.బి. నగర్‌లోని మా యూనిట్‌లో వేడి, రసాయనాలు, రిఫైనింగ్ లేకుండా ఆడిస్తాం.",
+        a: "అవును. హైదరాబాద్, ఎల్.బి. నగర్‌లోని మా యూనిట్‌లో వేడి, ద్రావకాలు, రిఫైనింగ్ లేకుండా ఆడిస్తాం.",
       },
       { q: "ఎలా నిల్వ చేయాలి?", a: "సీసా మూత పెట్టి, ఎండ తగలకుండా, పొయ్యికి దూరంగా ఉంచండి. ఆడించిన తేదీ నుంచి 6 నుంచి 9 నెలల్లో వాడేయండి." },
       { q: p.use !== "care" ? "దీనితో వేయించవచ్చా?" : "దీనితో వంట చేయవచ్చా?", a: heatSafe ? (p.note ?? "") : `లేదు. ${p.note ?? ""}` },
