@@ -1,15 +1,16 @@
 ---
 slug: cold-pressed-sesame-oil-guide
-title: "Cold Pressed Sesame Oil (Nuvvula Nune): Cooking, Pickles and the Deepam"
-summary: Cold pressed sesame oil, or nuvvula nune, is pressed slowly from raw sesame seed. How it tastes, which Telugu dishes and pickles it suits, how it is used for the deepam, and how to store it.
+title: "Cold Pressed Sesame Oil (Nuvvula Nune): Uses, Pickles, Deepam"
+summary: Cold pressed sesame oil, or nuvvula nune, for Hyderabad homes. How it differs from roasted sesame oil, which dishes and pickles suit it, and deepam tips.
+cover: /products/sesame-oil.webp
 ---
 Cold pressed sesame oil is oil pressed slowly from raw sesame seed, with no added heat, no solvent, no bleaching and no deodorising. In Telugu it is nuvvula nune (నువ్వుల నూనె), and you will also see it sold as gingelly oil or til oil. Telugu homes use it for podi rice, pulihora, pickles and the evening deepam.
 
-This guide explains how cold pressed sesame oil tastes, how it differs from the dark sesame oil in Chinese recipes, which dishes and pickles suit it, how families use it for the lamp, and how to store it through the winter.
+If you are buying sesame oil in Hyderabad for podi rice, avakaya or the Dhanurmasam deepam, choose a cold pressed oil from raw seed, not the dark roasted oil sold for Chinese cooking. This guide explains that difference, the dishes and pickles that suit nuvvula nune, simple lamp habits, and how to store it through the winter.
 
 ## What cold pressed sesame oil is
 
-Sesame oil comes from the small seeds of the sesame plant, which India has grown for a very long time. The seed is rich in oil, and a slow press brings out a golden oil with a clear sesame aroma.
+Cold pressed sesame oil is the golden oil a slow press brings out of raw sesame seed, with a clear sesame aroma. India has grown sesame for a very long time, and the small seed is rich in oil.
 
 There are three names for the same thing on Indian shelves:
 
@@ -17,11 +18,11 @@ There are three names for the same thing on Indian shelves:
 - **Gingelly oil** in older Indian English, common on labels in the South
 - **Til oil** in Hindi
 
-INDYUG's [cold pressed sesame oil](/oils/sesame-oil) is slow cold pressed at our unit in Bairamalguda, L.B. Nagar: pressed slowly from a single seed, settled, filtered and packed. No solvent, no bleaching, no deodorising, so the natural colour and aroma stay in.
+INDYUG's [cold pressed sesame oil](/oils/sesame-oil) is slow cold pressed at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar), Hyderabad: pressed slowly from a single seed, settled, filtered and packed. No solvent, no bleaching, no deodorising, so the natural colour and aroma stay in.
 
 ## Not the same as roasted sesame oil
 
-If you have cooked from a Chinese, Korean or Japanese recipe, you may have bought a small bottle of dark brown sesame oil. That oil is pressed from roasted sesame seed. It has a strong smoky taste and is used a few drops at a time, mostly as a finishing oil.
+Cold pressed nuvvula nune is not the same as the dark brown sesame oil used in Chinese, Korean and Japanese recipes. That dark oil is pressed from roasted sesame seed. It has a strong smoky taste and is used a few drops at a time, mostly as a finishing oil.
 
 Cold pressed nuvvula nune is pressed from raw seed. It is lighter in colour and milder in taste, and it is meant for everyday cooking, pickles and pouring over rice. Do not swap one for the other in a recipe without expecting a very different taste.
 
@@ -43,6 +44,8 @@ Sesame oil shines in dishes where the oil is tasted, not hidden.
 - **Festival cooking:** for tempering and frying in the weeks before Sankranti.
 
 Unrefined sesame oil starts to smoke at around 175 °C (an indicative figure). That makes it fine for tadka, sautéing and shallow frying. For deep frying, keep the flame at medium and fry in small batches. Read [deep frying in cold pressed oil](/blog/deep-frying-in-cold-pressed-oil) for practical signs to watch.
+
+Where sesame oil really earns its place, though, is the pickle jar.
 
 ## Sesame oil for pickles
 
@@ -93,22 +96,22 @@ Satish's advice for oils is "Rotate the seed, not the brand." Sesame is a good m
 
 ### Is gingelly oil the same as sesame oil?
 
-Yes. Gingelly oil, til oil and nuvvula nune are all names for oil pressed from sesame seed.
+Yes. Gingelly oil, til oil and nuvvula nune are all names for oil pressed from sesame seed. Gingelly is the older Indian English word, still common on labels in South India.
 
 ### Can I use cold pressed sesame oil for daily cooking?
 
-Yes. It suits tadka, curries, sautéing and shallow frying. Its aroma is stronger than groundnut oil, so some families keep it for dishes where they want to taste it, and rotate it with other oils.
+Yes. Cold pressed sesame oil suits tadka, curries, sautéing and shallow frying. Its aroma is stronger than groundnut oil, so some families keep it for dishes where they want to taste it, and rotate it with other oils.
 
 ### Why is INDYUG sesame oil lighter than the sesame oil in Chinese recipes?
 
-The dark oil in Chinese and Korean recipes is pressed from roasted seed. Our oil is slow cold pressed from raw seed, so it is golden and milder.
+The dark oil in Chinese and Korean recipes is pressed from roasted seed. INDYUG sesame oil is slow cold pressed from raw seed, so it is golden in colour and milder in taste.
 
 ### Can I use the same sesame oil for cooking and the deepam?
 
-It is the same oil, but keep a separate bottle for the lamp. That way your cooking bottle is not opened again and again near a flame.
+Yes, the same cold pressed sesame oil works for cooking and the deepam, but keep a separate bottle for the lamp. That way your cooking bottle is not opened again and again near a flame.
 
-### Is the sediment in my sesame oil a problem?
+### Where can I buy cold pressed sesame oil in L.B. Nagar?
 
-No. Fine seed particles can settle in any unrefined oil. Keep the bottle still and pour from the top.
+INDYUG slow cold presses sesame oil at its unit in Bairamalguda, L.B. Nagar, Hyderabad, and sells it there and on indyug.in in 500 ml, 1 L, 5 L and 15 L packs. Delivery is free in Hyderabad on 5 L and above.
 
-Order cold pressed sesame oil on [the shop](/shop) or WhatsApp 91213 75668.
+Dhanurmasam begins on 16 December: order cold pressed sesame oil for the kitchen and the deepam on [the shop](/shop), or WhatsApp 91213 75668.

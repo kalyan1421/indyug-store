@@ -1,18 +1,17 @@
 ---
 slug: cold-pressed-vs-refined-oil
-title: "Cold Pressed vs Refined Oil: What Happens at Each Step"
-summary: Cold pressed oil is pressed, settled and filtered. Refined oil goes on through solvent extraction, neutralising, bleaching and deodorising. What each step does to colour, smell, shelf life, smoke point and price.
+title: "Cold Pressed vs Refined Oil: 7 Steps Compared Side by Side"
+summary: Cold pressed oil vs refined oil, step by step. What solvent extraction, bleaching and deodorising change in colour, smell, shelf life, smoke point and price.
+cover: /img/lineup_5_bottles_1L.jpg
 ---
 The difference between cold pressed oil and refined oil is how far the process goes after the seed is pressed. Cold pressed oil is pressed slowly, settled and filtered, and then it is ready. Refined oil goes on through solvent extraction, neutralising, bleaching and deodorising, which makes it pale, almost odourless and long-lasting.
 
-This post compares cold pressed oil vs refined oil one step at a time. It describes the process only. It does not tell you one is "good" and the other "bad". Both are legal, regulated food oils, and both have a place in Indian kitchens. Knowing the steps simply helps you understand what you see, smell and pay for.
+If you are weighing cold pressed oil vs refined oil for your kitchen, this post walks through the seven steps side by side. It describes the process only. It does not tell you one is "good" and the other "bad". Both are legal, regulated food oils, and both have a place in Indian kitchens. Knowing the steps simply helps you understand what you see, smell and pay for.
 
 ## Cold pressed oil vs refined oil: the short version
 
 - **Cold pressed:** clean the seed, press it slowly without added heat, let the oil settle, filter it, pack it.
 - **Refined:** press the seed (often with heat to get more out), extract the rest of the oil from the cake with a solvent, then remove gums, free fatty acids, colour and smell in separate stages, and pack it.
-
-Everything else, from the colour in the bottle to the price on the shelf, follows from that difference.
 
 ## Step 1: the seed (same for both)
 
@@ -22,13 +21,17 @@ For a cold pressed oil, seed quality shows directly in the bottle, because nothi
 
 ## Step 2: pressing
 
+Cold pressed oil is pressed slowly with no added heat, while refined oil usually starts with heat-conditioned seed in a fast expeller.
+
 **Cold pressed:** the seed is pressed slowly by mechanical pressure. No heat is added from outside. The friction of the press warms the seed a little, but a slow press keeps it mild. This is the method behind the traditional ganuga or ghani, explained in [what is ganuga oil](/blog/what-is-ganuga-oil).
 
 **Refined:** the seed is often conditioned with heat or steam and pressed in a fast expeller. Warm seed gives up its oil more easily, so more comes out in this first stage.
 
+The biggest difference comes after pressing, in what happens to the oil left behind.
+
 ## Step 3: what happens to the oil cake
 
-After pressing, there is always oil left in the pressed seed, called the oil cake.
+The oil cake is where the two methods split most: cold pressing leaves the remaining oil in the cake, and refining extracts it with a solvent. Some oil always stays in the pressed seed, called the oil cake.
 
 **Cold pressed:** the cake is not processed further for oil. It is sold as cattle feed or manure, with some oil still in it. That is part of why it takes several kilos of seed to make a litre of cold pressed oil.
 
@@ -36,17 +39,21 @@ After pressing, there is always oil left in the pressed seed, called the oil cak
 
 ## Step 4: settling and filtering, or degumming
 
+Cold pressed oil is only settled and filtered at this stage, while crude oil headed for refining is degummed.
+
 **Cold pressed:** the fresh oil is left to settle, so fine particles of seed sink to the bottom. Then it is filtered. That is the last step before packing.
 
 **Refined:** the crude oil is degummed. Water or acid is used to separate gums (phospholipids) that would otherwise make the oil cloudy and foamy.
 
 ## Step 5: neutralising
 
-**Cold pressed:** no equivalent step.
+Neutralising removes free fatty acids from oil being refined, and cold pressing has no such step.
 
 **Refined:** an alkali is added to remove free fatty acids, which can make an oil taste sharp or stale. The resulting soapstock is separated and washed out.
 
 ## Step 6: bleaching
+
+Bleaching takes the colour out of refined oil, and cold pressed oil is never bleached.
 
 **Cold pressed:** no bleaching. The colour of the oil is the colour of the seed: golden groundnut, amber sesame, deep yellow mustard.
 
@@ -54,13 +61,17 @@ After pressing, there is always oil left in the pressed seed, called the oil cak
 
 ## Step 7: deodorising
 
+Deodorising strips smell and taste from refined oil, while cold pressed oil keeps the smell of its seed.
+
 **Cold pressed:** no deodorising. The smell of the seed stays in.
 
 **Refined:** the oil is treated with steam under vacuum at a high temperature, around 240 °C, to strip away the compounds that carry smell and taste. The result is a neutral oil that smells of very little.
 
-Some oils are also winterised, which means chilled and filtered so they stay clear in the cold. INDYUG oils are not winterised, which is one reason they can turn hazy on a winter morning.
+Some oils are also winterised, which means chilled and filtered so they stay clear in the cold. Cold pressed oils are usually not winterised, which is one reason they can turn hazy on a winter morning.
 
 ## What each step changes, in plain words
+
+The seven steps change six things you can notice: colour, smell and taste, nutrients, shelf life, smoke point and price.
 
 **Colour:** cold pressed oil keeps the seed's natural colour. Refined oil is pale because colour is removed on purpose.
 
@@ -76,7 +87,7 @@ Some oils are also winterised, which means chilled and filtered so they stay cle
 
 ## Filtered, hot pressed and "normal" oil
 
-You will see a few other words on Hyderabad shelves:
+Filtered, hot pressed and double filtered oils are not automatically cold pressed, and none of these words alone tells you the full process. Here is what each means on Hyderabad shelves:
 
 - **Filtered oil:** usually pressed oil (often with heat) that has been filtered but not refined. It sits between the two.
 - **Hot pressed oil:** oil pressed from seed that is heated before or during pressing, to get more oil out.
@@ -97,7 +108,7 @@ None of these mean anything is wrong. They are simply what an unrefined oil look
 
 ## How INDYUG makes its oils
 
-INDYUG oils are slow cold pressed at our unit in Bairamalguda, L.B. Nagar: pressed slowly from a single seed, with no solvent, no bleaching and no deodorising, then settled, filtered and packed. The natural colour and aroma stay in. You can see the steps on our [how it's made](/how-its-made) page.
+INDYUG oils are slow cold pressed at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar), Hyderabad: pressed slowly from a single seed, with no solvent, no bleaching and no deodorising, then settled, filtered and packed. The natural colour and aroma stay in. You can see the steps on our [how it's made](/how-its-made) page.
 
 If you want to try the difference yourself, start with the oil you use most. For many Telugu homes that is [cold pressed groundnut oil](/oils/groundnut-oil). For a milder taste, try [cold pressed safflower oil](/oils/safflower-oil), and for podi rice and pickles, [cold pressed sesame oil](/oils/sesame-oil).
 
@@ -105,7 +116,7 @@ If you want to try the difference yourself, start with the oil you use most. For
 
 ### Should I switch from refined oil to cold pressed oil?
 
-That is your choice, and we do not rank one against the other. They are made differently and behave differently. Cold pressed oil keeps the colour, aroma and natural nutrients of the seed. Refined oil is neutral, lasts longer and has a higher smoke point. Choose by how you cook and what taste you want.
+Switching from refined oil to cold pressed oil is your choice, and INDYUG does not rank one against the other. They are made differently and behave differently. Cold pressed oil keeps the colour, aroma and natural nutrients of the seed. Refined oil is neutral, lasts longer and has a higher smoke point. Choose by how you cook and what taste you want.
 
 ### Is solvent left in refined oil?
 
@@ -115,12 +126,12 @@ The solvent is removed and recovered during refining, and food oils sold in Indi
 
 Unrefined oil keeps more of the natural compounds from the seed, so it starts to smoke at a lower temperature than refined oil. Cook on a medium flame and do not let the oil smoke.
 
-### Can I use cold pressed oil for deep frying?
+### Where can I buy cold pressed oil in L.B. Nagar, Hyderabad?
 
-Yes, with care: medium flame, small batches, and do not keep reusing the oil. See [deep frying in cold pressed oil](/blog/deep-frying-in-cold-pressed-oil).
+INDYUG slow cold presses groundnut, coconut, mustard, safflower and sesame oil at its unit in Bairamalguda, L.B. Nagar, Hyderabad. The oils are sold at the unit and on indyug.in, with free delivery in Hyderabad on 5 L and above.
 
 ### Is "filtered oil" the same as cold pressed oil?
 
-Not necessarily. Filtered only means the oil was filtered. Look for the words "cold pressed" on the label to know how it was pressed.
+Not necessarily. Filtered oil only means the oil was filtered, not how it was pressed. Look for the words "cold pressed" on the label to know how it was pressed.
 
-Try slow cold pressed oil from [the shop](/shop) or WhatsApp 91213 75668.
+To taste the difference, start with the oil you cook with most: order a 1 L pack from [the shop](/shop), or WhatsApp 91213 75668 with any question about the process.

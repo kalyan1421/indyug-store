@@ -12,8 +12,8 @@ import { getCatalog } from "@/lib/catalog";
 import { ROTATION } from "@/lib/content";
 import { fmtDate } from "@/lib/format";
 import { langOf, localize } from "@/lib/i18n";
-import { plainText, renderMarkdown } from "@/lib/markdown";
-import { articleLd, pageMeta } from "@/lib/seo";
+import { faqsFrom, plainText, renderMarkdown } from "@/lib/markdown";
+import { articleLd, faqLd, pageMeta } from "@/lib/seo";
 
 export const instant = false; // reads its language from the URL (see app/[lang]/layout.tsx)
 
@@ -58,6 +58,7 @@ export default async function Article({ params }: PageProps<"/[lang]/blog/[slug]
   if (!a) notFound();
   const oils = (ARTICLE_OILS[a.slug] ?? []).map((s) => products.find((p) => p.slug === s)).filter((p) => p !== undefined);
   const words = plainText(`${a.summary} ${a.body}`).split(/\s+/).length;
+  const faqs = faqsFrom(a.body);
   const minutes = Math.max(1, Math.round(words / 200));
   const others = all.filter((x) => x.slug !== a.slug).slice(0, 3);
 
@@ -171,6 +172,7 @@ export default async function Article({ params }: PageProps<"/[lang]/blog/[slug]
       )}
 
       <JsonLd data={articleLd(a, localize(`/blog/${a.slug}`, lang))} />
+      {faqs.length > 0 && <JsonLd data={faqLd(faqs, lang)} />}
     </>
   );
 }

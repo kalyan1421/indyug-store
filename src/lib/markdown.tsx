@@ -90,3 +90,21 @@ export function plainText(src: string): string {
     .replace(/\s+/g, " ")
     .trim();
 }
+
+/** The question-and-answer pairs under a post's "## Frequently asked questions" (or "## Questions…" / Telugu "## ప్రశ్న…") heading:
+ *  each "### Question" with the plain text until the next heading. Used for FAQPage structured data, so only
+ *  questions the reader can see on the page are marked up. */
+export function faqsFrom(src: string): { q: string; a: string }[] {
+  const start = src.search(/^## (Frequently asked questions|Questions|FAQ|తరచుగా|ప్రశ్న)/im);
+  if (start < 0) return [];
+  const rest = src.slice(start).split("\n").slice(1).join("\n");
+  const section = rest.split(/^## /m)[0];
+  return section
+    .split(/^### /m)
+    .slice(1)
+    .map((chunk) => {
+      const [q, ...a] = chunk.split("\n");
+      return { q: plainText(q), a: plainText(a.join("\n")) };
+    })
+    .filter((f) => f.q && f.a);
+}
