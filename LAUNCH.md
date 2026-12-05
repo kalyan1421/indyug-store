@@ -28,7 +28,9 @@ Owner of each step: **S** = Satish (business documents, payments), **A** = Akveg
 
 ## 3. Set up production (A)
 1. Supabase: `supabase link --project-ref <ref>` then `supabase db push` (all migrations). Load real catalogue (admin, or an updated `seed.sql`).
-2. Supabase → Authentication: site URL `https://<domain>`; redirect `https://<domain>/auth/callback**` (the `**` lets `?next=` through); enable Google (client from step 8) and Email (magic link). Phone sign-in stays off: sign-in is Google or email link only.
+2. Supabase → Authentication: site URL `https://www.indyug.in`; redirect URLs `https://www.indyug.in/auth/callback**` and `https://indyug.in/auth/callback**` (the `**` lets `?next=` through); enable Google (client from step 8) and Email (email + password). Phone sign-in stays off.
+   - Google "Access blocked: OAuth client was not found / 401 invalid_client" means Supabase → Providers → Google has no valid client: create it in Google Cloud (Google Auth Platform → Clients → Web application; JavaScript origins `https://www.indyug.in`, `https://indyug.in`; redirect URI = the Callback URL shown in Supabase → Providers → Google), publish the consent screen (Audience → Production), then paste Client ID + secret into Supabase.
+   - Guest checkout is on by default; Admin → Team & settings can require sign-in instead.
 3. Supabase → Storage: bucket `product-images` exists (created by migration); upload real photos from the admin.
 4. Vercel environment variables (Production):
 
@@ -47,15 +49,16 @@ Owner of each step: **S** = Satish (business documents, payments), **A** = Akveg
 4b. Resend: verify the domain (SPF/DKIM records in DNS), create an API key, then in Vercel set `RESEND_API_KEY`, `EMAIL_FROM=INDYUG <orders@<domain>>`, `EMAIL_REPLY_TO` and `ORDER_ALERT_EMAIL`. In Supabase → Authentication → SMTP use the same Resend key (host `smtp.resend.com`, port 465, user `resend`) so sign-in links come from the domain too.
 5. Domain: add it in Vercel, point DNS (A/CNAME as Vercel shows), wait for HTTPS.
 6. Razorpay → Settings → Webhooks: `https://<domain>/api/razorpay/webhook`, events `payment.authorized`, `payment.captured`, `payment.failed`, `order.paid`; copy the secret into `RAZORPAY_WEBHOOK_SECRET`. Payment capture: automatic.
-7. First owner: Satish signs in once on the site, then in Supabase SQL editor:
-   `update profiles set role = 'owner' where id = (select id from auth.users where email = 'satish@…');` Then add staff and delivery people from **Admin → Team & settings**.
+7. First owner: on a trusted machine, with the production `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` set, run
+   `npm run admin:create -- satish@… "Satish Kumar" owner` (it asks for the password). Satish then signs in at
+   **/admin/login** with that email and password and adds staff and delivery people from **Admin → Team & settings**.
 
 ## 4. Test on the live domain before announcing (A + S)
 - [ ] Place a cash-on-delivery order; see it in Admin → Today; walk it to Delivered
 - [ ] Place an online order (₹1 test product or real small order); confirm Razorpay shows it captured and the order is "New" in the admin; check the webhook delivery log in Razorpay shows 200
 - [ ] Refund that online order from the Razorpay dashboard; cancel it in the admin (stock returns)
 - [ ] "Use my current location" on a phone at the unit; Deliveries → Directions opens Maps to the pin
-- [ ] Sign in with Google; (if SMS ready) sign in with mobile code; guest orders appear after verifying the mobile
+- [ ] Sign in with Google; create an email + password account; reset a password by email; place a guest order and a signed-in order (it shows in Your account)
 - [ ] Bulk enquiry form lands in Admin → Leads
 - [ ] `https://<domain>/api/health` returns `{"ok":true,"db":"ok"}`
 - [ ] Trigger a test error and see it in Sentry with no phone numbers or addresses in it

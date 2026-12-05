@@ -82,10 +82,14 @@ export default async function Team() {
                 Cash on delivery limit (₹)
                 <input name="cod_limit" type="number" min="0" defaultValue={settings ? settings.cod_limit_paise / 100 : ""} required />
               </label>
+              <label className="adm-check">
+                <input name="guest_checkout" type="checkbox" defaultChecked={settings?.guest_checkout ?? true} />
+                Let shoppers order without an account (off = they must sign in with Google or email first)
+              </label>
             </ActionForm>
           ) : (
             <p>
-              Free delivery {settings?.free_delivery_over_paise ? `above ₹${settings.free_delivery_over_paise / 100} or ` : ""}from {settings ? settings.free_delivery_min_ml / 1000 : "—"} L · COD up to ₹{settings ? settings.cod_limit_paise / 100 : "—"}
+              Free delivery {settings?.free_delivery_over_paise ? `above ₹${settings.free_delivery_over_paise / 100} or ` : ""}from {settings ? settings.free_delivery_min_ml / 1000 : "—"} L · COD up to ₹{settings ? settings.cod_limit_paise / 100 : "—"} · {settings?.guest_checkout === false ? "Sign-in needed to order" : "Guest checkout on"}
             </p>
           )}
         </section>

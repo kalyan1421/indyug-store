@@ -39,9 +39,17 @@ def price(per_litre, size):
     return int(round(raw / 5.0) * 5)
 
 
-# MRP in rupees from Satish's price sheet (Kalyan, 4 Dec 2026). A pack with no MRP here is not sold
-# on the site until it is priced in the admin. The selling price is MRP less DISCOUNT_PCT, rounded down.
-DISCOUNT_PCT = 12
+# MRP in rupees from the final price list (Kalyan + Satish, 5 Dec 2026). A pack with no MRP here is not sold
+# on the site until it is priced in the admin. Selling price = the Special Price where one is set (1 L packs),
+# else MRP less DISCOUNT_PCT, rounded down, until Satish gives special prices for the other packs.
+DISCOUNT_PCT = 10
+SPECIAL = {
+    "groundnut-oil": {"1l": 380},
+    "coconut-oil": {"1l": 800},
+    "mustard-oil": {"1l": 450},
+    "safflower-oil": {"1l": 460},
+    "sesame-oil": {"1l": 580},
+}
 MRP = {
     "groundnut-oil": {"500ml": 249, "1l": 489, "5l": 2449},
     "sesame-oil": {"500ml": 399, "1l": 799, "5l": 3999},
@@ -52,14 +60,16 @@ MRP = {
 }
 
 
-def offer(mrp):
-    return mrp * (100 - DISCOUNT_PCT) // 100
+def offer(mrp, slug=None, size=None):
+    special = SPECIAL.get(slug, {}).get(size)
+    return special if special is not None else mrp * (100 - DISCOUNT_PCT) // 100
 
 
 # Kalyan, 4 Dec 2026: every oil comes in these five packs; there is no 200 ml pack.
 ALL_SIZES = ["50ml", "500ml", "1l", "5l", "15l"]
 
 # slug, name, telugu, telugu_roman, method, use, per_litre (SAMPLE), sizes, colour, photo, seed, blurb, uses, notes
+# Hero order (Kalyan, 5 Dec 2026): Groundnut, Coconut, Mustard, Safflower, Sesame; then Castor; then "Coming soon".
 OILS = [
     dict(slug="groundnut-oil", key="groundnut", name="Groundnut Oil", te="వేరుశెనగ నూనె", roman="Palli nune",
          method="Cold pressed", use="cooking", per_litre=380, sizes=ALL_SIZES,
@@ -67,30 +77,36 @@ OILS = [
          blurb="The everyday oil of a Telugu kitchen. Nutty, golden, and pressed slowly so it still smells of groundnuts.",
          uses=["Tadka for dal and sambar", "Curries and fry", "Pesarattu and dosa", "Deep frying for snacks"],
          note="High smoke point among cold pressed oils, so it suits everyday frying."),
-    dict(slug="sesame-oil", key="sesame", name="Sesame Oil", te="నువ్వుల నూనె", roman="Nuvvula nune",
-         method="Cold pressed", use="cooking", per_litre=520, sizes=ALL_SIZES,
-         colour="#b07a3c", photo="sesame.webp", tub="sesame-5l.webp",
-         blurb="Deep aroma for pickles, podis and festival cooking. The oil families light the Karthika deepam with.",
-         uses=["Avakaya and other pickles", "Podis and chutneys", "Pulihora", "Deepam lamps"],
-         note="Its strong aroma means a little goes a long way."),
-    dict(slug="safflower-oil", key="safflower", name="Safflower Oil", te="కుసుమ నూనె", roman="Kusuma nune",
-         method="Cold pressed", use="cooking", per_litre=420, sizes=ALL_SIZES,
-         colour="#d2702f", photo="safflower.webp", tub="safflower-5l.webp",
-         blurb="Light in colour and taste. A mild oil for daily cooking that lets the spices lead.",
-         uses=["Daily curries", "Stir fries", "Rotis and parathas", "Baking"],
-         note="Mild flavour, good for people moving away from refined oil."),
-    dict(slug="mustard-oil", key="mustard", name="Mustard Oil", te="ఆవ నూనె", roman="Aava nune",
-         method="Cold pressed (kachi ghani)", use="cooking", per_litre=360, sizes=ALL_SIZES,
-         colour="#8f4636", photo="mustard.webp", tub="mustard-5l.webp",
-         blurb="Sharp and pungent, the way kachi ghani mustard oil should be. Winter's oil for pickles and fish.",
-         uses=["Pickles", "Fish curry", "North Indian dishes", "Winter massage (traditional)"],
-         note="Heat it until it just smokes, then cool slightly before tempering."),
     dict(slug="coconut-oil", key="coconut", name="Coconut Oil", te="కొబ్బరి నూనె", roman="Kobbari nune",
          method="Cold pressed", use="both", per_litre=560, sizes=ALL_SIZES,
          colour="#2f8b84", photo="coconut.webp", tub="coconut-5l.webp",
          blurb="Pressed from matured copra. For Kerala-style cooking, and the hair oiling ritual every grandmother swears by.",
          uses=["Coastal curries", "Sweets and laddus", "Hair oiling", "Skin care"],
          note="Turns solid below about 24 °C. Warm the bottle in water to melt it."),
+    dict(slug="mustard-oil", key="mustard", name="Mustard Oil", te="ఆవ నూనె", roman="Aava nune",
+         method="Cold pressed (kachi ghani)", use="cooking", per_litre=360, sizes=ALL_SIZES,
+         colour="#8f4636", photo="mustard.webp", tub="mustard-5l.webp",
+         blurb="Sharp and pungent, the way kachi ghani mustard oil should be. Winter's oil for pickles and fish.",
+         uses=["Pickles", "Fish curry", "North Indian dishes", "Winter massage (traditional)"],
+         note="Heat it until it just smokes, then cool slightly before tempering."),
+    dict(slug="safflower-oil", key="safflower", name="Safflower Oil", te="కుసుమ నూనె", roman="Kusuma nune",
+         method="Cold pressed", use="cooking", per_litre=420, sizes=ALL_SIZES,
+         colour="#d2702f", photo="safflower.webp", tub="safflower-5l.webp",
+         blurb="Light in colour and taste. A mild oil for daily cooking that lets the spices lead.",
+         uses=["Daily curries", "Stir fries", "Rotis and parathas", "Baking"],
+         note="Mild flavour, good for people moving away from refined oil."),
+    dict(slug="sesame-oil", key="sesame", name="Sesame Oil", te="నువ్వుల నూనె", roman="Nuvvula nune",
+         method="Cold pressed", use="cooking", per_litre=520, sizes=ALL_SIZES,
+         colour="#b07a3c", photo="sesame.webp", tub="sesame-5l.webp",
+         blurb="Deep aroma for pickles, podis and festival cooking. The oil families light the Karthika deepam with.",
+         uses=["Avakaya and other pickles", "Podis and chutneys", "Pulihora", "Deepam lamps"],
+         note="Its strong aroma means a little goes a long way."),
+    dict(slug="castor-oil", key="castor", name="Castor Oil", te="ఆముదం", roman="Amudam",
+         method="Cold pressed", use="care", per_litre=400, sizes=ALL_SIZES,
+         colour="#5e544b", photo="castor.webp", tub=None,
+         blurb="Thick, slow-pouring castor oil for traditional hair and external use.",
+         uses=["Hair oiling", "Eyebrows and lashes (traditional)", "Wooden furniture care"],
+         note="For external use only, as printed on the label."),
     dict(slug="niger-oil", key="niger", name="Niger Seed Oil", te="వెర్రి నువ్వుల నూనె", roman="Verri nuvvula nune",
          method="Cold pressed", use="cooking", per_litre=480, sizes=ALL_SIZES,
          colour="#7d6a38", photo=None, tub=None,
@@ -115,19 +131,13 @@ OILS = [
          blurb="Pressed from badam kernels for the traditional baby massage and winter hair care.",
          uses=["Baby massage (traditional)", "Hair care", "Dry skin in winter"],
          note="Patch test on skin first."),
-    dict(slug="castor-oil", key="castor", name="Castor Oil", te="ఆముదం", roman="Amudam",
-         method="Cold pressed", use="care", per_litre=400, sizes=ALL_SIZES,
-         colour="#5e544b", photo="castor.webp", tub=None,
-         blurb="Thick, slow-pouring castor oil for traditional hair and external use.",
-         uses=["Hair oiling", "Eyebrows and lashes (traditional)", "Wooden furniture care"],
-         note="For external use only, as printed on the label."),
 ]
 
 USE_LABEL = {"cooking": "Cooking", "both": "Cooking & care", "specialty": "Specialty", "care": "Personal care"}
 
 for o in OILS:
     o["mrp"] = {sz: m for sz, m in MRP.get(o["slug"], {}).items() if sz in o["sizes"]}
-    o["prices"] = {sz: offer(m) for sz, m in o["mrp"].items()}
+    o["prices"] = {sz: offer(m, o["slug"], sz) for sz, m in o["mrp"].items()}
     o["sizes"] = [sz for sz in o["sizes"] if sz in o["mrp"]]  # unpriced packs stay off the site
 
 # pin, area, ring, delivery charge (₹), days  -- CONFIRM all with the delivery team

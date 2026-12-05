@@ -11,10 +11,10 @@ import { checkout } from "@/i18n/checkout";
 import { SITE } from "@/lib/brand";
 import { gaItem, rupees, track } from "@/lib/analytics";
 import { waLink } from "@/lib/format";
-import { packImage } from "@/lib/images";
+import { heroCutout, packImage } from "@/lib/images";
 import { SLOTS, type FieldErrors, type PaymentChoice } from "@/lib/orders";
 import { deliveryIsFree, quote } from "@/lib/pricing";
-import { inr, PACK_SIZES } from "@/lib/sizes";
+import { inr, litres, PACK_SIZES } from "@/lib/sizes";
 import { checkCouponAction, checkoutProfileAction, confirmPaymentAction, placeOrderAction, type CheckoutProfile, type CouponCheck } from "./actions";
 import { LocateButton, type Located } from "./LocateButton";
 import { openRazorpay, type RazorpayHandle } from "./razorpay-client";
@@ -34,6 +34,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const [payment, setPayment] = useState<PaymentChoice>(onlineAvailable ? "online" : "cod");
   const [coupon, setCoupon] = useState<CouponCheck | null>(null);
   const [couponInput, setCouponInput] = useState("");
+  const [couponBusy, setCouponBusy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState<{ text: string; whatsapp?: boolean } | null>(null);
@@ -126,6 +127,11 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   // The coupon is checked on the server, so the fee is worked out again here with it applied (same rule as pricing.ts).
   const deliveryFee = q.zone && q.lines.length && !deliveryIsFree(afterCoupon, q.volumeMl, catalog.settings) ? q.zone.feePaise : 0;
   const total = afterCoupon + deliveryFee;
+  // What the shopper saves against the printed MRP.
+  const mrpSaving = q.lines.reduce((sum, l) => {
+    const v = catalog.products.find((p) => p.slug === l.slug)?.variants.find((x) => x.size === l.size);
+    return sum + Math.max(0, ((v?.mrpPaise ?? 0) - l.unitPaise) * l.qty);
+  }, 0);
   const codBlocked = q.zone?.codOk === false ? t.codNoPincode : total > catalog.settings.codLimitPaise ? t.codLimit(inr(catalog.settings.codLimitPaise)) : null;
   const basketText =
     "Hi INDYUG, I'd like to order:\n" + q.lines.map((l) => `• ${l.name} ${PACK_SIZES[l.size].label} × ${l.qty}`).join("\n") + `\nTotal about ${inr(total)}`;
@@ -253,18 +259,36 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
           <div className="form-grid two">
             <div className="field">
               <label htmlFor="c-name">{t.fullName}</label>
-              <input id="c-name" name="name" autoComplete="name" required {...field("name")} />
+              <input id="c-name" name="name" autoComplete="name" autoCapitalize="words" enterKeyHint="next" placeholder={t.namePh} required {...field("name")} />
               {err("name")}
             </div>
             <div className="field">
               <label htmlFor="c-phone">{t.mobile}</label>
-              <input id="c-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder={t.tenDigit} required {...field("phone")} />
+              <div className="tel-in">
+                <span aria-hidden="true">+91</span>
+                <input
+                  id="c-phone"
+                  name="phone"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  enterKeyHint="next"
+                  maxLength={10}
+                  placeholder={t.tenDigit}
+                  required
+                  onInput={(e) => {
+                    const el = e.currentTarget;
+                    el.value = el.value.replace(/^\+?91(?=\d{10})/, "").replace(/\D/g, "").slice(0, 10);
+                  }}
+                  {...field("phone")}
+                />
+              </div>
               <small>{t.confirmOnWa}</small>
               {err("phone")}
             </div>
             <div className="field full">
               <label htmlFor="c-email">{t.email}</label>
-              <input id="c-email" name="email" type="email" autoComplete="email" {...field("email")} />
+              <input id="c-email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} {...field("email")} />
               {err("email")}
             </div>
           </div>
@@ -286,24 +310,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
                 </p>
               )}
             </div>
-            <div className="field full">
-              <label htmlFor="c-addr">{t.houseStreet}</label>
-              <textarea
-                id="c-addr"
-                name="address"
-                autoComplete="street-address"
-                required
-                placeholder={located ? t.flatFirstPlaceholder : undefined}
-                {...field("address")}
-              />
-              {located && <small>{t.flatFirstNote}</small>}
-              {err("address")}
-            </div>
-            <div className="field">
-              <label htmlFor="c-landmark">{t.landmark}</label>
-              <input id="c-landmark" name="landmark" />
-            </div>
-            <div className="field">
+            <div className="field full pin-field">
               <label htmlFor="c-pin">{t.pincode}</label>
               <input
                 id="c-pin"
@@ -311,6 +318,8 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
                 inputMode="numeric"
                 maxLength={6}
                 autoComplete="postal-code"
+                enterKeyHint="next"
+                placeholder={t.pinPh}
                 required
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
@@ -318,6 +327,24 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
               />
               <small>{q.zone ? t.zoneLine(q.zone.area, q.zone.days) : pincode.length === 6 ? t.notServed : t.weDeliver}</small>
               {err("pincode")}
+            </div>
+            <div className="field full">
+              <label htmlFor="c-addr">{t.houseStreet}</label>
+              <textarea
+                id="c-addr"
+                name="address"
+                autoComplete="street-address"
+                required
+                placeholder={located ? t.flatFirstPlaceholder : t.addrPh}
+                rows={2}
+                {...field("address")}
+              />
+              {located && <small>{t.flatFirstNote}</small>}
+              {err("address")}
+            </div>
+            <div className="field full">
+              <label htmlFor="c-landmark">{t.landmark}</label>
+              <input id="c-landmark" name="landmark" placeholder={t.landmarkPh} enterKeyHint="next" />
             </div>
             {account && !account.hasAddresses && (
               <label className="full" style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 15 }}>
@@ -392,82 +419,129 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
       </form>
 
       <aside className="summary" aria-labelledby="sum-title">
-        <h2 id="sum-title" style={{ fontSize: 26 }}>
-          {t.summary}
-        </h2>
-        <div>
+        <header className="sum-head">
+          <h2 id="sum-title">{t.summary}</h2>
+          <span className="muted">{t.items(q.lines.reduce((n, l) => n + l.qty, 0))}</span>
+        </header>
+        <ul className="sum-lines">
           {q.lines.map((l) => {
             const product = catalog.products.find((p) => p.slug === l.slug)!;
+            const mrp = product.variants.find((v) => v.size === l.size)?.mrpPaise ?? 0;
+            const cut = heroCutout(product, l.size);
             return (
-              <div className="line-item" key={`${l.slug}-${l.size}`}>
-                <div className="thumb" style={{ "--c": product.tint } as React.CSSProperties}>
-                  <Image src={packImage(product, l.size, true)} alt="" width={64} height={64} sizes="64px" />
+              <li className="sum-line" key={`${l.slug}-${l.size}`}>
+                <div className="sum-thumb" style={{ "--c": product.tint } as React.CSSProperties}>
+                  <Image src={cut ?? packImage(product, l.size, true)} alt="" width={76} height={104} sizes="76px" className={cut ? "cut" : undefined} />
                 </div>
-                <div>
-                  <b>{l.name}</b>
+                <div className="sum-name">
+                  <b>{lang === "te" ? product.nameTe : l.name}</b>
                   <span className="muted">
-                    {PACK_SIZES[l.size].label} × {l.qty}
+                    {PACK_SIZES[l.size].label} · {l.qty} × {inr(l.unitPaise)}
                   </span>
                 </div>
-                <b style={{ fontVariantNumeric: "tabular-nums" }}>{inr(l.grossPaise)}</b>
-              </div>
+                <div className="sum-price">
+                  <b>{inr(l.grossPaise)}</b>
+                  {mrp > l.unitPaise && <s className="muted">{inr(mrp * l.qty)}</s>}
+                </div>
+              </li>
             );
           })}
-        </div>
-        {!pending && (
-          <>
-            <form
-              className="checker"
-              style={{ margin: 0 }}
-              onSubmit={async (e) => {
-                e.preventDefault();
-                setCoupon(await checkCouponAction(couponInput, lines, pincode, lang));
-              }}
-            >
-              <label className="sr-only" htmlFor="coupon">
-                {t.couponCode}
-              </label>
-              <input id="coupon" placeholder={t.couponCode} autoCapitalize="characters" value={couponInput} onChange={(e) => setCouponInput(e.target.value)} />
-              <button className="btn btn-ghost" type="submit">
+        </ul>
+
+        <form
+          className="coupon"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (!couponInput.trim()) return;
+            setCouponBusy(true);
+            const r = await checkCouponAction(couponInput, lines, pincode, lang).catch(() => ({ ok: false as const, message: t.networkError }));
+            setCouponBusy(false);
+            setCoupon(r);
+            // An online order already waiting for payment has the old total: the next click places a new one.
+            if (r.ok && pendingFor) {
+              setPendingFor(null);
+              setMessage({ text: t.couponNewTotal });
+            }
+          }}
+        >
+          <label htmlFor="coupon">{t.haveCoupon}</label>
+          {coupon?.ok ? (
+            <div className="coupon-on">
+              <span>
+                <b>{coupon.code}</b> {coupon.message}
+              </span>
+              <button
+                type="button"
+                className="link-btn"
+                onClick={() => {
+                  setCoupon(null);
+                  setCouponInput("");
+                }}
+              >
+                {t.removeCoupon}
+              </button>
+            </div>
+          ) : (
+            <div className="coupon-row">
+              <input
+                id="coupon"
+                placeholder={t.couponPlaceholder}
+                autoCapitalize="characters"
+                autoComplete="off"
+                spellCheck={false}
+                enterKeyHint="done"
+                value={couponInput}
+                onChange={(e) => setCouponInput(e.target.value.toUpperCase().replace(/\s/g, ""))}
+                aria-describedby={coupon ? "coupon-msg" : undefined}
+              />
+              <button className="btn btn-ghost" type="submit" disabled={couponBusy || !couponInput.trim()}>
                 {t.apply}
               </button>
-            </form>
-            {coupon && (
-              <p className={`check-result ${coupon.ok ? "ok" : "no"}`} aria-live="polite" style={{ margin: 0 }}>
-                {coupon.message}
-              </p>
-            )}
-          </>
-        )}
+            </div>
+          )}
+          {coupon && !coupon.ok && (
+            <p id="coupon-msg" className="check-result no" aria-live="polite">
+              {coupon.message}
+            </p>
+          )}
+        </form>
+
         <div className="totals">
           <div>
             <span>{t.subtotal}</span>
             <span>{inr(q.subtotalPaise)}</span>
           </div>
           {q.bundleDiscountPaise > 0 && (
-            <div style={{ color: "var(--ok)" }}>
+            <div className="save">
               <span>{t.bundle}</span>
               <span>− {inr(q.bundleDiscountPaise)}</span>
             </div>
           )}
           {couponOff > 0 && coupon?.ok && (
-            <div style={{ color: "var(--ok)" }}>
+            <div className="save">
               <span>{t.couponLine(coupon.code)}</span>
               <span>− {inr(couponOff)}</span>
             </div>
           )}
           <div>
             <span>{t.delivery}</span>
-            <span>{q.zone ? (deliveryFee ? inr(deliveryFee) : t.free) : t.enterPincode}</span>
+            <span>{q.zone ? (deliveryFee ? inr(deliveryFee) : t.free) : <span className="muted">{t.enterPincode}</span>}</span>
           </div>
           <div className="grand">
             <span>{t.total}</span>
             <span>{inr(total)}</span>
           </div>
         </div>
-        <p className="muted" style={{ fontSize: 13, margin: 0 }}>
-          {t.recheck}
-        </p>
+        {mrpSaving + couponOff + q.bundleDiscountPaise > 0 && <p className="sum-saved">{t.mrpSave(inr(mrpSaving + couponOff + q.bundleDiscountPaise))}</p>}
+        <ul className="sum-trust">
+          <li>{deliveryFee === 0 && q.zone ? t.freeYes : q.freeDeliveryShortfallMl > 0 ? t.freeMore(litres(q.freeDeliveryShortfallMl)) : t.freeYes}</li>
+          <li>{t.trustCod}</li>
+          <li>{t.trustFresh}</li>
+        </ul>
+        <a className="sum-wa" href={waLink(SITE.whatsapp, basketText)} rel="noopener">
+          <Icon name="wa" /> {t.sendBasket}
+        </a>
+        <p className="muted sum-note">{t.recheck}</p>
       </aside>
     </div>
   );

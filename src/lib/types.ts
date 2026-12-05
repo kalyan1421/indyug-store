@@ -48,7 +48,13 @@ export type Bundle = { minQty: number; pct: number };
 
 export type Batch = { code: string; slug: string; pressedOn: string; litres: number | null };
 
-export type StoreSettings = { freeDeliveryOverPaise: number; freeDeliveryMinMl: number; codLimitPaise: number };
+export type StoreSettings = {
+  freeDeliveryOverPaise: number;
+  freeDeliveryMinMl: number;
+  codLimitPaise: number;
+  /** Orders without an account (Admin → Team & settings). Missing = allowed. */
+  guestCheckout?: boolean;
+};
 
 export type Banner = { message: string; link: string | null };
 

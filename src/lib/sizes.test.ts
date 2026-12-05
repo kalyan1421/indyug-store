@@ -31,14 +31,25 @@ describe("pack units", () => {
   });
 });
 
-describe("live prices (Satish's MRP, 12% off)", () => {
+describe("live prices (final list, 5 Dec 2026)", () => {
   const pack = (slug: string, size: string) => live.products.find((p) => p.slug === slug)!.variants.find((v) => v.size === size)!;
 
-  it("sells every priced pack at MRP less 12%, rounded down to the rupee", () => {
+  const SPECIAL_1L: Record<string, number> = { "groundnut-oil": 380, "coconut-oil": 800, "mustard-oil": 450, "safflower-oil": 460, "sesame-oil": 580 };
+
+  it("sells 1 L of the hero oils at the Special Price, every other pack at MRP less 10% rounded down", () => {
     for (const p of live.products)
-      for (const v of p.variants) expect(v.pricePaise / 100).toBe(Math.floor((v.mrpPaise / 100) * 88 / 100));
-    expect(pack("groundnut-oil", "1l")).toMatchObject({ mrpPaise: 48900, pricePaise: 43000 });
-    expect(pack("castor-oil", "500ml")).toMatchObject({ mrpPaise: 52900, pricePaise: 46500 });
+      for (const v of p.variants) {
+        const special = v.size === "1l" ? SPECIAL_1L[p.slug] : undefined;
+        expect(v.pricePaise / 100).toBe(special ?? Math.floor((v.mrpPaise / 100) * 90 / 100));
+      }
+    expect(pack("groundnut-oil", "1l")).toMatchObject({ mrpPaise: 48900, pricePaise: 38000 });
+    expect(pack("groundnut-oil", "500ml")).toMatchObject({ mrpPaise: 24900, pricePaise: 22400 });
+    expect(pack("groundnut-oil", "5l")).toMatchObject({ mrpPaise: 244900, pricePaise: 220400 });
+    expect(pack("castor-oil", "500ml")).toMatchObject({ mrpPaise: 52900, pricePaise: 47600 });
+  });
+
+  it("lists the hero oils first, in order", () => {
+    expect(live.products.slice(0, 6).map((p) => p.slug)).toEqual(["groundnut-oil", "coconut-oil", "mustard-oil", "safflower-oil", "sesame-oil", "castor-oil"]);
   });
 
   it("does not sell packs without an MRP", () => {
@@ -63,13 +74,13 @@ describe("live prices (Satish's MRP, 12% off)", () => {
     for (const pin of ["500032", "500072", "500003", "501218", "500014"]) expect(live.zones.some((z) => z.pincode === pin)).toBe(true);
   });
 
-  it("INDYUG5 takes 5% off on top of the 12% price", () => {
+  it("INDYUG5 takes 5% off on top of the Special Price", () => {
     const INDYUG5: Coupon = {
       code: "INDYUG5", kind: "pct", value: 5, minOrderPaise: 0, maxDiscountPaise: null, sizes: null,
       description: "5% off any oil, any pack", startsAt: null, endsAt: null, maxUses: null, used: 0, active: true,
     };
     const r = quote({ lines: [{ slug: "groundnut-oil", size: "1l", qty: 1 }], pincode: "500074", couponCode: "INDYUG5" }, { catalog: live, coupon: INDYUG5, now: new Date("2026-12-05T10:00:00+05:30") });
-    expect(r.couponDiscountPaise).toBe(2200);
-    expect(r.totalPaise).toBe(40800); // ₹430 − ₹22 (5% of ₹430 = ₹21.50, rounded)
+    expect(r.couponDiscountPaise).toBe(1900);
+    expect(r.totalPaise).toBe(36100); // ₹380 − ₹19
   });
 });

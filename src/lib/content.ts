@@ -53,12 +53,13 @@ export const ROTATION = [
 ];
 
 /** The five everyday oils in the home hero, with a one-line use each. Each has its own scene in public/hero/oils. */
+// Hero order (Kalyan, 5 Dec 2026): Groundnut, Coconut, Mustard, Safflower, Sesame.
 export const HERO_STORY: { slug: string; use: string }[] = [
   { slug: "groundnut-oil", use: "Everyday tadka, curries and frying" },
-  { slug: "sesame-oil", use: "Pickles, podis and the Karthika deepam" },
-  { slug: "safflower-oil", use: "Light daily cooking that lets the spices lead" },
-  { slug: "mustard-oil", use: "Pickles and fish curry, kachi ghani style" },
   { slug: "coconut-oil", use: "Coastal curries, sweets and hair oiling" },
+  { slug: "mustard-oil", use: "Pickles and fish curry, kachi ghani style" },
+  { slug: "safflower-oil", use: "Light daily cooking that lets the spices lead" },
+  { slug: "sesame-oil", use: "Pickles, podis and the Karthika deepam" },
 ];
 
 export type Article = { slug: string; title: string; summary: string; paragraphs: string[]; published: string };

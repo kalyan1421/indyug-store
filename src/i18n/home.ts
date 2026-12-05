@@ -8,12 +8,12 @@ const en = {
       "10 cold pressed oils from our L.B. Nagar unit, each with its pressing date: groundnut, sesame, safflower & more. 500 ml–15 L. Own delivery, COD & UPI.",
   },
   hero: {
-    eyebrow: "Wood-pressed in L.B. Nagar",
+    eyebrow: "Slow cold pressed in L.B. Nagar",
     lead: "Pure cold pressed oils, ",
     pre: "fresh from ",
     em: "our press",
     post: ".",
-    lede: "Ten oils, slow-pressed in a wooden ganuga. Every bottle is batch‑dated and delivered by our own team.",
+    lede: "Slow cold pressed oils, nothing added. Every bottle is batch‑dated and delivered by our own team.",
     shop: "Shop all oils",
     how: "How we press",
     // one line per oil in the hero, by slug

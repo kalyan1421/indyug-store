@@ -12,8 +12,8 @@ export default function NoAccess() {
         <Link className="btn btn-primary adm-btn" href="/">
           Go to the shop
         </Link>
-        <Link className="btn btn-ghost adm-btn" href="/account">
-          Your account
+        <Link className="btn btn-ghost adm-btn" href="/admin/login">
+          Sign in with a team email
         </Link>
       </p>
     </section>

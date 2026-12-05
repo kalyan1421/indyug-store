@@ -39,7 +39,7 @@
       "variants": [
         {
           "size": "500ml",
-          "pricePaise": 21900,
+          "pricePaise": 22400,
           "mrpPaise": 24900,
           "image": "/products/groundnut-oil.webp",
           "imageIsConcept": false,
@@ -47,7 +47,7 @@
         },
         {
           "size": "1l",
-          "pricePaise": 43000,
+          "pricePaise": 38000,
           "mrpPaise": 48900,
           "image": "/products/groundnut-oil.webp",
           "imageIsConcept": false,
@@ -55,147 +55,9 @@
         },
         {
           "size": "5l",
-          "pricePaise": 215500,
+          "pricePaise": 220400,
           "mrpPaise": 244900,
           "image": "/products/groundnut-oil-5l.webp",
-          "imageIsConcept": false,
-          "stock": null
-        }
-      ]
-    },
-    {
-      "slug": "sesame-oil",
-      "name": "Sesame Oil",
-      "nameTe": "నువ్వుల నూనె",
-      "nameRoman": "Nuvvula nune",
-      "method": "Cold pressed",
-      "use": "cooking",
-      "blurb": "Deep aroma for pickles, podis and festival cooking. The oil families light the Karthika deepam with.",
-      "uses": [
-        "Avakaya and other pickles",
-        "Podis and chutneys",
-        "Pulihora",
-        "Deepam lamps"
-      ],
-      "note": "Its strong aroma means a little goes a long way.",
-      "tint": "#b07a3c",
-      "categories": [
-        "cooking"
-      ],
-      "variants": [
-        {
-          "size": "500ml",
-          "pricePaise": 35100,
-          "mrpPaise": 39900,
-          "image": "/products/sesame-oil.webp",
-          "imageIsConcept": false,
-          "stock": null
-        },
-        {
-          "size": "1l",
-          "pricePaise": 70300,
-          "mrpPaise": 79900,
-          "image": "/products/sesame-oil.webp",
-          "imageIsConcept": false,
-          "stock": null
-        },
-        {
-          "size": "5l",
-          "pricePaise": 351900,
-          "mrpPaise": 399900,
-          "image": "/products/sesame-oil-5l.webp",
-          "imageIsConcept": false,
-          "stock": null
-        }
-      ]
-    },
-    {
-      "slug": "safflower-oil",
-      "name": "Safflower Oil",
-      "nameTe": "కుసుమ నూనె",
-      "nameRoman": "Kusuma nune",
-      "method": "Cold pressed",
-      "use": "cooking",
-      "blurb": "Light in colour and taste. A mild oil for daily cooking that lets the spices lead.",
-      "uses": [
-        "Daily curries",
-        "Stir fries",
-        "Rotis and parathas",
-        "Baking"
-      ],
-      "note": "Mild flavour, good for people moving away from refined oil.",
-      "tint": "#d2702f",
-      "categories": [
-        "cooking"
-      ],
-      "variants": [
-        {
-          "size": "500ml",
-          "pricePaise": 26300,
-          "mrpPaise": 29900,
-          "image": "/products/safflower-oil.webp",
-          "imageIsConcept": false,
-          "stock": null
-        },
-        {
-          "size": "1l",
-          "pricePaise": 51800,
-          "mrpPaise": 58900,
-          "image": "/products/safflower-oil.webp",
-          "imageIsConcept": false,
-          "stock": null
-        },
-        {
-          "size": "5l",
-          "pricePaise": 259500,
-          "mrpPaise": 294900,
-          "image": "/products/safflower-oil-5l.webp",
-          "imageIsConcept": false,
-          "stock": null
-        }
-      ]
-    },
-    {
-      "slug": "mustard-oil",
-      "name": "Mustard Oil",
-      "nameTe": "ఆవ నూనె",
-      "nameRoman": "Aava nune",
-      "method": "Cold pressed (kachi ghani)",
-      "use": "cooking",
-      "blurb": "Sharp and pungent, the way kachi ghani mustard oil should be. Winter's oil for pickles and fish.",
-      "uses": [
-        "Pickles",
-        "Fish curry",
-        "North Indian dishes",
-        "Winter massage (traditional)"
-      ],
-      "note": "Heat it until it just smokes, then cool slightly before tempering.",
-      "tint": "#8f4636",
-      "categories": [
-        "cooking"
-      ],
-      "variants": [
-        {
-          "size": "500ml",
-          "pricePaise": 28900,
-          "mrpPaise": 32900,
-          "image": "/products/mustard-oil.webp",
-          "imageIsConcept": false,
-          "stock": null
-        },
-        {
-          "size": "1l",
-          "pricePaise": 57100,
-          "mrpPaise": 64900,
-          "image": "/products/mustard-oil.webp",
-          "imageIsConcept": false,
-          "stock": null
-        },
-        {
-          "size": "5l",
-          "pricePaise": 285900,
-          "mrpPaise": 324900,
-          "image": "/products/mustard-oil-5l.webp",
           "imageIsConcept": false,
           "stock": null
         }
@@ -224,7 +86,7 @@
       "variants": [
         {
           "size": "500ml",
-          "pricePaise": 43900,
+          "pricePaise": 44900,
           "mrpPaise": 49900,
           "image": "/products/coconut-oil.webp",
           "imageIsConcept": false,
@@ -232,7 +94,7 @@
         },
         {
           "size": "1l",
-          "pricePaise": 87900,
+          "pricePaise": 80000,
           "mrpPaise": 99900,
           "image": "/products/coconut-oil.webp",
           "imageIsConcept": false,
@@ -240,9 +102,184 @@
         },
         {
           "size": "5l",
-          "pricePaise": 439900,
+          "pricePaise": 449900,
           "mrpPaise": 499900,
           "image": "/products/coconut-oil-5l.webp",
+          "imageIsConcept": false,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "mustard-oil",
+      "name": "Mustard Oil",
+      "nameTe": "ఆవ నూనె",
+      "nameRoman": "Aava nune",
+      "method": "Cold pressed (kachi ghani)",
+      "use": "cooking",
+      "blurb": "Sharp and pungent, the way kachi ghani mustard oil should be. Winter's oil for pickles and fish.",
+      "uses": [
+        "Pickles",
+        "Fish curry",
+        "North Indian dishes",
+        "Winter massage (traditional)"
+      ],
+      "note": "Heat it until it just smokes, then cool slightly before tempering.",
+      "tint": "#8f4636",
+      "categories": [
+        "cooking"
+      ],
+      "variants": [
+        {
+          "size": "500ml",
+          "pricePaise": 29600,
+          "mrpPaise": 32900,
+          "image": "/products/mustard-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 45000,
+          "mrpPaise": 64900,
+          "image": "/products/mustard-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 292400,
+          "mrpPaise": 324900,
+          "image": "/products/mustard-oil-5l.webp",
+          "imageIsConcept": false,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "safflower-oil",
+      "name": "Safflower Oil",
+      "nameTe": "కుసుమ నూనె",
+      "nameRoman": "Kusuma nune",
+      "method": "Cold pressed",
+      "use": "cooking",
+      "blurb": "Light in colour and taste. A mild oil for daily cooking that lets the spices lead.",
+      "uses": [
+        "Daily curries",
+        "Stir fries",
+        "Rotis and parathas",
+        "Baking"
+      ],
+      "note": "Mild flavour, good for people moving away from refined oil.",
+      "tint": "#d2702f",
+      "categories": [
+        "cooking"
+      ],
+      "variants": [
+        {
+          "size": "500ml",
+          "pricePaise": 26900,
+          "mrpPaise": 29900,
+          "image": "/products/safflower-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 46000,
+          "mrpPaise": 58900,
+          "image": "/products/safflower-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 265400,
+          "mrpPaise": 294900,
+          "image": "/products/safflower-oil-5l.webp",
+          "imageIsConcept": false,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "sesame-oil",
+      "name": "Sesame Oil",
+      "nameTe": "నువ్వుల నూనె",
+      "nameRoman": "Nuvvula nune",
+      "method": "Cold pressed",
+      "use": "cooking",
+      "blurb": "Deep aroma for pickles, podis and festival cooking. The oil families light the Karthika deepam with.",
+      "uses": [
+        "Avakaya and other pickles",
+        "Podis and chutneys",
+        "Pulihora",
+        "Deepam lamps"
+      ],
+      "note": "Its strong aroma means a little goes a long way.",
+      "tint": "#b07a3c",
+      "categories": [
+        "cooking"
+      ],
+      "variants": [
+        {
+          "size": "500ml",
+          "pricePaise": 35900,
+          "mrpPaise": 39900,
+          "image": "/products/sesame-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 58000,
+          "mrpPaise": 79900,
+          "image": "/products/sesame-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "5l",
+          "pricePaise": 359900,
+          "mrpPaise": 399900,
+          "image": "/products/sesame-oil-5l.webp",
+          "imageIsConcept": false,
+          "stock": null
+        }
+      ]
+    },
+    {
+      "slug": "castor-oil",
+      "name": "Castor Oil",
+      "nameTe": "ఆముదం",
+      "nameRoman": "Amudam",
+      "method": "Cold pressed",
+      "use": "care",
+      "blurb": "Thick, slow-pouring castor oil for traditional hair and external use.",
+      "uses": [
+        "Hair oiling",
+        "Eyebrows and lashes (traditional)",
+        "Wooden furniture care"
+      ],
+      "note": "For external use only, as printed on the label.",
+      "tint": "#5e544b",
+      "categories": [
+        "hair-skin"
+      ],
+      "variants": [
+        {
+          "size": "500ml",
+          "pricePaise": 47600,
+          "mrpPaise": 52900,
+          "image": "/products/castor-oil.webp",
+          "imageIsConcept": false,
+          "stock": null
+        },
+        {
+          "size": "1l",
+          "pricePaise": 89900,
+          "mrpPaise": 99900,
+          "image": "/products/castor-oil.webp",
           "imageIsConcept": false,
           "stock": null
         }
@@ -328,43 +365,6 @@
         "hair-skin"
       ],
       "variants": []
-    },
-    {
-      "slug": "castor-oil",
-      "name": "Castor Oil",
-      "nameTe": "ఆముదం",
-      "nameRoman": "Amudam",
-      "method": "Cold pressed",
-      "use": "care",
-      "blurb": "Thick, slow-pouring castor oil for traditional hair and external use.",
-      "uses": [
-        "Hair oiling",
-        "Eyebrows and lashes (traditional)",
-        "Wooden furniture care"
-      ],
-      "note": "For external use only, as printed on the label.",
-      "tint": "#5e544b",
-      "categories": [
-        "hair-skin"
-      ],
-      "variants": [
-        {
-          "size": "500ml",
-          "pricePaise": 46500,
-          "mrpPaise": 52900,
-          "image": "/products/castor-oil.webp",
-          "imageIsConcept": false,
-          "stock": null
-        },
-        {
-          "size": "1l",
-          "pricePaise": 87900,
-          "mrpPaise": 99900,
-          "image": "/products/castor-oil.webp",
-          "imageIsConcept": false,
-          "stock": null
-        }
-      ]
     }
   ],
   "zones": [

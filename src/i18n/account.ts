@@ -128,7 +128,7 @@ const loginEn = {
   metaTitle: "Sign in",
   eyebrow: "Your account",
   title: "Sign in to INDYUG",
-  lede: "Sign in to place your order, see your orders and keep your addresses.",
+  lede: "Sign in to see your orders, keep your addresses and check out faster.",
   googleFailed: "Sign-in didn't finish, or the link has expired. Please try again.",
   googleStartFailed: "Couldn't start Google sign-in. Please try again.",
   notLive: "Accounts open when the store goes live. Until then, WhatsApp us your order.",
@@ -136,14 +136,14 @@ const loginEn = {
   openingGoogle: "Opening Google…",
   google: "Continue with Google",
   orEmail: "or with your email",
-  checkoutNote: "You need to sign in to place an order. It keeps your addresses and lets you track every order.",
+  checkoutNote: "No account? You can still order as a guest. An account fills in your details next time and keeps every order in one place.",
 };
 
 const loginTe: typeof loginEn = {
   metaTitle: "సైన్ ఇన్",
   eyebrow: "మీ అకౌంట్",
   title: "INDYUGలో సైన్ ఇన్ చేయండి",
-  lede: "ఆర్డర్ చేయడానికి, మీ ఆర్డర్లు చూడడానికి, చిరునామాలు దాచుకోవడానికి సైన్ ఇన్ చేయండి.",
+  lede: "మీ ఆర్డర్లు చూడడానికి, చిరునామాలు దాచుకోవడానికి, త్వరగా ఆర్డర్ చేయడానికి సైన్ ఇన్ చేయండి.",
   googleFailed: "సైన్ ఇన్ పూర్తి కాలేదు, లేదా లింక్ గడువు ముగిసింది. మళ్లీ ప్రయత్నించండి.",
   googleStartFailed: "Google సైన్ ఇన్ మొదలవలేదు. మళ్లీ ప్రయత్నించండి.",
   notLive: "స్టోర్ ప్రారంభమయ్యాక అకౌంట్లు అందుబాటులోకి వస్తాయి. అప్పటి వరకు WhatsAppలో ఆర్డర్ చేయండి.",
@@ -151,7 +151,7 @@ const loginTe: typeof loginEn = {
   openingGoogle: "Google తెరుస్తున్నాం…",
   google: "Googleతో కొనసాగించండి",
   orEmail: "లేదా మీ ఈమెయిల్‌తో",
-  checkoutNote: "ఆర్డర్ చేయడానికి సైన్ ఇన్ తప్పనిసరి. మీ చిరునామాలు దాచుకుంటుంది, ప్రతి ఆర్డర్ ట్రాక్ చేయవచ్చు.",
+  checkoutNote: "అకౌంట్ లేకపోయినా ఆర్డర్ చేయవచ్చు. అకౌంట్ ఉంటే తదుపరి సారి మీ వివరాలు ఆటోమేటిక్‌గా వస్తాయి, అన్ని ఆర్డర్లు ఒకేచోట ఉంటాయి.",
 };
 
 export const login = { en: loginEn, te: loginTe };

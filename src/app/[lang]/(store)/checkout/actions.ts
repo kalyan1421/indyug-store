@@ -1,7 +1,7 @@
 "use server";
 
 import { errorsInLang, inLang } from "@/i18n/checkout";
-import { getCoupon, getLiveCatalog } from "@/lib/catalog";
+import { getCatalog, getCoupon, getLiveCatalog } from "@/lib/catalog";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { couponMessage, normalisePhone, placeOrder, validateCheckout, type CheckoutInput, type PlaceOrderResult } from "@/lib/orders";
 import { after } from "next/server";
@@ -15,7 +15,7 @@ import { serviceClient } from "@/lib/supabase/server";
 
 const langOf = (v: unknown): Locale => (isLocale(v) ? v : "en");
 
-/** Signed-in customers only (Google or email + password); the order is linked to the account. Messages come back in `lang`. */
+/** Guests may order unless the owner switched guest checkout off; a signed-in customer's order is linked to the account. Messages come back in `lang`. */
 export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { saveAddress?: boolean; offers?: boolean; lang?: Locale } = {}): Promise<PlaceOrderResult> {
   const lang = langOf(opts.lang);
   // Form mistakes are answered before the limiter, so fixing a typo doesn't use up the visitor's order attempts.
@@ -26,7 +26,7 @@ export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { sa
     return { ok: false, message: inLang("Too many orders from this device. Please wait a while, or WhatsApp us your basket.", lang) };
   try {
     const user = await currentUser();
-    if (!user && authEnabled) return { ok: false, message: inLang("Please sign in to place your order.", lang) };
+    if (!user && authEnabled && !(await guestCheckoutOn())) return { ok: false, message: inLang("Please sign in to place your order.", lang) };
     const r = await placeOrder(input, orderDeps(), user?.id ?? null);
     if (r.ok && user && opts.saveAddress) await saveCheckoutAddress(user.id, input).catch(() => {});
     if (r.ok && user) await rememberOnProfile(user.id, input, opts.offers).catch(() => {});
@@ -151,4 +151,9 @@ async function rememberOnProfile(userId: string, input: Partial<CheckoutInput>, 
   const svc = serviceClient();
   if (svc && phone) await svc.from("profiles").update({ phone }).eq("id", userId).is("phone", null);
   if (offers) await (await authClient())?.rpc("set_marketing_opt_in", { p_on: true });
+}
+
+/** Admin → Team & settings → "Let shoppers order without an account". On unless switched off. */
+async function guestCheckoutOn() {
+  return (await getCatalog()).settings.guestCheckout !== false;
 }
