@@ -79,7 +79,7 @@ export default async function DesignSystem() {
           <h1>Alegreya Sans 800, <em>italic</em></h1>
           <h2>Heading two, display 700</h2>
           <h3>Heading three for cards</h3>
-          <p className="lede">Lede in Alegreya Sans. Pressed slowly in a wooden ganuga, bottled the same week.</p>
+          <p className="lede">Lede in Alegreya Sans. Slow cold pressed, bottled the same week.</p>
           <p>
             Body copy in Alegreya Sans 17/1.6. <span lang="te">తెలుగు: చల్లగా గానుగలో ఆడించిన నూనె</span>
           </p>

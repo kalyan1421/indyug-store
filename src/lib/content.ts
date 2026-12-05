@@ -69,7 +69,7 @@ export const ROTATION = [
 export const HERO_STORY: { slug: string; use: string }[] = [
   { slug: "groundnut-oil", use: "Everyday tadka, curries and frying" },
   { slug: "coconut-oil", use: "Coastal curries, sweets and hair oiling" },
-  { slug: "mustard-oil", use: "Pickles and fish curry, kachi ghani style" },
+  { slug: "mustard-oil", use: "Pickles and fish curry, sharp and pungent" },
   { slug: "safflower-oil", use: "Light daily cooking that lets the spices lead" },
   { slug: "sesame-oil", use: "Pickles, podis and the Karthika deepam" },
 ];

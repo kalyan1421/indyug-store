@@ -84,9 +84,9 @@ OILS = [
          uses=["Coastal curries", "Sweets and laddus", "Hair oiling", "Skin care"],
          note="Turns solid below about 24 °C. Warm the bottle in water to melt it."),
     dict(slug="mustard-oil", key="mustard", name="Mustard Oil", te="ఆవ నూనె", roman="Aava nune",
-         method="Cold pressed (kachi ghani)", use="cooking", per_litre=360, sizes=ALL_SIZES,
+         method="Cold pressed", use="cooking", per_litre=360, sizes=ALL_SIZES,
          colour="#8f4636", photo="mustard.webp", tub="mustard-5l.webp",
-         blurb="Sharp and pungent, the way kachi ghani mustard oil should be. Winter's oil for pickles and fish.",
+         blurb="Sharp and pungent, the way good mustard oil should be. Winter's oil for pickles and fish.",
          uses=["Pickles", "Fish curry", "North Indian dishes", "Winter massage (traditional)"],
          note="Heat it until it just smokes, then cool slightly before tempering."),
     dict(slug="safflower-oil", key="safflower", name="Safflower Oil", te="కుసుమ నూనె", roman="Kusuma nune",
@@ -223,7 +223,7 @@ COUPONS = {  # code: (type, value, min order, description) -- Kalyan, 4 Dec 2026
 AREA_PAGES = [
     dict(slug="cold-pressed-oil-lb-nagar", area="L.B. Nagar", pins="500074 · 500079", km="0–2 km",
          intro="Our ganuga runs in Bairamalguda, a few minutes from the L.B. Nagar ring road. If you live in L.B. Nagar you can collect a bottle on the way home, or we bring it to your door the same day.",
-         note="You are welcome to visit the unit and watch the wooden press at work. Call ahead so someone is free to show you around.",
+         note="You are welcome to visit the unit and see the oil being pressed. Call ahead so someone is free to show you around.",
          hub=True),
     dict(slug="cold-pressed-oil-dilsukhnagar", area="Dilsukhnagar", pins="500060", km="about 3 km",
          intro="Dilsukhnagar is one of our busiest delivery routes. Families here order the 1 L bottles, and sweet shops and tiffin centres take the 15 L groundnut tins.",
@@ -244,9 +244,9 @@ AREA_PAGES = [
 
 FAQS = [
     ("What is the difference between wood pressed and cold pressed?",
-     "Both press the seed without heat or chemicals. Wood pressed (ganuga or ghani) uses a slow wooden press; cold pressed uses a steel expeller kept below about 50 °C. We tell you which method each oil uses on its page."),
+     "Both press the seed without added heat or chemicals. Wood pressed oil comes from a traditional wooden press, the ganuga or ghani. Cold pressed is the wider term: any slow mechanical press that keeps the seed below about 50 °C, so wood pressed is one kind of cold pressing. INDYUG oils are slow cold pressed: pressed slowly from a single seed, with no solvent, no bleaching and no deodorising, then settled and filtered."),
     ("Why does cold pressed oil cost more than refined oil?",
-     "A wooden press gets less oil from each kilo of seed, it runs slowly, and nothing is added to stretch the oil. You also tend to use less, because the flavour is stronger."),
+     "A slow press gets less oil from each kilo of seed, it runs slowly, and nothing is added to stretch the oil. You also tend to use less, because the flavour is stronger."),
     ("How long does the oil keep?",
      "Use it within 6 to 9 months of the pressing date on the label. Keep it closed, away from sunlight and away from the stove."),
     ("Which areas do you deliver to?",

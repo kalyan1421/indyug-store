@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { blogLd, pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { PageBody, PageHead } from "@/components/PageHead";
@@ -42,6 +43,7 @@ export default async function Blog({ params }: PageProps<"/[lang]/blog">) {
           <p className="muted">{t.empty}</p>
         )}
       </PageBody>
+      <JsonLd data={blogLd(posts, lang)} />
     </>
   );
 }
