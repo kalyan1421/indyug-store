@@ -256,7 +256,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   return (
     <div className="wrap checkout">
       <form className="form-grid" ref={formRef} onSubmit={submit} noValidate>
-        <p className="muted" style={{ margin: 0, fontSize: 15 }}>
+        <p className="co-who">
           {account ? (
             <>
               {t.signedInBefore(account.name || account.phone.replace(/^\+91/, "") || account.email || "")}
@@ -377,9 +377,9 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
         </fieldset>
         <fieldset disabled={!!pending}>
           <legend>{t.slot}</legend>
-          <div className="slots filter-pills" role="radiogroup" aria-label={t.slot}>
+          <div className="slots co-slots" role="radiogroup" aria-label={t.slot}>
             {SLOTS.map((s) => (
-              <button key={s} className="pill" type="button" role="radio" aria-checked={slot === s} onClick={() => setSlot(s)}>
+              <button key={s} className="co-slot" type="button" role="radio" aria-checked={slot === s} onClick={() => setSlot(s)}>
                 {t.slots[s] ?? s}
               </button>
             ))}
@@ -406,10 +406,10 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
           </div>
           {err("payment")}
         </fieldset>
-        <div className="field">
-          <label htmlFor="c-notes">{t.notes}</label>
-          <input id="c-notes" name="notes" disabled={!!pending} />
-        </div>
+        <details className="co-notes">
+          <summary>{t.notes}</summary>
+          <input id="c-notes" name="notes" aria-label={t.notes} disabled={!!pending} />
+        </details>
         {message && (
           <div className="notice err" role="alert">
             {message.text}{" "}
