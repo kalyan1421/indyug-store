@@ -13,6 +13,8 @@ import { Icon } from "@/components/Icon";
 import { useHref, useLang } from "@/components/LangProvider";
 import { useCart } from "@/components/store/CartProvider";
 import { PinChecker } from "@/components/store/PinChecker";
+import { gallerySlides } from "./gallery-data";
+import { ProductGallery } from "./ProductGallery";
 import { PackViewer, type OilMeta } from "@/components/three/PackViewer";
 import { SITE } from "@/lib/brand";
 import { useLabelFor } from "@/i18n/common";
@@ -199,6 +201,10 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
           </figure>
         )}
       </section>
+
+      {gallerySlides(product.slug, lang).length > 0 && (
+        <ProductGallery slides={gallerySlides(product.slug, lang)} label={t.galleryTitle} prev={t.galleryPrev} next={t.galleryNext} />
+      )}
 
       {/* phones: while the add button is off screen, the pack and price stay at the thumb with their own add button */}
       <div className={`buy-bar${barOn ? " on" : ""}`} aria-hidden={!barOn}>

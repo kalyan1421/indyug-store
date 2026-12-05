@@ -1791,8 +1791,8 @@ body:has(.fly-basket) .foot-base .wrap{padding-bottom:140px}
 
 /* Checkout form, redesigned (CheckoutForm.tsx): numbered steps, soft cards, slot tiles, payment cards */
 .checkout form.form-grid{counter-reset:co;gap:var(--s4)}
-.co-who{display:flex;align-items:center;gap:10px;margin:0;padding:12px 16px;border-radius:14px;background:#fbf6ec;border:1px solid color-mix(in srgb,var(--gold) 25%,var(--line));font-size:15px;color:var(--muted)}
-.co-who::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.co-who{display:block;margin:0;padding:12px 16px;border-radius:14px;background:#fbf6ec;border:1px solid color-mix(in srgb,var(--gold) 25%,var(--line));font-size:15px;color:var(--muted)}
+.co-who::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--gold);vertical-align:middle}
 .checkout fieldset{border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);gap:var(--s4);box-shadow:0 14px 30px -26px rgba(38,27,19,.35)}
 .checkout legend{float:left;width:100%;display:flex;align-items:center;gap:12px;padding:0;margin:0 0 var(--s4);font:800 clamp(19px,2.2vw,22px) var(--display);letter-spacing:-.01em}
 .checkout legend + *{clear:both}
@@ -1821,3 +1821,36 @@ body:has(.fly-basket) .foot-base .wrap{padding-bottom:140px}
 .co-notes[open] summary::before{content:"\2212"}
 .co-notes input{width:100%;margin-bottom:14px}
 .checkout form > .btn-primary{min-height:56px;font-size:18px;border-radius:14px}
+
+/* Product image set (oils/[slug]/ProductGallery.tsx) */
+.pgal{display:grid;gap:var(--s3);justify-items:center;padding-block:var(--s7) 0}
+.pgal-title{margin:0;justify-self:start;font-size:clamp(22px,2.6vw,30px)}
+.pgal-stage{position:relative;width:min(100%,560px)}
+.pgal-track{display:flex;margin:0;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;border:1px solid var(--line);background:#fbf6ec}
+.pgal-track::-webkit-scrollbar{display:none}
+.pgal-track:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pgal-track li{flex:0 0 100%;scroll-snap-align:center}
+.pgal-track img{display:block;width:100%;height:auto;aspect-ratio:1}
+.pgal-arrow{position:absolute;top:50%;translate:0 -50%;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 4px 14px rgba(38,27,19,.2);cursor:pointer}
+.pgal-arrow.prev{left:10px}.pgal-arrow.next{right:10px}
+.pgal-arrow svg{width:22px;height:22px}
+.pgal-thumbs{display:flex;gap:8px;margin:0;padding:0 2px 4px;list-style:none;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.pgal-thumbs button{display:block;padding:0;width:56px;height:56px;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#fbf6ec;cursor:pointer;opacity:.7;transition:opacity .2s,border-color .2s}
+.pgal-thumbs button[aria-current="true"]{border-color:var(--teal-deep);opacity:1}
+.pgal-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:759px){.pgal-arrow{display:none}}
+
+/* Checkout on phones: the summary folds into a one-line "Order total ₹… ▾" bar (CheckoutForm.tsx). Desktop unchanged. */
+.sum-toggle{display:none}
+@media (max-width:959px){
+  .checkout .summary{padding:0;gap:0;overflow:hidden}
+  .sum-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:0 18px;border:0;background:#fbf6ec;font:700 16px var(--body);color:var(--ink);text-align:left;cursor:pointer}
+  .sum-toggle span{flex:1}
+  .sum-toggle b{font:800 20px var(--display);font-variant-numeric:tabular-nums}
+  .sum-toggle svg{width:18px;height:18px;transition:rotate .2s}
+  .sum-toggle[aria-expanded="true"] svg{rotate:180deg}
+  .sum-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+  .sum-body{display:none;padding:var(--s4);gap:var(--s4)}
+  .checkout .summary.open .sum-body{display:grid}
+}
+@media (min-width:960px){.sum-body{display:contents}}
