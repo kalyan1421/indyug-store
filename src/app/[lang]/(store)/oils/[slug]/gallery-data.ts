@@ -1,5 +1,5 @@
 // Extra product-page images, by product slug. These are the Amazon listing set (website copies in
-// public/products/groundnut-1l/), without prices in the pictures so the page can change them freely.
+// public/products/<oil>-1l/), without prices in the pictures so the page can change them freely.
 // To add or reorder images, edit the list: the page, alt text and thumbnails follow.
 import type { Locale } from "@/lib/i18n";
 
@@ -17,8 +17,68 @@ const GROUNDNUT: Entry[] = [
   { file: "09-trust", alt: { en: "Incubated at ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR లో ఇంక్యుబేషన్: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
 ];
 
-const SETS: Record<string, Entry[]> = { "groundnut-oil": GROUNDNUT };
-const DIR: Record<string, string> = { "groundnut-oil": "groundnut-1l" };
+const COCONUT: Entry[] = [
+  { file: "02-main-styled", alt: { en: "INDYUG coconut oil bottle, slow cold pressed", te: "INDYUG కొబ్బరి నూనె సీసా, నెమ్మదిగా కోల్డ్ ప్రెస్" } },
+  { file: "01-main", alt: { en: "INDYUG cold pressed coconut oil, 1 litre bottle", te: "INDYUG కోల్డ్ ప్రెస్డ్ కొబ్బరి నూనె, 1 లీటర్ సీసా" } },
+  { file: "03-hero", alt: { en: "Coconut oil: single seed, nothing added, not refined, pressed in Hyderabad", te: "కొబ్బరి నూనె: ఒకే విత్తనం, ఏమీ కలపలేదు, రిఫైన్ చేయలేదు, హైదరాబాద్‌లో ప్రెస్" } },
+  { file: "04-benefits", alt: { en: "Why coconut oil belongs in your kitchen: aroma, taste and everyday cooking", te: "కొబ్బరి నూనె మీ వంటగదికి ఎందుకు: సువాసన, రుచి, రోజువారీ వంట" } },
+  { file: "05-nutrition", alt: { en: "Nutrition information per 100 g of INDYUG coconut oil", te: "INDYUG కొబ్బరి నూనె 100 గ్రాములకు పోషక వివరాలు" } },
+  { file: "06-process", alt: { en: "How it is made: cleaned, slow cold pressed, settled naturally, filtered and bottled", te: "ఎలా తయారవుతుంది: శుభ్రం, నెమ్మదిగా కోల్డ్ ప్రెస్, సహజంగా నిలవడం, వడపోత, బాటిలింగ్" } },
+  { file: "07-telugu-meals", alt: { en: "Telugu dishes cooked with coconut oil", te: "కొబ్బరి నూనెతో వండిన తెలుగు వంటకాలు" } },
+  { file: "08-five-oils", alt: { en: "The INDYUG family: groundnut, coconut, mustard, safflower and sesame oils", te: "INDYUG కుటుంబం: వేరుశెనగ, కొబ్బరి, ఆవ, కుసుమ, నువ్వుల నూనెలు" } },
+  { file: "09-trust", alt: { en: "Incubated at ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR లో ఇంక్యుబేషన్: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
+];
+
+const MUSTARD: Entry[] = [
+  { file: "02-main-styled", alt: { en: "INDYUG mustard oil bottle, slow cold pressed", te: "INDYUG ఆవ నూనె సీసా, నెమ్మదిగా కోల్డ్ ప్రెస్" } },
+  { file: "01-main", alt: { en: "INDYUG cold pressed mustard oil, 1 litre bottle", te: "INDYUG కోల్డ్ ప్రెస్డ్ ఆవ నూనె, 1 లీటర్ సీసా" } },
+  { file: "03-hero", alt: { en: "Mustard oil: single seed, nothing added, not refined, pressed in Hyderabad", te: "ఆవ నూనె: ఒకే విత్తనం, ఏమీ కలపలేదు, రిఫైన్ చేయలేదు, హైదరాబాద్‌లో ప్రెస్" } },
+  { file: "04-benefits", alt: { en: "Why mustard oil belongs in your kitchen: aroma, taste and everyday cooking", te: "ఆవ నూనె మీ వంటగదికి ఎందుకు: సువాసన, రుచి, రోజువారీ వంట" } },
+  { file: "05-nutrition", alt: { en: "Nutrition information per 100 g of INDYUG mustard oil", te: "INDYUG ఆవ నూనె 100 గ్రాములకు పోషక వివరాలు" } },
+  { file: "06-process", alt: { en: "How it is made: cleaned, slow cold pressed, settled naturally, filtered and bottled", te: "ఎలా తయారవుతుంది: శుభ్రం, నెమ్మదిగా కోల్డ్ ప్రెస్, సహజంగా నిలవడం, వడపోత, బాటిలింగ్" } },
+  { file: "07-telugu-meals", alt: { en: "Telugu dishes cooked with mustard oil", te: "ఆవ నూనెతో వండిన తెలుగు వంటకాలు" } },
+  { file: "08-five-oils", alt: { en: "The INDYUG family: groundnut, coconut, mustard, safflower and sesame oils", te: "INDYUG కుటుంబం: వేరుశెనగ, కొబ్బరి, ఆవ, కుసుమ, నువ్వుల నూనెలు" } },
+  { file: "09-trust", alt: { en: "Incubated at ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR లో ఇంక్యుబేషన్: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
+];
+
+const SAFFLOWER: Entry[] = [
+  { file: "02-main-styled", alt: { en: "INDYUG safflower oil bottle, slow cold pressed", te: "INDYUG కుసుమ నూనె సీసా, నెమ్మదిగా కోల్డ్ ప్రెస్" } },
+  { file: "01-main", alt: { en: "INDYUG cold pressed safflower oil, 1 litre bottle", te: "INDYUG కోల్డ్ ప్రెస్డ్ కుసుమ నూనె, 1 లీటర్ సీసా" } },
+  { file: "03-hero", alt: { en: "Safflower oil: single seed, nothing added, not refined, pressed in Hyderabad", te: "కుసుమ నూనె: ఒకే విత్తనం, ఏమీ కలపలేదు, రిఫైన్ చేయలేదు, హైదరాబాద్‌లో ప్రెస్" } },
+  { file: "04-benefits", alt: { en: "Why safflower oil belongs in your kitchen: aroma, taste and everyday cooking", te: "కుసుమ నూనె మీ వంటగదికి ఎందుకు: సువాసన, రుచి, రోజువారీ వంట" } },
+  { file: "05-nutrition", alt: { en: "Nutrition information per 100 g of INDYUG safflower oil", te: "INDYUG కుసుమ నూనె 100 గ్రాములకు పోషక వివరాలు" } },
+  { file: "06-process", alt: { en: "How it is made: cleaned, slow cold pressed, settled naturally, filtered and bottled", te: "ఎలా తయారవుతుంది: శుభ్రం, నెమ్మదిగా కోల్డ్ ప్రెస్, సహజంగా నిలవడం, వడపోత, బాటిలింగ్" } },
+  { file: "07-telugu-meals", alt: { en: "Telugu dishes cooked with safflower oil", te: "కుసుమ నూనెతో వండిన తెలుగు వంటకాలు" } },
+  { file: "08-five-oils", alt: { en: "The INDYUG family: groundnut, coconut, mustard, safflower and sesame oils", te: "INDYUG కుటుంబం: వేరుశెనగ, కొబ్బరి, ఆవ, కుసుమ, నువ్వుల నూనెలు" } },
+  { file: "09-trust", alt: { en: "Incubated at ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR లో ఇంక్యుబేషన్: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
+];
+
+const SESAME: Entry[] = [
+  { file: "02-main-styled", alt: { en: "INDYUG sesame oil bottle, slow cold pressed", te: "INDYUG నువ్వుల నూనె సీసా, నెమ్మదిగా కోల్డ్ ప్రెస్" } },
+  { file: "01-main", alt: { en: "INDYUG cold pressed sesame oil, 1 litre bottle", te: "INDYUG కోల్డ్ ప్రెస్డ్ నువ్వుల నూనె, 1 లీటర్ సీసా" } },
+  { file: "03-hero", alt: { en: "Sesame oil: single seed, nothing added, not refined, pressed in Hyderabad", te: "నువ్వుల నూనె: ఒకే విత్తనం, ఏమీ కలపలేదు, రిఫైన్ చేయలేదు, హైదరాబాద్‌లో ప్రెస్" } },
+  { file: "04-benefits", alt: { en: "Why sesame oil belongs in your kitchen: aroma, taste and everyday cooking", te: "నువ్వుల నూనె మీ వంటగదికి ఎందుకు: సువాసన, రుచి, రోజువారీ వంట" } },
+  { file: "05-nutrition", alt: { en: "Nutrition information per 100 g of INDYUG sesame oil", te: "INDYUG నువ్వుల నూనె 100 గ్రాములకు పోషక వివరాలు" } },
+  { file: "06-process", alt: { en: "How it is made: cleaned, slow cold pressed, settled naturally, filtered and bottled", te: "ఎలా తయారవుతుంది: శుభ్రం, నెమ్మదిగా కోల్డ్ ప్రెస్, సహజంగా నిలవడం, వడపోత, బాటిలింగ్" } },
+  { file: "07-telugu-meals", alt: { en: "Telugu dishes cooked with sesame oil", te: "నువ్వుల నూనెతో వండిన తెలుగు వంటకాలు" } },
+  { file: "08-five-oils", alt: { en: "The INDYUG family: groundnut, coconut, mustard, safflower and sesame oils", te: "INDYUG కుటుంబం: వేరుశెనగ, కొబ్బరి, ఆవ, కుసుమ, నువ్వుల నూనెలు" } },
+  { file: "09-trust", alt: { en: "Incubated at ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR లో ఇంక్యుబేషన్: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
+];
+
+const SETS: Record<string, Entry[]> = {
+  "groundnut-oil": GROUNDNUT,
+  "coconut-oil": COCONUT,
+  "mustard-oil": MUSTARD,
+  "safflower-oil": SAFFLOWER,
+  "sesame-oil": SESAME,
+};
+const DIR: Record<string, string> = {
+  "groundnut-oil": "groundnut-1l",
+  "coconut-oil": "coconut-1l",
+  "mustard-oil": "mustard-1l",
+  "safflower-oil": "safflower-1l",
+  "sesame-oil": "sesame-1l",
+};
 
 export function gallerySlides(slug: string, lang: Locale) {
   const set = SETS[slug];
