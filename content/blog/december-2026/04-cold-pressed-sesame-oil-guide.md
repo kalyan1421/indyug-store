@@ -4,6 +4,8 @@ title: "Nuvvula Oil in English: Sesame (Gingelly) Oil, నువ్వుల న
 summary: Nuvvula oil (నువ్వుల నూనె) in English is sesame oil, also called gingelly oil. How cold pressed sesame oil differs from roasted, and its uses in pickles and deepam.
 cover: /blog/covers/cold-pressed-sesame-oil-guide.jpg
 ---
+**Also called:** nuvvula nune (నువ్వుల నూనె) in Telugu, til ka tel in Hindi, sesame oil or gingelly oil in English.
+
 Cold pressed sesame oil is oil pressed slowly from raw sesame seed, with no added heat, no solvent, no bleaching and no deodorising. In Telugu it is nuvvula nune (నువ్వుల నూనె), and you will also see it sold as gingelly oil or til oil. Telugu homes use it for podi rice, pulihora, pickles and the evening deepam.
 
 If you are buying sesame oil in Hyderabad for podi rice, avakaya or the Dhanurmasam deepam, choose a cold pressed oil from raw seed, not the dark roasted oil sold for Chinese cooking. This guide explains that difference, the dishes and pickles that suit nuvvula nune, simple lamp habits, and how to store it through the winter.

@@ -32,7 +32,7 @@ Fresh oil is left to settle so the fine seed particles sink, and then it is filt
 
 ### Delivery
 
-Getting oil from [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar) to your kitchen costs money too. Delivery is free in Hyderabad on 5 L and above.
+Getting oil from [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar) to your kitchen costs money too. We [deliver across Hyderabad](/cold-pressed-oil-hyderabad), and delivery is free on 5 L and above.
 
 ## Cold pressed oil price in Hyderabad: INDYUG, December 2026
 

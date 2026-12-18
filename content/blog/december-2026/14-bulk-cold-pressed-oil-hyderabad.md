@@ -4,7 +4,7 @@ title: "Cold Pressed Oil Wholesale in Hyderabad: 5 L and 15 L Packs"
 summary: Cold pressed oil wholesale in Hyderabad for restaurants, caterers and sweet shops. INDYUG 5 L and 15 L packs, which oil suits which kitchen, and how to enquire.
 cover: /blog/covers/bulk-cold-pressed-oil-hyderabad.jpg
 ---
-If you run a restaurant, catering business, sweet shop or tiffin centre in Hyderabad and want cold pressed oil in bulk, INDYUG supplies 5 L and 15 L packs. The oil is the same slow cold pressed oil we sell in bottles, made at our unit in Bairamalguda, L.B. Nagar. Prices and terms are shared on enquiry: fill the [bulk orders form](/bulk-orders) or WhatsApp 91213 75668.
+If you run a restaurant, catering business, sweet shop or tiffin centre in Hyderabad and want cold pressed oil in bulk, INDYUG supplies 5 L and 15 L packs. The oil is the same slow cold pressed oil we sell in bottles, made at our unit in Bairamalguda, L.B. Nagar, and delivered [across Hyderabad](/cold-pressed-oil-hyderabad). Prices and terms are shared on enquiry: fill the [bulk orders form](/bulk-orders) or WhatsApp 91213 75668.
 
 Below: who bulk supply suits, what INDYUG supplies, which oil fits which kitchen, how to plan quantities, and how to store bulk oil so it stays fresh.
 
