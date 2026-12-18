@@ -9,7 +9,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Analytics } from "@/components/Analytics";
 import { Motion } from "@/components/Motion";
-import { getCatalog } from "@/lib/catalog";
+import { freshPressingCutoff, getCatalog } from "@/lib/catalog";
+import { isRecentPressing } from "@/lib/format";
 import { langOf, localize } from "@/lib/i18n";
 
 // Storefront chrome: header, basket, footer, in the page's language. The admin (/admin) has its own layout.
@@ -18,7 +19,8 @@ export const instant = false; // reads its language from the URL (see app/[lang]
 export default async function StoreLayout({ children, params }: LayoutProps<"/[lang]">) {
   const lang = await langOf(params);
   const { products, zones, bundles, settings, banners, batches } = await getCatalog(lang);
-  const latest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0];
+  const newest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0];
+  const latest = newest && isRecentPressing(newest.pressedOn, await freshPressingCutoff()) ? newest : undefined; // no stale "last pressed" in the footer
   const banner = banners?.[0]; // written in the admin, shown as entered
   return (
     <CartProvider catalog={{ products, zones, bundles, settings }}>

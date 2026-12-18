@@ -1,7 +1,7 @@
 ---
 slug: cold-pressed-sesame-oil-guide
-title: "Cold Pressed Sesame Oil (Nuvvula Nune): Uses, Pickles, Deepam"
-summary: Cold pressed sesame oil, or nuvvula nune, for Hyderabad homes. How it differs from roasted sesame oil, which dishes and pickles suit it, and deepam tips.
+title: "Nuvvula Oil in English: Sesame (Gingelly) Oil, నువ్వుల నూనె Uses"
+summary: Nuvvula oil (నువ్వుల నూనె) in English is sesame oil, also called gingelly oil. How cold pressed sesame oil differs from roasted, and its uses in pickles and deepam.
 cover: /blog/covers/cold-pressed-sesame-oil-guide.jpg
 ---
 Cold pressed sesame oil is oil pressed slowly from raw sesame seed, with no added heat, no solvent, no bleaching and no deodorising. In Telugu it is nuvvula nune (నువ్వుల నూనె), and you will also see it sold as gingelly oil or til oil. Telugu homes use it for podi rice, pulihora, pickles and the evening deepam.

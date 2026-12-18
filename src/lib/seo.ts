@@ -51,7 +51,7 @@ export function localBusinessLd(zones: Zone[], lang: Locale = "en") {
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Bairamalguda, L.B. Nagar", // CONFIRM street, PIN and map pin with the Google Business Profile
+      streetAddress: "Door No. 7-52/S, Road No. 2, Doctors Colony, Bairamalguda, L.B. Nagar", // as on the Google Business Profile (18 Dec 2026)
       addressLocality: "Hyderabad",
       addressRegion: "Telangana",
       postalCode: "500079",
@@ -193,10 +193,10 @@ export function organizationLd(lang: Locale = "en") {
     logo: abs("/brand/indyug-logo.png"),
     slogan: SITE.tagline,
     description:
-      "INDYUG makes slow cold pressed cooking oils (groundnut, coconut, mustard, safflower, sesame and more) at its unit in L.B. Nagar, Hyderabad. Incubated at the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research, Hyderabad.",
+      "INDYUG makes slow cold pressed cooking oils (groundnut, coconut, mustard, safflower, sesame and more) at its unit in L.B. Nagar, Hyderabad. Guided by the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research, Hyderabad.",
     foundingDate: SITE_EXTRA.founded,
     founder: { "@type": "Person", name: "Yelgoe Satish Kumar" },
-    address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressRegion: "Telangana", addressCountry: "IN" },
+    address: { "@type": "PostalAddress", streetAddress: "Door No. 7-52/S, Road No. 2, Doctors Colony, Bairamalguda, L.B. Nagar", addressLocality: "Hyderabad", addressRegion: "Telangana", postalCode: "500079", addressCountry: "IN" },
     knowsAbout: ["Cold pressed oil", "Ganuga nune", "Groundnut oil", "Sesame oil", "Coconut oil", "Mustard oil", "Safflower oil"],
     inLanguage: LANG_TAG[lang],
     sameAs: [SITE.instagram, SITE.facebook, YOUTUBE_URL],
