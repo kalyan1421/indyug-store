@@ -14,6 +14,11 @@ export type AreaPage = {
   intro: string;
   note: string;
   hub?: boolean;
+  /** The city-wide page (/cold-pressed-oil-hyderabad): its own title, description and eyebrow, top-level crumbs. */
+  city?: boolean;
+  metaTitle?: string;
+  metaDesc?: string;
+  eyebrow?: string;
   sections?: AreaSection[];
   faqs?: Faq[];
 };
