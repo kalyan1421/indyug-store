@@ -36,7 +36,7 @@ def q(s):
     return f"{tag}{s}{tag}"
 
 ROUTES = re.compile(r"^/(shop|oils/[a-z-]+-oil|how-its-made|our-story|bulk-orders|grow-with-indyug|contact|faq|trace|"
-                    r"cold-pressed-oil-(lb-nagar|dilsukhnagar|vanasthalipuram|nagole|hayathnagar|uppal)|blog/[a-z0-9-]+)$")
+                    r"cold-pressed-oil-(hyderabad|lb-nagar|dilsukhnagar|vanasthalipuram|nagole|hayathnagar|uppal)|blog/[a-z0-9-]+)$")
 
 def main(posts_dir, plan, out, update=False):
     dates = plan_dates(pathlib.Path(plan))

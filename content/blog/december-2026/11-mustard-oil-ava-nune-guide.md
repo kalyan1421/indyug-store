@@ -4,6 +4,8 @@ title: "Mustard Oil in Telugu: Aava Nune (ఆవ నూనె) for Pickles, Fish
 summary: Mustard oil in Telugu is aava nune (ఆవ నూనె). How it tastes, how to temper it, and how Hyderabad kitchens use it in avakaya, fish and tadka.
 cover: /blog/covers/mustard-oil-ava-nune-guide.jpg
 ---
+**Also called:** aava nune (ఆవ నూనె) in Telugu, sarson ka tel in Hindi, mustard oil in English.
+
 Mustard oil (ava nune, ఆవ నూనె) is a sharp, pungent oil that most Telugu families use in small amounts: for pickles, for fish, and for a North Indian style tadka where that bite is the point. Cold pressed mustard oil is pressed from mustard seed without solvents and without refining, so it keeps the nose-tingling pungency of the seed. Before you cook with it, heat it until it just smokes, then let it cool a little.
 
 This guide covers what is in a bottle of INDYUG mustard oil, what the label words "kachi ghani" and "cold pressed" mean for mustard oil in India, and how to cook with it in a Hyderabad kitchen.

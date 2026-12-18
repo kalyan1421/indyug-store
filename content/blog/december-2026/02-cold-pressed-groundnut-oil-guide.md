@@ -4,6 +4,8 @@ title: "Groundnut Oil in Telugu: Palli Nune (పల్లి నూనె), Cold
 summary: Groundnut oil in Telugu is palli nune (పల్లి నూనె). How cold pressed palli nune should smell, which dishes suit it, which pack to pick and how to check the batch date.
 cover: /blog/covers/cold-pressed-groundnut-oil-guide.jpg
 ---
+**Also called:** palli nune or verusenaga nune (పల్లి నూనె, వేరుశెనగ నూనె) in Telugu, moongphali ka tel in Hindi, groundnut oil or peanut oil in English.
+
 Cold pressed groundnut oil is oil pressed slowly from shelled groundnuts, with no added heat, no solvent, no bleaching and no deodorising. It keeps a golden colour and a nutty smell, and it is the everyday cooking oil in many Telugu homes. In Telugu it is palli nune (పల్లి నూనె), and in some districts verusenaga nune.
 
 If you are choosing a groundnut oil for your family's daily cooking in Hyderabad, check three things first: one seed on the label, a recent packing date, and a pack size you will finish within six months. This guide covers each one, plus the dishes palli nune suits and what is normal in an unrefined oil.

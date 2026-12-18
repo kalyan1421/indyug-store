@@ -4,6 +4,8 @@ title: "Kusuma Nune (కుసుమ నూనె) in English: Safflower Oil and
 summary: Kusuma nune (కుసుమ నూనె) in English is safflower oil, from kusuma ginjalu, a Deccan winter crop. How it tastes and which Telugu dishes and frying suit it.
 cover: /blog/covers/safflower-oil-kusuma-nune.jpg
 ---
+**Also called:** kusuma nune (కుసుమ నూనె) in Telugu, kusum or kardi ka tel in Hindi, safflower oil in English.
+
 Kusuma nune in English is safflower oil. It is pressed from the seed of the safflower plant, a hardy winter crop of the Deccan plateau. Cold pressed safflower oil is light in colour and mild in taste, so Telugu homes use it for everyday curries, pappu tadka and light frying when they want the spices, not the oil, to lead.
 
 If you know the name kusuma nune (కుసుమ నూనె) from your grandparents' kitchen but have never cooked with it, this guide is for you. It explains what the plant is, what the oil is like, how to use it in a Telugu kitchen, and where it fits in a monthly oil rotation.

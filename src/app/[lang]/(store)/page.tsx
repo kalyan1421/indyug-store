@@ -286,6 +286,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <p className="muted">{t.more.visitText}</p>
               <Link className="link-arrow" href={h("/cold-pressed-oil-lb-nagar")}>
                 {t.more.visitLink}
+              </Link>{" "}
+              <Link className="link-arrow" href={h("/cold-pressed-oil-hyderabad")}>
+                {t.more.hydLink}
               </Link>
             </div>
           </div>
