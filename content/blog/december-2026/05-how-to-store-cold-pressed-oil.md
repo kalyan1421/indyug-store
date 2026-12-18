@@ -84,7 +84,7 @@ Every cold pressed oil needs the same basic care, with a few differences by seed
 - **Mustard:** keep it sealed and dark. Its sharp pungency fades with time and air.
 - **Safflower:** mild and fairly stable. Keep it cool and dark like the others.
 - **Sesame:** a naturally stable oil, which is why it is a pickle favourite. Keep a separate bottle for the lamp.
-- **Flaxseed:** the delicate one. Keep it cool, ideally in the fridge, use it raw, and do not heat it. See [flaxseed oil](/oils/flaxseed-oil).
+- **Flaxseed:** the delicate one. Keep it cool, ideally in the fridge, use it raw, and do not heat it. See flaxseed oil.
 
 ## How to tell if oil has gone off
 

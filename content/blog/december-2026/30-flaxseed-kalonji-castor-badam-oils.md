@@ -60,7 +60,7 @@ Flaxseed oil contains omega-3 ALA, about 53 g per 100 g. That is far more ALA th
 - Keep the cap tight and the bottle out of the light.
 - Buy small and finish it quickly. This is not an oil to buy in bulk.
 
-When it launches, details will be on our [flaxseed oil](/oils/flaxseed-oil) page.
+When it launches, details will be on our flaxseed oil page.
 
 ## Kalonji oil (nalla jeelakarra nune)
 
@@ -80,7 +80,7 @@ We make no claims about what kalonji oil does for health, hair or skin. It is a 
 
 Keep it cool, dark and tightly capped. A small bottle lasts a long time, so check the best before date and buy only what you will use.
 
-Details will be on our [kalonji oil](/oils/kalonji-oil) page when it launches.
+Details will be on our kalonji oil page when it launches.
 
 ## Badam oil (badam nune, బాదం నూనె)
 
@@ -90,7 +90,7 @@ Badam oil is pressed from almonds. In many Indian homes it is a traditional mass
 
 We will not make any claims about what badam oil does for skin, hair or anything else. It is a light, mild oil that many families like to have at home.
 
-When it launches, details will be on our [badam oil](/oils/badam-oil) page.
+When it launches, details will be on our badam oil page.
 
 ## Niger oil (verri nuvvula nune)
 
