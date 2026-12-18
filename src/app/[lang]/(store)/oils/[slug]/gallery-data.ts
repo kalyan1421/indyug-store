@@ -14,7 +14,7 @@ const GROUNDNUT: Entry[] = [
   { file: "06-process", alt: { en: "How it is made: cleaned, slow cold pressed, settled naturally, filtered and bottled", te: "ఎలా తయారవుతుంది: శుభ్రం, నెమ్మదిగా కోల్డ్ ప్రెస్, సహజంగా నిలవడం, వడపోత, బాటిలింగ్" } },
   { file: "07-telugu-meals", alt: { en: "Groundnut oil for popu, pulusu and pachadi: vada, pulihora, mirchi bajji", te: "పోపు, పులుసు, పచ్చడి కోసం వేరుశెనగ నూనె: వడ, పులిహోర, మిర్చి బజ్జీ" } },
   { file: "08-five-oils", alt: { en: "The INDYUG family: groundnut, coconut, mustard, safflower and sesame oils", te: "INDYUG కుటుంబం: వేరుశెనగ, కొబ్బరి, ఆవ, కుసుమ, నువ్వుల నూనెలు" } },
-  { file: "09-trust", alt: { en: "Incubated at ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR లో ఇంక్యుబేషన్: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
+  { file: "09-trust", alt: { en: "Guided by ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR మార్గదర్శనం: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
 ];
 
 const SETS: Record<string, Entry[]> = { "groundnut-oil": GROUNDNUT };

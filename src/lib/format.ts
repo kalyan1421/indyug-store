@@ -11,6 +11,12 @@ export function fmtDate(iso: string, lang: Locale = "en"): string {
   return dateFmt[lang].format(d);
 }
 
+/** A pressing date is shown on the site only while it is recent (on or after `cutoff`, from freshPressingCutoff());
+ * an old date reads as stale stock. Log new batches in Admin. */
+export function isRecentPressing(iso: string | undefined, cutoff: string): boolean {
+  return !!iso && iso.slice(0, 10) >= cutoff;
+}
+
 export const waLink = (number: string, text?: string) =>
   `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 

@@ -6,8 +6,8 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { LoopVideo } from "@/components/LoopVideo";
 import { how } from "@/i18n/how";
-import { getCatalog } from "@/lib/catalog";
-import { fmtDate } from "@/lib/format";
+import { freshPressingCutoff, getCatalog } from "@/lib/catalog";
+import { fmtDate, isRecentPressing } from "@/lib/format";
 import { langOf, localize } from "@/lib/i18n";
 import { PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
@@ -27,7 +27,8 @@ export default async function HowItsMade({ params }: PageProps<"/[lang]/how-its-
   const lang = await langOf(params);
   const t = how[lang];
   const { products, batches } = await getCatalog(lang);
-  const latest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0];
+  const lastBatch = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0];
+  const latest = lastBatch && isRecentPressing(lastBatch.pressedOn, await freshPressingCutoff()) ? lastBatch : undefined; // hide a stale pressing date
   const latestOil = latest && products.find((p) => p.slug === latest.slug);
   const oils = products.filter((p) => p.use !== "other"); // this page is about pressing oil
   const sizes = (Object.keys(PACK_SIZES) as PackSize[]).filter((s) => oils.some((p) => p.variants.some((v) => v.size === s)));

@@ -1,7 +1,7 @@
 ---
 slug: niger-seed-oil-verri-nuvvula-nune
-title: "Niger Oil in Telugu (Verri Nuvvula Nune): Taste, Uses, Names"
-summary: Niger oil in Telugu is verri nuvvula nune, pressed from small black niger seeds. What the seed is, how the oil tastes, how to cook with it and when it launches.
+title: "Niger Seeds in Telugu: Verri Nuvvulu (వెర్రి నువ్వులు) Oil, Uses, Names"
+summary: Niger seeds in Telugu are verri nuvvulu (వెర్రి నువ్వులు); the oil is verri nuvvula nune. Names in English and Hindi, how it tastes and how to cook with it.
 cover: /blog/covers/niger-seed-oil-verri-nuvvula-nune.jpg
 ---
 Niger oil in Telugu is verri nuvvula nune (వెర్రి నువ్వుల నూనె), the oil pressed from small black niger seeds. If you heard an elder mention it and couldn't place it, here is the short answer: a mild, nutty cooking oil that was once common in rural and hill homes across the Deccan, and that many city families in Hyderabad have never cooked with.

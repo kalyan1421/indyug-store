@@ -30,6 +30,14 @@ async function loadCatalog(): Promise<Catalog> {
   return readCatalog(db);
 }
 
+/** The oldest pressing date (YYYY-MM-DD) the site still shows as "last pressed": 30 days back. Cached, so pages
+ * can prerender (a bare Date.now() in a page is not allowed with cacheComponents). */
+export async function freshPressingCutoff(): Promise<string> {
+  "use cache";
+  cacheLife("hours");
+  return new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
+}
+
 /** Uncached read for checkout, so orders are priced from the rows as they are right now. */
 export async function getLiveCatalog(): Promise<Catalog | null> {
   const db = serviceClient();
