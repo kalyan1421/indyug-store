@@ -54,7 +54,7 @@ export default async function Guide({ params }: PageProps<"/[lang]/guide">) {
                 {products.filter((p) => p.use !== "other").map((p) => (
                   <tr key={p.slug}>
                     <td>
-                      <Link href={localize(`/oils/${p.slug}`, lang)}>{p.name}</Link>
+                      {p.variants.length ? <Link href={localize(`/oils/${p.slug}`, lang)}>{p.name}</Link> : p.name /* no page until it has a pack */}
                     </td>
                     <td lang="te">{p.nameTe}</td>
                     <td>{t.use[p.use]}</td>

@@ -8,6 +8,8 @@ export const OILS = "oils";
 export const OTHER = "other";
 
 /** An oil is sold in ml/L packs. A product with no packs yet ("Coming soon") is one of our oils. */
+/** Has at least one pack for sale: products with none have no page (404), so they stay out of menus and lists. */
+export const isOnSale = (p: Product) => p.variants.length > 0;
 export const isOil = (p: Product) => p.variants.every((v) => PACK_SIZES[v.size]?.unit === "L");
 
 export const inCategory = (p: Product, slug: string) =>

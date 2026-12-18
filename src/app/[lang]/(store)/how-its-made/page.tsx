@@ -33,7 +33,7 @@ export default async function HowItsMade({ params }: PageProps<"/[lang]/how-its-
   const oils = products.filter((p) => p.use !== "other"); // this page is about pressing oil
   const sizes = (Object.keys(PACK_SIZES) as PackSize[]).filter((s) => oils.some((p) => p.variants.some((v) => v.size === s)));
   // seed names: English name (and its Telugu name under it on the Telugu page)
-  const seeds = oils.map((p) => ({ slug: p.slug, name: p.name.replace(/ Oil$/, ""), te: p.nameTe.replace(/\s*నూనె$/, ""), tint: p.tint }));
+  const seeds = oils.map((p) => ({ slug: p.slug, name: p.name.replace(/ Oil$/, ""), te: p.nameTe.replace(/\s*నూనె$/, ""), tint: p.tint, onSale: p.variants.length > 0 }));
   const pressed = latest ? fmtDate(latest.pressedOn, lang) : "";
 
   return (
@@ -97,13 +97,20 @@ export default async function HowItsMade({ params }: PageProps<"/[lang]/how-its-
             <p>{t.s1.body}</p>
           </div>
           <div className="hm-panel hm-seeds" data-reveal="stagger">
-            {seeds.map((s) => (
-              <Link key={s.slug} href={localize(`/oils/${s.slug}`, lang)} className="hm-seed" style={{ "--c": s.tint } as React.CSSProperties}>
+            {seeds.map((s) => {
+              const body = (<>
                 <Image src={`/seeds/${s.slug.replace(/-oil$/, "")}.webp`} alt="" width={800} height={800} sizes="72px" />
                 <span>{s.name}</span>
                 {lang === "te" && <small lang="te">{s.te}</small>}
-              </Link>
-            ))}
+              </>);
+              const style = { "--c": s.tint } as React.CSSProperties;
+              return s.onSale ? (
+                <Link key={s.slug} href={localize(`/oils/${s.slug}`, lang)} className="hm-seed" style={style}>{body}</Link>
+              ) : (
+                <div key={s.slug} className="hm-seed" style={style}>{body}</div> // no page until it has a pack
+              );
+            }
+            )}
           </div>
         </section>
 

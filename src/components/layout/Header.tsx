@@ -13,7 +13,7 @@ import { waLink } from "@/lib/format";
 import { LangSwitch } from "./LangSwitch";
 import { useHref, useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
-import { isOil } from "@/lib/categories";
+import { isOil, isOnSale } from "@/lib/categories";
 import { defaultSize, packImage } from "@/lib/images";
 import { freeDeliveryRule } from "@/lib/sizes";
 
@@ -106,7 +106,7 @@ export function Header() {
 
   const term = q.trim().toLowerCase();
   const hits = catalog.products.filter(
-    (p) => !term || [p.name, p.nameTe, p.nameRoman, p.slug.replace("-oil", "")].join(" ").toLowerCase().includes(term),
+    (p) => isOnSale(p) && (!term || [p.name, p.nameTe, p.nameRoman, p.slug.replace("-oil", "")].join(" ").toLowerCase().includes(term)),
   );
   const oilLink = (p: (typeof catalog.products)[number], className: string, tabbable = true) => (
     <Link
@@ -189,7 +189,7 @@ export function Header() {
           <div className="wrap shop-menu-in">
             <div>
               <p className="eyebrow">{t.tenOils}</p>
-              <div className="shop-oils">{catalog.products.filter(isOil).map((p) => oilLink(p, "shop-oil"))}</div>
+              <div className="shop-oils">{catalog.products.filter((p) => isOnSale(p) && isOil(p)).map((p) => oilLink(p, "shop-oil"))}</div>
             </div>
             <div className="shop-side">
               <Link className="shop-card" href={h("/blog/rotate-the-seed")} onClick={closeMenus}>
@@ -201,7 +201,7 @@ export function Header() {
                 <b>{t.bulkCard}</b>
               </Link>
               <Link className="link-arrow" href={h("/shop")} onClick={closeMenus}>
-                {t.shopAll(catalog.products.filter(isOil).length)}
+                {t.shopAll(catalog.products.filter((p) => isOnSale(p) && isOil(p)).length)}
               </Link>
             </div>
           </div>
@@ -261,7 +261,7 @@ export function Header() {
             </button>
           </div>
           <p className="eyebrow">{t.ourOils}</p>
-          <div className="sheet-oils">{catalog.products.filter(isOil).map((p) => oilLink(p, "shop-oil", sheetOpen))}</div>
+          <div className="sheet-oils">{catalog.products.filter((p) => isOnSale(p) && isOil(p)).map((p) => oilLink(p, "shop-oil", sheetOpen))}</div>
           <div className="sheet-links">
             {SHEET_NAV.filter((n) => n.href !== "/shop").map((n) => (
               <Link key={n.href} href={h(n.href)} onClick={closeMenus} tabIndex={sheetOpen ? undefined : -1}>
