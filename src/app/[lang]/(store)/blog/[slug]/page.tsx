@@ -25,6 +25,12 @@ export const instant = false; // reads its language from the URL (see app/[lang]
 const ARTICLE_OILS: Record<string, string[]> = {
   "rotate-the-seed": ROTATION.map((r) => r.slug),
   "which-oil-for-deepam": ["sesame-oil"],
+  "how-much-cooking-oil-per-month": ["groundnut-oil", "safflower-oil", "sesame-oil"],
+  "used-cooking-oil-reuse-disposal": ["safflower-oil", "sesame-oil"],
+  "smoke-point-of-cooking-oils": ["safflower-oil", "sesame-oil", "groundnut-oil"],
+  "cold-pressed-oil-home-delivery-hyderabad": ["groundnut-oil", "coconut-oil", "mustard-oil", "safflower-oil", "sesame-oil"],
+  "oil-for-kids-lunch-box": ["safflower-oil", "groundnut-oil", "sesame-oil"],
+  "is-dark-oil-adulterated": ["groundnut-oil", "coconut-oil"],
 };
 
 export async function generateStaticParams() {

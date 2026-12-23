@@ -20,7 +20,7 @@ The plant's botanical name, Carthamus tinctorius, comes from the old use of its 
 
 Safflower grows well on the black soils of the Deccan in the cool, dry months after the monsoon, with little irrigation. Parts of Telangana, Karnataka and Maharashtra have grown it for generations as a winter (rabi) crop.
 
-Hyderabad has a special link with this seed. The ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR) in Hyderabad is the national institute for research on oilseeds, safflower included. INDYUG was incubated at the Agri-Business Incubation (ABI) unit of ICAR-IIOR.
+Hyderabad has a special link with this seed. The ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR) in Hyderabad is the national institute for research on oilseeds, safflower included. INDYUG is guided by the Agri-Business Incubation (ABI) unit of ICAR-IIOR.
 
 ## Two kinds of safflower oil
 
@@ -77,6 +77,10 @@ Safflower oil is fairly stable because it is mostly monounsaturated, but it stil
 ### What is kusuma nune called in English?
 
 Kusuma nune is safflower oil in English. In Hindi it is called kusum oil, and the plant's botanical name is Carthamus tinctorius.
+
+### What are kusuma ginjalu in English?
+
+Kusuma ginjalu (కుసుమ గింజలు) are safflower seeds in English. They are small, white and hard, and kusuma nune is pressed from them. In Hindi and Marathi the seed is often called kardi or kardai, and in Kannada kusube.
 
 ### Is kusuma nune the same as sunflower oil?
 

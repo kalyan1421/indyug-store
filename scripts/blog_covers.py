@@ -1,7 +1,8 @@
 """Make a 1200×630 cover / share image for every blog post (public/blog/covers/<slug>.jpg).
 
 Usage: python3 -I scripts/blog_covers.py [slug ...]   (no slugs = all)
-Reads titles from content/blog/december-2026/*.md plus the three November posts below, lays each one out in
+Reads titles from content/blog/december-2026/*.md, content/blog/new-year-2027/*.md (their `cover:` line names
+the visual; photos are in that folder's scenes/) plus the three November posts below, lays each one out in
 HTML with the real INDYUG bottle photos, and screenshots it with headless Chrome. No prices, no claims: just
 the post title, the brand mark and the oil the post is about.
 """
@@ -55,7 +56,8 @@ VISUAL = {
     "rotate-the-seed": "lineup",
 }
 
-def url(p):  # a file:// URL for a public asset
+def url(p):  # a file:// URL for a public asset, or for a photo kept beside the posts
+    if p.startswith("content/"): return (ROOT / p).as_uri()
     return (PUBLIC / p.lstrip("/")).as_uri()
 
 def right_panel(visual):
@@ -119,6 +121,11 @@ def posts():
     for f in sorted((ROOT / "content/blog/december-2026").glob("[0-9][0-9]-*.md")):
         meta = front(f.read_text())
         out[meta["slug"]] = (meta["title"], VISUAL[meta["slug"]])
+    batch = ROOT / "content/blog/new-year-2027"
+    for f in sorted(batch.glob("[0-9][0-9]-*.md")):
+        meta = front(f.read_text())
+        kind, _, name = meta["cover"].partition(":")
+        out[meta["slug"]] = (meta["title"], f"photo:content/blog/new-year-2027/scenes/{name}.jpg" if kind == "photo" else kind)
     return out
 
 def render(slug, title, visual, tmp):

@@ -80,13 +80,17 @@ Mustard oil keeps best in a cool, dark place with the cap tight. Its pungency fa
 
 INDYUG oils carry a best before of 6 months from the packing date printed on the label. Our guide on [how to store cold pressed oil](/blog/how-to-store-cold-pressed-oil) covers containers, light and winter haze. To check when your bottle was pressed, type the batch code from the label on the [trace page](/trace).
 
-INDYUG is a Hyderabad brand, incubated at the ABI unit of ICAR-Indian Institute of Oilseeds Research. You can taste the mustard oil from a 50 ml trial pack at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar) before you buy a bigger bottle.
+INDYUG is a Hyderabad brand, guided by the ABI unit of ICAR-Indian Institute of Oilseeds Research. You can taste the mustard oil from a 50 ml trial pack at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar) before you buy a bigger bottle.
 
 ## Frequently asked questions
 
 ### Is ava nune the same as mustard oil?
 
 Yes. Ava nune (ఆవ నూనె) is the Telugu name for mustard oil. In Hindi, mustard oil is called sarson ka tel.
+
+### What does kachi ghani mustard oil mean in Telugu?
+
+Kachi means raw and ghani means press, so in Telugu it is pachi ganuga ava nune (కచ్చీ ఘానీ ఆవ నూనె): mustard oil pressed without heating the seed first. On a label, the words also need a lab result for pungency.
 
 ### Is INDYUG mustard oil kachi ghani?
 

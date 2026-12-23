@@ -87,6 +87,10 @@ No. INDYUG packs are 50 ml (trial, at the store only), 500 ml, 1 L, 5 L and 15 L
 
 The packing date and batch code are printed on the INDYUG label. You can also type the batch code on the [trace page](/trace) to see which oil it is and the day it was pressed.
 
+### What is the difference between 15 kg and 15 litre oil?
+
+A 15 kg tin holds more oil than a 15 litre tin. Oil weighs about 910 g a litre, so 15 kg is about 16.5 litres, and 15 litres is about 13.65 kg. Convert both to a price per litre before you compare.
+
 ### Who should buy a 15 litre oil tin?
 
 A 15 L tin suits joint families, families with a function coming up, and anyone making Sankranti snacks in quantity. Restaurants, caterers and sweet shops can ask about regular supply on the [bulk orders page](/bulk-orders).

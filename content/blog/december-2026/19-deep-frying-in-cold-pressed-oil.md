@@ -43,10 +43,10 @@ The batter test is the simplest way to check frying oil temperature at home.
 
 Groundnut oil is the everyday deep-frying oil in Telugu homes, and each other oil has its own place:
 
-- **[Groundnut oil (palli nune)](/oils/groundnut-oil).** For mirchi bajji, punugulu, vadas, appadams and Sankranti snacks. Its nutty taste suits besan and rice-flour batters.
-- **[Coconut oil (kobbari nune)](/oils/coconut-oil).** For banana chips and fries where you want a coconut note. Coconut oil turns solid below about 24 °C, so in winter, melt it before you measure it.
-- **[Safflower oil (kusuma nune)](/oils/safflower-oil).** A neutral taste for cutlets, pakodas and anything where you don't want the oil to show. Suits shallow frying and medium-flame frying.
-- **[Mustard oil (ava nune)](/oils/mustard-oil).** In North and East India it is used for pooris, fish fry and pakoras. It is traditionally heated until it just smokes, then cooled a little before cooking. Its sharp flavour will show in the food.
+- [Groundnut oil (palli nune)](/oils/groundnut-oil). For mirchi bajji, punugulu, vadas, appadams and Sankranti snacks. Its nutty taste suits besan and rice-flour batters.
+- [Coconut oil (kobbari nune)](/oils/coconut-oil). For banana chips and fries where you want a coconut note. Coconut oil turns solid below about 24 °C, so in winter, melt it before you measure it.
+- [Safflower oil (kusuma nune)](/oils/safflower-oil). A neutral taste for cutlets, pakodas and anything where you don't want the oil to show. Suits shallow frying and medium-flame frying.
+- [Mustard oil (ava nune)](/oils/mustard-oil). In North and East India it is used for pooris, fish fry and pakoras. It is traditionally heated until it just smokes, then cooled a little before cooking. Its sharp flavour will show in the food.
 - **Sesame oil.** Its strong aroma is prized in tadka, podi rice and pickles. Many families save it for those uses and fry with groundnut oil.
 - **Flaxseed oil.** Never heat it. Use it raw only.
 
@@ -73,7 +73,7 @@ Used frying oil is not the same as fresh oil, so strain it, store it apart and u
 1. Let the oil cool completely in the kadai.
 2. Strain it through a fine steel strainer or a clean cotton cloth into a clean, dry steel or glass container.
 3. Close the container and keep it in a cool, dark place.
-4. Use it within the next few days, preferably in curries and tadka rather than another round of deep-frying.
+4. Use it within a day or two, in curries and tadka rather than another round of deep-frying. That is what FSSAI advises for homes.
 5. Never pour used oil back into your fresh bottle or tin.
 
 **When to throw it out.** Discard the oil if it has turned dark, thick or sticky, if it foams a lot, if it smokes early, or if it smells stale or off.

@@ -63,7 +63,7 @@ Words on a label matter for that reason. "Cold pressed" tells you about the proc
 
 ## How INDYUG presses its oils
 
-INDYUG slow cold presses its oils in Hyderabad, at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar) (Bairamalguda). The brand was started in November 2021 by Yelgoe Satish Kumar, who earlier worked as All India Manager at JK Tyre, and was incubated at the Agri-Business Incubation (ABI) unit of ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR), Hyderabad.
+INDYUG slow cold presses its oils in Hyderabad, at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar) (Bairamalguda). The brand was started in November 2021 by Yelgoe Satish Kumar, who earlier worked as All India Manager at JK Tyre, and is guided by the Agri-Business Incubation (ABI) unit of ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR), Hyderabad.
 
 On our labels we say **slow cold pressed**, and we mean it plainly:
 

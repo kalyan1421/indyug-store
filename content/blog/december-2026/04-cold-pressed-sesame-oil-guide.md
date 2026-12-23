@@ -100,6 +100,10 @@ Satish's advice for oils is "Rotate the seed, not the brand." Sesame is a good m
 
 Yes. Gingelly oil, til oil and nuvvula nune are all names for oil pressed from sesame seed. Gingelly is the older Indian English word, still common on labels in South India.
 
+### What is manchi nune in English?
+
+In many Telugu homes manchi nune (మంచి నూనె, literally "good oil") means sesame oil. In some places people use the words for any cooking oil, so check the seed name on the label.
+
 ### Can I use cold pressed sesame oil for daily cooking?
 
 Yes. Cold pressed sesame oil suits tadka, curries, sautéing and shallow frying. Its aroma is stronger than groundnut oil, so some families keep it for dishes where they want to taste it, and rotate it with other oils.
