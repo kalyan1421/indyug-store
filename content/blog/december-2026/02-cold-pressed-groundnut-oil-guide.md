@@ -99,6 +99,10 @@ A simple way to do it is to use groundnut oil for a month, then switch to anothe
 
 ## Frequently asked questions
 
+### Is verusenaga oil the same as palli nune?
+
+Yes. Verusenaga nune (వేరుశెనగ నూనె) and palli nune (పల్లి నూనె) are two Telugu names for groundnut oil. The name changes with the district, not the oil.
+
 ### Is cold pressed groundnut oil the same as ganuga palli nune?
 
 Both mean groundnut oil pressed without added heat or solvent. "Ganuga" is the traditional Telugu name for the press. INDYUG describes its groundnut oil as slow cold pressed. Our post on [what ganuga oil is](/blog/what-is-ganuga-oil) explains the words.

@@ -70,6 +70,10 @@ INDYUG's niger oil will be made the same way as our other oils: slow cold presse
 
 Niger oil is called verri nuvvula nune (వెర్రి నువ్వుల నూనె) in Telugu. The seeds are verri nuvvulu. In Hindi the seed is ramtil.
 
+### What are verri nuvvulu used for?
+
+Verri nuvvulu (niger seeds) are roasted and ground with chillies, garlic and salt into a podi, and pressed for cooking oil. Outside India the seed is best known as bird feed.
+
 ### Is niger oil the same as sesame oil?
 
 No. Niger seed looks a little like a dark sesame seed, which is where the Telugu name comes from, but it is a different plant from the sunflower family. Niger oil is milder than [sesame oil](/oils/sesame-oil).

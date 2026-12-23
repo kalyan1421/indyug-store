@@ -69,7 +69,7 @@ Pack sizes are 500 ml, 1 L, 5 L and 15 L. Shops and gift boxes usually start wit
 
 - **One process for every oil.** Slow cold pressed from a single seed, with no solvent, no bleaching and no deodorising. Natural colour and aroma stay in.
 - **A Hyderabad unit you can visit.** See how your oil is made at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar), in Bairamalguda, before you sign anything.
-- **Incubated at ICAR-IIOR.** INDYUG was incubated at the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research, Hyderabad.
+- **Guided by ICAR-IIOR.** INDYUG is guided by the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research, Hyderabad.
 - **Clear pack details.** Every pack carries its packing date and best before date, so you can answer your customers' questions.
 
 INDYUG was started in November 2021 by Yelgoe Satish Kumar, formerly All India Manager at JK Tyre. If you'd rather sell INDYUG-branded oil than build your own brand, see [Grow with INDYUG](/grow-with-indyug) for other ways to work with us.

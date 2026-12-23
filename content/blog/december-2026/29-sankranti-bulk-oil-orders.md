@@ -17,8 +17,8 @@ Sankranti needs its own oil plan because orders for ariselu, sakinalu, chakkalu,
 Most Sankranti frying is done in [cold pressed groundnut oil](/oils/groundnut-oil) (palli nune, పల్లి నూనె), which has a mild nutty taste that sits well behind rice flour and jaggery. A few other oils earn a place on a bulk order:
 
 - **Groundnut oil** for frying ariselu, sakinalu, chakkalu and murukulu.
-- **[Cold pressed sesame oil](/oils/sesame-oil)** if you make pulihora, podi rice or pickles for festival orders, or add a spoon to murukulu dough for aroma.
-- **[Cold pressed safflower oil](/oils/safflower-oil)** if a customer asks for snacks with a very light, neutral taste.
+- [Cold pressed sesame oil](/oils/sesame-oil) if you make pulihora, podi rice or pickles for festival orders, or add a spoon to murukulu dough for aroma.
+- [Cold pressed safflower oil](/oils/safflower-oil) if a customer asks for snacks with a very light, neutral taste.
 
 All INDYUG oils are slow cold pressed in Hyderabad from a single seed, with no solvent, no bleaching and no deodorising. Each pack carries its packing date and the FSSAI licence number. For the oil choice snack by snack, see our [Sankranti snacks oil guide](/blog/sankranti-snacks-oil).
 

@@ -90,7 +90,7 @@ FSSAI has published quick-test guides for consumers, but most oil tests in them 
 
 ## What INDYUG puts on its label
 
-Every INDYUG bottle and tin carries the oil name, the FSSAI licence number, the batch code, the packing date, the best before date, the net quantity, the MRP and the veg mark. INDYUG is run by Sri Vyshnavi Enterprises in Hyderabad, from [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar), and was incubated at the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR). You can see how the oil is pressed on our [how it's made](/how-its-made) page, and how to keep it fresh in our post on [how to store cold pressed oil](/blog/how-to-store-cold-pressed-oil).
+Every INDYUG bottle and tin carries the oil name, the FSSAI licence number, the batch code, the packing date, the best before date, the net quantity, the MRP and the veg mark. INDYUG is run by Sri Vyshnavi Enterprises in Hyderabad, from [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar), and is guided by the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR). You can see how the oil is pressed on our [how it's made](/how-its-made) page, and how to keep it fresh in our post on [how to store cold pressed oil](/blog/how-to-store-cold-pressed-oil).
 
 ## Frequently asked questions
 

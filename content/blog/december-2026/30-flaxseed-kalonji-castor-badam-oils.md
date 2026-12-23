@@ -12,7 +12,7 @@ These are small-batch oils, used a spoon at a time or outside the kitchen, rathe
 
 **Status: available now. For external use only. Not for cooking.**
 
-Cold pressed castor oil is pressed from castor beans, a crop Telangana and Andhra farmers have grown for generations, and one that ICAR-IIOR in Hyderabad, where INDYUG was incubated, works on closely. In Telugu it is amudam, and most of us remember the bottle in our grandmother's cupboard.
+Cold pressed castor oil is pressed from castor beans, a crop Telangana and Andhra farmers have grown for generations, and one that ICAR-IIOR in Hyderabad, which guides INDYUG, works on closely. In Telugu it is amudam, and most of us remember the bottle in our grandmother's cupboard.
 
 ### What castor oil is like
 
@@ -100,7 +100,7 @@ Niger oil is an everyday cooking oil from the Deccan hills, with a mild, nutty t
 
 ## How INDYUG makes these oils
 
-Every INDYUG oil, from groundnut to castor, is slow cold pressed from a single seed. There is no solvent, no bleaching and no deodorising. The oil is settled and filtered, so its natural colour and aroma stay in. The pressing happens at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar), in Bairamalguda, Hyderabad, and INDYUG was incubated at the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research.
+Every INDYUG oil, from groundnut to castor, is slow cold pressed from a single seed. There is no solvent, no bleaching and no deodorising. The oil is settled and filtered, so its natural colour and aroma stay in. The pressing happens at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar), in Bairamalguda, Hyderabad, and INDYUG is guided by the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research.
 
 ## Frequently asked questions
 
