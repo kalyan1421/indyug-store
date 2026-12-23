@@ -55,6 +55,7 @@ export function resetConsent() {
 }
 
 let loaded = false;
+let lastPage = "";
 export function loadGa() {
   if (loaded || !GA_ID || typeof window === "undefined") return;
   loaded = true;
@@ -65,11 +66,13 @@ export function loadGa() {
     window.dataLayer!.push(arguments);
   };
   window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
-  window.gtag("js", new Date());
   // Page views are sent by trackPageView with a cleaned URL: an order link (/order/<id>) opens that customer's
-  // name, phone and address, so it must never reach Google. GA4 admin: turn off Enhanced measurement →
-  // "Page changes based on browser history events", or it sends raw URLs on navigation.
-  window.gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false, page_location: cleanUrl(location.href) });
+  // name, phone and address, so it must never reach Google. These go in "set" BEFORE "js": the Google tag
+  // configures itself on "js" and ignores our config, sending its own page view with the raw URL and referrer.
+  // GA4 admin: keep Enhanced measurement off, its scroll/click/form events send raw URLs whatever we set here.
+  window.gtag("set", { send_page_view: false, page_location: cleanUrl(location.href), page_referrer: cleanUrl(document.referrer) });
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: false });
   const s = document.createElement("script");
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
@@ -98,6 +101,12 @@ export function track(event: string, params: Record<string, unknown> = {}) {
 
 /** One page view per route, with the cleaned URL (see loadGa). */
 export function trackPageView() {
+  if (!GA_ID || readConsent() !== "granted") return;
+  loadGa();
+  const page = cleanUrl(location.href);
+  // moving between pages: Google's own events (time on page) must use the new cleaned URL too
+  if (lastPage && lastPage !== page) window.gtag?.("set", { page_location: page, page_referrer: lastPage });
+  lastPage = page;
   track("page_view", { page_title: document.title });
 }
 
