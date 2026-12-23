@@ -6,7 +6,7 @@ import { isLocale, type Locale } from "@/lib/i18n";
 import { couponMessage, normalisePhone, placeOrder, validateCheckout, type CheckoutInput, type PlaceOrderResult } from "@/lib/orders";
 import { after } from "next/server";
 import { sendOrderEmails } from "@/lib/email.server";
-import { orderDeps, recordPayment, setOrderLang } from "@/lib/orders.server";
+import { orderDeps, recordPayment, replacePendingOrder, setOrderLang } from "@/lib/orders.server";
 import { quote, type CartLineInput } from "@/lib/pricing";
 import { LIMITS, withinLimit } from "@/lib/rate-limit";
 import { fetchPayment, razorpayConfig, verifyPaymentSignature } from "@/lib/razorpay";
@@ -15,8 +15,11 @@ import { serviceClient } from "@/lib/supabase/server";
 
 const langOf = (v: unknown): Locale => (isLocale(v) ? v : "en");
 
-/** Guests may order unless the owner switched guest checkout off; a signed-in customer's order is linked to the account. Messages come back in `lang`. */
-export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { saveAddress?: boolean; offers?: boolean; lang?: Locale } = {}): Promise<PlaceOrderResult> {
+/**
+ * Guests may order unless the owner switched guest checkout off; a signed-in customer's order is linked to the account.
+ * `replaces`: the unpaid order this basket already made, cancelled once the new one is in. Messages come back in `lang`.
+ */
+export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { saveAddress?: boolean; offers?: boolean; lang?: Locale; replaces?: string } = {}): Promise<PlaceOrderResult> {
   const lang = langOf(opts.lang);
   // Form mistakes are answered before the limiter, so fixing a typo doesn't use up the visitor's order attempts.
   const { errors } = validateCheckout(input);
@@ -30,6 +33,8 @@ export async function placeOrderAction(input: Partial<CheckoutInput>, opts: { sa
     const r = await placeOrder(input, orderDeps(), user?.id ?? null);
     if (r.ok && user && opts.saveAddress) await saveCheckoutAddress(user.id, input).catch(() => {});
     if (r.ok && user) await rememberOnProfile(user.id, input, opts.offers).catch(() => {});
+    if (r.orderId && opts.replaces)
+      await replacePendingOrder(String(opts.replaces), r.orderId).catch((e) => console.error("couldn't cancel the replaced order", e));
     if (r.ok) {
       await setOrderLang(r.orderId, lang).catch(() => {});
       if (r.payment === "cod") after(() => sendOrderEmails(r.orderId)); // online orders confirm once paid (recordPayment)

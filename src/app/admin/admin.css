@@ -7,7 +7,8 @@
 .adm-nav a{flex:none;padding:8px 12px;border-radius:999px;color:var(--on-wood-muted);text-decoration:none;font-weight:600;font-size:14px}
 .adm-nav a[aria-current="page"]{background:var(--gold);color:var(--wood)}
 .adm-nav a:hover{color:var(--on-wood)}
-@media (min-width:1100px){.adm-nav{order:0;flex-basis:auto;flex:1;margin:0;padding:0}}
+/* wide screens: every link shows. The menu has its own row and wraps, so none is hidden past the edge */
+@media (min-width:1100px){.adm-nav{flex-wrap:wrap;overflow:visible;margin:0 -12px;padding:0}}
 .adm-who{display:flex;align-items:center;gap:var(--s3);margin-left:auto;font-size:14px}
 .adm-who form{margin:0}
 .adm-link{background:none;border:0;padding:0;font:inherit;color:var(--gold);cursor:pointer;text-decoration:underline}

@@ -67,6 +67,21 @@ export async function fetchPayment(paymentId: string, fetcher: typeof fetch = fe
   return (await res.json()) as { id: string; order_id: string; amount: number; status: string; method: string };
 }
 
+export type OrderPayment = { id: string; order_id: string; amount: number; amount_refunded?: number; status: string; method?: string };
+
+/** Every payment tried on a Razorpay order: used before asking for money again, and to see whether a cancelled order was refunded. */
+export async function fetchOrderPayments(orderId: string, fetcher: typeof fetch = fetch): Promise<OrderPayment[]> {
+  const cfg = razorpayConfig();
+  if (!cfg) throw new Error("razorpay_not_configured");
+  const res = await fetcher(`${API}/orders/${encodeURIComponent(orderId)}/payments`, {
+    headers: { Authorization: "Basic " + Buffer.from(`${cfg.keyId}:${cfg.keySecret}`).toString("base64") },
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000), // a page or a customer is waiting
+  });
+  if (!res.ok) throw new Error(`razorpay_order_payments_failed: ${res.status}`);
+  return ((await res.json()) as { items?: OrderPayment[] }).items ?? [];
+}
+
 export type PaymentStatus = "created" | "authorized" | "captured" | "failed" | "refunded";
 
 export function toPaymentStatus(s: string): PaymentStatus {

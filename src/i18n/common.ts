@@ -78,6 +78,11 @@ const en = {
 
   // oil card
   soldOut: "Sold out",
+  cantOrder: "These can't be ordered right now",
+  onlyLeft: (n: number) => `Only ${n} left`,
+  takeLeft: (n: number) => `Take ${n}`,
+  offSale: "No longer available",
+  anItem: "An item",
   addSize: (size: string) => `Add ${size}`,
   packAlt: (name: string, size: string) => `INDYUG cold pressed ${name.toLowerCase()}, ${size}`,
 
@@ -240,6 +245,11 @@ const te: typeof en = {
   inBasket: "బుట్టలో",
 
   soldOut: "స్టాక్ లేదు",
+  cantOrder: "వీటిని ఇప్పుడు ఆర్డర్ చేయలేరు",
+  onlyLeft: (n) => `ఇంకా ${n} మాత్రమే ఉన్నాయి`,
+  takeLeft: (n) => `${n} తీసుకోండి`,
+  offSale: "ఇప్పుడు అందుబాటులో లేదు",
+  anItem: "ఒక వస్తువు",
   addSize: (size) => `${size} కొనండి`,
   packAlt: (name, size) => `INDYUG గానుగ ${name}, ${size}`,
 
