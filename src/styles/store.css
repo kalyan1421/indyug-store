@@ -1639,6 +1639,12 @@ body:has(.fly-basket) .foot-base .wrap{padding-bottom:140px}
 .bk-free{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--r-m);background:color-mix(in srgb,var(--gold) 14%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));font-size:14px}
 .bk-free>svg{width:26px;height:26px;color:var(--teal-deep)}
 .bk-free>div{display:grid;gap:8px}
+.bk-problems{display:grid;gap:8px;padding:12px 14px;border-radius:var(--r-m);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,var(--line));font-size:15px}
+.bk-problems>b{color:var(--warn)}
+.bk-problems ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bk-problems li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bk-problems li>span{flex:1 1 150px;display:grid}
+.bk-problems small{color:var(--warn);font-size:14px}
 .bk-lines{list-style:none;margin:0;padding:0;display:grid}
 .bk-line{display:grid;grid-template-columns:64px 1fr;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px dashed var(--line)}
 .bk-line:first-child{padding-top:0}
@@ -1840,10 +1846,16 @@ body:has(.fly-basket) .foot-base .wrap{padding-bottom:140px}
 .pgal-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:759px){.pgal-arrow{display:none}}
 
+/* Unpaid order (PendingPay.tsx): pay now or switch to cash on delivery */
+.ord-pay{display:grid;gap:12px;margin-top:20px;max-width:640px}
+.ord-pay p{margin:0}
+.ord-pay-btns{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:560px){.ord-pay-btns .btn{flex:1 1 100%;justify-content:center}}
+
 /* Checkout on phones: the summary folds into a one-line "Order total ₹… ▾" bar (CheckoutForm.tsx). Desktop unchanged. */
 .sum-toggle{display:none}
 @media (max-width:959px){
-  .checkout .summary{padding:0;gap:0;overflow:hidden}
+  .checkout>aside.summary{padding:0;gap:0;overflow:hidden} /* the form's summary only: order pages use plain .summary cards */
   .sum-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:0 18px;border:0;background:#fbf6ec;font:700 16px var(--body);color:var(--ink);text-align:left;cursor:pointer}
   .sum-toggle span{flex:1}
   .sum-toggle b{font:800 20px var(--display);font-variant-numeric:tabular-nums}

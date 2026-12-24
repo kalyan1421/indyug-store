@@ -5,16 +5,18 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Icon } from "@/components/Icon";
 import { Badge } from "@/components/ui/Badge";
-import { checkout, order } from "@/i18n/checkout";
+import { checkout, inLang, order } from "@/i18n/checkout";
 import { SITE } from "@/lib/brand";
 import { waLink } from "@/lib/format";
 import { LANG_TAG, langOf, type Locale, localize } from "@/lib/i18n";
 import { getCatalog } from "@/lib/catalog";
+import { codProblem } from "@/lib/pending-order";
 import { packImage } from "@/lib/images";
 import { getOrderView } from "@/lib/orders.server";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
 import { OrderLoading } from "./OrderLoading";
+import { PendingPay } from "./PendingPay";
 import { PendingRefresh } from "./PendingRefresh";
 import { PurchaseTracker } from "./PurchaseTracker";
 
@@ -31,15 +33,15 @@ const STEPS = ["placed", "confirmed", "packed", "out_for_delivery", "delivered"]
 const placedFmt = (lang: Locale) =>
   new Intl.DateTimeFormat(lang === "en" ? "en-GB" : LANG_TAG[lang], { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
 
-export default function OrderPage({ params }: PageProps<"/[lang]/order/[id]">) {
+export default function OrderPage({ params, searchParams }: PageProps<"/[lang]/order/[id]">) {
   return (
     <Suspense fallback={<OrderLoading />}>
-      <OrderDetails params={params} />
+      <OrderDetails params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function OrderDetails({ params }: { params: PageProps<"/[lang]/order/[id]">["params"] }) {
+async function OrderDetails({ params, searchParams }: Pick<PageProps<"/[lang]/order/[id]">, "params" | "searchParams">) {
   const { id } = await params;
   const lang = await langOf(params);
   const t = order[lang];
@@ -52,13 +54,29 @@ async function OrderDetails({ params }: { params: PageProps<"/[lang]/order/[id]"
   const byName = new Map(catalog.products.map((p) => [p.name, p]));
   const step = STEPS.indexOf(o.status as (typeof STEPS)[number]);
   const cod = o.paymentMethod === "cod";
+  const first = o.name.split(" ")[0];
+  const total = inr(o.totalPaise);
+  // ?paid=1: checkout just took a payment that Razorpay hasn't confirmed to us yet.
+  const confirming = pending && (o.pay === "confirming" || (await searchParams).paid === "1");
+  const [heading, lede] = pending
+    ? confirming
+      ? [t.almost, t.pendingLede]
+      : [t.unpaidTitle, t.unpaidLede]
+    : o.status === "cancelled"
+      ? [t.cancelledTitle, o.pay === "paid" ? t.cancelledPaid(total) : t.cancelledUnpaid]
+      : o.status === "returned"
+        ? [t.returnedTitle, t.returnedLede]
+        : [t.thanks(first), o.status === "delivered" ? t.deliveredLede : cod ? t.codLede(o.slot, total) : t.paidLede(total)];
+  const codBlocked = pending ? codProblem(o, catalog) : null;
+  // The total's label says what the customer owes or has paid; a cancelled order that was never paid is just a total.
+  const totalLabel = o.pay === "paid" ? t.paidOnline : o.status === "cancelled" || o.status === "returned" ? t.total : cod ? (o.status === "delivered" ? t.total : t.toPay) : t.toPayOnline;
 
   return (
     <>
       <div className="wrap page-head">
         <p className="eyebrow">{t.eyebrow(o.number)}</p>
-        <h1>{pending ? t.almost : t.thanks(o.name.split(" ")[0])}</h1>
-        <p className="lede">{pending ? t.pendingLede : cod ? t.codLede(o.slot, inr(o.totalPaise)) : t.paidLede(inr(o.totalPaise))}</p>
+        <h1>{heading}</h1>
+        <p className="lede">{lede}</p>
         <p style={{ marginTop: 12 }}>
           <Badge tone={s.tone}>{s.label}</Badge>
         </p>
@@ -72,6 +90,7 @@ async function OrderDetails({ params }: { params: PageProps<"/[lang]/order/[id]"
             ))}
           </ol>
         )}
+        {pending && <PendingPay orderId={o.id} amount={total} confirming={confirming} codBlocked={codBlocked && inLang(codBlocked, lang)} />}
       </div>
       {pending && <PendingRefresh />}
       {!pending && o.status !== "cancelled" && (
@@ -129,8 +148,8 @@ async function OrderDetails({ params }: { params: PageProps<"/[lang]/order/[id]"
               <span>{o.deliveryFeePaise ? inr(o.deliveryFeePaise) : t.free}</span>
             </div>
             <div className="grand">
-              <span>{cod ? t.toPay : t.paidOnline}</span>
-              <span>{inr(o.totalPaise)}</span>
+              <span>{totalLabel}</span>
+              <span>{total}</span>
             </div>
           </div>
         </div>

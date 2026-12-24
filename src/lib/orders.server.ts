@@ -2,8 +2,10 @@ import "server-only";
 import { revalidateTag } from "next/cache";
 import { after } from "next/server";
 import { CATALOG_TAG, getCoupon, getLiveCatalog } from "./catalog";
+import { payState, type PayState } from "./order-status";
 import type { OrderDeps } from "./orders";
-import { createRazorpayOrder, razorpayConfig, toPaymentStatus } from "./razorpay";
+import type { PendingDeps, PendingOrder } from "./pending-order";
+import { createRazorpayOrder, fetchOrderPayments, razorpayConfig, toPaymentStatus } from "./razorpay";
 import { serviceClient } from "./supabase/server";
 import type { Locale } from "./i18n";
 
@@ -29,6 +31,71 @@ export function orderDeps(): OrderDeps {
     razorpayKeyId: razorpayConfig()?.keyId ?? null,
     now: new Date(),
   };
+}
+
+/** Real dependencies for resumePayment and switchToCod. The admin passes its own `switchToCod`, so the history shows who did it. */
+export function pendingDeps(over: Partial<PendingDeps> = {}): PendingDeps {
+  const { createRazorpayOrder: create, attachRazorpayOrder, razorpayKeyId, loadCatalog } = orderDeps();
+  return {
+    load: loadPendingOrder,
+    loadCatalog,
+    razorpayPayments: (id) => fetchOrderPayments(id),
+    recordPayment,
+    createRazorpayOrder: create,
+    attachRazorpayOrder,
+    async switchToCod(id) {
+      const db = serviceClient();
+      if (!db) throw new Error("store_not_connected");
+      const { error } = await db.rpc("switch_order_to_cod", { p_order: id });
+      if (error) throw error;
+      revalidateTag(CATALOG_TAG, "max"); // stock moved
+    },
+    razorpayKeyId,
+    ...over,
+  };
+}
+
+async function loadPendingOrder(id: string): Promise<PendingOrder | null> {
+  const db = serviceClient();
+  if (!db || !/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const { data, error } = await db
+    .from("orders")
+    .select(
+      "id, number, status, total_paise, name, phone, email, pincode, razorpay_order_id, order_items(product_name, size, qty, unit_paise, variants(price_paise, stock, active, products(active)))",
+    )
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  type Pack = { price_paise: number; stock: number | null; active: boolean; products: { active: boolean } | null };
+  return {
+    id: data.id,
+    number: data.number,
+    status: data.status,
+    totalPaise: data.total_paise,
+    name: data.name,
+    phone: data.phone,
+    email: data.email,
+    pincode: data.pincode,
+    razorpayOrderId: data.razorpay_order_id,
+    items: data.order_items.map((i) => {
+      const v = i.variants as unknown as Pack | null; // to-one: a single row, whatever the untyped client infers
+      return {
+        name: i.product_name,
+        size: i.size,
+        qty: i.qty,
+        unitPaise: i.unit_paise,
+        now: v?.active && v.products?.active ? { pricePaise: v.price_paise, stock: v.stock } : null,
+      };
+    }),
+  };
+}
+
+/** A new order from the same basket cancels the unpaid one it replaces. An order with a payment on it is left alone. */
+export async function replacePendingOrder(oldId: string, newId: string): Promise<void> {
+  if (!/^[0-9a-f-]{36}$/i.test(oldId)) return;
+  const { error } = await serviceClient()!.rpc("replace_pending_order", { p_old: oldId, p_new: newId });
+  if (error) throw error;
 }
 
 export type PaymentOutcome =
@@ -84,6 +151,8 @@ export type OrderView = {
   number: string;
   status: string;
   paymentMethod: "cod" | "razorpay";
+  /** Whether the money has arrived. An online order is not paid just because online was chosen. */
+  pay: PayState;
   placedAt: string;
   name: string;
   phone: string;
@@ -108,7 +177,7 @@ export async function getOrderView(id: string): Promise<OrderView | null> {
   const { data, error } = await db
     .from("orders")
     .select(
-      "id, number, status, payment_method, placed_at, name, phone, address, landmark, pincode, slot, subtotal_paise, bundle_discount_paise, coupon_code, coupon_discount_paise, delivery_fee_paise, total_paise, order_items(product_name, size, qty, unit_paise, bundle_discount_paise, batch_code)",
+      "id, number, status, payment_method, placed_at, name, phone, address, landmark, pincode, slot, subtotal_paise, bundle_discount_paise, coupon_code, coupon_discount_paise, delivery_fee_paise, total_paise, order_items(product_name, size, qty, unit_paise, bundle_discount_paise, batch_code), payments(status)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -119,6 +188,7 @@ export async function getOrderView(id: string): Promise<OrderView | null> {
     number: data.number,
     status: data.status,
     paymentMethod: data.payment_method,
+    pay: payState(data.payment_method, data.status, data.payments.map((p) => p.status)),
     placedAt: data.placed_at,
     name: data.name,
     phone: data.phone,

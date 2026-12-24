@@ -23,5 +23,6 @@ export async function GET(request: NextRequest) {
       return NextResponse.redirect(new URL(next, request.url));
     }
   }
-  return NextResponse.redirect(new URL("/login?error=google", request.url));
+  // A team member's reset link that expired: back to the admin sign-in, not the shop's.
+  return NextResponse.redirect(new URL(next.startsWith("/admin/") ? "/admin/login?error=link" : "/login?error=google", request.url));
 }

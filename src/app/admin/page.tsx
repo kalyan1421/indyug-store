@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { Badge } from "@/components/ui/Badge";
 import { istDayStart, requireTeam } from "@/lib/admin";
-import { statusInfo } from "@/lib/order-status";
+import { PAY_LABEL, payState, statusInfo } from "@/lib/order-status";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
 import { publishNow } from "./actions";
@@ -23,7 +23,7 @@ export default async function Today() {
     db.from("variants").select("size, stock, products(name)").not("stock", "is", null).lte("stock", 5).order("stock"),
     db.from("reviews").select("id", { count: "exact", head: true }).eq("status", "pending"),
     db.from("leads").select("id", { count: "exact", head: true }).eq("handled", false),
-    db.from("orders").select("id, number, name, status, total_paise, payment_method, placed_at").order("placed_at", { ascending: false }).limit(10),
+    db.from("orders").select("id, number, name, status, total_paise, payment_method, placed_at, payments(status)").order("placed_at", { ascending: false }).limit(10),
   ]);
   const counted = (today.data ?? []).filter((o) => !["cancelled", "pending_payment"].includes(o.status));
   const count = (s: string) => (open.data ?? []).filter((o) => o.status === s).length;
@@ -94,7 +94,7 @@ export default async function Today() {
                         </td>
                         <td className="num c-total">
                           {inr(o.total_paise)}
-                          <div className="adm-muted">{o.payment_method === "cod" ? "COD" : "Online"}</div>
+                          <div className="adm-muted">{o.payment_method === "cod" ? "COD" : PAY_LABEL[payState(o.payment_method, o.status, o.payments.map((p) => p.status))]}</div>
                         </td>
                       </tr>
                     );

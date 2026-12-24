@@ -8,14 +8,16 @@ import { browserClient } from "@/lib/supabase/browser";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Email + password sign-in for the owner, staff and delivery team. Roles are checked on every admin page. */
-export function AdminLogin({ next, signedInAs }: { next: string; signedInAs: string | null }) {
+export function AdminLogin({ next, signedInAs, badLink = false }: { next: string; signedInAs: string | null; badLink?: boolean }) {
   const db = browserClient();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(
+    badLink ? { ok: false, text: "That link didn't work. It may have expired, or it was opened in a different browser from the one you asked in. Type your email and tap “Forgot password?” for a new one." } : null,
+  );
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -47,10 +49,10 @@ export function AdminLogin({ next, signedInAs }: { next: string; signedInAs: str
     if (!EMAIL.test(email.trim())) return setMsg({ ok: false, text: "Type your email above first, then tap “Forgot password?”." });
     setBusy(true);
     const { error } = await db.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent("/account?reset=1")}`,
+      redirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent("/admin/password")}`,
     });
     setBusy(false);
-    setMsg(error ? { ok: false, text: "Couldn't send the reset email. Try again in a minute." } : { ok: true, text: "If that email is on the team, a reset link is on its way." });
+    setMsg(error ? { ok: false, text: "Couldn't send the reset email. Try again in a minute." } : { ok: true, text: "If that email is on the team, a reset link is on its way. Open it in this browser." });
   }
 
   return (

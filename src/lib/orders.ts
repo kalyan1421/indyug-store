@@ -30,7 +30,7 @@ export type CheckoutInput = {
 export type FieldErrors = Partial<Record<"name" | "phone" | "email" | "address" | "pincode" | "slot" | "payment" | "lines", string>>;
 
 export type PlaceOrderResult =
-  | { ok: false; message: string; errors?: FieldErrors }
+  | { ok: false; message: string; errors?: FieldErrors; orderId?: string } // orderId: saved, but online payment couldn't start
   | { ok: true; orderId: string; number: string; payment: "cod" }
   | {
       ok: true;
@@ -237,6 +237,6 @@ export async function placeOrder(raw: Partial<CheckoutInput>, deps: OrderDeps, c
       razorpay: { keyId: deps.razorpayKeyId!, orderId: rzp.id, amount: q.totalPaise, name: input.name, contact: input.phone, email: input.email },
     };
   } catch {
-    return { ok: false, message: `Order ${order.number} is saved but online payment couldn't start. Please try again or choose cash on delivery.` };
+    return { ok: false, orderId: order.id, message: `Order ${order.number} is saved but online payment couldn't start. Please try again or choose cash on delivery.` };
   }
 }

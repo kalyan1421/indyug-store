@@ -30,6 +30,9 @@ const T = {
     free: "Free",
     total: "Total",
     paid: "Paid online",
+    unpaid: "Not paid",
+    cancelled: "This order was cancelled.",
+    returned: "This order was returned.",
     cod: "Cash on delivery",
     status: "Payment",
     print: "Print / save as PDF",
@@ -52,6 +55,9 @@ const T = {
     free: "ఉచితం",
     total: "మొత్తం",
     paid: "ఆన్‌లైన్‌లో చెల్లించారు",
+    unpaid: "చెల్లించలేదు",
+    cancelled: "ఈ ఆర్డర్ రద్దయింది.",
+    returned: "ఈ ఆర్డర్ తిరిగి వచ్చింది.",
     cod: "క్యాష్ ఆన్ డెలివరీ",
     status: "చెల్లింపు",
     print: "ప్రింట్ / PDFగా సేవ్",
@@ -221,7 +227,8 @@ async function Invoice({
         </table>
 
         <p style={{ marginTop: 16 }}>
-          {t.status}: {o.paymentMethod === "cod" ? t.cod : t.paid}
+          {t.status}: {o.pay === "cod" ? t.cod : o.pay === "paid" ? t.paid : t.unpaid}
+          {(o.status === "cancelled" || o.status === "returned") && <> · <b>{t[o.status]}</b></>}
         </p>
         <p className="muted" style={{ fontSize: 14 }}>
           {t.incl} {t.thanks}
