@@ -2,10 +2,18 @@
 
 import type { Product } from "@/lib/types";
 
+// Page titles, FAQs and alt text use each oil's own method from the catalogue. Mustard oil is "Slow pressed":
+// FSSAI allows "cold pressed" on mustard oil only with a lab result of at least 0.20% AITC.
+const COLD_TE = "కోల్డ్ ప్రెస్డ్";
+/** "Cold pressed (wooden press)" → "Cold pressed". */
+const pressed = (method: string) => (method || "Cold pressed").split(" (")[0];
+/** An oil added in admin has only an English method, so Telugu pages fall back to "cold pressed" unless it is slow pressed. */
+const pressedTe = (method: string) => (/[\u0C00-\u0C7F]/.test(method) ? method : /slow pressed/i.test(method) ? "నెమ్మదిగా ఆడించిన" : COLD_TE);
+
 const en = {
   crumbs: { home: "Home", shop: "Shop" },
   meta: {
-    title: (p: Product) => (p.use === "other" ? `${p.name} | INDYUG` : `Cold Pressed ${p.name}${p.nameRoman ? ` (${p.nameRoman})` : ""} | INDYUG`),
+    title: (p: Product) => (p.use === "other" ? `${p.name} | INDYUG` : `${pressed(p.method).replace(/\b[a-z]/g, (c) => c.toUpperCase())} ${p.name}${p.nameRoman ? ` (${p.nameRoman})` : ""} | INDYUG`),
     description: (p: Product, first: string, last: string) =>
       [
         p.method ? `${p.name} ${p.method.toLowerCase()} in Hyderabad.` : `${p.name} from INDYUG, Hyderabad.`,
@@ -19,7 +27,7 @@ const en = {
       return [{ q: "Do you deliver to my area?", a: "Our own team delivers across Hyderabad: same day around L.B. Nagar, next day elsewhere. Check your pincode on this page or at checkout." }];
     return [
       {
-        q: `Is INDYUG ${p.name.toLowerCase()} ${p.method.toLowerCase().split(" (")[0]}?`,
+        q: `Is INDYUG ${p.name.toLowerCase()} ${pressed(p.method).toLowerCase()}?`,
         a: `Yes. It is ${p.method.toLowerCase()} at our unit in L.B. Nagar, Hyderabad, with no added heat, no solvent and no refining.`,
       },
       { q: "How should I store it?", a: "Keep the bottle closed, away from sunlight and away from the stove. Use within 6 to 9 months of the pressing date." },
@@ -96,7 +104,7 @@ const en = {
   rotate: { title: "Rotate it with", why: "Why rotate oils" },
   main: {
     packLabel: (name: string) => `INDYUG ${name.toLowerCase()} pack`,
-    alt: (name: string, size: string) => `INDYUG cold pressed ${name.toLowerCase()}, ${size}`,
+    alt: (method: string, name: string, size: string) => `INDYUG ${method ? `${pressed(method).toLowerCase()} ` : ""}${name.toLowerCase()}, ${size}`,
     stampLabel: (date: string, code: string) => `Pressed on ${date}, batch ${code}. Trace this batch`,
     pressedOn: "Pressed on",
     save: (amount: string) => `Save ${amount}`,
@@ -127,7 +135,7 @@ const en = {
 const te: typeof en = {
   crumbs: { home: "హోమ్", shop: "షాప్" },
   meta: {
-    title: (p: Product) => (p.use === "other" ? `${p.nameTe || p.name} | INDYUG` : `కోల్డ్ ప్రెస్డ్ ${p.nameTe} (${p.name}) | INDYUG`),
+    title: (p: Product) => (p.use === "other" ? `${p.nameTe || p.name} | INDYUG` : `${pressedTe(p.method)} ${p.nameTe} (${p.name}) | INDYUG`),
     description: (p: Product, first: string, last: string) =>
       [
         p.use === "other" ? `INDYUG ${p.nameTe || p.name}, హైదరాబాద్.` : `హైదరాబాద్‌లో ఆడించిన ${p.nameTe}.`,
@@ -141,7 +149,7 @@ const te: typeof en = {
       return [{ q: "మా ఏరియాకి డెలివరీ ఉందా?", a: "హైదరాబాద్ అంతటా మా సొంత సిబ్బందే డెలివరీ చేస్తారు: ఎల్.బి. నగర్ చుట్టుపక్కల అదే రోజు, మిగతా చోట్ల మరుసటి రోజు. ఈ పేజీలో లేదా చెక్‌అవుట్‌లో మీ పిన్‌కోడ్ చెక్ చేసుకోండి." }];
     return [
       {
-        q: `INDYUG ${p.nameTe} కోల్డ్ ప్రెస్డ్ నూనేనా?`,
+        q: `INDYUG ${p.nameTe} ${pressedTe(p.method)} నూనేనా?`,
         a: "అవును. హైదరాబాద్, ఎల్.బి. నగర్‌లోని మా యూనిట్‌లో వేడి, ద్రావకాలు, రిఫైనింగ్ లేకుండా ఆడిస్తాం.",
       },
       { q: "ఎలా నిల్వ చేయాలి?", a: "సీసా మూత పెట్టి, ఎండ తగలకుండా, పొయ్యికి దూరంగా ఉంచండి. ఆడించిన తేదీ నుంచి 6 నుంచి 9 నెలల్లో వాడేయండి." },
@@ -218,7 +226,7 @@ const te: typeof en = {
   rotate: { title: "దీనితో మార్చి మార్చి వాడండి", why: "నూనెలు ఎందుకు మార్చాలి" },
   main: {
     packLabel: (name: string) => `INDYUG ${name} ప్యాక్`,
-    alt: (name: string, size: string) => `INDYUG కోల్డ్ ప్రెస్డ్ ${name}, ${size}`,
+    alt: (method: string, name: string, size: string) => `INDYUG ${method ? `${pressedTe(method)} ` : ""}${name}, ${size}`,
     stampLabel: (date: string, code: string) => `${date}న ఆడించినది, బ్యాచ్ ${code}. ఈ బ్యాచ్‌ని ట్రేస్ చేయండి`,
     pressedOn: "ఆడించినది",
     save: (amount: string) => `${amount} ఆదా`,

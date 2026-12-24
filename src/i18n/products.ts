@@ -8,6 +8,8 @@ import type { Product } from "@/lib/types";
 type ProductText = Pick<Product, "method" | "blurb" | "uses" | "note">;
 
 const COLD = "కోల్డ్ ప్రెస్డ్";
+/** Mustard oil: not "cold pressed" until there is an AITC lab report (FSSAI). */
+const SLOW = "నెమ్మదిగా ఆడించిన";
 
 export const PRODUCT_TE: Record<string, ProductText> = {
   "groundnut-oil": {
@@ -29,7 +31,7 @@ export const PRODUCT_TE: Record<string, ProductText> = {
     note: "రుచి తేలికగా ఉంటుంది; రిఫైన్డ్ నూనె నుంచి మారుతున్నవాళ్లకు బాగుంటుంది.",
   },
   "mustard-oil": {
-    method: COLD,
+    method: SLOW,
     blurb: "మంచి ఆవ నూనెకి ఉండాల్సినట్టే ఘాటుగా, కారంగా ఉంటుంది. ఊరగాయలకు, చేపల కూరకు చలికాలపు నూనె.",
     uses: ["ఊరగాయలు", "చేపల కూర", "ఉత్తర భారత వంటకాలు", "చలికాలంలో మసాజ్ (సంప్రదాయం)"],
     note: "పొగ రావడం మొదలయ్యే దాకా వేడి చేసి, కొంచెం చల్లారాక తాలింపు పెట్టండి.",
