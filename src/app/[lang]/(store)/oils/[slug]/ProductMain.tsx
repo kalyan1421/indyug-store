@@ -45,7 +45,7 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
   const bundle = [...catalog.bundles].sort((a, b) => a.minQty - b.minQty)[0];
   const tint = { "--c": product.tint } as React.CSSProperties;
   const label = t.packLabel(name);
-  const alt = t.alt(name, PACK_SIZES[size].label);
+  const alt = t.alt(product.method, name, PACK_SIZES[size].label);
   const cutout = heroCutout(product, size);
   // "26 Oct 2026" → stamp lines "26 Oct" / "2026"
   const pressed = batch ? pressedLabel : null;

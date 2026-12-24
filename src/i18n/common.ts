@@ -84,7 +84,7 @@ const en = {
   offSale: "No longer available",
   anItem: "An item",
   addSize: (size: string) => `Add ${size}`,
-  packAlt: (name: string, size: string) => `INDYUG cold pressed ${name.toLowerCase()}, ${size}`,
+  packAlt: (method: string, name: string, size: string) => `INDYUG ${method ? `${method.toLowerCase()} ` : ""}${name.toLowerCase()}, ${size}`,
 
   // pincode checker and delivery map
   pinBad: "Enter a 6-digit pincode.",
@@ -251,7 +251,7 @@ const te: typeof en = {
   offSale: "ఇప్పుడు అందుబాటులో లేదు",
   anItem: "ఒక వస్తువు",
   addSize: (size) => `${size} కొనండి`,
-  packAlt: (name, size) => `INDYUG గానుగ ${name}, ${size}`,
+  packAlt: (_method, name, size) => `INDYUG గానుగ ${name}, ${size}`,
 
   pinBad: "6 అంకెల పిన్‌కోడ్ ఇవ్వండి.",
   pinNo: (pin, phone) => `${pin}కి ఇంకా డెలివరీ లేదు. ${phone}కి WhatsApp చేయండి, ఏం చేయగలమో చూస్తాం.`,

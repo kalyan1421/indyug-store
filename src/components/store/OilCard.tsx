@@ -28,7 +28,7 @@ export function OilFrame({
     <div className={`oil-frame shot ${className}`} style={{ "--c": product.tint } as React.CSSProperties}>
       <Image
         src={packImage(product, s, !big)}
-        alt={common[lang].packAlt(lang === "te" ? product.nameTe : product.name, PACK_SIZES[s].label)}
+        alt={common[lang].packAlt(product.method, lang === "te" ? product.nameTe : product.name, PACK_SIZES[s].label)}
         width={big ? 1024 : 520}
         height={big ? 1536 : 780}
         sizes={big ? "(min-width: 900px) 50vw, 100vw" : "(min-width: 900px) 25vw, 50vw"}
