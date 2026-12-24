@@ -8,7 +8,7 @@ The niger crop in Telugu is verri nuvvulu (వెర్రి నువ్వు
 
 ### What are gurellu in Telugu?
 
-Gurellu, also written huchchellu, is a Kannada name for niger seeds. Gurellu in Telugu are verri nuvvulu, and gurellu chutney is the dry podi made from the roasted seed. For niger seeds in Hindi, ask for ramtil.
+Gurellu and huchchellu are both Kannada names for niger seeds. Gurellu in Telugu are verri nuvvulu, and gurellu chutney is the dry podi made from the roasted seed. For niger seeds in Hindi, ask for ramtil.
 
 ### Is niger oil the same as sesame oil?$p$)
 where slug = 'niger-seed-oil-verri-nuvvula-nune' and position($p$### What is the niger crop called in Telugu?
@@ -17,7 +17,7 @@ The niger crop in Telugu is verri nuvvulu (వెర్రి నువ్వు
 
 ### What are gurellu in Telugu?
 
-Gurellu, also written huchchellu, is a Kannada name for niger seeds. Gurellu in Telugu are verri nuvvulu, and gurellu chutney is the dry podi made from the roasted seed. For niger seeds in Hindi, ask for ramtil.
+Gurellu and huchchellu are both Kannada names for niger seeds. Gurellu in Telugu are verri nuvvulu, and gurellu chutney is the dry podi made from the roasted seed. For niger seeds in Hindi, ask for ramtil.
 
 ### Is niger oil the same as sesame oil?$p$ in body) = 0;
 
@@ -450,8 +450,8 @@ where slug = 'how-to-store-cold-pressed-oil' and position($p$## How to store coo
 $p$ in body) = 0;
 
 update public.posts set body = replace(body, $p$INDYUG oil is best before 6 months from packing. Once open,$p$,
-  $p$INDYUG oil is best before 6 months from packing, and the shelf life of cold pressed groundnut oil is the same. Once open,$p$)
-where slug = 'how-to-store-cold-pressed-oil' and position($p$INDYUG oil is best before 6 months from packing, and the shelf life of cold pressed groundnut oil is the same. Once open,$p$ in body) = 0;
+  $p$INDYUG oil is best before 6 months from packing, and that includes the shelf life of our cold pressed groundnut oil. Once open,$p$)
+where slug = 'how-to-store-cold-pressed-oil' and position($p$INDYUG oil is best before 6 months from packing, and that includes the shelf life of our cold pressed groundnut oil. Once open,$p$ in body) = 0;
 
 update public.posts set body = replace(body, $p$### Can I use one oil for all Indian cooking?$p$,
   $p$### Which oil is best in winter for cooking?
