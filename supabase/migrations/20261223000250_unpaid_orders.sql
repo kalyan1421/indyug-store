@@ -6,7 +6,7 @@
 -- 2. replace_pending_order: a new order from the same basket cancels the unpaid one it replaces.
 -- 3. record_payment: if the online payment still arrives after the switch (a slow UPI), the order becomes paid
 --    online, so the delivery person doesn't collect the money again.
--- Rollback: supabase/rollbacks/20261224000100_unpaid_orders.down.sql
+-- Rollback: supabase/rollbacks/20261223000250_unpaid_orders.down.sql
 
 -- 1. ------------------------------------------------------------------------------------------------------------
 create or replace function public.switch_order_to_cod(p_order uuid, p_note text default null) returns void
