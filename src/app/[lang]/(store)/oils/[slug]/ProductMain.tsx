@@ -1,9 +1,10 @@
 "use client";
 
 // Product page, "the label, blown up": the first screen is drenched in the oil's own label colour, its name
-// is the headline (English name first on the English site, Telugu name first on the Telugu one), and the pack stands in a lit arch with its cap breaking out of the top. The pressing date is a
-// rubber stamp on the arch, because freshness is the one thing this page has to prove. The buy card floats over the
-// colour on wide screens and overlaps its foot on phones. Below: a "look closer" strip (3D, seeds, tub, sizes).
+// is the headline (English name first on the English site, Telugu name first on the Telugu one), and the pack stands in
+// a lit arch with its cap breaking out of the top. The pressing date is a rubber stamp on the arch, because freshness is
+// the one thing this page has to prove. Two columns on wide screens: every picture on the left (ProductGallery), and
+// everything needed to buy on the right. Below: the seed, what to cook with the oil and what to expect from it.
 
 import Image from "next/image";
 import Link from "next/link";
@@ -20,7 +21,7 @@ import { SITE } from "@/lib/brand";
 import { useLabelFor } from "@/i18n/common";
 import { product as dict } from "@/i18n/product";
 import { waLink } from "@/lib/format";
-import { defaultSize, heroCutout, imageNote, packImage } from "@/lib/images";
+import { defaultSize, imageNote, packCutout, packImage } from "@/lib/images";
 import { MAX_QTY } from "@/lib/pricing";
 import { inr, PACK_SIZES, perLitrePaise, perUnit } from "@/lib/sizes";
 import type { Batch, PackSize, Product } from "@/lib/types";
@@ -31,6 +32,7 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
   const lang = useLang();
   const href = useHref();
   const t = dict[lang].main;
+  const k = dict[lang].kitchen;
   const te = lang === "te";
   const name = te ? product.nameTe : product.name;
   const [size, setSize] = useState<PackSize>(defaultSize(product));
@@ -44,9 +46,14 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
   const soldOut = v.stock === 0;
   const bundle = [...catalog.bundles].sort((a, b) => a.minQty - b.minQty)[0];
   const tint = { "--c": product.tint } as React.CSSProperties;
+  const isOil = product.use !== "other"; // how it cooks and smells: oils only, not other products
+  const seedName = te ? product.nameTe.replace(/\s*నూనె$/, "") : product.name.replace(" Oil", "");
+  // the set's own plain bottle on white (01-main) would repeat the pack in the arch
+  const slides = gallerySlides(product.slug, lang).filter((s) => !s.src.includes("01-main"));
   const label = t.packLabel(name);
   const alt = t.alt(product.method, name, PACK_SIZES[size].label);
-  const cutout = heroCutout(product, size);
+  const cutout = packCutout(product, size);
+  const melt = !cutout || size === "5l"; // on white, so it is multiplied into the arch
   // "26 Oct 2026" → stamp lines "26 Oct" / "2026"
   const pressed = batch ? pressedLabel : null;
   const [stampDay, stampYear] = pressed ? [pressed.replace(/\s\d{4}$/, ""), pressed.slice(-4)] : ["", ""];
@@ -56,8 +63,7 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
     setSlosh((n) => n + 1);
   };
 
-  // Phones: the bar is up whenever the buy row is off screen, above or below, so price and Add stay at the thumb
-  // from the first screen (the hero is mostly the name and the pack there). Wide screens hide the bar in CSS.
+  // The bar is up whenever the buy row is off screen, above or below, so price and Add stay in reach all the way down.
   useEffect(() => {
     const row = buyRow.current;
     if (!row) return;
@@ -101,22 +107,42 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
           </div>
           <p className="ph-blurb">{product.blurb}</p>
 
-          <div className="ph-stage">
-            {/* the key makes a new pack rise into the arch when the size changes */}
-            <div className={`ph-pack${cutout ? "" : " is-framed"}`} key={size}>
-              <Image src={cutout ?? packImage(product, size)} alt={alt} width={cutout ? 641 : 1024} height={cutout ? 1100 : 1536} sizes="(min-width: 1200px) 30vw, (min-width: 900px) 40vw, 80vw" preload fetchPriority="high" />
-            </div>
-            {batch && (
-              <Link className="ph-stamp" href={href(`/trace#${batch.code}`)} aria-label={t.stampLabel(pressed ?? "", batch.code)}>
-                <small>{t.pressedOn}</small>
-                <b>{stampDay}</b>
-                <small>
-                  {stampYear} · {batch.code}
-                </small>
-              </Link>
-            )}
-            <p className="ph-note">{imageNote(product, size, lang)}</p>
-          </div>
+          <ProductGallery
+            packKey={size}
+            slides={slides}
+            label={t.galleryTitle}
+            prev={t.galleryPrev}
+            next={t.galleryNext}
+            packThumb={<Image src={cutout ?? packImage(product, size, true)} alt="" width={128} height={128} sizes="72px" className={melt ? "is-melted" : undefined} />}
+            pack={
+              <PackViewer slug={product.slug} size={size} oils={oils} pressedOn={pressed ? pressed.toUpperCase() : null} sloshKey={slosh} label={label}>
+                <div className="ph-stage">
+                  {/* the key makes a new pack rise into the arch when the size changes */}
+                  <Image
+                    key={size}
+                    className={`ph-pack${melt ? " is-melted" : ""}${cutout ? "" : " is-photo"}`}
+                    src={cutout ?? packImage(product, size)}
+                    alt={alt}
+                    width={1200}
+                    height={1200}
+                    sizes="(min-width: 900px) 50vw, 92vw"
+                    preload
+                    fetchPriority="high"
+                  />
+                  {batch && (
+                    <Link className="ph-stamp" href={href(`/trace#${batch.code}`)} aria-label={t.stampLabel(pressed ?? "", batch.code)}>
+                      <small>{t.pressedOn}</small>
+                      <b>{stampDay}</b>
+                      <small>
+                        {stampYear} · {batch.code}
+                      </small>
+                    </Link>
+                  )}
+                  <p className="ph-note">{imageNote(product, size, lang)}</p>
+                </div>
+              </PackViewer>
+            }
+          />
 
           <div className="buy buy-card">
             <div className="price-row">
@@ -165,6 +191,7 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
                 <Icon name="wa" /> {t.whatsapp}
               </a>
             </p>
+            <PinChecker variant="inline" />
             <ul className="assure">
               {(["therm", "truck", "cash", "shield"] as const).map((icon, i) => (
                 <li key={icon}>
@@ -172,42 +199,56 @@ export function ProductMain({ product, batch, pressedLabel, oils, crumbs }: { pr
                 </li>
               ))}
             </ul>
-            <PinChecker variant="inline" />
           </div>
         </div>
       </section>
 
-      <section className="wrap look-closer" aria-label={t.lookCloser}>
-        <PackViewer slug={product.slug} size={size} oils={oils} pressedOn={pressed ? pressed.toUpperCase() : null} sloshKey={slosh} label={label}>
-          <div className="oil-frame shot viewer-fallback" style={tint}>
-            <Image src={packImage(product, size, true)} alt="" width={520} height={780} sizes="(min-width: 900px) 25vw, 60vw" />
+      {/* the seed, what to cook with the oil and what to expect from it: oils only, not other products */}
+      {isOil && (
+        <section className="section pdp-look" style={tint} aria-label={k.label(name)}>
+          <div className="wrap pl-grid">
+            <figure className="oil-frame seed">
+              <Image src={`/seeds/${product.slug.replace("-oil", "")}.webp`} alt={t.seedAlt(seedName)} width={800} height={800} sizes="(min-width: 900px) 30vw, 60vw" />
+            </figure>
+            <div className="pl-copy">
+              {product.uses.length > 0 && (
+                <div className="pl-uses">
+                  <h2>{k.useFor}</h2>
+                  <ul>
+                    {product.uses.map((u) => (
+                      <li key={u}>{u}</li>
+                    ))}
+                  </ul>
+                  {product.note && <p>{product.note}</p>}
+                </div>
+              )}
+              <h2>{k.expect}</h2>
+              <dl className="expect-list">
+                <div>
+                  <dt>{k.smell}</dt>
+                  <dd>{k.smellText(seedName)}</dd>
+                </div>
+                <div>
+                  <dt>{k.sediment}</dt>
+                  <dd>{k.sedimentText}</dd>
+                </div>
+                <div>
+                  <dt>{k.colour}</dt>
+                  <dd>{k.colourText}</dd>
+                </div>
+                <div>
+                  <dt>{k.damage}</dt>
+                  <dd>{k.damageText}</dd>
+                </div>
+              </dl>
+            </div>
           </div>
-        </PackViewer>
-        <figure className="oil-frame seed" style={tint}>
-          <Image src={`/seeds/${product.slug.replace("-oil", "")}.webp`} alt={t.seedAlt(te ? product.nameTe.replace(/\s*నూనె$/, "") : product.name.replace(" Oil", ""))} width={800} height={800} sizes="(min-width: 900px) 320px, 60vw" />
-          <figcaption>{t.seed}</figcaption>
-        </figure>
-        {product.variants.some((x) => x.size === "5l") && (
-          <button type="button" className="oil-frame" style={tint} onClick={() => setSize("5l")}>
-            <Image src={packImage(product, "5l", true)} alt="" width={520} height={780} sizes="(min-width: 900px) 25vw, 60vw" />
-            <span className="lc-cap">{t.tub}</span>
-          </button>
-        )}
-        {/* the photo is of groundnut bottles, so it only belongs on groundnut's page */}
-        {product.slug === "groundnut-oil" && (
-          <figure className="oil-frame" style={tint}>
-            <Image src="/img/pack_sizes_groundnut.jpg" alt={t.sizesAlt} width={1053} height={1400} sizes="(min-width: 900px) 25vw, 60vw" />
-            <figcaption>{t.sizes}</figcaption>
-          </figure>
-        )}
-      </section>
-
-      {gallerySlides(product.slug, lang).length > 0 && (
-        <ProductGallery slides={gallerySlides(product.slug, lang)} label={t.galleryTitle} prev={t.galleryPrev} next={t.galleryNext} />
+        </section>
       )}
 
-      {/* phones: while the add button is off screen, the pack and price stay at the thumb with their own add button */}
-      <div className={`buy-bar${barOn ? " on" : ""}`} aria-hidden={!barOn}>
+      {/* while the add button is off screen, the pack and price stay in reach with their own add button */}
+      <div className={`buy-bar${barOn ? " on" : ""}`} style={tint} aria-hidden={!barOn}>
+        <Image src={cutout ?? packImage(product, size, true)} alt="" width={96} height={96} sizes="48px" className={melt ? "is-melted" : undefined} />
         <p>
           <b>
             {te ? product.nameTe : product.name.replace(/ Oil$/, "")} · {PACK_SIZES[size].label}

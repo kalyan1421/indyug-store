@@ -51,8 +51,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[s
 
   const [batch, reviews] = await Promise.all([latestBatch(slug), getReviews(slug)]);
   const faqs = t.faqs(product);
-  const related = products.filter((x) => x.slug !== slug && x.use === product.use);
-  const rotate = [...related, ...products.filter((x) => x.slug !== slug && !related.includes(x))].slice(0, 4);
+  // oils you can buy today come before "coming soon" ones, and oils for the same use before the rest
+  const rank = (x: typeof product) => (x.variants.length ? 0 : 2) + (x.use === product.use ? 0 : 1);
+  const rotate = products.filter((x) => x.slug !== slug).sort((a, b) => rank(a) - rank(b)).slice(0, 4);
   const benefits = benefitsFor(slug, lang);
   // the seed's name ("Groundnut" / "వేరుశెనగ") and the oil's name in the page language
   const seedName = lang === "te" ? product.nameTe.replace(/\s*నూనె$/, "") : product.name.replace(" Oil", "");
@@ -69,17 +70,15 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[s
         crumbs={<Crumbs lang={lang} items={[{ name: t.crumbs.home, href: href("/") }, { name: t.crumbs.shop, href: href("/shop") }, { name: oilName }]} />}
       />
 
-      {/* in the kitchen: what to cook with it beside what the bottle will be like */}
+      {/* what the oil brings to the kitchen */}
       {benefits && (
         <section className="section pdp-benefits" style={{ "--c": product.tint } as React.CSSProperties} aria-labelledby="benefits-title">
-          <div className="wrap">
+          <div className="wrap bf-layout">
             <div className="bf-head">
-              <div>
-                <p className="eyebrow">{t.benefits.eyebrow(oilName)}</p>
-                <h2 id="benefits-title">{t.benefits.title(oilName)}</h2>
-              </div>
+              <p className="eyebrow">{t.benefits.eyebrow(oilName)}</p>
+              <h2 id="benefits-title">{t.benefits.title(oilName)}</h2>
               <div className="bf-inside">
-                <span>{t.benefits.inside}</span>
+                <h3>{t.benefits.inside}</h3>
                 <ul>
                   {benefits.inside.map((x) => (
                     <li key={x}>{x}</li>
@@ -87,57 +86,21 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[s
                 </ul>
               </div>
             </div>
-            <ol className="bf-grid">
+            <ul className="bf-grid">
               {benefits.points.map((b) => (
                 <li key={b.title}>
                   <h3>{b.title}</h3>
                   <p>{b.text}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
             <p className="bf-note">{t.benefits.note(oilName)}</p>
           </div>
         </section>
       )}
 
-      {/* how an oil cooks and how it was pressed: oils only, not other products */}
+      {/* how it was pressed: oils only, not other products */}
       {product.use !== "other" && (
-        <>
-      <section className="section pdp-kitchen" aria-label={t.kitchen.label(oilName)}>
-        <div className="wrap pk-grid">
-          <div>
-            <h2>{t.kitchen.useFor}</h2>
-            <ul className="use-list" style={{ "--c": product.tint } as React.CSSProperties}>
-              {product.uses.map((u) => (
-                <li key={u}>{u}</li>
-              ))}
-            </ul>
-            {product.note && <p className="muted">{product.note}</p>}
-          </div>
-          <div>
-            <h2>{t.kitchen.expect}</h2>
-            <dl className="expect-list">
-              <div>
-                <dt>{t.kitchen.smell}</dt>
-                <dd>{t.kitchen.smellText(lang === "te" ? seedName : seedName.toLowerCase())}</dd>
-              </div>
-              <div>
-                <dt>{t.kitchen.sediment}</dt>
-                <dd>{t.kitchen.sedimentText}</dd>
-              </div>
-              <div>
-                <dt>{t.kitchen.colour}</dt>
-                <dd>{t.kitchen.colourText}</dd>
-              </div>
-              <div>
-                <dt>{t.kitchen.damage}</dt>
-                <dd>{t.kitchen.damageText}</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
       <section className="section on-wood pdp-press" aria-labelledby="press-title">
         <div className="wrap pp-grid">
           <div className="pp-copy">
@@ -186,10 +149,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[s
           )}
         </div>
       </section>
-        </>
       )}
 
-      <section className="section" aria-label={t.reviews.label}>
+      <section className="section pdp-rq" aria-label={t.reviews.label}>
         <div className="wrap rq-grid">
           <div className="reviews">
             <h2>{t.reviews.title}</h2>
@@ -215,9 +177,10 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/oils/[s
                   <b>{t.reviews.none}</b>
                   <span>{t.reviews.noneSub}</span>
                 </p>
+                <ReviewForm slug={slug} />
               </div>
             )}
-            <ReviewForm slug={slug} />
+            {reviews.length > 0 && <ReviewForm slug={slug} />}
           </div>
           <div>
             <h2>{t.reviews.questions}</h2>

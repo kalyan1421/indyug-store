@@ -16,11 +16,20 @@ export function packImage(product: Product, size: PackSize, small = false): stri
 
 /**
  * The pack cut out of its white studio background (public/products/hero, scripts/make_cutouts.py), so it can stand
- * over the label colour on the product page. Null for the 5 L tubs (white plastic on white) and admin uploads.
+ * on the tinted tiles of the basket and checkout. Null for the 5 L tubs (white plastic on white) and admin uploads.
  */
 export function heroCutout(product: Product, size: PackSize): string | null {
   const src = packImage(product, size);
   return /^\/products\/[^/]+\.webp$/.test(src) && !src.includes("-5l") && !src.includes("placeholder") ? src.replace("/products/", "/products/hero/") : null;
+}
+
+/**
+ * The pack on a clear square, centred, for the product page's arch (public/products/pack, scripts/make_packs.py).
+ * The 5 L tubs are on plain white instead and need multiplying into what is behind. Null for admin uploads.
+ */
+export function packCutout(product: Product, size: PackSize): string | null {
+  const src = packImage(product, size);
+  return /^\/products\/[^/]+\.webp$/.test(src) && !src.includes("placeholder") ? src.replace("/products/", "/products/pack/") : null;
 }
 
 export function defaultSize(product: Product): PackSize {

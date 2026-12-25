@@ -120,15 +120,10 @@ const en = {
     whatsapp: "Or order on WhatsApp",
     waText: (qty: number, name: string, size: string) => `Hi INDYUG, I'd like ${qty} × ${name} ${size}`,
     assure: ["Pressed below 50 °C, never refined", "Same-day in L.B. Nagar", "Cash on delivery or UPI", "FSSAI licensed"],
-    lookCloser: "Look closer",
     galleryTitle: "More about this oil",
     galleryPrev: "Previous image",
     galleryNext: "Next image",
     seedAlt: (seed: string) => `${seed} seeds`,
-    seed: "The seed",
-    tub: "Show the 5 L tub",
-    sizesAlt: "INDYUG groundnut oil bottles in three sizes",
-    sizes: "Three bottle sizes",
   },
 };
 
@@ -242,15 +237,10 @@ const te: typeof en = {
     whatsapp: "లేదా వాట్సాప్‌లో ఆర్డర్ చేయండి",
     waText: (qty: number, name: string, size: string) => `నమస్తే INDYUG, నాకు ${qty} × ${name} ${size} కావాలి`,
     assure: ["50 °C కంటే తక్కువలో ఆడించినది, రిఫైన్ చేయనిది", "ఎల్.బి. నగర్‌లో అదే రోజు డెలివరీ", "క్యాష్ ఆన్ డెలివరీ లేదా UPI", "FSSAI లైసెన్స్"],
-    lookCloser: "దగ్గరగా చూడండి",
     galleryTitle: "ఈ నూనె గురించి మరింత",
     galleryPrev: "ముందు చిత్రం",
     galleryNext: "తర్వాతి చిత్రం",
     seedAlt: (seed: string) => `${seed} గింజలు`,
-    seed: "గింజ",
-    tub: "5 L డబ్బా చూపించు",
-    sizesAlt: "మూడు సైజుల్లో INDYUG వేరుశెనగ నూనె సీసాలు",
-    sizes: "మూడు సీసా సైజులు",
   },
 };
 

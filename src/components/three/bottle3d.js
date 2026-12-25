@@ -133,7 +133,7 @@ export async function mountPack(canvas, opts = {}) {
     }
     // body copy, laid out top-down and scaled to fit between the wordmark and the strip
     const key = m.key || slug.replace("-oil", "");
-    seeds[key] ??= await img("/seeds/" + key + ".jpg");
+    seeds[key] ??= await img("/seeds/" + key + ".webp");
     const pressed = opts.pressedOn?.(slug);
     const nameSize = o.name[0].length > 9 ? 0.085 : 0.105;
     const items = [
