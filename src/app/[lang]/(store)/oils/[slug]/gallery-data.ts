@@ -26,19 +26,20 @@ const COCONUT: Entry[] = [
   { file: "06-process", alt: { en: "How it is made: cleaned, slow cold pressed, settled naturally, filtered and bottled", te: "ఎలా తయారవుతుంది: శుభ్రం, నెమ్మదిగా కోల్డ్ ప్రెస్, సహజంగా నిలవడం, వడపోత, బాటిలింగ్" } },
   { file: "07-telugu-meals", alt: { en: "Telugu dishes cooked with coconut oil", te: "కొబ్బరి నూనెతో వండిన తెలుగు వంటకాలు" } },
   { file: "08-five-oils", alt: { en: "The INDYUG family: groundnut, coconut, mustard, safflower and sesame oils", te: "INDYUG కుటుంబం: వేరుశెనగ, కొబ్బరి, ఆవ, కుసుమ, నువ్వుల నూనెలు" } },
-  { file: "09-trust", alt: { en: "Incubated at ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR లో ఇంక్యుబేషన్: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
+  { file: "09-trust", alt: { en: "Guided by ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR మార్గదర్శనం: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
 ];
 
+// Mustard is "slow pressed", never "cold pressed", until there is an AITC lab report (FSSAI).
 const MUSTARD: Entry[] = [
-  { file: "02-main-styled", alt: { en: "INDYUG mustard oil bottle, slow cold pressed", te: "INDYUG ఆవ నూనె సీసా, నెమ్మదిగా కోల్డ్ ప్రెస్" } },
-  { file: "01-main", alt: { en: "INDYUG cold pressed mustard oil, 1 litre bottle", te: "INDYUG కోల్డ్ ప్రెస్డ్ ఆవ నూనె, 1 లీటర్ సీసా" } },
+  { file: "02-main-styled", alt: { en: "INDYUG mustard oil bottle, slow pressed", te: "INDYUG ఆవ నూనె సీసా, నెమ్మదిగా ఆడించినది" } },
+  { file: "01-main", alt: { en: "INDYUG slow pressed mustard oil, 1 litre bottle", te: "INDYUG నెమ్మదిగా ఆడించిన ఆవ నూనె, 1 లీటర్ సీసా" } },
   { file: "03-hero", alt: { en: "Mustard oil: single seed, nothing added, not refined, pressed in Hyderabad", te: "ఆవ నూనె: ఒకే విత్తనం, ఏమీ కలపలేదు, రిఫైన్ చేయలేదు, హైదరాబాద్‌లో ప్రెస్" } },
   { file: "04-benefits", alt: { en: "Why mustard oil belongs in your kitchen: aroma, taste and everyday cooking", te: "ఆవ నూనె మీ వంటగదికి ఎందుకు: సువాసన, రుచి, రోజువారీ వంట" } },
   { file: "05-nutrition", alt: { en: "Nutrition information per 100 g of INDYUG mustard oil", te: "INDYUG ఆవ నూనె 100 గ్రాములకు పోషక వివరాలు" } },
-  { file: "06-process", alt: { en: "How it is made: cleaned, slow cold pressed, settled naturally, filtered and bottled", te: "ఎలా తయారవుతుంది: శుభ్రం, నెమ్మదిగా కోల్డ్ ప్రెస్, సహజంగా నిలవడం, వడపోత, బాటిలింగ్" } },
+  { file: "06-process", alt: { en: "How it is made: cleaned, slow pressed, settled naturally, filtered and bottled", te: "ఎలా తయారవుతుంది: శుభ్రం, నెమ్మదిగా ఆడించడం, సహజంగా నిలవడం, వడపోత, బాటిలింగ్" } },
   { file: "07-telugu-meals", alt: { en: "Telugu dishes cooked with mustard oil", te: "ఆవ నూనెతో వండిన తెలుగు వంటకాలు" } },
   { file: "08-five-oils", alt: { en: "The INDYUG family: groundnut, coconut, mustard, safflower and sesame oils", te: "INDYUG కుటుంబం: వేరుశెనగ, కొబ్బరి, ఆవ, కుసుమ, నువ్వుల నూనెలు" } },
-  { file: "09-trust", alt: { en: "Incubated at ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR లో ఇంక్యుబేషన్: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
+  { file: "09-trust", alt: { en: "Guided by ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR మార్గదర్శనం: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
 ];
 
 const SAFFLOWER: Entry[] = [
@@ -50,7 +51,7 @@ const SAFFLOWER: Entry[] = [
   { file: "06-process", alt: { en: "How it is made: cleaned, slow cold pressed, settled naturally, filtered and bottled", te: "ఎలా తయారవుతుంది: శుభ్రం, నెమ్మదిగా కోల్డ్ ప్రెస్, సహజంగా నిలవడం, వడపోత, బాటిలింగ్" } },
   { file: "07-telugu-meals", alt: { en: "Telugu dishes cooked with safflower oil", te: "కుసుమ నూనెతో వండిన తెలుగు వంటకాలు" } },
   { file: "08-five-oils", alt: { en: "The INDYUG family: groundnut, coconut, mustard, safflower and sesame oils", te: "INDYUG కుటుంబం: వేరుశెనగ, కొబ్బరి, ఆవ, కుసుమ, నువ్వుల నూనెలు" } },
-  { file: "09-trust", alt: { en: "Incubated at ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR లో ఇంక్యుబేషన్: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
+  { file: "09-trust", alt: { en: "Guided by ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR మార్గదర్శనం: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
 ];
 
 const SESAME: Entry[] = [
@@ -62,7 +63,7 @@ const SESAME: Entry[] = [
   { file: "06-process", alt: { en: "How it is made: cleaned, slow cold pressed, settled naturally, filtered and bottled", te: "ఎలా తయారవుతుంది: శుభ్రం, నెమ్మదిగా కోల్డ్ ప్రెస్, సహజంగా నిలవడం, వడపోత, బాటిలింగ్" } },
   { file: "07-telugu-meals", alt: { en: "Telugu dishes cooked with sesame oil", te: "నువ్వుల నూనెతో వండిన తెలుగు వంటకాలు" } },
   { file: "08-five-oils", alt: { en: "The INDYUG family: groundnut, coconut, mustard, safflower and sesame oils", te: "INDYUG కుటుంబం: వేరుశెనగ, కొబ్బరి, ఆవ, కుసుమ, నువ్వుల నూనెలు" } },
-  { file: "09-trust", alt: { en: "Incubated at ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR లో ఇంక్యుబేషన్: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
+  { file: "09-trust", alt: { en: "Guided by ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR మార్గదర్శనం: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
 ];
 
 const SETS: Record<string, Entry[]> = {
