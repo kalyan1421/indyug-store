@@ -1,6 +1,7 @@
 // Extra product-page images, by product slug. These are the Amazon listing set (website copies in
 // public/products/groundnut-1l/), without prices in the pictures so the page can change them freely.
 // To add or reorder images, edit the list: the page, alt text and thumbnails follow.
+// Replacing a picture: give the file a new name (-v2). Resized copies of the old one are cached for a week by name.
 import type { Locale } from "@/lib/i18n";
 
 type Entry = { file: string; alt: Record<Locale, string> };
@@ -13,8 +14,8 @@ const GROUNDNUT: Entry[] = [
   { file: "05-nutrition", alt: { en: "Nutrition information per 100 g of INDYUG groundnut oil", te: "INDYUG వేరుశెనగ నూనె 100 గ్రాములకు పోషక వివరాలు" } },
   { file: "06-process", alt: { en: "How it is made: cleaned, slow cold pressed, settled naturally, filtered and bottled", te: "ఎలా తయారవుతుంది: శుభ్రం, నెమ్మదిగా కోల్డ్ ప్రెస్, సహజంగా నిలవడం, వడపోత, బాటిలింగ్" } },
   { file: "07-telugu-meals", alt: { en: "Groundnut oil for popu, pulusu and pachadi: vada, pulihora, mirchi bajji", te: "పోపు, పులుసు, పచ్చడి కోసం వేరుశెనగ నూనె: వడ, పులిహోర, మిర్చి బజ్జీ" } },
-  { file: "08-five-oils", alt: { en: "The INDYUG family: groundnut, coconut, mustard, safflower and sesame oils", te: "INDYUG కుటుంబం: వేరుశెనగ, కొబ్బరి, ఆవ, కుసుమ, నువ్వుల నూనెలు" } },
-  { file: "09-trust", alt: { en: "Guided by ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR మార్గదర్శనం: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
+  { file: "08-five-oils-v2", alt: { en: "The INDYUG family: groundnut, coconut, mustard, safflower and sesame oils", te: "INDYUG కుటుంబం: వేరుశెనగ, కొబ్బరి, ఆవ, కుసుమ, నువ్వుల నూనెలు" } },
+  { file: "09-trust-v2", alt: { en: "Guided by ICAR-IIOR, Hyderabad: best before, storage and pack sizes", te: "హైదరాబాద్ ICAR-IIOR మార్గదర్శనం: బెస్ట్ బిఫోర్, నిల్వ, ప్యాక్ సైజులు" } },
 ];
 
 const SETS: Record<string, Entry[]> = { "groundnut-oil": GROUNDNUT };
