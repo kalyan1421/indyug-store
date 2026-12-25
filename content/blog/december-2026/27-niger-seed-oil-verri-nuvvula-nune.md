@@ -1,12 +1,14 @@
 ---
 slug: niger-seed-oil-verri-nuvvula-nune
-title: "Niger Oil in Telugu (Verri Nuvvula Nune): Taste, Uses, Names"
-summary: Niger oil in Telugu is verri nuvvula nune, pressed from small black niger seeds. What the seed is, how the oil tastes, how to cook with it and when it launches.
+title: "Niger Seeds in Telugu: Verri Nuvvulu (వెర్రి నువ్వులు) Oil, Uses, Names"
+summary: Niger seeds in Telugu are verri nuvvulu (వెర్రి నువ్వులు); the oil is verri nuvvula nune. Names in English and Hindi, how it tastes and how to cook with it.
 cover: /blog/covers/niger-seed-oil-verri-nuvvula-nune.jpg
 ---
+**Also called:** verri nuvvula nune (వెర్రి నువ్వుల నూనె) in Telugu, ramtil ka tel in Hindi, niger seed oil or nyjer oil in English.
+
 Niger oil in Telugu is verri nuvvula nune (వెర్రి నువ్వుల నూనె), the oil pressed from small black niger seeds. If you heard an elder mention it and couldn't place it, here is the short answer: a mild, nutty cooking oil that was once common in rural and hill homes across the Deccan, and that many city families in Hyderabad have never cooked with.
 
-INDYUG's niger oil is **coming soon**. It is listed on our [niger oil page](/oils/niger-oil) but not yet on sale. This post explains the seed, the taste and the uses, so you know what to expect when it arrives.
+INDYUG's niger oil is **coming soon**. It is not on sale yet. This post explains the seed, the taste and the uses, so you know what to expect when it arrives.
 
 ## What is niger seed?
 
@@ -68,13 +70,17 @@ INDYUG's niger oil will be made the same way as our other oils: slow cold presse
 
 Niger oil is called verri nuvvula nune (వెర్రి నువ్వుల నూనె) in Telugu. The seeds are verri nuvvulu. In Hindi the seed is ramtil.
 
+### What are verri nuvvulu used for?
+
+Verri nuvvulu (niger seeds) are roasted and ground with chillies, garlic and salt into a podi, and pressed for cooking oil. Outside India the seed is best known as bird feed.
+
 ### Is niger oil the same as sesame oil?
 
 No. Niger seed looks a little like a dark sesame seed, which is where the Telugu name comes from, but it is a different plant from the sunflower family. Niger oil is milder than [sesame oil](/oils/sesame-oil).
 
 ### Where can I buy niger oil in Hyderabad?
 
-INDYUG's niger oil is coming soon. Check the [niger oil page](/oils/niger-oil) or WhatsApp us to be told when it is ready. Until then, [cold pressed groundnut oil](/oils/groundnut-oil) is the closest everyday swap.
+INDYUG's niger oil is coming soon. WhatsApp us on 91213 75668 to be told when it is ready. Until then, [cold pressed groundnut oil](/oils/groundnut-oil) is the closest everyday swap.
 
 ### What is the niger seed oil price?
 

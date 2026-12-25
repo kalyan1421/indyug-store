@@ -6,10 +6,11 @@ import { Badge } from "@/components/ui/Badge";
 import { requireTeam } from "@/lib/admin";
 import { waLink } from "@/lib/format";
 import { directionsUrl } from "@/lib/geo";
-import { statusInfo } from "@/lib/order-status";
+import { PAY_LABEL, payState, statusInfo } from "@/lib/order-status";
+import { fetchOrderPayments } from "@/lib/razorpay";
 import { inr, PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
-import { assignOrder, setOrderStatus } from "../../actions";
+import { assignOrder, setOrderStatus, switchOrderToCod } from "../../actions";
 
 export const metadata = { title: "Order" };
 export const instant = false; // reads the session per request (see admin/layout.tsx)
@@ -25,6 +26,21 @@ const ACTION_LABEL: Record<string, string> = {
   returned: "Mark returned",
 };
 
+/** What is still to go back to the customer, going by Razorpay. If it can't be reached, assume all of it. */
+async function refundState(razorpayOrderId: string | null, captured: { razorpay_payment_id: string; amount_paise: number }[]) {
+  const ids = new Set(captured.map((p) => p.razorpay_payment_id));
+  const total = captured.reduce((sum, p) => sum + p.amount_paise, 0);
+  if (!razorpayOrderId) return { duePaise: total, checked: false };
+  try {
+    const live = (await fetchOrderPayments(razorpayOrderId)).filter((p) => ids.has(p.id));
+    if (live.length < ids.size) return { duePaise: total, checked: false };
+    return { duePaise: live.reduce((sum, p) => sum + p.amount - (p.amount_refunded ?? 0), 0), checked: true };
+  } catch (e) {
+    console.error("refund check failed", e);
+    return { duePaise: total, checked: false };
+  }
+}
+
 export default async function OrderDetail({ params }: PageProps<"/admin/orders/[id]">) {
   const { db } = await requireTeam();
   const { id } = await params;
@@ -37,6 +53,12 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
   ]);
   if (!o) notFound();
   const s = statusInfo(o.status);
+  const pay = payState(o.payment_method, o.status, (payments ?? []).map((p) => p.status));
+  const captured = (payments ?? []).filter((p) => p.status === "captured");
+  const paidPaise = captured.reduce((sum, p) => sum + p.amount_paise, 0);
+  // Money taken for an order that isn't going ahead. Razorpay knows whether it has gone back; we only keep the payment.
+  const closed = o.status === "cancelled" || o.status === "returned";
+  const refund = closed && captured.length ? await refundState(o.razorpay_order_id, captured) : null;
   const people = (team ?? []) as { id: string; name: string | null; phone: string | null; role: string }[];
   const who = (uid: string | null) => people.find((p) => p.id === uid)?.name ?? (uid ? "Team" : "System");
   const firstName = o.name.split(" ")[0];
@@ -55,7 +77,7 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
           <p className="adm-row" style={{ marginTop: 8 }}>
             <Badge tone={s.tone}>{s.label}</Badge>
             <span className="adm-muted">
-              {time.format(new Date(o.placed_at))} · {o.payment_method === "cod" ? "Cash on delivery" : "Paid online"}
+              {time.format(new Date(o.placed_at))} · {PAY_LABEL[pay]}
             </span>
           </p>
         </div>
@@ -68,6 +90,21 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
           </a>
         </div>
       </div>
+
+      {refund && refund.duePaise > 0 && (
+        <p className="notice err" role="alert">
+          <b>
+            {o.status === "cancelled" ? "Refund due" : "Check the refund"}: {inr(refund.duePaise)}
+          </b>{" "}
+          was paid online and this order was {o.status}. In the{" "}
+          <a href="https://dashboard.razorpay.com/app/payments" target="_blank" rel="noopener">
+            Razorpay dashboard
+          </a>
+          , open payment {captured.map((p) => p.razorpay_payment_id).join(", ")} and choose Refund.
+          {refund.checked ? " This message goes away once Razorpay shows the refund." : " Couldn't reach Razorpay just now to see whether this has been done already."}
+        </p>
+      )}
+      {refund && refund.duePaise === 0 && <p className="notice ok">Refunded {inr(paidPaise)} in Razorpay.</p>}
 
       <div className="adm-grid">
         <section className="adm-card">
@@ -107,7 +144,7 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
                 </tr>
                 <tr>
                   <td colSpan={2}>
-                    <b>{o.payment_method === "cod" ? "Collect on delivery" : "Total paid"}</b>
+                    <b>{pay === "paid" ? "Total paid" : closed ? "Total" : pay === "cod" ? (o.status === "delivered" ? "Collected on delivery" : "Collect on delivery") : "Total, not paid yet"}</b>
                   </td>
                   <td className="num">
                     <b>{inr(o.total_paise)}</b>
@@ -166,6 +203,20 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
 
         <section className="adm-card adm-noprint">
           <h2>Next step</h2>
+          {o.status === "pending_payment" && (
+            <>
+              <p className="adm-muted">The customer hasn&apos;t finished paying. They can still pay from their order page, or you can switch the order to cash on delivery.</p>
+              <ActionForm
+                action={switchOrderToCod}
+                submit="Switch to cash on delivery"
+                confirm={`Switch ${o.number} to cash on delivery? ${o.name.split(" ")[0]} pays ${inr(o.total_paise)} at the door.`}
+                className="adm-inline"
+              >
+                <input type="hidden" name="id" value={o.id} />
+                <input name="note" placeholder="Note (optional)" />
+              </ActionForm>
+            </>
+          )}
           {s.next.length ? (
             s.next.map((next) => (
               <ActionForm
@@ -173,7 +224,13 @@ export default async function OrderDetail({ params }: PageProps<"/admin/orders/[
                 action={setOrderStatus}
                 submit={ACTION_LABEL[next] ?? next}
                 variant={next === "cancelled" || next === "returned" ? "danger" : "primary"}
-                confirm={next === "cancelled" ? `Cancel ${o.number}? Stock goes back on the shelf.` : undefined}
+                confirm={
+                  next === "cancelled"
+                    ? `Cancel ${o.number}?${o.stock_taken ? " Stock goes back on the shelf." : ""}${paidPaise ? ` ${inr(paidPaise)} was paid online: you'll need to refund it in Razorpay.` : ""}`
+                    : next === "returned" && paidPaise
+                      ? `Mark ${o.number} returned? ${inr(paidPaise)} was paid online: refund it in Razorpay if you agreed to.`
+                      : undefined
+                }
                 className="adm-inline"
               >
                 <input type="hidden" name="id" value={o.id} />

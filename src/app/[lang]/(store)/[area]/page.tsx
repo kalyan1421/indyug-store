@@ -30,8 +30,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[area]">):
   const a = areasFor(lang).find((x) => x.slug === area);
   if (!a) return {};
   return {
-    title: { absolute: a.hub ? t.metaHub : t.metaTitle(a.area) },
-    description: t.metaDesc(a.area, a.pins, a.km),
+    title: { absolute: a.metaTitle ?? (a.hub ? t.metaHub : t.metaTitle(a.area)) },
+    description: a.metaDesc ?? t.metaDesc(a.area, a.pins, a.km),
     ...pageMeta(`/${a.slug}`, lang),
     ...(INDEXED_AREAS.has(a.slug) ? {} : { robots: { index: false, follow: true } }), // see INDEXED_AREAS
   };
@@ -47,7 +47,7 @@ export default async function AreaPage({ params }: PageProps<"/[lang]/[area]">) 
   const { products, zones, settings } = await getCatalog(lang);
   const home = { name: t.home, href: localize("/", lang) };
   const hub = all.find((x) => x.hub);
-  const crumbs = a.hub
+  const crumbs = a.hub || a.city
     ? [home, { name: a.area }]
     : [home, { name: t.areas, href: localize(`/${hub?.slug ?? "cold-pressed-oil-lb-nagar"}`, lang) }, { name: a.area }];
 
@@ -55,7 +55,7 @@ export default async function AreaPage({ params }: PageProps<"/[lang]/[area]">) 
     <>
       <Crumbs items={crumbs} lang={lang} />
       <div className="wrap page-head">
-        <p className="eyebrow">{t.eyebrow(a.pins, a.km)}</p>
+        <p className="eyebrow">{a.eyebrow ?? t.eyebrow(a.pins, a.km)}</p>
         <h1>{t.title(a.area)}</h1>
         <p className="lede">{a.intro}</p>
       </div>
@@ -64,7 +64,7 @@ export default async function AreaPage({ params }: PageProps<"/[lang]/[area]">) 
           <div className="prose">
             <p>{a.note}</p>
             <p>{t.pay(freeDeliveryRule(settings, lang))}</p>
-            {a.hub && (
+            {(a.hub || a.city) && (
               <div className="card">
                 <h2 style={{ fontSize: "var(--fs-h3)" }}>{t.visit}</h2>
                 <p>{SITE.address}</p>

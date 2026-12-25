@@ -8,7 +8,7 @@ const en = {
   },
   story: {
     metaTitle: "Our Story: From JK Tyre to the Ganuga | INDYUG",
-    metaDesc: "How Yelgoe Satish Kumar left JK Tyre to start INDYUG, incubated at ABI, ICAR-IIOR Hyderabad.",
+    metaDesc: "How Yelgoe Satish Kumar left JK Tyre to start INDYUG, guided by ICAR-IIOR, Hyderabad.",
     eyebrow: "Our story",
     title: "A sales manager who went back to the seed.",
     lede: "Watch the four-minute film about Satish, the ganuga and why INDYUG exists.",

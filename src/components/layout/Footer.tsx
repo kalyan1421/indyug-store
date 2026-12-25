@@ -49,7 +49,7 @@ export function Footer({ products, latest, lang = "en" }: { products: Product[];
         <div className="wrap foot-main">
           <div className="foot-brand">
             <Link href={h("/")} aria-label={t.logoHome} className="foot-logo">
-              <Image src="/brand/indyug-logo.png" alt="INDYUG · 100% Desi 100% Pure · Cold Pressed Oils" width={989} height={624} sizes="220px" />
+              <Image src="/brand/indyug-logo.png" alt="INDYUG Cold Pressed Oils" width={989} height={624} sizes="220px" />
             </Link>
             <p>{t.footAbout}</p>
             <ul className="foot-social">

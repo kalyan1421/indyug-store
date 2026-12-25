@@ -1,9 +1,11 @@
 ---
 slug: cold-pressed-groundnut-oil-guide
-title: "Cold Pressed Groundnut Oil (Palli Nune): Hyderabad Buyer's Guide"
-summary: Buying cold pressed groundnut oil in Hyderabad? How palli nune should smell, which dishes suit it, which pack size to pick and how to check the batch date.
+title: "Groundnut Oil in Telugu: Palli Nune (పల్లి నూనె), Cold Pressed Guide"
+summary: Groundnut oil in Telugu is palli nune (పల్లి నూనె). How cold pressed palli nune should smell, which dishes suit it, which pack to pick and how to check the batch date.
 cover: /blog/covers/cold-pressed-groundnut-oil-guide.jpg
 ---
+**Also called:** palli nune or verusenaga nune (పల్లి నూనె, వేరుశెనగ నూనె) in Telugu, moongphali ka tel in Hindi, groundnut oil or peanut oil in English.
+
 Cold pressed groundnut oil is oil pressed slowly from shelled groundnuts, with no added heat, no solvent, no bleaching and no deodorising. It keeps a golden colour and a nutty smell, and it is the everyday cooking oil in many Telugu homes. In Telugu it is palli nune (పల్లి నూనె), and in some districts verusenaga nune.
 
 If you are choosing a groundnut oil for your family's daily cooking in Hyderabad, check three things first: one seed on the label, a recent packing date, and a pack size you will finish within six months. This guide covers each one, plus the dishes palli nune suits and what is normal in an unrefined oil.
@@ -96,6 +98,10 @@ Groundnut oil can be your main oil, but it does not have to be your only oil. Sa
 A simple way to do it is to use groundnut oil for a month, then switch to another seed. [Cold pressed safflower oil](/oils/safflower-oil) is lighter and milder, and works for the same everyday curries. [Cold pressed sesame oil](/oils/sesame-oil) brings its own aroma to podi rice, pulihora and pickles. Read [rotate the seed](/blog/rotate-the-seed) for a simple monthly plan.
 
 ## Frequently asked questions
+
+### Is verusenaga oil the same as palli nune?
+
+Yes. Verusenaga nune (వేరుశెనగ నూనె) and palli nune (పల్లి నూనె) are two Telugu names for groundnut oil. The name changes with the district, not the oil.
 
 ### Is cold pressed groundnut oil the same as ganuga palli nune?
 

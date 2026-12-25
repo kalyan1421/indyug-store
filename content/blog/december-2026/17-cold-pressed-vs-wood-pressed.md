@@ -67,7 +67,7 @@ Seed quality, single-seed pressing, filtering, freshness and storage decide what
 
 INDYUG oils are slow cold pressed, and INDYUG does not describe them as wood pressed. Each oil is pressed slowly from a single seed, with no solvent, no bleaching and no deodorising, then settled and filtered so the natural colour and aroma stay in. You can see the steps on our [how it's made](/how-its-made) page.
 
-INDYUG was founded in Hyderabad in November 2021 by Yelgoe Satish Kumar and was incubated at the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR), Hyderabad. If you have a question about the process, WhatsApp us or ask at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar).
+INDYUG was founded in Hyderabad in November 2021 by Yelgoe Satish Kumar and is guided by the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR), Hyderabad. If you have a question about the process, WhatsApp us or ask at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar).
 
 Our everyday oils include [cold pressed groundnut oil (palli nune)](/oils/groundnut-oil) for popu and curries, and [cold pressed sesame oil (nuvvula nune)](/oils/sesame-oil) for podi rice, pickles and the deepam.
 

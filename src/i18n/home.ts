@@ -53,7 +53,7 @@ const en = {
     onGoogle: (rating: number | string) => `${rating} on Google`,
     fromReviews: (n: number | string) => `From ${n} reviews`,
     readThem: "Read them",
-    icarText: "Incubated, guided and supported by the ABI unit, Hyderabad",
+    icarText: "Guided by the ABI unit, ICAR-IIOR, Hyderabad",
     sameDay: "Same-day delivery",
     sameDayText: "In L.B. Nagar and nearby. Cash or UPI at the door.",
   },
@@ -146,6 +146,7 @@ const en = {
     visitTitle: "Watch the press at work",
     visitText: "Come to the unit in Bairamalguda, L.B. Nagar. Call ahead and we'll show you around.",
     visitLink: "Directions and hours",
+    hydLink: "We deliver across Hyderabad",
   },
   faq: {
     eyebrow: "Questions",
@@ -211,7 +212,7 @@ const te: typeof en = {
     onGoogle: (rating: number | string) => `Google లో ${rating}`,
     fromReviews: (n: number | string) => `${n} రివ్యూల నుండి`,
     readThem: "చదవండి",
-    icarText: "హైదరాబాద్‌లోని ABI యూనిట్ ఇంక్యుబేట్ చేసి, మార్గదర్శనం, సహకారం అందిస్తోంది",
+    icarText: "హైదరాబాద్‌లోని ICAR-IIOR ABI యూనిట్ మార్గదర్శనంతో",
     sameDay: "అదే రోజు డెలివరీ",
     sameDayText: "ఎల్.బి. నగర్, చుట్టుపక్కల ప్రాంతాల్లో. ఇంటి వద్ద నగదు లేదా UPI.",
   },
@@ -304,6 +305,7 @@ const te: typeof en = {
     visitTitle: "గానుగ పనిచేయడం చూడండి",
     visitText: "బైరామల్‌గూడ, ఎల్.బి. నగర్‌లోని మా యూనిట్‌కి రండి. ముందే ఫోన్ చేస్తే చుట్టూ చూపిస్తాం.",
     visitLink: "దారి, సమయాలు",
+    hydLink: "హైదరాబాద్ అంతటా డెలివరీ",
   },
   faq: {
     eyebrow: "ప్రశ్నలు",

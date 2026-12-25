@@ -1,9 +1,11 @@
 ---
 slug: cold-pressed-sesame-oil-guide
-title: "Cold Pressed Sesame Oil (Nuvvula Nune): Uses, Pickles, Deepam"
-summary: Cold pressed sesame oil, or nuvvula nune, for Hyderabad homes. How it differs from roasted sesame oil, which dishes and pickles suit it, and deepam tips.
+title: "Nuvvula Oil in English: Sesame (Gingelly) Oil, నువ్వుల నూనె Uses"
+summary: Nuvvula oil (నువ్వుల నూనె) in English is sesame oil, also called gingelly oil. How cold pressed sesame oil differs from roasted, and its uses in pickles and deepam.
 cover: /blog/covers/cold-pressed-sesame-oil-guide.jpg
 ---
+**Also called:** nuvvula nune (నువ్వుల నూనె) in Telugu, til ka tel in Hindi, sesame oil or gingelly oil in English.
+
 Cold pressed sesame oil is oil pressed slowly from raw sesame seed, with no added heat, no solvent, no bleaching and no deodorising. In Telugu it is nuvvula nune (నువ్వుల నూనె), and you will also see it sold as gingelly oil or til oil. Telugu homes use it for podi rice, pulihora, pickles and the evening deepam.
 
 If you are buying sesame oil in Hyderabad for podi rice, avakaya or the Dhanurmasam deepam, choose a cold pressed oil from raw seed, not the dark roasted oil sold for Chinese cooking. This guide explains that difference, the dishes and pickles that suit nuvvula nune, simple lamp habits, and how to store it through the winter.
@@ -97,6 +99,10 @@ Satish's advice for oils is "Rotate the seed, not the brand." Sesame is a good m
 ### Is gingelly oil the same as sesame oil?
 
 Yes. Gingelly oil, til oil and nuvvula nune are all names for oil pressed from sesame seed. Gingelly is the older Indian English word, still common on labels in South India.
+
+### What is manchi nune in English?
+
+In many Telugu homes manchi nune (మంచి నూనె, literally "good oil") means sesame oil. In some places people use the words for any cooking oil, so check the seed name on the label.
 
 ### Can I use cold pressed sesame oil for daily cooking?
 

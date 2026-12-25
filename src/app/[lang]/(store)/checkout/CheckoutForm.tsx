@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { useHref, useLang } from "@/components/LangProvider";
+import { BasketProblems } from "@/components/store/BasketProblems";
 import { useCart } from "@/components/store/CartProvider";
 import { checkout } from "@/i18n/checkout";
 import { SITE } from "@/lib/brand";
@@ -16,6 +17,8 @@ import { SLOTS, type FieldErrors, type PaymentChoice } from "@/lib/orders";
 import { deliveryIsFree, quote } from "@/lib/pricing";
 import { inr, litres, PACK_SIZES } from "@/lib/sizes";
 import { savedCoupon, saveCoupon } from "@/lib/saved-coupon";
+import { setUnpaidOrder, unpaidOrder } from "@/lib/unpaid-order";
+import { switchToCodAction } from "../order/[id]/actions";
 import { checkCouponAction, checkoutProfileAction, confirmPaymentAction, placeOrderAction, type CheckoutProfile, type CouponCheck } from "./actions";
 import { LocateButton, type Located } from "./LocateButton";
 import { openRazorpay, type RazorpayHandle } from "./razorpay-client";
@@ -152,6 +155,24 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const basketText =
     "Hi INDYUG, I'd like to order:\n" + q.lines.map((l) => `• ${l.name} ${PACK_SIZES[l.size].label} × ${l.qty}`).join("\n") + `\nTotal about ${inr(total)}`;
 
+  /** The order is in: empty the basket and show it. */
+  function finish(orderId: string, query = "") {
+    clear();
+    saveCoupon(null);
+    setUnpaidOrder(null);
+    router.push(href(`/order/${orderId}`) + query);
+  }
+
+  /** Closed the payment window and would rather pay at the door: same order, no second one. */
+  async function payAtDoor(p: Pending) {
+    setBusy(true);
+    setMessage(null);
+    const r = await switchToCodAction(p.orderId, lang).catch(() => ({ ok: false as const, message: t.networkError }));
+    if (r.ok) return finish(p.orderId);
+    setBusy(false);
+    setMessage({ text: r.message });
+  }
+
   async function pay(p: Pending) {
     setMessage(null);
     try {
@@ -159,11 +180,8 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
         onSuccess: async (resp) => {
           setBusy(true);
           const r = await confirmPaymentAction(resp, lang);
-          if (r.ok) {
-            clear();
-            saveCoupon(null);
-            router.push(href(`/order/${p.orderId}`));
-          } else {
+          if (r.ok) finish(p.orderId, r.status === "pending" ? "?paid=1" : "");
+          else {
             setBusy(false);
             setMessage({ text: r.message ?? t.paymentFailed });
           }
@@ -180,6 +198,11 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (pending) return pay(pending);
+    if (q.problems.length) {
+      setMessage({ text: t.fixBasket });
+      document.getElementById("co-problems")?.scrollIntoView({ block: "center" });
+      return;
+    }
     const f = new FormData(e.currentTarget);
     const get = (k: string) => String(f.get(k) ?? "");
     const input = {
@@ -203,7 +226,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     track("add_payment_info", { currency: "INR", value: rupees(total), payment_type: payment === "cod" ? "Cash on delivery" : "Razorpay" });
     let r: Awaited<ReturnType<typeof placeOrderAction>>;
     try {
-      r = await placeOrderAction(input, { saveAddress: !!account && !account.hasAddresses && saveAddress, offers: !!account && offers, lang });
+      r = await placeOrderAction(input, { saveAddress: !!account && !account.hasAddresses && saveAddress, offers: !!account && offers, lang, replaces: unpaidOrder() ?? undefined });
     } catch {
       // Network drop or a new deploy mid-checkout: free the button instead of leaving it on "Placing order…".
       setBusy(false);
@@ -211,6 +234,8 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
       return;
     }
     if (!r.ok) {
+      if (r.orderId) setUnpaidOrder(r.orderId);
+      router.refresh(); // stock or a price may have moved since this page loaded: show the basket as it is now
       setBusy(false);
       setErrors(r.errors ?? {});
       setMessage({ text: r.message, whatsapp: /WhatsApp/.test(r.message) });
@@ -221,12 +246,8 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     } catch {
       /* storage blocked */
     }
-    if (r.payment === "cod") {
-      clear();
-      saveCoupon(null);
-      router.push(href(`/order/${r.orderId}`));
-      return;
-    }
+    if (r.payment === "cod") return finish(r.orderId);
+    setUnpaidOrder(r.orderId);
     const p = { orderId: r.orderId, number: r.number, razorpay: r.razorpay };
     setPendingFor({ p, basket: basketKey });
     setBusy(false);
@@ -235,9 +256,10 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
 
   if (!q.lines.length && !busy)
     return (
-      <div className="wrap" style={{ paddingBottom: 72 }}>
+      <div className="wrap" style={{ paddingBottom: 72, display: "grid", gap: 16 }}>
+        <BasketProblems />
         <div className="empty">
-          <b>{t.emptyTitle}</b>
+          <b>{q.problems.length ? t.nothingLeft : t.emptyTitle}</b>
           <p className="muted">{t.emptyText}</p>
           <Link className="btn btn-primary" href={href("/shop")}>
             {t.shopOils}
@@ -257,6 +279,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   return (
     <div className="wrap checkout">
       <form className="form-grid" ref={formRef} onSubmit={submit} noValidate>
+        <BasketProblems id="co-problems" />
         <p className="co-who">
           {account ? (
             <>
@@ -424,6 +447,11 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
         <button className="btn btn-primary btn-block" type="submit" disabled={busy}>
           {busy ? t.placing : pending ? t.payFor(inr(pending.razorpay.amount), pending.number) : payment === "online" ? t.pay(inr(total)) : t.placeOrder(inr(total))}
         </button>
+        {pending && !codBlocked && (
+          <button className="btn btn-ghost btn-block" type="button" disabled={busy} onClick={() => payAtDoor(pending)}>
+            {t.switchCod}
+          </button>
+        )}
         {basketChanged && (
           <p role="status" className="muted" style={{ fontSize: 14, margin: 0 }}>
             {t.basketChanged}

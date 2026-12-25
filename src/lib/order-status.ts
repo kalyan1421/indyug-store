@@ -12,4 +12,26 @@ export const ORDER_STATUS: Record<OrderStatus, { label: string; tone: Tone; next
   returned: { label: "Returned", tone: "neutral", next: [] },
 }; // mirrors public.allowed_next_status in supabase/migrations/20261031000000_admin.sql
 
+/**
+ * What has happened with the money. The payment method alone doesn't say: an online order may never have been paid.
+ * `payments` are the statuses recorded for the order (public.payments).
+ */
+export type PayState = "cod" | "paid" | "confirming" | "unpaid";
+
+export function payState(method: string, status: string, payments: string[]): PayState {
+  if (method === "cod") return "cod";
+  if (status === "pending_payment") return payments.some((p) => p === "authorized" || p === "captured") ? "confirming" : "unpaid";
+  if (payments.includes("captured")) return "paid";
+  if (status === "cancelled") return "unpaid";
+  return "paid"; // only record_payment moves an online order past pending_payment
+}
+
+/** The same, in the admin's words. */
+export const PAY_LABEL: Record<PayState, string> = {
+  cod: "Cash on delivery",
+  paid: "Paid online",
+  confirming: "Online payment being confirmed",
+  unpaid: "Online, not paid",
+};
+
 export const statusInfo = (s: string) => ORDER_STATUS[s as OrderStatus] ?? { label: s, tone: "neutral" as Tone, next: [] };

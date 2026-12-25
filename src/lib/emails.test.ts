@@ -7,6 +7,7 @@ const order: OrderView = {
   number: "IY-1201",
   status: "new",
   paymentMethod: "cod",
+  pay: "cod",
   placedAt: "2026-11-03T05:00:00Z",
   name: "Lakshmi <b>Devi</b>",
   phone: "+919876543210",

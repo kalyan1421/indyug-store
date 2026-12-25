@@ -35,6 +35,7 @@ export async function withinLimit(bucket: string, { max, windowSeconds }: Limit)
 
 export const LIMITS = {
   order: { max: 10, windowSeconds: 3600 },
+  pending: { max: 20, windowSeconds: 3600 }, // pay later / switch to cash on delivery
   lead: { max: 5, windowSeconds: 3600 },
   review: { max: 5, windowSeconds: 3600 },
   geocode: { max: 30, windowSeconds: 600 },

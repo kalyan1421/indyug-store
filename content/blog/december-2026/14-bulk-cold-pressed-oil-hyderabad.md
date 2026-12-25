@@ -4,7 +4,7 @@ title: "Cold Pressed Oil Wholesale in Hyderabad: 5 L and 15 L Packs"
 summary: Cold pressed oil wholesale in Hyderabad for restaurants, caterers and sweet shops. INDYUG 5 L and 15 L packs, which oil suits which kitchen, and how to enquire.
 cover: /blog/covers/bulk-cold-pressed-oil-hyderabad.jpg
 ---
-If you run a restaurant, catering business, sweet shop or tiffin centre in Hyderabad and want cold pressed oil in bulk, INDYUG supplies 5 L and 15 L packs. The oil is the same slow cold pressed oil we sell in bottles, made at our unit in Bairamalguda, L.B. Nagar. Prices and terms are shared on enquiry: fill the [bulk orders form](/bulk-orders) or WhatsApp 91213 75668.
+If you run a restaurant, catering business, sweet shop or tiffin centre in Hyderabad and want cold pressed oil in bulk, INDYUG supplies 5 L and 15 L packs. The oil is the same slow cold pressed oil we sell in bottles, made at our unit in Bairamalguda, L.B. Nagar, and delivered [across Hyderabad](/cold-pressed-oil-hyderabad). Prices and terms are shared on enquiry: fill the [bulk orders form](/bulk-orders) or WhatsApp 91213 75668.
 
 Below: who bulk supply suits, what INDYUG supplies, which oil fits which kitchen, how to plan quantities, and how to store bulk oil so it stays fresh.
 
@@ -28,7 +28,7 @@ INDYUG supplies bulk buyers in Hyderabad with single-seed oils in 5 L and 15 L p
 - **Labels.** Each pack carries our FSSAI licence number (13621015000621), the batch code, the packing date and a best before of 6 months from packing.
 - **Delivery.** Delivery is free in Hyderabad on 5 L and above.
 
-INDYUG was founded in November 2021 by Yelgoe Satish Kumar and was incubated at the Agri-Business Incubation (ABI) unit of ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR), Hyderabad. The legal entity is Sri Vyshnavi Enterprises.
+INDYUG was founded in November 2021 by Yelgoe Satish Kumar and is guided by the Agri-Business Incubation (ABI) unit of ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR), Hyderabad. The legal entity is Sri Vyshnavi Enterprises.
 
 Knowing what is available is half the decision. The other half is which oil goes where.
 
@@ -36,9 +36,9 @@ Knowing what is available is half the decision. The other half is which oil goes
 
 Groundnut oil covers most everyday cooking and frying in a Hyderabad commercial kitchen, with sesame, safflower, coconut and mustard oils for specific dishes:
 
-- **[Groundnut oil](/oils/groundnut-oil)** for popu, curries, pulusu and medium-flame frying such as mirchi bajji, vadas and punugulu.
-- **[Sesame oil](/oils/sesame-oil)** for pulihora, podi rice, pickles and festival cooking.
-- **[Safflower oil](/oils/safflower-oil)** when you want a neutral taste that lets the masala lead: curries, stir-fries and shallow frying.
+- [Groundnut oil](/oils/groundnut-oil) for popu, curries, pulusu and medium-flame frying such as mirchi bajji, vadas and punugulu.
+- [Sesame oil](/oils/sesame-oil) for pulihora, podi rice, pickles and festival cooking.
+- [Safflower oil](/oils/safflower-oil) when you want a neutral taste that lets the masala lead: curries, stir-fries and shallow frying.
 - **Coconut oil** for chutney tadka, Kerala-style dishes and some sweets.
 - **Mustard oil** for pickles, fish and North Indian dishes.
 

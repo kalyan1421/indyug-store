@@ -1,9 +1,11 @@
 ---
 slug: safflower-oil-kusuma-nune
-title: "Kusuma Nune in English: Safflower Oil and How to Cook With It"
-summary: Kusuma nune in English is safflower oil, from a Deccan winter crop. How cold pressed safflower oil tastes, which Telugu dishes suit it, and how to rotate it.
+title: "Kusuma Nune (కుసుమ నూనె) in English: Safflower Oil and How to Cook With It"
+summary: Kusuma nune (కుసుమ నూనె) in English is safflower oil, from kusuma ginjalu, a Deccan winter crop. How it tastes and which Telugu dishes and frying suit it.
 cover: /blog/covers/safflower-oil-kusuma-nune.jpg
 ---
+**Also called:** kusuma nune (కుసుమ నూనె) in Telugu, kusum or kardi ka tel in Hindi, safflower oil in English.
+
 Kusuma nune in English is safflower oil. It is pressed from the seed of the safflower plant, a hardy winter crop of the Deccan plateau. Cold pressed safflower oil is light in colour and mild in taste, so Telugu homes use it for everyday curries, pappu tadka and light frying when they want the spices, not the oil, to lead.
 
 If you know the name kusuma nune (కుసుమ నూనె) from your grandparents' kitchen but have never cooked with it, this guide is for you. It explains what the plant is, what the oil is like, how to use it in a Telugu kitchen, and where it fits in a monthly oil rotation.
@@ -18,7 +20,7 @@ The plant's botanical name, Carthamus tinctorius, comes from the old use of its 
 
 Safflower grows well on the black soils of the Deccan in the cool, dry months after the monsoon, with little irrigation. Parts of Telangana, Karnataka and Maharashtra have grown it for generations as a winter (rabi) crop.
 
-Hyderabad has a special link with this seed. The ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR) in Hyderabad is the national institute for research on oilseeds, safflower included. INDYUG was incubated at the Agri-Business Incubation (ABI) unit of ICAR-IIOR.
+Hyderabad has a special link with this seed. The ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR) in Hyderabad is the national institute for research on oilseeds, safflower included. INDYUG is guided by the Agri-Business Incubation (ABI) unit of ICAR-IIOR.
 
 ## Two kinds of safflower oil
 
@@ -75,6 +77,10 @@ Safflower oil is fairly stable because it is mostly monounsaturated, but it stil
 ### What is kusuma nune called in English?
 
 Kusuma nune is safflower oil in English. In Hindi it is called kusum oil, and the plant's botanical name is Carthamus tinctorius.
+
+### What are kusuma ginjalu in English?
+
+Kusuma ginjalu (కుసుమ గింజలు) are safflower seeds in English. They are small, white and hard, and kusuma nune is pressed from them. In Hindi and Marathi the seed is often called kardi or kardai, and in Kannada kusube.
 
 ### Is kusuma nune the same as sunflower oil?
 

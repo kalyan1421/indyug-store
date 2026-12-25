@@ -10,7 +10,9 @@ import { dbMessage, fail, ok, requireTeam, type FormState } from "@/lib/admin";
 import { BLOG_TAG } from "@/lib/blog";
 import { isSitePath } from "@/lib/format";
 import { CATALOG_TAG } from "@/lib/catalog";
-import { sendStatusEmail } from "@/lib/email.server";
+import { sendOrderEmails, sendStatusEmail } from "@/lib/email.server";
+import { pendingDeps } from "@/lib/orders.server";
+import { switchToCod } from "@/lib/pending-order";
 import { REVIEWS_TAG } from "@/lib/reviews";
 import { SIZE_ORDER } from "@/lib/sizes";
 
@@ -54,6 +56,33 @@ export async function setOrderStatus(_p: FormState, f: FormData): Promise<FormSt
   revalidatePath("/admin/orders");
   revalidatePath(`/admin/orders/${id}`);
   return ok("Updated.");
+}
+
+/** An online order the customer didn't finish paying for: collect at the door instead. Takes stock and sends the usual emails. */
+export async function switchOrderToCod(_p: FormState, f: FormData): Promise<FormState> {
+  const { db } = await requireTeam();
+  const id = str(f, "id", 40);
+  const note = str(f, "note", 400);
+  const deps = pendingDeps({
+    // As the signed-in team member, so the history shows who did it.
+    async switchToCod(orderId) {
+      const { error } = await db.rpc("admin_switch_to_cod", { p_order: orderId, p_note: `switched to cash on delivery${note ? `: ${note}` : ""}` });
+      if (error) throw error;
+    },
+  });
+  try {
+    const r = await switchToCod(id, deps, { team: true });
+    if (!r.ok) return fail(r.message.replace("Please place a new order.", "Ask the customer to order again."));
+    updateTag(CATALOG_TAG); // stock moved
+    revalidatePath("/admin/orders");
+    revalidatePath(`/admin/orders/${id}`);
+    if (r.state === "paid") return ok("Razorpay says this order has just been paid online, so it stays a paid order.");
+    after(() => sendOrderEmails(id));
+    return ok("Switched to cash on delivery.");
+  } catch (e) {
+    console.error("switch to COD failed", e);
+    return fail("Couldn't switch the order. Please try again.");
+  }
 }
 
 export async function assignOrder(_p: FormState, f: FormData): Promise<FormState> {

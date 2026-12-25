@@ -11,6 +11,7 @@ import { defaultSize, heroCutout, packImage } from "@/lib/images";
 import { inr, litres, PACK_SIZES } from "@/lib/sizes";
 import type { PackSize } from "@/lib/types";
 import { BasketCoupon } from "./BasketCoupon";
+import { BasketProblems } from "./BasketProblems";
 import { useCart } from "./CartProvider";
 import { useHref, useLang } from "@/components/LangProvider";
 import { common } from "@/i18n/common";
@@ -63,9 +64,13 @@ export function CartDrawer() {
     `\n${t.subtotal} ${inr(merch)}`;
   const variantOf = (slug: string, size: PackSize) => catalog.products.find((p) => p.slug === slug)?.variants.find((v) => v.size === size);
   const mrpSaved = totals.lines.reduce((sum, l) => sum + Math.max(0, ((variantOf(l.slug, l.size)?.mrpPaise ?? 0) - l.unitPaise) * l.qty), 0);
-  // Quick adds: the first few products on sale that are not in the basket yet, in the shop's order.
-  const inBasket = new Set(totals.lines.map((l) => l.slug));
-  const suggestions = catalog.products.filter((p) => p.variants.length && !inBasket.has(p.slug)).slice(0, 4);
+  // Quick adds: the first few products in stock that are not in the basket yet, in the shop's order.
+  const inBasket = new Set(lines.map((l) => l.slug));
+  const inStock = (p: (typeof catalog.products)[number]) => {
+    const stock = variantOf(p.slug, defaultSize(p))?.stock;
+    return stock !== undefined && stock !== 0;
+  };
+  const suggestions = catalog.products.filter((p) => !inBasket.has(p.slug) && inStock(p)).slice(0, 4);
   const count = totals.lines.reduce((n, l) => n + l.qty, 0);
 
   return (
@@ -83,9 +88,10 @@ export function CartDrawer() {
             </button>
           </div>
           <div className="drawer-body">
+            <BasketProblems />
             {totals.lines.length === 0 ? (
               <div className="empty" style={{ marginTop: 24 }}>
-                <b>{t.emptyBasket}</b>
+                {totals.problems.length === 0 && <b>{t.emptyBasket}</b>}
                 <p className="muted">{t.emptyHint}</p>
                 <Link className="btn btn-primary" href={h("/shop")} onClick={closeDrawer}>
                   {t.shopOils}
@@ -175,7 +181,7 @@ export function CartDrawer() {
                             <span className="muted">
                               {PACK_SIZES[size].label} · {inr(v.pricePaise)}
                             </span>
-                            <button type="button" className="bk-add" disabled={v.stock === 0} onClick={(e) => add(p.slug, size, 1, e.currentTarget)}>
+                            <button type="button" className="bk-add" onClick={(e) => add(p.slug, size, 1, e.currentTarget)}>
                               <Icon name="plus" /> {t.addMore}
                               <span className="sr-only">: {p.name} {PACK_SIZES[size].label}</span>
                             </button>

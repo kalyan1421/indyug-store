@@ -7,10 +7,10 @@ import { Stars } from "@/components/Stars";
 import { RotationPlan } from "@/components/RotationPlan";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DeliveryMap } from "@/components/store/DeliveryMap";
-import { getCatalog } from "@/lib/catalog";
+import { freshPressingCutoff, getCatalog } from "@/lib/catalog";
 import { SITE } from "@/lib/brand";
 import { GOOGLE, HERO_STORY } from "@/lib/content";
-import { fmtDate, waLink } from "@/lib/format";
+import { fmtDate, isRecentPressing, waLink } from "@/lib/format";
 import { langOf, localize } from "@/lib/i18n";
 import { faqsFor } from "@/i18n/faq";
 import { home } from "@/i18n/home";
@@ -40,7 +40,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const faqs = faqsFor(lang).slice(0, 5);
   const { products, categories, batches, zones, settings } = await getCatalog(lang);
   const by = Object.fromEntries(products.map((p) => [p.slug, p]));
-  const newest = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0] as (typeof batches)[number] | undefined; // none before the first pressing is logged
+  const lastBatch = [...batches].sort((a, b) => b.pressedOn.localeCompare(a.pressedOn))[0] as (typeof batches)[number] | undefined; // none before the first pressing is logged
+  const newest = lastBatch && isRecentPressing(lastBatch.pressedOn, await freshPressingCutoff()) ? lastBatch : undefined; // hide a stale pressing date
 
   const groundnut = by["groundnut-oil"];
   const heroOils: HeroOil[] = HERO_STORY.filter((s) => by[s.slug]?.variants.length).map(({ slug, use }) => {
@@ -285,6 +286,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <p className="muted">{t.more.visitText}</p>
               <Link className="link-arrow" href={h("/cold-pressed-oil-lb-nagar")}>
                 {t.more.visitLink}
+              </Link>{" "}
+              <Link className="link-arrow" href={h("/cold-pressed-oil-hyderabad")}>
+                {t.more.hydLink}
               </Link>
             </div>
           </div>

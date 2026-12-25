@@ -1,0 +1,9 @@
+-- Blog titles and summaries that answer what people search (18 Dec 2026).
+-- Search Console 4-16 Dec: these posts were shown for "X in Telugu / in English" searches at positions 7-11 with ~0 clicks.
+-- Only title and summary change; body, status and published_at stay. Sources: content/blog/december-2026/*.md.
+
+update public.posts set title = $p$Niger Seeds in Telugu: Verri Nuvvulu (వెర్రి నువ్వులు) Oil, Uses, Names$p$, summary = $p$Niger seeds in Telugu are verri nuvvulu (వెర్రి నువ్వులు); the oil is verri nuvvula nune. Names in English and Hindi, how it tastes and how to cook with it.$p$ where slug = 'niger-seed-oil-verri-nuvvula-nune';
+update public.posts set title = $p$Mustard Oil in Telugu: Aava Nune (ఆవ నూనె) for Pickles, Fish, Tadka$p$, summary = $p$Mustard oil in Telugu is aava nune (ఆవ నూనె). How it tastes, how to temper it, and how Hyderabad kitchens use it in avakaya, fish and tadka.$p$ where slug = 'mustard-oil-ava-nune-guide';
+update public.posts set title = $p$Kusuma Nune (కుసుమ నూనె) in English: Safflower Oil and How to Cook With It$p$, summary = $p$Kusuma nune (కుసుమ నూనె) in English is safflower oil, from kusuma ginjalu, a Deccan winter crop. How it tastes and which Telugu dishes and frying suit it.$p$ where slug = 'safflower-oil-kusuma-nune';
+update public.posts set title = $p$Nuvvula Oil in English: Sesame (Gingelly) Oil, నువ్వుల నూనె Uses$p$, summary = $p$Nuvvula oil (నువ్వుల నూనె) in English is sesame oil, also called gingelly oil. How cold pressed sesame oil differs from roasted, and its uses in pickles and deepam.$p$ where slug = 'cold-pressed-sesame-oil-guide';
+update public.posts set title = $p$Groundnut Oil in Telugu: Palli Nune (పల్లి నూనె), Cold Pressed Guide$p$, summary = $p$Groundnut oil in Telugu is palli nune (పల్లి నూనె). How cold pressed palli nune should smell, which dishes suit it, which pack to pick and how to check the batch date.$p$ where slug = 'cold-pressed-groundnut-oil-guide';

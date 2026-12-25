@@ -12,7 +12,7 @@ These are small-batch oils, used a spoon at a time or outside the kitchen, rathe
 
 **Status: available now. For external use only. Not for cooking.**
 
-Cold pressed castor oil is pressed from castor beans, a crop Telangana and Andhra farmers have grown for generations, and one that ICAR-IIOR in Hyderabad, where INDYUG was incubated, works on closely. In Telugu it is amudam, and most of us remember the bottle in our grandmother's cupboard.
+Cold pressed castor oil is pressed from castor beans, a crop Telangana and Andhra farmers have grown for generations, and one that ICAR-IIOR in Hyderabad, which guides INDYUG, works on closely. In Telugu it is amudam, and most of us remember the bottle in our grandmother's cupboard.
 
 ### What castor oil is like
 
@@ -60,7 +60,7 @@ Flaxseed oil contains omega-3 ALA, about 53 g per 100 g. That is far more ALA th
 - Keep the cap tight and the bottle out of the light.
 - Buy small and finish it quickly. This is not an oil to buy in bulk.
 
-When it launches, details will be on our [flaxseed oil](/oils/flaxseed-oil) page.
+When it launches, details will be on our flaxseed oil page.
 
 ## Kalonji oil (nalla jeelakarra nune)
 
@@ -80,7 +80,7 @@ We make no claims about what kalonji oil does for health, hair or skin. It is a 
 
 Keep it cool, dark and tightly capped. A small bottle lasts a long time, so check the best before date and buy only what you will use.
 
-Details will be on our [kalonji oil](/oils/kalonji-oil) page when it launches.
+Details will be on our kalonji oil page when it launches.
 
 ## Badam oil (badam nune, బాదం నూనె)
 
@@ -90,7 +90,7 @@ Badam oil is pressed from almonds. In many Indian homes it is a traditional mass
 
 We will not make any claims about what badam oil does for skin, hair or anything else. It is a light, mild oil that many families like to have at home.
 
-When it launches, details will be on our [badam oil](/oils/badam-oil) page.
+When it launches, details will be on our badam oil page.
 
 ## Niger oil (verri nuvvula nune)
 
@@ -100,7 +100,7 @@ Niger oil is an everyday cooking oil from the Deccan hills, with a mild, nutty t
 
 ## How INDYUG makes these oils
 
-Every INDYUG oil, from groundnut to castor, is slow cold pressed from a single seed. There is no solvent, no bleaching and no deodorising. The oil is settled and filtered, so its natural colour and aroma stay in. The pressing happens at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar), in Bairamalguda, Hyderabad, and INDYUG was incubated at the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research.
+Every INDYUG oil, from groundnut to castor, is slow cold pressed from a single seed. There is no solvent, no bleaching and no deodorising. The oil is settled and filtered, so its natural colour and aroma stay in. The pressing happens at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar), in Bairamalguda, Hyderabad, and INDYUG is guided by the Agri-Business Incubation unit of ICAR-Indian Institute of Oilseeds Research.
 
 ## Frequently asked questions
 

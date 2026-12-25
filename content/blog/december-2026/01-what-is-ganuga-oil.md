@@ -63,7 +63,7 @@ Words on a label matter for that reason. "Cold pressed" tells you about the proc
 
 ## How INDYUG presses its oils
 
-INDYUG slow cold presses its oils in Hyderabad, at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar) (Bairamalguda). The brand was started in November 2021 by Yelgoe Satish Kumar, who earlier worked as All India Manager at JK Tyre, and was incubated at the Agri-Business Incubation (ABI) unit of ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR), Hyderabad.
+INDYUG slow cold presses its oils in Hyderabad, at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar) (Bairamalguda). The brand was started in November 2021 by Yelgoe Satish Kumar, who earlier worked as All India Manager at JK Tyre, and is guided by the Agri-Business Incubation (ABI) unit of ICAR-Indian Institute of Oilseeds Research (ICAR-IIOR), Hyderabad.
 
 On our labels we say **slow cold pressed**, and we mean it plainly:
 
@@ -84,7 +84,7 @@ Telugu villages pressed the seeds grown nearby: groundnut, coconut, mustard, saf
 - **Kusuma nune (safflower):** a light, mild oil for daily curries.
 - **Nuvvula nune (sesame):** for podi rice, pulihora, pickles and the deepam. See our [cold pressed sesame oil](/oils/sesame-oil).
 
-These five, groundnut, coconut, mustard, safflower and sesame, are INDYUG's main oils. Niger seed oil, the old Deccan oil many families call verri nuvvula nune, is also part of the INDYUG range: see [niger seed oil](/oils/niger-oil).
+These five, groundnut, coconut, mustard, safflower and sesame, are INDYUG's main oils. Niger seed oil, the old Deccan oil many families call verri nuvvula nune, is also part of the INDYUG range: see niger seed oil.
 
 ## What to check when you buy "ganuga oil"
 

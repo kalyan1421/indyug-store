@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { requireTeam } from "@/lib/admin";
 import { waLink } from "@/lib/format";
-import { ORDER_STATUS, statusInfo, type OrderStatus } from "@/lib/order-status";
+import { ORDER_STATUS, PAY_LABEL, payState, statusInfo, type OrderStatus } from "@/lib/order-status";
 import { inr } from "@/lib/sizes";
 
 export const metadata = { title: "Orders" };
@@ -20,19 +20,19 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
 
   let query = db
     .from("orders")
-    .select("id, number, name, phone, pincode, status, total_paise, payment_method, slot, placed_at, assigned_to, order_items(product_name, size, qty)")
-    .order("placed_at", { ascending: tab === "open" })
+    .select("id, number, name, phone, pincode, status, total_paise, payment_method, slot, placed_at, assigned_to, order_items(product_name, size, qty), payments(status)")
+    .order("placed_at", { ascending: tab === "open" && !q })
     .limit(200);
-  if (tab === "open") query = query.in("status", OPEN);
-  else if (tab !== "all") query = query.eq("status", tab);
   if (q) {
+    // A search looks through every order, whatever tab it started from.
     const digits = q.replace(/\D/g, "");
     query = /^IY-?\d+$/i.test(q)
       ? query.eq("number", q.toUpperCase().replace(/^IY-?/, "IY-"))
       : digits.length >= 4
-        ? query.like("phone", `%${digits.slice(-10)}%`)
+        ? query.or(`phone.like.%${digits.slice(-10)}%,number.eq.IY-${digits}`) // digits only, so safe inside or()
         : query.ilike("name", `%${q.replace(/[%_]/g, "")}%`);
-  }
+  } else if (tab === "open") query = query.in("status", OPEN);
+  else if (tab !== "all") query = query.eq("status", tab);
   const [{ data: orders, error }, counts] = await Promise.all([query, db.from("orders").select("status").in("status", [...OPEN, "pending_payment"])]);
   const n = (s: string) => (counts.data ?? []).filter((o) => (s === "open" ? OPEN.includes(o.status as OrderStatus) : o.status === s)).length;
 
@@ -41,19 +41,24 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
       <div className="adm-head">
         <div>
           <p className="eyebrow">Orders</p>
-          <h1>{tab === "open" ? "Open orders" : tab === "all" ? "All orders" : statusInfo(tab).label}</h1>
+          <h1>{q ? `Results for “${q}”` : tab === "open" ? "Open orders" : tab === "all" ? "All orders" : statusInfo(tab).label}</h1>
         </div>
         <form className="adm-inline" action="/admin/orders">
-          <input type="hidden" name="status" value={tab} />
+          <input type="hidden" name="status" value={tab} /> {/* "Clear" comes back to this tab */}
           <input name="q" defaultValue={q} placeholder="IY-1001, mobile or name" aria-label="Search orders" />
           <button className="btn btn-ghost adm-btn" type="submit">
             Search
           </button>
+          {q && (
+            <Link className="btn btn-ghost adm-btn" href={`/admin/orders?status=${tab}`}>
+              Clear
+            </Link>
+          )}
         </form>
       </div>
       <nav className="adm-tabs" aria-label="Order status">
         {TABS.map((t) => (
-          <Link key={t} href={`/admin/orders?status=${t}`} aria-current={t === tab ? "page" : undefined}>
+          <Link key={t} href={`/admin/orders?status=${t}`} aria-current={!q && t === tab ? "page" : undefined}>
             {t === "open" ? "Open" : t === "all" ? "All" : ORDER_STATUS[t].label}
             {(t === "open" || OPEN.includes(t as OrderStatus) || t === "pending_payment") && <small>{n(t)}</small>}
           </Link>
@@ -104,14 +109,14 @@ export default async function Orders({ searchParams }: PageProps<"/admin/orders"
                   </td>
                   <td className="num c-total">
                     {inr(o.total_paise)}
-                    <div className="adm-muted">{o.payment_method === "cod" ? "COD" : "Online"}</div>
+                    <div className="adm-muted">{o.payment_method === "cod" ? "COD" : PAY_LABEL[payState(o.payment_method, o.status, o.payments.map((p) => p.status))]}</div>
                   </td>
                 </tr>
               );
             })}
           </tbody>
         </table>
-        {!orders?.length && <p className="adm-empty">No orders here.</p>}
+        {!orders?.length && <p className="adm-empty">{q ? "No order matches that. Try the order number, mobile or name." : "No orders here."}</p>}
       </div>
     </>
   );

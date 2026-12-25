@@ -1,9 +1,11 @@
 ---
 slug: mustard-oil-ava-nune-guide
-title: "Mustard Oil (Ava Nune) Guide: Pickles, Fish and Tadka"
-summary: Mustard oil (ava nune) for Hyderabad kitchens. What kachi ghani and cold pressed mean on the label, how to temper it, and how to use it in pickles and fish.
+title: "Mustard Oil in Telugu: Aava Nune (ఆవ నూనె) for Pickles, Fish, Tadka"
+summary: Mustard oil in Telugu is aava nune (ఆవ నూనె). How it tastes, how to temper it, and how Hyderabad kitchens use it in avakaya, fish and tadka.
 cover: /blog/covers/mustard-oil-ava-nune-guide.jpg
 ---
+**Also called:** aava nune (ఆవ నూనె) in Telugu, sarson ka tel in Hindi, mustard oil in English.
+
 Mustard oil (ava nune, ఆవ నూనె) is a sharp, pungent oil that most Telugu families use in small amounts: for pickles, for fish, and for a North Indian style tadka where that bite is the point. Cold pressed mustard oil is pressed from mustard seed without solvents and without refining, so it keeps the nose-tingling pungency of the seed. Before you cook with it, heat it until it just smokes, then let it cool a little.
 
 This guide covers what is in a bottle of INDYUG mustard oil, what the label words "kachi ghani" and "cold pressed" mean for mustard oil in India, and how to cook with it in a Hyderabad kitchen.
@@ -78,13 +80,17 @@ Mustard oil keeps best in a cool, dark place with the cap tight. Its pungency fa
 
 INDYUG oils carry a best before of 6 months from the packing date printed on the label. Our guide on [how to store cold pressed oil](/blog/how-to-store-cold-pressed-oil) covers containers, light and winter haze. To check when your bottle was pressed, type the batch code from the label on the [trace page](/trace).
 
-INDYUG is a Hyderabad brand, incubated at the ABI unit of ICAR-Indian Institute of Oilseeds Research. You can taste the mustard oil from a 50 ml trial pack at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar) before you buy a bigger bottle.
+INDYUG is a Hyderabad brand, guided by the ABI unit of ICAR-Indian Institute of Oilseeds Research. You can taste the mustard oil from a 50 ml trial pack at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar) before you buy a bigger bottle.
 
 ## Frequently asked questions
 
 ### Is ava nune the same as mustard oil?
 
 Yes. Ava nune (ఆవ నూనె) is the Telugu name for mustard oil. In Hindi, mustard oil is called sarson ka tel.
+
+### What does kachi ghani mustard oil mean in Telugu?
+
+Kachi means raw and ghani means press, so in Telugu it is pachi ganuga ava nune (కచ్చీ ఘానీ ఆవ నూనె): mustard oil pressed without heating the seed first. On a label, the words also need a lab result for pungency.
 
 ### Is INDYUG mustard oil kachi ghani?
 

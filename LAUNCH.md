@@ -12,7 +12,7 @@ Owner of each step: **S** = Satish (business documents, payments), **A** = Akveg
 | 4 | Supabase project, region **Mumbai (ap-south-1)**, Pro plan | A | Daily backups and point-in-time recovery on Pro |
 | 5 | Vercel Pro project linked to `github.com/kalyan1421/indyug-store`, function region **bom1** | A | |
 | 6 | Sentry project (Next.js) | A | Free plan is enough |
-| 7 | GA4 property (India, INR, Asia/Kolkata) | A | Turn off Google signals and ads personalisation |
+| 7 | GA4 property (India, INR, Asia/Kolkata) | A | Turn off Google signals, ads personalisation, Enhanced measurement and user-provided data (automatic events send raw order links) |
 | 8 | Google Cloud OAuth client for "Continue with Google" | A | Redirect: `https://<project>.supabase.co/auth/v1/callback` |
 | 9 | Resend account + domain for sign-in and order emails (SPF/DKIM DNS records); set as Supabase custom SMTP | A | Until the domain is verified, emails go from `onboarding@resend.dev` (delivers only to the Resend account owner) |
 
