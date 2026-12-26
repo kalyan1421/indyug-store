@@ -91,7 +91,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* The pressing date leads as a batch ticket; the other proofs read as a ledger beside it */}
       <section className="proof-strip" aria-label={t.proof.label}>
-        <div className="wrap proof-in">
+        <div className={`wrap proof-in${newest ? "" : " is-solo"}`}>
           {newest && (
           <div className="batch-ticket" data-reveal="up">
             <p className="bt-date">
