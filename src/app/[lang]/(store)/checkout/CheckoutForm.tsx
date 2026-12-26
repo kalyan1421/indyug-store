@@ -8,12 +8,12 @@ import { Icon } from "@/components/Icon";
 import { useHref, useLang } from "@/components/LangProvider";
 import { BasketProblems } from "@/components/store/BasketProblems";
 import { useCart } from "@/components/store/CartProvider";
-import { checkout } from "@/i18n/checkout";
+import { checkout, errorsInLang, inLang } from "@/i18n/checkout";
 import { SITE } from "@/lib/brand";
 import { gaItem, rupees, track } from "@/lib/analytics";
 import { waLink } from "@/lib/format";
 import { heroCutout, packImage } from "@/lib/images";
-import { SLOTS, type FieldErrors, type PaymentChoice } from "@/lib/orders";
+import { SLOTS, validateCheckout, type FieldErrors, type PaymentChoice } from "@/lib/orders";
 import { deliveryIsFree, quote } from "@/lib/pricing";
 import { inr, litres, PACK_SIZES } from "@/lib/sizes";
 import { savedCoupon, saveCoupon } from "@/lib/saved-coupon";
@@ -42,6 +42,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
   const [sumOpen, setSumOpen] = useState(false); // phones: the order summary folds into a one-line total bar
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [refused, setRefused] = useState(0); // counts refused submits, so focus moves then and never while typing
   const [message, setMessage] = useState<{ text: string; whatsapp?: boolean } | null>(null);
   // Online order created, payment not finished. It belongs to the basket it was made from: if the basket changes
   // (header drawer, another tab), it no longer applies and the next submit places a new order for the new total.
@@ -79,6 +80,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
       box.setSelectionRange(0, 0); // house / flat number goes first
     }
     if (l.pincode) setPincode(l.pincode);
+    setErrors((was) => ({ ...was, address: l.address ? undefined : was.address, pincode: l.pincode ? undefined : was.pincode }));
     setLocated(l);
   }
 
@@ -135,10 +137,13 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     track("begin_checkout", { currency: "INR", value: rupees(t.merchandisePaise), items: t.lines.map((l) => gaItem(l.slug, l.name, l.size, l.unitPaise, l.qty)) });
   }, [formShown, lines, catalog]);
 
-  // After a failed submit, move focus to the first field that needs fixing.
+  // After a refused submit, go to the first field that needs filling in.
   useEffect(() => {
-    if (Object.keys(errors).length) formRef.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
-  }, [errors]);
+    if (!refused) return;
+    const el = formRef.current?.querySelector<HTMLElement>("[aria-invalid=true]");
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: "center" });
+  }, [refused]);
 
   const q = quote({ lines, pincode }, { catalog });
   const couponOff = coupon?.ok ? coupon.discountPaise : 0;
@@ -195,6 +200,32 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
     }
   }
 
+  function readForm(form: HTMLFormElement) {
+    const f = new FormData(form);
+    const get = (k: string) => String(f.get(k) ?? "");
+    return {
+      lines,
+      name: get("name"),
+      phone: get("phone"),
+      email: get("email"),
+      address: get("address"),
+      landmark: get("landmark"),
+      pincode: get("pincode"),
+      slot,
+      notes: get("notes"),
+      couponCode: coupon?.ok ? coupon.code : undefined,
+      payment,
+      lat: located?.pin.lat,
+      lng: located?.pin.lng,
+    };
+  }
+
+  /** While fixing a marked field, its message goes away as soon as the field is right. */
+  function recheck(e: React.FormEvent<HTMLFormElement>) {
+    const k = (e.target as HTMLInputElement).name as keyof FieldErrors;
+    if (errors[k] && !validateCheckout(readForm(e.currentTarget)).errors[k]) setErrors({ ...errors, [k]: undefined });
+  }
+
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (pending) return pay(pending);
@@ -203,23 +234,15 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
       document.getElementById("co-problems")?.scrollIntoView({ block: "center" });
       return;
     }
-    const f = new FormData(e.currentTarget);
-    const get = (k: string) => String(f.get(k) ?? "");
-    const input = {
-      lines,
-      name: get("name"),
-      phone: get("phone"),
-      email: get("email"),
-      address: get("address"),
-      landmark: get("landmark"),
-      pincode,
-      slot,
-      notes: get("notes"),
-      couponCode: coupon?.ok ? coupon.code : undefined,
-      payment,
-      lat: located?.pin.lat,
-      lng: located?.pin.lng,
-    };
+    const input = readForm(e.currentTarget);
+    // Name, mobile, pincode and address must be filled in before anything is sent. The server checks the same rules again.
+    const { errors: missing } = validateCheckout(input);
+    if (Object.keys(missing).length) {
+      setErrors(errorsInLang(missing, lang) ?? {});
+      setMessage(missing.lines ? { text: inLang(missing.lines, lang) } : null);
+      setRefused((n) => n + 1);
+      return;
+    }
     setBusy(true);
     setErrors({});
     setMessage(null);
@@ -238,11 +261,12 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
       router.refresh(); // stock or a price may have moved since this page loaded: show the basket as it is now
       setBusy(false);
       setErrors(r.errors ?? {});
+      if (r.errors) setRefused((n) => n + 1);
       setMessage({ text: r.message, whatsapp: /WhatsApp/.test(r.message) });
       return;
     }
     try {
-      localStorage.setItem(SAVED, JSON.stringify({ name: input.name, phone: input.phone, email: input.email, address: input.address, landmark: input.landmark, pincode }));
+      localStorage.setItem(SAVED, JSON.stringify({ name: input.name, phone: input.phone, email: input.email, address: input.address, landmark: input.landmark, pincode: input.pincode }));
     } catch {
       /* storage blocked */
     }
@@ -276,9 +300,13 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
       </span>
     );
 
+  // The marked fields by name, for the notice beside the button (the fields themselves may be off screen).
+  const labels = { name: t.fullName, phone: t.mobile, email: t.emailShort, pincode: t.pincode, address: t.houseStreet };
+  const toFix = (Object.keys(labels) as (keyof typeof labels)[]).filter((k) => errors[k]).map((k) => labels[k]);
+
   return (
     <div className="wrap checkout">
-      <form className="form-grid" ref={formRef} onSubmit={submit} noValidate>
+      <form className="form-grid" ref={formRef} onSubmit={submit} onInput={recheck} noValidate>
         <BasketProblems id="co-problems" />
         <p className="co-who">
           {account ? (
@@ -295,6 +323,7 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
             </>
           )}
         </p>
+        <p className="co-req">{t.requiredNote}</p>
         <fieldset disabled={!!pending}>
           <legend>{t.yourDetails}</legend>
           <div className="form-grid two">
@@ -434,6 +463,11 @@ export function CheckoutForm({ onlineAvailable }: { onlineAvailable: boolean }) 
           <summary>{t.notes}</summary>
           <input id="c-notes" name="notes" aria-label={t.notes} disabled={!!pending} />
         </details>
+        {!message && toFix.length > 0 && (
+          <div className="notice err" role="alert">
+            {t.fillIn(toFix.join(" · "))}
+          </div>
+        )}
         {message && (
           <div className="notice err" role="alert">
             {message.text}{" "}
