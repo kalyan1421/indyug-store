@@ -1863,7 +1863,10 @@ body:has(.buy-bar):has(.fly-basket) .foot-base .wrap{padding-bottom:212px}
 .checkout legend::before{counter-increment:co;content:counter(co);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal-deep);color:#fff;font:800 15px var(--body)}
 .checkout .field label{font-weight:700;font-size:14px;margin-bottom:4px}
 .checkout .field{align-content:start} /* a message under one field must not stretch the field beside it */
-.checkout .field:has(:required)>label::after{content:" *";color:var(--crit)}
+/* red * inside each box that must be filled in; it goes once there is something in the box */
+.checkout .field :required{padding-right:36px}
+.checkout .field :required:placeholder-shown{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23b3261e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 1.5v9M2.1 3.75l7.8 4.5M9.9 3.75l-7.8 4.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:12px 12px!important}
+.checkout .field textarea:required:placeholder-shown{background-position:right 14px top 16px!important}
 .co-req{margin:0;font-size:14px;color:var(--muted)}
 .checkout .field [aria-invalid=true],.checkout .tel-in:has([aria-invalid=true]){border-color:var(--crit)!important}
 .checkout input:not([type=checkbox]):not([type=radio]),.checkout textarea{border-radius:12px;border:1.5px solid var(--line);background:#fff;transition:border-color .2s,box-shadow .2s}
