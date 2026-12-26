@@ -100,7 +100,10 @@ export function HomeReels({ reels }: { reels: Reel[] }) {
       if (!v) return;
       if (i === active && inView && !paused) {
         v.muted = muted;
-        v.play().catch(() => setToggled(calm ? null : active));
+        // AbortError only means the visitor moved on before the reel had loaded; that is not a pause.
+        v.play().catch((e: unknown) => {
+          if (!(e instanceof DOMException && e.name === "AbortError")) setToggled(calm ? null : active);
+        });
       } else {
         v.pause();
         if (i !== active) v.muted = true;
