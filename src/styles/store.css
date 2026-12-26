@@ -1862,6 +1862,10 @@ body:has(.buy-bar):has(.fly-basket) .foot-base .wrap{padding-bottom:212px}
 .checkout legend + *{clear:both}
 .checkout legend::before{counter-increment:co;content:counter(co);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal-deep);color:#fff;font:800 15px var(--body)}
 .checkout .field label{font-weight:700;font-size:14px;margin-bottom:4px}
+.checkout .field{align-content:start} /* a message under one field must not stretch the field beside it */
+.checkout .field:has(:required)>label::after{content:" *";color:var(--crit)}
+.co-req{margin:0;font-size:14px;color:var(--muted)}
+.checkout .field [aria-invalid=true],.checkout .tel-in:has([aria-invalid=true]){border-color:var(--crit)!important}
 .checkout input:not([type=checkbox]):not([type=radio]),.checkout textarea{border-radius:12px;border:1.5px solid var(--line);background:#fff;transition:border-color .2s,box-shadow .2s}
 .checkout input:not([type=checkbox]):not([type=radio]):focus,.checkout textarea:focus{border-color:var(--teal-deep);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal-deep) 14%,transparent);outline:0}
 .tel-in{border:1.5px solid var(--line);border-radius:12px}
