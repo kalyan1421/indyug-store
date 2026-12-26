@@ -663,6 +663,16 @@ details.faq p{padding-bottom:var(--s4);color:var(--muted);max-width:70ch}
 .proof-list p>span{font-size:15px;color:var(--muted)}
 .proof-strip .link-arrow{font-size:15px;color:var(--teal-ink);white-space:nowrap}
 @media (max-width:860px){.proof-in{grid-template-columns:1fr}}
+/* no recent pressing to show: the three proofs stand side by side instead of leaving the ticket's place empty */
+@media (min-width:861px){
+  .proof-in.is-solo{grid-template-columns:1fr}
+  .is-solo .proof-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .is-solo .proof-list li{grid-template-columns:28px minmax(0,1fr);align-content:start;align-items:start;gap:6px var(--s4);padding:0 clamp(20px,2.6vw,40px);border-top:0;border-left:1px solid var(--line)}
+  .is-solo .proof-list li:first-child{padding-left:0;border-left:0}
+  .is-solo .proof-list li:last-child{padding-right:0}
+  .is-solo .proof-list b{flex-wrap:wrap;gap:2px 10px}
+  .is-solo .proof-list li>.link-arrow{grid-column:2;justify-self:start}
+}
 
 /* reels (home): a sideways strip of Instagram reels; the one in the middle is bigger and plays.
    The track's side padding is half the strip minus half a card, so the first and last reels can
