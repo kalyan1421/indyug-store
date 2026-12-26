@@ -682,6 +682,8 @@ details.faq p{padding-bottom:var(--s4);color:var(--muted);max-width:70ch}
 .reel-pick svg{width:28px;height:28px;margin-left:3px}
 .reel-sound{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
   background:rgba(38,27,19,.6);color:#fff}
+.reel-toggle{right:58px}.reel-toggle svg{width:20px;height:20px}
+.reel-sound:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .reel-len{position:absolute;left:10px;top:10px;font:700 12px/1 var(--body);font-variant-numeric:tabular-nums;color:#fff;
   background:rgba(38,27,19,.6);border-radius:999px;padding:5px 8px}
 .reel-meta{display:grid;gap:4px;padding-inline:2px;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s}

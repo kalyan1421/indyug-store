@@ -158,8 +158,14 @@ export function HomeReels({ reels }: { reels: Reel[] }) {
                     </button>
                   )}
                   {on && paused && (
-                    <button type="button" className="reel-pick" onClick={() => setPaused(false)} aria-label={t.play}>
+                    // The small button below does the same for keyboards and screen readers.
+                    <button type="button" className="reel-pick" onClick={() => setPaused(false)} tabIndex={-1} aria-hidden="true">
                       <Icon name="play" />
+                    </button>
+                  )}
+                  {on && (
+                    <button type="button" className="reel-sound reel-toggle" onClick={() => setPaused(!paused)} aria-label={paused ? t.play : t.pause}>
+                      {paused ? <Icon name="play" /> : <PauseIcon />}
                     </button>
                   )}
                   {on && (
@@ -200,6 +206,14 @@ export function HomeReels({ reels }: { reels: Reel[] }) {
 
 function fmtLen(s: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function PauseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path d="M7 5.5h3.2v13H7zM13.8 5.5H17v13h-3.2z" />
+    </svg>
+  );
 }
 
 function SoundIcon({ off }: { off: boolean }) {

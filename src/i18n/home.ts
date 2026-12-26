@@ -55,6 +55,7 @@ const en = {
     sound: "Turn sound on",
     mute: "Turn sound off",
     play: "Play reel",
+    pause: "Pause reel",
     more: "More reels on Instagram",
   },
   proof: {
@@ -226,6 +227,7 @@ const te: typeof en = {
     sound: "సౌండ్ ఆన్ చేయండి",
     mute: "సౌండ్ ఆఫ్ చేయండి",
     play: "రీల్ ప్లే చేయండి",
+    pause: "రీల్ ఆపండి",
     more: "ఇన్‌స్టాగ్రామ్‌లో మరిన్ని రీల్స్",
   },
   proof: {
