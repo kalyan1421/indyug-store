@@ -17,7 +17,9 @@ import { home } from "@/i18n/home";
 import { faqLd, localBusinessLd, organizationLd, pageMeta, websiteLd } from "@/lib/seo";
 import { freeDeliveryRule, inr, perLitrePaise } from "@/lib/sizes";
 import { GanugaScene } from "./GanugaScene";
+import { REELS } from "@/lib/reels";
 import { HomeRange } from "./HomeRange";
+import { HomeReels } from "./HomeReels";
 import { OilHero, type HeroOil } from "./OilHero";
 import { QuickPack } from "./QuickPack";
 
@@ -84,6 +86,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <OilHero oils={heroOils} intro={heroIntro} actions={heroActions} />
 
       <HomeRange products={products} categories={categories} />
+
+      {REELS.length > 0 && <HomeReels reels={REELS} />}
 
       {/* The pressing date leads as a batch ticket; the other proofs read as a ledger beside it */}
       <section className="proof-strip" aria-label={t.proof.label}>
