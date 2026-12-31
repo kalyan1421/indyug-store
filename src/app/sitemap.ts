@@ -6,6 +6,8 @@ import { localize } from "@/lib/i18n";
 import { abs } from "@/lib/seo";
 
 const CONTENT_UPDATED = "2026-12-06"; // bump when page copy changes
+// Area pages whose copy changed after CONTENT_UPDATED, so search engines see the real date and come back.
+const AREA_UPDATED: Record<string, string> = { "cold-pressed-oil-hyderabad": "2026-12-31", "cold-pressed-oil-lb-nagar": "2026-12-31" };
 
 const newest = (...dates: (string | undefined)[]) => dates.filter((d): d is string => Boolean(d)).sort().at(-1) ?? CONTENT_UPDATED;
 
@@ -35,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...page("/", 1, newest(pressed(), CONTENT_UPDATED)),
     ...page("/shop", 0.9, newest(pressed(), CONTENT_UPDATED)),
     ...products.filter((p) => p.variants.length).flatMap((p) => page(`/oils/${p.slug}`, 0.9, newest(pressed(p.slug), CONTENT_UPDATED))),
-    ...AREA_PAGES.filter((a) => INDEXED_AREAS.has(a.slug)).flatMap((a) => page(`/${a.slug}`, 0.7)),
+    ...AREA_PAGES.filter((a) => INDEXED_AREAS.has(a.slug)).flatMap((a) => page(`/${a.slug}`, 0.7, AREA_UPDATED[a.slug])),
     ...page("/how-its-made", 0.6),
     ...page("/our-story", 0.6),
     ...page("/guide", 0.6),

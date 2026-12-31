@@ -78,7 +78,7 @@ White label supply lets a buyer sell INDYUG oil under their own name, which suit
 1. Open the [bulk orders page](/bulk-orders) and fill in your name, mobile number, business name, business type, the oils you need and your litres per month.
 2. Or WhatsApp us on 91213 75668 or 70885 95959 with the same details.
 3. We call back with prices and terms.
-4. To see and taste the oils first, pick up 50 ml trial packs at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar). We are moving to a new L.B. Nagar address soon, so please call before you visit.
+4. To see and taste the oils first, pick up 50 ml trial packs at [our unit in L.B. Nagar](/cold-pressed-oil-lb-nagar). Please call before you visit.
 
 ## Frequently asked questions
 
