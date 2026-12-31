@@ -10,7 +10,8 @@ import { blog, guide } from "@/i18n/guide";
 import { getPost, getPosts } from "@/lib/blog";
 import { getCatalog } from "@/lib/catalog";
 import { ROTATION } from "@/lib/content";
-import { fmtDate } from "@/lib/format";
+import { SITE } from "@/lib/brand";
+import { fmtDate, waLink } from "@/lib/format";
 import { langOf, localize } from "@/lib/i18n";
 import { faqsFrom, plainText, renderMarkdown } from "@/lib/markdown";
 import { abs, articleLd, faqLd, pageMeta } from "@/lib/seo";
@@ -31,6 +32,17 @@ const ARTICLE_OILS: Record<string, string[]> = {
   "cold-pressed-oil-home-delivery-hyderabad": ["groundnut-oil", "coconut-oil", "mustard-oil", "safflower-oil", "sesame-oil"],
   "oil-for-kids-lunch-box": ["safflower-oil", "groundnut-oil", "sesame-oil"],
   "is-dark-oil-adulterated": ["groundnut-oil", "coconut-oil"],
+  "ariselu-hard-or-breaking-in-oil": ["safflower-oil", "groundnut-oil"],
+  "garelu-soaking-up-too-much-oil": ["safflower-oil", "groundnut-oil"],
+  "ganuga-oil-hyderabad-questions-to-ask": ["groundnut-oil", "coconut-oil", "mustard-oil", "safflower-oil", "sesame-oil"],
+  "cold-pressed-groundnut-oil-hyderabad": ["groundnut-oil"],
+  "cooking-oil-names-in-telugu-english-hindi": ["groundnut-oil", "coconut-oil", "mustard-oil", "safflower-oil", "sesame-oil"],
+  "ganuga-nuvvula-nune-hyderabad": ["sesame-oil"],
+  "coconut-oil-for-cooking-telugu-kitchen": ["coconut-oil"],
+  "cold-pressed-oil-shelf-life": ["groundnut-oil", "coconut-oil", "safflower-oil", "sesame-oil"],
+  "how-many-kg-groundnuts-for-1-litre-oil": ["groundnut-oil"],
+  "filtered-vs-cold-pressed-groundnut-oil": ["groundnut-oil"],
+  "groundnut-oil-vs-mustard-oil": ["groundnut-oil", "mustard-oil"],
 };
 
 export async function generateStaticParams() {
@@ -133,6 +145,10 @@ export default async function Article({ params }: PageProps<"/[lang]/blog/[slug]
             <Link className="btn btn-primary art-shop" href={localize("/shop", lang)}>
               {t.shop}
             </Link>
+            {/* The message names the article, so enquiries can be counted per post in WhatsApp. */}
+            <a className="btn btn-wa art-shop" href={waLink(SITE.whatsapp, t.waText(a.title))} rel="noopener">
+              {t.wa}
+            </a>
           </div>
         </aside>
       </div>
