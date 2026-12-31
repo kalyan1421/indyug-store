@@ -11,7 +11,7 @@ import html, pathlib, re, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 OUT = PUBLIC / "blog" / "covers"
-BATCHES = ["new-year-2027", "january-2027"]  # newer folders: each post names its own visual in `cover:`
+BATCHES = ["new-year-2027", "january-2027", "ganuga-january-2027"]  # newer folders: each post names its own visual in `cover:`
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 MAIN = ["groundnut", "coconut", "mustard", "safflower", "sesame"]

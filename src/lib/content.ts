@@ -5,7 +5,7 @@ import type { OilUse } from "./types";
 
 export type Faq = { q: string; a: string };
 export type AreaSection = { h?: string; p: string[] };
-/** `sections` and `faqs` are the page's own copy (English only for now); Telugu pages fall back to intro + note. */
+/** `sections` and `faqs` are the page's own copy. Telugu copy lives in src/i18n/areas.ts; a page without it falls back to intro + note. */
 export type AreaPage = {
   slug: string;
   area: string;
