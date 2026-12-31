@@ -2,13 +2,15 @@ import { getPosts } from "@/lib/blog";
 import { SITE } from "@/lib/brand";
 import { getCatalog } from "@/lib/catalog";
 import { AREA_PAGES, INDEXED_AREAS } from "@/lib/content";
+import { localize } from "@/lib/i18n";
 import { abs } from "@/lib/seo";
 import { PACK_SIZES } from "@/lib/sizes";
 
 // /llms.txt: a plain-text map of the site for AI answer engines (llmstxt.org format), built from the same
 // catalog and posts as the pages, so it never drifts from them.
 export async function GET() {
-  const [{ products }, posts] = await Promise.all([getCatalog(), getPosts("en")]);
+  const [{ products }, posts, postsTe] = await Promise.all([getCatalog(), getPosts("en"), getPosts("te")]);
+  const telugu = postsTe.filter((p) => p.translated);
   const live = products.filter((p) => p.variants.length);
   const soon = products.filter((p) => !p.variants.length);
   const packs = (p: (typeof products)[number]) => p.variants.map((v) => PACK_SIZES[v.size].label).join(", ");
@@ -25,7 +27,7 @@ export async function GET() {
     "",
     "## Buy and visit",
     `- [Shop](${abs("/shop")}): all oils by pack size, with price per litre`,
-    `- [Cold pressed oil in L.B. Nagar](${abs("/cold-pressed-oil-lb-nagar")}): the unit, how to reach it, delivery`,
+    `- [Cold pressed oil (ganuga nune) in L.B. Nagar](${abs("/cold-pressed-oil-lb-nagar")}): the unit, how to reach it, delivery`,
     ...AREA_PAGES.filter((a) => INDEXED_AREAS.has(a.slug) && a.slug !== "cold-pressed-oil-lb-nagar").map((a) => `- [Cold pressed oil in ${a.area}](${abs(`/${a.slug}`)})`),
     `- [Bulk orders](${abs("/bulk-orders")}): 5 L and 15 L packs for restaurants, caterers and sweet shops; white label`,
     `- [How it's made](${abs("/how-its-made")})`,
@@ -36,6 +38,7 @@ export async function GET() {
     "",
     "## Blog",
     ...posts.map((p) => `- [${p.title}](${abs(`/blog/${p.slug}`)}): ${p.summary}`),
+    ...(telugu.length ? ["", "## Blog in Telugu (తెలుగు)", ...telugu.map((p) => `- [${p.title}](${abs(localize(`/blog/${p.slug}`, "te"))}): ${p.summary}`)] : []),
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
