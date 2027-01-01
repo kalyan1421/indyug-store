@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { getPosts } from "@/lib/blog";
 import { getCatalog } from "@/lib/catalog";
 import { AREA_PAGES, INDEXED_AREAS } from "@/lib/content";
@@ -15,6 +16,9 @@ const newest = (...dates: (string | undefined)[]) => dates.filter((d): d is stri
 // Left out: pages that are noindex (checkout, order, account, login, area pages without their own copy (INDEXED_AREAS)),
 // Telugu URLs of blog posts that have no Telugu text yet, and oils with every pack switched off.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Built on request, not at build time: Vercel serves a prerendered sitemap as a fixed file that no revalidation
+  // reaches, so scheduled posts stayed out of it until the next deploy. The posts and catalog below are still cached.
+  await connection();
   const [{ products, batches }, posts, postsTe] = await Promise.all([getCatalog(), getPosts("en"), getPosts("te")]);
   const translated = new Set(postsTe.filter((p) => p.translated).map((p) => p.slug));
   const pressed = (slug?: string) =>
