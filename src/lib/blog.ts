@@ -33,6 +33,8 @@ type Row = {
   updated_at: string;
 };
 
+const COLUMNS = "slug, title, title_te, summary, summary_te, body, body_te, cover_url, published_at, updated_at";
+
 async function loadPosts(): Promise<Row[]> {
   "use cache";
   cacheTag(BLOG_TAG);
@@ -59,7 +61,7 @@ async function loadPosts(): Promise<Row[]> {
   // RLS returns only published posts whose date has come.
   const { data, error } = await db
     .from("posts")
-    .select("slug, title, title_te, summary, summary_te, body, body_te, cover_url, published_at, updated_at")
+    .select(COLUMNS)
     .eq("status", "published")
     .order("published_at", { ascending: false });
   if (error) throw error;
@@ -85,7 +87,21 @@ export async function getPosts(lang: Locale): Promise<Post[]> {
   return (await loadPosts()).map((r) => inLang(r, lang));
 }
 
+// A scheduled post goes public by date, so it can be newer than the cached list (and than the copy of the list kept
+// from the last build). Before a page says "not found" the database is asked about that one address, and the answer
+// is kept for a minute only: the first visitor to a new post sees it, and wrong addresses still get a real 404.
+async function findPost(slug: string): Promise<Row | null> {
+  "use cache";
+  cacheTag(BLOG_TAG);
+  cacheLife({ stale: 60, revalidate: 60, expire: 300 });
+  const db = publicClient();
+  if (!db) return null;
+  const { data, error } = await db.from("posts").select(COLUMNS).eq("status", "published").eq("slug", slug).maybeSingle();
+  if (error) throw error;
+  return data as Row | null;
+}
+
 export async function getPost(slug: string, lang: Locale): Promise<Post | undefined> {
-  const r = (await loadPosts()).find((x) => x.slug === slug);
-  return r && inLang(r, lang);
+  const r = (await loadPosts()).find((x) => x.slug === slug) ?? (await findPost(slug));
+  return r ? inLang(r, lang) : undefined;
 }
