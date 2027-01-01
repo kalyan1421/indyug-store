@@ -10,7 +10,7 @@ export async function GET(req: Request) {
   await connection();
   const secret = process.env.CRON_SECRET;
   if (secret && req.headers.get("authorization") !== `Bearer ${secret}`) return new Response("Unauthorized", { status: 401 });
-  // expire: 0, not "max": "max" hands out the old list once more, and a new post's page built from it is a 404.
+  // expire: 0, not "max": "max" serves the old pages one more time, so /blog would miss the new post on the first visit.
   revalidateTag(BLOG_TAG, { expire: 0 });
   for (const p of ["/[lang]/blog", "/[lang]/blog/[slug]"]) revalidatePath(p, "page");
   revalidatePath("/llms.txt");
